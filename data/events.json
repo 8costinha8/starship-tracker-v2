@@ -2514,12 +2514,23 @@
      "factTier": "confirmed",
      "photoRank": null,
      "net": "2026-12-20"
+    },
+    {
+     "handle": "StarshipGazer",
+     "url": "https://x.com/StarshipGazer/status/2132594278836916477",
+     "postedAt": "2026-12-14T21:51:12.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2132551060375933140",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T21:46:33.048Z",
-   "updatedAt": "2026-12-14T21:46:33.048Z",
+   "updatedAt": "2026-12-14T22:00:21.790Z",
    "rev": 3
   },
   {
