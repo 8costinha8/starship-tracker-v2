@@ -2081,12 +2081,23 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "net": "2026-12-20"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2132602904376680898",
+     "postedAt": "2026-12-14T22:25:28.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2132551060375933140",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-14T22:14:54.747Z",
+   "updatedAt": "2026-12-14T22:30:08.996Z",
    "rev": 3
   },
   {
