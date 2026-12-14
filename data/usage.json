@@ -742,20 +742,64 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 19657
+  },
+  {
+   "at": "2026-12-14T21:35:17.678Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 0,
+   "xRepostReads": 0,
+   "aiCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "reasoningTokens": 0,
+   "ll2Calls": 1,
+   "newsCalls": 0,
+   "posts": 0,
+   "passed": 0,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 1892
+  },
+  {
+   "at": "2026-12-14T21:46:33.048Z",
+   "mode": "backfill",
+   "xCalls": 2,
+   "xPosts": 74,
+   "xRepostReads": 19,
+   "aiCalls": 16,
+   "inputTokens": 83053,
+   "outputTokens": 48001,
+   "reasoningTokens": 13655,
+   "ll2Calls": 0,
+   "newsCalls": 0,
+   "posts": 398,
+   "passed": 376,
+   "drafts": 201,
+   "merged": 187,
+   "rejected": 14,
+   "pushesRecorded": 0,
+   "backfillPosts": 398,
+   "xMediaLookups": 28,
+   "ok": true,
+   "ms": 443310
   }
  ],
  "days": {
   "2026-12-14": {
-   "runs": 36,
-   "xCalls": 35,
-   "xPosts": 554,
-   "aiCalls": 182,
-   "inputTokens": 884453,
-   "outputTokens": 536229,
-   "reasoningTokens": 184070,
-   "ll2Calls": 17,
+   "runs": 38,
+   "xCalls": 38,
+   "xPosts": 628,
+   "aiCalls": 198,
+   "inputTokens": 967506,
+   "outputTokens": 584230,
+   "reasoningTokens": 197725,
+   "ll2Calls": 18,
    "newsCalls": 12,
-   "xRepostReads": 35
+   "xRepostReads": 54
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -763,7 +807,7 @@
   "_about": "Reposts by tracked accounts: event = the event it fed (null = no news); first = posted before every other source of that event.",
   "items": [
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/Blobifie/status/2132481252972515598",
     "original": "https://x.com/Echo5550/status/2132471922298368428",
     "postedAt": "2026-12-14T14:22:04.000Z",
@@ -771,7 +815,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/Blobifie/status/2132494372050792923",
     "original": "https://x.com/RussianSpaceWeb/status/2132482590372164095",
     "postedAt": "2026-12-14T15:14:12.000Z",
@@ -779,7 +823,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/Blobifie/status/2132496445718810637",
     "original": "https://x.com/NASAArtemis/status/2132495974694011322",
     "postedAt": "2026-12-14T15:22:27.000Z",
@@ -787,7 +831,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/NASASpaceflight/status/2132498742615879909",
     "original": "https://x.com/PLD_Space/status/2132437297660297479",
     "postedAt": "2026-12-14T15:31:34.000Z",
@@ -795,7 +839,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/NASASpaceflight/status/2132507117131276326",
     "original": "https://x.com/SpaceRhin0/status/2132502672989360224",
     "postedAt": "2026-12-14T16:04:51.000Z",
@@ -803,7 +847,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/elonmusk/status/2132515989602619884",
     "original": "https://x.com/SpaceX/status/2132472493109588240",
     "postedAt": "2026-12-14T16:40:06.000Z",
@@ -811,7 +855,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/NASASpaceflight/status/2132556473146413415",
     "original": "https://x.com/dpoddolphinpro/status/2132554857865257065",
     "postedAt": "2026-12-14T19:20:58.000Z",
@@ -819,7 +863,7 @@
     "first": false
    },
    {
-    "at": "2026-12-14T20:49:46.163Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/Flight2Starship/status/2132566184226857095",
     "original": "https://x.com/SpaceX/status/2132551060375933140",
     "postedAt": "2026-12-14T19:59:34.000Z",
@@ -827,12 +871,20 @@
     "first": false
    },
    {
-    "at": "2026-12-14T21:20:09.651Z",
+    "at": "2026-12-14T21:46:33.048Z",
     "post": "https://x.com/TrackingTheSB/status/2132585124185121122",
     "original": "https://x.com/SpaceX/status/2132551060375933140",
     "postedAt": "2026-12-14T21:14:49.000Z",
     "event": "ev_1cmvdfv",
     "first": false
+   },
+   {
+    "at": "2026-12-14T21:46:33.048Z",
+    "post": "https://x.com/elonmusk/status/2132590520517964085",
+    "original": "https://x.com/cb_doge/status/2132552713984512434",
+    "postedAt": "2026-12-14T21:36:16.000Z",
+    "event": "ev_12vu878",
+    "first": true
    }
   ]
  }
