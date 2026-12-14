@@ -902,6 +902,35 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2132551060375933140"
    }
+  },
+  {
+   "id": "2132605482304987227",
+   "url": "https://x.com/elonmusk/status/2132605482304987227",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@PhiPho @tphuang New electricity is primarily solar.\n\nCoal is flat (down slightly). https://t.co/p7yMT0VlRJ",
+   "createdAt": "2026-12-14T22:35:43.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2132596163870109800"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132607433767895185",
+   "url": "https://x.com/elonmusk/status/2132607433767895185",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Many people are still under the false impression that China is increasing power mainly from coal, when it is actually overwhelmingly solar https://t.co/KSjJJWOhql\n\n@JessePeltan: @PhiPho @tphuang New electricity is primarily solar.\n\nCoal is flat (down slightly). https://t.co/p7yMT0VlRJ",
+   "createdAt": "2026-12-14T22:43:28.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2132596163870109800"
+   }
   }
  ]
 }

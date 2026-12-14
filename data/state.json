@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-14T22:30:08.996Z",
+ "lastRunAt": "2026-12-14T22:45:13.507Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132602904376680898",
+ "sinceId": "2132607433767895185",
  "health": {
-  "lastRun": "2026-12-14T22:30:08.996Z",
-  "lastRunMs": 20734,
-  "lastSuccess": "2026-12-14T22:30:08.996Z",
+  "lastRun": "2026-12-14T22:45:13.507Z",
+  "lastRunMs": 3790,
+  "lastSuccess": "2026-12-14T22:45:13.507Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T22:30:08.996Z",
+  "fetchedAt": "2026-12-14T22:45:13.507Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-14T22:00:21.790Z",
+  "fetchedAt": "2026-12-14T22:45:13.507Z",
   "articles": [
    {
     "id": 41425,
@@ -216,6 +216,35 @@
     "url": "https://x.com/JohnStossel/status/2132526531620503592"
    },
    "reposted": true
+  },
+  {
+   "id": "2132605482304987227",
+   "url": "https://x.com/elonmusk/status/2132605482304987227",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@PhiPho @tphuang New electricity is primarily solar.\n\nCoal is flat (down slightly). https://t.co/p7yMT0VlRJ",
+   "createdAt": "2026-12-14T22:35:43.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2132596163870109800"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132607433767895185",
+   "url": "https://x.com/elonmusk/status/2132607433767895185",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Many people are still under the false impression that China is increasing power mainly from coal, when it is actually overwhelmingly solar https://t.co/KSjJJWOhql\n\n@JessePeltan: @PhiPho @tphuang New electricity is primarily solar.\n\nCoal is flat (down slightly). https://t.co/p7yMT0VlRJ",
+   "createdAt": "2026-12-14T22:43:28.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2132596163870109800"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-14",
