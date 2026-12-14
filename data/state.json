@@ -1,26 +1,26 @@
 {
- "lastRunAt": "2026-12-14T19:05:09.834Z",
+ "lastRunAt": "2026-12-14T19:20:09.995Z",
  "backfill": {
   "at": "2026-12-14T18:21:20.277Z",
   "posts": 347,
   "source": "v1 data/review-sources.json + data/posts.json"
  },
- "sinceId": "2132551774242529734",
+ "sinceId": "2132553055078138131",
  "health": {
-  "lastRun": "2026-12-14T19:05:09.834Z",
-  "lastRunMs": 17063,
-  "lastSuccess": "2026-12-14T19:05:09.834Z",
+  "lastRun": "2026-12-14T19:20:09.995Z",
+  "lastRunMs": 9827,
+  "lastSuccess": "2026-12-14T19:20:09.995Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T18:50:11.879Z",
+  "fetchedAt": "2026-12-14T19:20:09.995Z",
   "launches": [
    {
     "flight": 16,
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-    "net": "2026-12-31T00:00:00Z",
-    "precision": "month",
-    "status": "TBD"
+    "net": "2026-12-20T21:00:00Z",
+    "precision": "minute",
+    "status": "TBC"
    },
    {
     "flight": 17,
