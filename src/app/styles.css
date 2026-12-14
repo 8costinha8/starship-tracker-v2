@@ -1,0 +1,140 @@
+/* All colours, fonts, radii and motion come from CSS variables set by theme.js (config/theme.json). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--grad-page-glow);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.app { height: 100%; display: flex; flex-direction: column; }
+
+/* Header */
+.hdr {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) 10px calc(env(safe-area-inset-left) + 14px);
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+}
+.round-btn {
+  flex: 0 0 var(--tap); width: var(--tap); height: var(--tap); border-radius: 50%;
+  display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); color: var(--muted);
+}
+.hdr-pills { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; }
+.hdr-pill {
+  min-height: var(--tap); border-radius: var(--r-header-pill); padding: 6px 12px;
+  display: flex; flex-direction: column; justify-content: center; background: var(--card); border: 1px solid var(--line);
+  transition: var(--press);
+}
+.hdr-pill small { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.hdr-pill b { font-size: 15px; font-weight: 700; }
+.hdr-pill.is-on { background: var(--grad-header-pill); border-color: transparent; }
+.hdr-pill.is-on small { color: rgba(255,255,255,.85); }
+
+/* Pages: swipe on mobile, two columns on desktop */
+.pages {
+  flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.pages::-webkit-scrollbar { display: none; }
+.page {
+  flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 16px calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 14px);
+}
+.col { max-width: var(--col-max); margin: 0 auto; display: flex; flex-direction: column; }
+@media (min-width: 900px) {
+  .pages { overflow-x: hidden; scroll-snap-type: none; }
+  .page { flex: 1 1 50%; }
+  .hdr-pill { pointer-events: none; }
+  .hdr-pill:not(.is-on) { background: var(--card); }
+}
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
+
+/* Upcoming card */
+.up { padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), inset 0 0 40px rgba(255,106,61,.06); }
+.up-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.up-label { color: var(--hot2); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.up-num { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; margin-top: 4px; }
+.net-badge {
+  display: flex; flex-direction: column; align-items: center; padding: 8px 12px; border-radius: var(--r-inner);
+  border: 1px solid rgba(255,201,61,.4); background: rgba(255,201,61,.08); color: var(--net-badge-text);
+}
+.net-badge small { font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.net-badge b { font-family: var(--font-display); font-size: 17px; }
+.up-rows { margin: 16px 0 0; display: grid; gap: 6px; }
+.up-rows div { display: flex; gap: 12px; }
+.up-rows dt { width: 64px; color: var(--faint); font-size: 13px; }
+.up-rows dd { margin: 0; font-weight: 600; }
+.up-next { margin: 14px 0 0; color: var(--hot2); font-weight: 700; }
+.road-chip {
+  margin-top: 14px; width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px; border-radius: var(--r-pill); background: var(--card-open); border: 1px solid var(--line); font-size: 13px; font-weight: 600;
+}
+.chip-count { margin-left: auto; color: var(--muted); font-weight: 500; white-space: nowrap; }
+
+/* Dots */
+.dots { display: inline-flex; gap: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--c); display: inline-block; }
+.dot-full { background: var(--c); }
+.dot-half { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); }
+.dot[data-m="engines"] { box-shadow: 0 0 0 1px var(--m-engines-accent); }
+
+/* Connectors between cards */
+.gap { display: flex; align-items: center; gap: 10px; padding: 10px 0 10px 34px; color: var(--faint); }
+.gap-line { width: 2px; height: 22px; background: var(--line); }
+.gap-line.dashed { background: repeating-linear-gradient(var(--line) 0 4px, transparent 4px 8px); }
+.gap-label { font-family: var(--font-display); font-size: 12px; font-weight: 500; }
+
+/* Past flight card: one template */
+.fc-head { width: 100%; min-height: var(--tap); display: flex; gap: 14px; align-items: center; padding: 12px 14px 12px 12px; }
+.fc-thumb { flex: 0 0 72px; width: 72px; height: 72px; border-radius: var(--r-inner); object-fit: cover; background: var(--card-open); }
+.fc-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.fc-title small { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.fc-title b { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.fc-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chev { flex: 0 0 14px; color: var(--faint); transition: transform var(--slide); }
+.fc.is-open { background: var(--card-open); }
+.fc.is-open .chev { transform: rotate(180deg); }
+.pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid currentColor; }
+.pill-success { color: var(--success); }
+.pill-partial { color: var(--partial); }
+.pill-failure { color: var(--failure); }
+.fc-more { padding: 0 14px 14px; }
+.fc-headline { margin: 4px 0 6px; font-size: 17px; font-weight: 700; }
+.fc-story { margin: 0 0 12px; color: var(--muted); }
+
+/* Gallery: 16:9, cover */
+.gal { margin: 0 -2px 12px; }
+.gal-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-inner); }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; scroll-snap-align: start; background: var(--bg); }
+.gal-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.gal-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.gal-dots i.on { background: var(--text); }
+
+/* Highlights block: on every flight card */
+.hl {
+  min-height: var(--tap); display: flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--r-inner); border: 1px solid var(--line); font-weight: 600; text-decoration: none; color: var(--text);
+}
+.hl-soon { color: var(--faint); }
+
+/* Road placeholder */
+.road-empty { padding: 18px; }
+.road-empty h2 { margin: 0 0 4px; font-size: 18px; }
+.road-empty p { margin: 0; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

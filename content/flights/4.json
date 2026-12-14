@@ -1,0 +1,20 @@
+{
+  "n": 4,
+  "date": "2024-06-06T12:50:00Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V1",
+  "booster": "B11",
+  "ship": "S29",
+  "outcome": "success",
+  "headline": "Both stages come home",
+  "story": "For the first time both stages made a controlled splashdown: the booster in the Gulf of Mexico, the ship in the Indian Ocean. On the way down one of the ship's flaps visibly burned through on camera, yet it kept steering and landed near its target. It was the dress rehearsal for catching the booster.",
+  "highlights": "https://www.youtube.com/watch?v=j2BdNDTlWbo",
+  "photo": {
+    "thumb": "images/thumbs/f4.jpg",
+    "gallery": [
+      "images/f4-a.jpg",
+      "images/f4-b.jpg"
+    ]
+  }
+}

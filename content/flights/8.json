@@ -1,0 +1,20 @@
+{
+  "n": 8,
+  "date": "2025-03-06T23:31:02Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V2",
+  "booster": "B15",
+  "ship": "S34",
+  "outcome": "failure",
+  "headline": "A repeat of Flight 7",
+  "story": "Booster 15 was caught again, even after two engines failed to relight for its return. Ship 34 lost several engines late in its ascent, began to spin and was lost, again scattering debris over the Caribbean.",
+  "highlights": "https://www.youtube.com/watch?v=iJiFIvmoRmI",
+  "photo": {
+    "thumb": "images/thumbs/f8.jpg",
+    "gallery": [
+      "images/f8-a.jpg",
+      "images/f8-b.jpg"
+    ]
+  }
+}

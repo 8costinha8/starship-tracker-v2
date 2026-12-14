@@ -1,0 +1,20 @@
+{
+  "n": 7,
+  "date": "2025-01-16T22:37:00Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V2",
+  "booster": "B14",
+  "ship": "S33",
+  "outcome": "failure",
+  "headline": "New ship, second catch",
+  "story": "The first V2 ship debuted with upgraded structure and avionics. Booster 14 came back and was caught by the tower for the second time. Ship 33 was lost minutes into flight when a propellant leak caused engine shutdowns and a fire, with debris seen over the Caribbean.",
+  "highlights": "https://www.youtube.com/watch?v=Pn6e1O5bEyA",
+  "photo": {
+    "thumb": "images/thumbs/f7.jpg",
+    "gallery": [
+      "images/f7-a.jpg",
+      "images/f7-b.jpg"
+    ]
+  }
+}

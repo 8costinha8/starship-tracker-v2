@@ -1,0 +1,37 @@
+{
+  "name": "Starship Tracker",
+  "short_name": "Starship",
+  "description": "A timeline of Starship flights, outcomes and the road to the next launch.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D111D",
+  "theme_color": "#0F1424",
+  "icons": [
+    {
+      "src": "icons/icon-v20261114c-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-v20261114c-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-v20261114c-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-v20261114c-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

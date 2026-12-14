@@ -1,0 +1,38 @@
+{
+  "_about": "Phase 2 fixture for the upcoming card. Real data replaces it in Phase 4.",
+  "flight": 16,
+  "net": "16 Dec",
+  "site": "Starbase",
+  "vehicles": "Booster 23 / Ship 43",
+  "next": "Booster 23 · Static fire next",
+  "chip": {
+    "dots": [
+      {
+        "milestone": "cryo",
+        "fill": "full"
+      },
+      {
+        "milestone": "engines",
+        "fill": "full"
+      },
+      {
+        "milestone": "static",
+        "fill": "half"
+      },
+      {
+        "milestone": "pad",
+        "fill": "half"
+      },
+      {
+        "milestone": "licence",
+        "fill": "empty"
+      },
+      {
+        "milestone": "date",
+        "fill": "half"
+      }
+    ],
+    "done": 2,
+    "total": 6
+  }
+}

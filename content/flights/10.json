@@ -1,0 +1,20 @@
+{
+  "n": 10,
+  "date": "2025-08-26T23:30:00Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V2",
+  "booster": "B16",
+  "ship": "S37",
+  "outcome": "success",
+  "headline": "Back on track",
+  "story": "Delayed after the ship first assigned to it was lost in ground testing, Flight 10 ticked off almost every goal. The ship deployed eight Starlink simulators, relit an engine in space and splashed down within metres of its target, despite visible damage around its engine bay.",
+  "highlights": "https://www.youtube.com/watch?v=rcd_SQZDlnk",
+  "photo": {
+    "thumb": "images/thumbs/f10.jpg",
+    "gallery": [
+      "images/f10-a.jpg",
+      "images/f10-b.jpg"
+    ]
+  }
+}

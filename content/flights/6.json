@@ -1,0 +1,20 @@
+{
+  "n": 6,
+  "date": "2024-11-19T22:00:00Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V1",
+  "booster": "B13",
+  "ship": "S31",
+  "outcome": "success",
+  "headline": "A banana goes to space",
+  "story": "The catch was called off after tower sensors were damaged at liftoff, so the booster splashed down in the Gulf instead. The ship relit a Raptor engine in space for the first time and made Starship's first daylight splashdown, carrying a plush banana as its zero-g indicator. The last V1 ship.",
+  "highlights": "https://www.youtube.com/watch?v=CMGiNKcVSek",
+  "photo": {
+    "thumb": "images/thumbs/f6.jpg",
+    "gallery": [
+      "images/f6-a.jpg",
+      "images/f6-b.jpg"
+    ]
+  }
+}

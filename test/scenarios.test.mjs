@@ -2,7 +2,7 @@
 // To add a test: add a scenario to the JSON. Only add a new `fn` case here when a new kind of check is needed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import * as core from "../src/core/index.mjs";
@@ -205,4 +205,16 @@ test("config: the AI schema only offers ids that exist", () => {
   const item = schema.properties.drafts.items.properties;
   for (const t of item.type.enum) assert.ok(cfg.stepById[t] || cfg.eventTypes[t], t);
   for (const p of item.place.enum.filter(Boolean)) assert.ok(cfg.places[p], p);
+});
+test("content: every flight has the card fields, a highlights field and no hedge words", () => {
+  const dir = join(repo, "content", "flights");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+  assert.ok(files.length > 0, "no flight files");
+  for (const f of files) {
+    const fl = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    for (const k of ["n", "date", "pad", "block", "outcome", "headline", "story", "highlights", "photo"]) assert.ok(fl[k] !== undefined, `${f}: ${k}`);
+    assert.ok(["success", "partial", "failure"].includes(fl.outcome), `${f}: outcome`);
+    assert.ok(fl.photo.thumb && Array.isArray(fl.photo.gallery), `${f}: photo`);
+    assert.deepEqual(allWording({ h: fl.headline, s: fl.story }).filter(([, s]) => BANNED.test(s)), [], f);
+  }
 });

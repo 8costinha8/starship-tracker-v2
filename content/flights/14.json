@@ -1,0 +1,20 @@
+{
+  "n": 14,
+  "date": "2026-09-28T12:48:59Z",
+  "pad": "Pad 2",
+  "site": "Starbase, Texas",
+  "block": "V3",
+  "booster": "B21",
+  "ship": "S41",
+  "outcome": "success",
+  "headline": "First Starship to reach orbit",
+  "story": "Flight 14 launched from Pad 2, the third outing for Starship V3. The booster lost some engines on the way back but still made a controlled splashdown in the Gulf. Despite one of its six engines shutting down during ascent, Ship 41 became the first Starship to reach orbit and deployed all 26 Starlink V3 satellites. SpaceX then cut the planned six-orbit, ten-hour mission short, and the ship splashed down in the northern Pacific about three hours after liftoff before tipping over and exploding.",
+  "highlights": "",
+  "photo": {
+    "thumb": "images/thumbs/f14.jpg",
+    "gallery": [
+      "images/f14-a.jpg",
+      "images/f14-b.jpg"
+    ]
+  }
+}

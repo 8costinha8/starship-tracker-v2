@@ -1,0 +1,20 @@
+{
+  "n": 3,
+  "date": "2024-03-14T13:25:00Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V1",
+  "booster": "B10",
+  "ship": "S28",
+  "outcome": "partial",
+  "headline": "First trip to space",
+  "story": "Ship 28 completed its full engine burn and coasted through space for the first time, testing a propellant transfer and opening its payload door. The planned engine relight was skipped after the ship began to roll. It was lost during re-entry, but not before streaming live views of the glowing plasma around it.",
+  "highlights": "https://www.youtube.com/watch?v=ApMrILhTulI",
+  "photo": {
+    "thumb": "images/thumbs/f3.jpg",
+    "gallery": [
+      "images/f3-a.jpg",
+      "images/f3-b.jpg"
+    ]
+  }
+}

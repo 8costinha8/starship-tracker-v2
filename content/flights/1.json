@@ -1,0 +1,20 @@
+{
+  "n": 1,
+  "date": "2023-04-20T13:33:09Z",
+  "pad": "Pad 1",
+  "site": "Starbase, Texas",
+  "block": "V1",
+  "booster": "B7",
+  "ship": "S24",
+  "outcome": "failure",
+  "headline": "The first time the full stack flew",
+  "story": "Booster 7 and Ship 24 lifted off together for the first time, but several engines were already out. The rocket began to tumble before the stages could separate, and the flight termination system ended it about four minutes in. The blast also dug a crater under the pad, forcing a rebuild with a water-cooled steel plate.",
+  "highlights": "https://www.youtube.com/watch?v=_krgcofiM6M",
+  "photo": {
+    "thumb": "images/thumbs/f1.jpg",
+    "gallery": [
+      "images/f1-a.jpg",
+      "images/f1-b.jpg"
+    ]
+  }
+}

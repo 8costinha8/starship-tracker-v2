@@ -1,0 +1,20 @@
+{
+  "n": 13,
+  "date": "2026-07-24T22:51:00Z",
+  "pad": "Pad 2",
+  "site": "Starbase, Texas",
+  "block": "V3",
+  "booster": "B20",
+  "ship": "S40",
+  "outcome": "success",
+  "headline": "Real satellites, and a ship that floated",
+  "story": "The first flight to deploy working Starlink V3 satellites, 20 of them, on a path that let them burn up afterwards as planned. The booster lost engines during its landing burn. The ship made its best re-entry yet and survived tipping over after splashdown. SpaceX then recovered it, towing it to Christmas Island and shipping it back towards Starbase so engineers can study its heat shield.",
+  "highlights": "https://www.youtube.com/watch?v=MWi_0_0vKDQ",
+  "photo": {
+    "thumb": "images/thumbs/f13.jpg",
+    "gallery": [
+      "images/f13-a.jpg",
+      "images/f13-b.jpg"
+    ]
+  }
+}
