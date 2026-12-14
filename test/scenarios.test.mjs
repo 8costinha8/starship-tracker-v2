@@ -2,7 +2,7 @@
 // To add a test: add a scenario to the JSON. Only add a new `fn` case here when a new kind of check is needed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import * as core from "../src/core/index.mjs";
@@ -76,6 +76,7 @@ const RUN = {
     if (sc.expect.pushes) assert.deepEqual(pushes, sc.expect.pushes, "push after each draft");
     if (sc.expect.pushBodies) assert.deepEqual(bodies, sc.expect.pushBodies, "push text after each draft");
     assert.equal(events.length - start, sc.expect.newEvents, "new events");
+    if (sc.expect.uniqueIds) assert.equal(new Set(events.map((e) => e.id)).size, events.length, "every event has its own id");
     if (sc.expect.last) {
       const e = last.event, x = sc.expect.last;
       if (x.certainty) assert.equal(e.certainty, x.certainty);
@@ -196,6 +197,19 @@ const RUN = {
     assert.deepEqual(c.dots.map((d) => d.fill), sc.expect.fills);
     assert.equal(c.done, sc.expect.done); assert.equal(c.total, sc.expect.total);
   },
+  overviewRows: (sc, ev) => {
+    const rows = core.overviewRows(ev, sc.input.flight, cfg, sc.now, sc.input.ll2 || null);
+    const x = sc.expect;
+    assert.deepEqual(rows.map((r) => r.milestone), x.milestones);
+    assert.deepEqual(rows.map((r) => r.state), x.states);
+    assert.deepEqual(rows.map((r) => r.text), x.texts);
+    assert.equal(rows.find((r) => r.milestone === "date").pill, x.datePill);
+    const open = rows.find((r) => r.milestone === sc.input.openRow);
+    assert.deepEqual(open.lines.map((l) => l.text), x.lines);
+    assert.equal(open.lines[0].link, x.firstLink);
+    assert.deepEqual(rows.find((r) => r.milestone === "date").lines.map((l) => l.text), x.dateLines);
+  },
+  archivedRoad: (sc, ev) => assert.deepEqual(core.archivedRoad(ev, sc.input.flight, cfg), sc.expect),
   fleetCases: (sc, ev) => {
     const v = core.vehiclesForFlight(ev, sc.input.flight);
     assert.deepEqual(v.map((x) => x.id), sc.expect.order);
@@ -232,6 +246,13 @@ test("config: every step has every wording key the code uses", () => {
   const keys = ["done", "doneRepeat", "doneBy", "next", "nextWhen", "happening", "planned", "aborted", "card"];
   for (const s of cfg.steps) for (const k of keys) assert.ok(s.wording[k] !== undefined, `${s.id}.wording.${k}`);
 });
+test("config: merge time windows live in config/steps.json (static fires 48 h)", () => {
+  const m = cfg.raw.steps.merge;
+  assert.ok(m && m.matchHours, "steps.json > merge.matchHours");
+  assert.equal(m.matchHours.static_fire, 48);
+  assert.doesNotMatch(readFileSync(join(repo, "src", "core", "merge.mjs"), "utf8"), /MATCH_HOURS\s*=\s*\{/);
+});
+
 test("config: every typicalPlace exists in places.json", () => {
   for (const s of cfg.steps) for (const list of Object.values(s.typicalPlaces || {})) for (const p of list) assert.ok(cfg.places[p], `${s.id} -> ${p}`);
 });
@@ -267,16 +288,18 @@ test("content: archived Road boxes use known milestones, have text and no hedge 
   }
 });
 
-test("app text: the About drawer keeps the Next flight line and the upcoming overview has no hedge words", () => {
+test("app text: the About drawer keeps the Next flight line; app and overview wording has no hedge words or source names", () => {
   const about = readFileSync(join(repo, "src", "app", "About.jsx"), "utf8");
   assert.match(about, /<dt>Next flight<\/dt>/);
   assert.deepEqual(allWording({ a: about.replace(/<[^>]+>/g, " ") }).filter(([, t]) => BANNED.test(t)), []);
-  const up = JSON.parse(readFileSync(join(repo, "src", "app", "fixtures", "upcoming.json"), "utf8"));
-  assert.equal(up.overview.length, up.chip.dots.length, "one overview row per chip dot");
-  for (const row of up.overview) {
-    assert.ok(cfg.milestones[row.milestone], "overview " + row.milestone);
-    assert.deepEqual(allWording({ t: row.text }).filter(([, t]) => BANNED.test(t)), [], row.milestone);
-  }
+  // Phase 4: the overview is built from the record (overviewRows); only site / vehicle label / note are hand-written
+  assert.equal(existsSync(join(repo, "src", "app", "fixtures", "upcoming.json")), false, "no stand-in overview");
+  const app = JSON.parse(readFileSync(join(repo, "config", "app.json"), "utf8"));
+  const ups = readdirSync(join(repo, "content", "upcoming")).map((f) => JSON.parse(readFileSync(join(repo, "content", "upcoming", f), "utf8")));
+  const texts = allWording({ app: app.text, up: ups, ov: cfg.raw.steps.progressChip.overview, ar: cfg.raw.steps.archivedRoad });
+  assert.deepEqual(texts.filter(([, x]) => BANNED.test(x)), [], "no hedge words");
+  const handles = Object.keys(cfg.accounts);
+  assert.deepEqual(texts.filter(([, x]) => handles.some((h) => x.toLowerCase().includes(h))), [], "no source names in app text");
 });
 test("theme: both Road pill styles exist and every milestone has a done label and an overview name", () => {
   const theme = JSON.parse(readFileSync(join(repo, "config", "theme.json"), "utf8"));

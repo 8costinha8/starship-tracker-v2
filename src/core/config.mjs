@@ -15,6 +15,7 @@ export function makeCfg({ steps, places, sources, words, checker = null }) {
     vehicleTypes: steps.vehicleTypes,
     nextMove: steps.nextMove,
     dates: steps.dates,
+    merge: steps.merge || { matchHours: { default: 12 } },
     places: placeById,
     accounts: accountByHandle,
     credit: sources.credit,

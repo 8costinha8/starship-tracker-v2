@@ -208,7 +208,7 @@ test("backfill: roundup post adds no event, Gigabay in Florida is mapped, and a 
   await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T11:00:00Z" });
   ev = s.read("events.json").events;
   assert.equal(ev.some((e) => e.id === "junk"), false);
-  assert.equal(ev.some((e) => e.id === "live"), true, "an event the live checker added after the first backfill is kept");
+  assert.equal(ev.some((e) => e.id === "live"), false, "a rebuild keeps nothing but what posts say (live posts come back through data/posts.json)");
   assert.equal(ev.filter((e) => e.type === "static_fire").length, 1);
   assert.equal(ev.filter((e) => e.type === "assignment").length, 4);
   assert.equal(ev.find((e) => e.id === "seed-b24").place, null, "seeds are rebuilt fresh");
@@ -224,4 +224,45 @@ test("backfill: a roundup about an event nothing else recorded is listed for rev
   await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
   assert.equal(s.read("events.json").events.filter((e) => e.type === "cryo").length, 0);
   assert.match(s.read("review.json").rejected[0].reason, /roundup/);
+});
+
+test("backfill: a rebuild never loses live-found posts (data/posts.json, then X since live checking began)", async () => {
+  const w = world(), s = setup();
+  w.users[4] = "LabPadre";
+  w.tweets.push(tw("600", "4", "Airspace notice: Starbase, 21 Dec, launch window", "2026-12-14T15:05:00Z"));
+  const air = { ...D, post: "600", type: "airspace_notice", status: "planned", at: "2026-12-14T15:05:00Z" };
+  w.ai.push([air]);
+  await runChecker({ ...s.opts, fetch: w.fetch, force: true, now: "2026-12-14T15:15:00Z" });
+  assert.equal(s.read("posts.json").posts.map((p) => p.id).join(), "600", "the live run keeps what it read");
+  assert.equal(s.read("state.json").liveSince, "2026-12-14T15:15:00Z");
+  const src = { sources: [{ kind: "x_post", handle_or_outlet: "NASASpaceflight", url: "https://x.com/NASASpaceflight/status/11", text: "Ship 43 completes a six-engine static fire at Massey's", published_utc: "2026-12-05T16:15:00Z" }] };
+  const f0 = w.fetch;
+  const fetch = async (url, o) => (String(url).startsWith("https://raw.githubusercontent.com/") ? { ok: true, status: 200, json: async () => src } : f0(url, o));
+  const both = () => [{ ...D, post: "11", vehicle: "S43", vehicleKind: "ship", type: "static_fire", status: "done", place: "masseys", at: "2026-12-05T16:15:00Z", engines: 6 }, air];
+  // 1) posts.json lost (older data): X since live checking began brings the post back
+  writeFileSync(join(s.opts.dataDir, "data", "posts.json"), JSON.stringify({ posts: [] }));
+  w.ai.push(both());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T16:00:00Z" });
+  assert.equal(s.read("events.json").events.filter((e) => e.type === "airspace_notice").length, 1, "recovered from X");
+  assert.ok(w.calls.some((u) => u.includes("search/recent") && u.includes("start_time=")), "the rebuild asks X only from live checking on");
+  // 2) X has nothing (older than 7 days): data/posts.json brings it back
+  w.tweets = [];
+  w.ai.push(both());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T17:00:00Z" });
+  assert.equal(s.read("events.json").events.filter((e) => e.type === "airspace_notice").length, 1, "recovered from posts.json");
+});
+
+test("archive: a launched Flight 16 gets its past-card Road built from the record, written once to flights-auto.json", async () => {
+  const { archiveFlown } = await import("../src/checker/archive.mjs");
+  const a = (v, f) => ({ id: "a-" + v, vehicle: v, vehicleKind: v[0] === "B" ? "booster" : "ship", type: "assignment", status: "done", place: null, at: "2026-10-01T00:00:00Z", flight: f, detail: { flight: f }, sources: [], certainty: "confirmed" });
+  const d = { events: [a("B23", 16), a("S43", 16), a("B24", 17),
+    { id: "sf", vehicle: "B23", vehicleKind: "booster", type: "static_fire", status: "done", place: "pad_2", at: "2026-12-11T21:27:00Z", flight: 16, detail: { engines: 33 }, sources: [], certainty: "confirmed" },
+    { id: "l16", vehicle: null, type: "launch", status: "done", place: "pad_2", at: "2026-12-20T12:30:00Z", flight: 16, detail: {}, sources: [], certainty: "confirmed" }],
+    archive: {}, flightsAuto: { flights: [{ flight: 15, launchedAt: "2026-11-15T00:00:00Z", vehicles: [], road: null }] } };
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-20T16:00:00Z"), [16]);
+  const f16 = d.flightsAuto.flights.find((f) => f.flight === 16);
+  assert.deepEqual(f16.road.boxes.find((b) => b.milestone === "static"), { milestone: "static", vehicle: "Booster 23", lines: ["33-engine static fire", "Completed 11 Dec"] });
+  assert.equal(d.flightsAuto.flights.find((f) => f.flight === 15).road, null, "Flights 14 and 15 keep their copied road");
+  assert.ok(d.events.every((e) => e.flight !== 16), "Flight 16's events moved to the archive");
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-20T17:00:00Z"), [], "written once");
 });

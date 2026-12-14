@@ -1007,15 +1007,19 @@
     "_about": "How the single 'next' line on the upcoming card is chosen. Pure function of events + this block.",
     "imminentWithinHours": 48,
     "liveSignalCountsForHours": 24,
+    "staleAfterHours": 24,
+    "_staleAfterHours": "A planned or started step whose time is more than this many hours in the past, with no newer post, no longer makes the next line (it would say 'on 11 Dec' three days later).",
     "order": [
       "1. Candidates: for each vehicle on the flight, its first core step (by 'order') that is not done/doneBy and has canBeNext=true; plus any optional step with a planned/happening event (announced).",
       "2. A candidate is imminent if it has a planned/happening event within imminentWithinHours, or a live signal (road_closure / airspace_notice / move) for that vehicle+step in the last liveSignalCountsForHours.",
       "3. Imminent candidates win, earliest time first.",
       "4. Otherwise highest importance wins.",
-      "5. Tie: the candidate with the earlier planned time wins; still tied: booster before ship."
+      "5. Tie: the candidate with the earlier planned time wins; still tied: booster before ship.",
+      "6. The flight-level step (flightLevelStep, launch) is next only when no vehicle on the flight has another candidate: launch is never next while a vehicle still has a step before it."
     ],
     "format": "{vehicle} {stepNext}",
-    "formatWhen": "{vehicle} {stepNextWhen}"
+    "formatWhen": "{vehicle} {stepNextWhen}",
+    "flightLevelStep": "launch"
   },
   "dates": {
     "_about": "Say it plainly or say less. Never add hedge words.",
@@ -1032,6 +1036,27 @@
         "minute",
         "second"
       ]
+    }
+  },
+  "merge": {
+    "_about": "How far apart (hours) two posts about the same vehicle, type and place may be and still be the same event (merge.mjs sameEvent). A repeat post about a test (a later confirmation, a recap-like 'completed' post) often comes a day later, so test steps use 48 h. A different engine count, place or a new plan after a finished event is always a new event.",
+    "matchHours": {
+      "cryo": 48,
+      "engines": 48,
+      "spin_prime": 48,
+      "static_fire": 48,
+      "to_pad": 48,
+      "stacked": 48,
+      "wdr": 48,
+      "tanking_test": 48,
+      "payload_loading": 48,
+      "move": 12,
+      "road_closure": 12,
+      "airspace_notice": 24,
+      "launch_status": 6,
+      "flight_event": 3,
+      "pad_work": 24,
+      "default": 12
     }
   },
   "progressChip": {
@@ -1061,6 +1086,53 @@
         "milestone": "date",
         "from": "general:launch_date(official)"
       }
-    ]
+    ],
+    "overview": {
+      "_about": "The upcoming card's quick overview (Phase 4): one row per dot above, filled from the same record as the Road page. Row line: every active vehicle done -> full (or fullTwo for two vehicles); some -> half; none -> empty. A tapped row lists its milestones, one line each: line (vehicle or label, the Road card's sentence, its date).",
+      "fullTwo": "Both vehicles done.",
+      "full": "{list} done.",
+      "half": "{done} done. {todo} to go.",
+      "progress": "{list} under way.",
+      "empty": "Not started yet.",
+      "sentence": "{text}.",
+      "line": "{who} · {text} · {date}",
+      "lineNoDate": "{who} · {text}",
+      "and": " and ",
+      "dateLabel": "Launch date",
+      "licenceLabel": "FAA licence"
+    }
+  },
+  "archivedRoad": {
+    "_about": "Past card's Road boxes built from the archived record (archivedRoad, from Flight 16 on). Two short lines per box; a milestone with no record gets no box. Ships first, then boosters, like Flight 15's card.",
+    "cryo": {
+      "one": "Cryo test",
+      "many": "{n} rounds of Cryo tests",
+      "implied": "Cryo tested"
+    },
+    "engines": {
+      "one": "All {engines} Raptors installed",
+      "implied": "Raptors installed"
+    },
+    "static": {
+      "one": "{engines}-engine static fire",
+      "oneNoCount": "Static fire",
+      "many": "{n} static fires",
+      "implied": "Static fire done"
+    },
+    "pad": {
+      "one": "Rolled out to {place}",
+      "implied": "At the pad",
+      "stack": "{ship} on {booster}",
+      "stackVehicle": "Full stack"
+    },
+    "licence": {
+      "one": "Launch licence issued {date}",
+      "vehicle": "Licence"
+    },
+    "when": {
+      "done": "Completed {date}",
+      "implied": "By {date}",
+      "stack": "Stacked {date}"
+    }
   }
 }

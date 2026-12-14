@@ -7,12 +7,11 @@ import { stepStates } from "./steps.mjs";
 import { activeVehicles, fleet } from "./fleet.mjs";
 import { choosePhoto } from "./photos.mjs";
 
-const MATCH_HOURS = { move: 12, road_closure: 12, airspace_notice: 24, launch_status: 6, flight_event: 3, pad_work: 24, default: 12 };
 const BY_FLIGHT = new Set(["launch_date", "licence", "mishap_investigation", "launch", "landing"]);
 const PRECISION = { month: 0, day: 1, hour: 2, minute: 3 };
 
-/** Are draft and existing event the same real-world thing? */
-export function sameEvent(ex, d) {
+/** Are draft and existing event the same real-world thing? Time windows: config/steps.json > merge.matchHours. */
+export function sameEvent(ex, d, cfg) {
   if (ex.type !== d.type) return false;
   if (BY_FLIGHT.has(d.type)) return ex.flight === d.flight && (ex.vehicle || null) === (d.vehicle || null);
   if (d.type === "assignment") return ex.vehicle === d.vehicle && ex.detail.flight === d.detail.flight;
@@ -25,8 +24,8 @@ export function sameEvent(ex, d) {
   const a = ex.detail || {}, b = d.detail || {};
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
-  const win = MATCH_HOURS[d.type] || MATCH_HOURS.default;
-  return Math.abs(hoursBetween(ex.at, d.at)) <= win;
+  const hours = (cfg && cfg.merge && cfg.merge.matchHours) || { default: 12 };
+  return Math.abs(hoursBetween(ex.at, d.at)) <= (hours[d.type] ?? hours.default);
 }
 const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, cancelled: 3 }[s] || 0);
 
@@ -36,11 +35,11 @@ const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, can
  */
 export function mergeDraft(events, draft0, cfg, now) {
   const draft = withMediaRule(draft0);
-  if (draft.recap) return mergeRecap(events, draft, now);
-  const idx = events.findIndex((e) => sameEvent(e, draft));
+  if (draft.recap) return mergeRecap(events, draft, now, cfg);
+  const idx = closestMatch(events, draft, cfg);
   if (idx === -1) {
     const ev = {
-      id: draft.id || makeId(draft),
+      id: draft.id || makeId(draft, events),
       vehicle: draft.vehicle || null,
       vehicleKind: draft.vehicle ? vehicleKind(draft.vehicle) : draft.vehicleKind || null,
       type: draft.type, status: draft.status, place: draft.place || null,
@@ -78,10 +77,10 @@ export function mergeDraft(events, draft0, cfg, now) {
  * its source to an event that is already recorded (the closest one of the same vehicle, type, place and engines, any time).
  * It never creates an event and never changes a date, status or photo. No match -> skipped (the checker lists it for review).
  */
-function mergeRecap(events, draft, now) {
+function mergeRecap(events, draft, now, cfg) {
   let idx = -1, best = Infinity;
   events.forEach((e, i) => {
-    if (!sameEvent(e, { ...draft, at: e.at })) return;
+    if (!sameEvent(e, { ...draft, at: e.at }, cfg)) return;
     const gap = Math.abs(hoursBetween(e.at, draft.at));
     if (gap < best) { best = gap; idx = i; }
   });
@@ -106,10 +105,25 @@ function applyNewerValues(ev, prev, draft, cfg) {
   ev.rev = (prev.rev || 0) + 1;
 }
 
-function makeId(d) {
-  const base = `${d.type}|${d.vehicle || d.vehicleKind || "x"}|${d.flight ?? ""}|${String(d.at).slice(0, 13)}|${(d.detail && d.detail.engines) || ""}`;
+/** The matching event closest in time (two events of one kind can both be inside the window). -1 = none. */
+function closestMatch(events, draft, cfg) {
+  let idx = -1, best = Infinity;
+  events.forEach((e, i) => {
+    if (!sameEvent(e, draft, cfg)) return;
+    const gap = Math.abs(hoursBetween(e.at, draft.at));
+    if (gap < best) { best = gap; idx = i; }
+  });
+  return idx;
+}
+
+/** Stable id, set once when the event is created: type, vehicle, flight, hour, engines, place, status; a clash gets -2, -3 ... */
+function makeId(d, events = []) {
+  const base = `${d.type}|${d.vehicle || d.vehicleKind || "x"}|${d.flight ?? ""}|${String(d.at).slice(0, 13)}|${(d.detail && d.detail.engines) || ""}|${d.place || ""}|${d.status || ""}`;
   let h = 0; for (const c of base) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return `ev_${h.toString(36)}`;
+  const id = `ev_${h.toString(36)}`, taken = new Set(events.map((e) => e.id));
+  let n = 1, out = id;
+  while (taken.has(out)) out = `${id}-${++n}`;
+  return out;
 }
 
 /**

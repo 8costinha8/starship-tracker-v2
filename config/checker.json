@@ -34,6 +34,8 @@
   },
   "reviewKeep": 200,
   "pushesKeep": 500,
+  "seenKeep": 3000,
+  "_seenKeep": "data/posts.json keeps the newest this many posts the live checker read.",
   "seeds": [
     {
       "vehicle": "B23",
@@ -53,8 +55,12 @@
     }
   ],
   "archiveAfterHours": 2,
+  "archivedRoadFrom": 16,
+  "_archivedRoadFrom": "From this flight on, archiving also writes the past card's Road (archivedRoad) into flights-auto.json. Earlier flights keep content/flights/N.json road blocks.",
   "backfill": {
-    "_about": "One-off (BUILD-PLAN Phase 3 item 3). Read-only GET of v1's public file.",
-    "url": "https://raw.githubusercontent.com/8costinha8/starship-tracker/main/data/review-sources.json"
+    "_about": "Rebuild of the record (backfill workflow): v1's public file (read-only GET) + data/posts.json + X recent search from state.liveSince (when live checking began), at most xMaxDays back and xMaxPages pages of 100.",
+    "url": "https://raw.githubusercontent.com/8costinha8/starship-tracker/main/data/review-sources.json",
+    "xMaxDays": 7,
+    "xMaxPages": 10
   }
 }

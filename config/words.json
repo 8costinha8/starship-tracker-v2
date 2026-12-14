@@ -289,12 +289,14 @@
   },
   "starshipWordsForElon": "\\b(?:starship|super ?heavy|booster|ship \\d|raptor|starbase|flight \\d+|mechazilla|chopsticks|hls|moon|mars)\\b",
   "recapPosts": {
-    "_about": "Roundup and recap posts (weekly 'This Week at Starbase', 'week in review'). They restate events from earlier days, so core never lets them create an event or move a date: they can only add a source to an event already recorded. The AI also sets 'recap' itself; either one is enough. Keep to titles: 'this week' alone also appears in real news.",
+    "_about": "Roundup and recap posts (weekly 'This Week at Starbase', 'week in review'). They restate events from earlier days, so core never lets them create an event or move a date: they can only add a source to an event already recorded. The AI also sets 'recap' itself; either one is enough. Keep to titles: 'this week' alone also appears in real news. News headlines that sum up milestones already reported ('has achieved', 'double milestone') count too; a pattern match wins over the AI's own 'false'.",
     "patterns": [
       "\\b(?:starbase|starship|spacex)\\s+this\\s+week\\b",
       "\\bweekly\\s+(?:round-?up|recap|update|review)\\b",
       "\\bweek\\s+in\\s+review\\b",
-      "\\b(?:round-?up|recap)\\s*:"
+      "\\b(?:round-?up|recap)\\s*:",
+      "\\b(?:has|have)\\s+achieved\\b",
+      "\\b(?:double|triple|twin)\\s+milestones?\\b"
     ]
   }
 }

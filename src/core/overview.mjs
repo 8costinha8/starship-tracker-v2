@@ -1,0 +1,95 @@
+// The upcoming card's quick overview and the past card's archived Road (Phase 4). Both read the SAME record as the Road page
+// (vehicleCards, stepStates, progressChip, generalCards), so the pill, its rows and the Road page cannot disagree.
+import { vehicleName, vehicleKind, shortDate, fill, byTimeDesc, byTimeAsc } from "./util.mjs";
+import { stepStates, vehicleCards } from "./steps.mjs";
+import { vehiclesForFlight } from "./fleet.mjs";
+import { launchDateLine, launchDateRow } from "./dates.mjs";
+import { generalCards, progressChip } from "./views.mjs";
+
+const STATE = { full: "done", half: "progress", empty: "none" };
+const isDone = (s) => s && (s.state === "done" || s.state === "doneBy");
+
+/** Tracker dates for launchDateLine: one entry per source of each unofficial launch_date event of the flight. */
+export function trackerDatesOf(events, flight) {
+  return events.filter((e) => e.type === "launch_date" && e.flight === flight && e.status !== "cancelled" && !(e.detail && e.detail.official) && e.detail && e.detail.net)
+    .flatMap((e) => (e.sources || []).map((s) => ({ net: e.detail.net, handle: s.handle })));
+}
+
+/** Deep link to a Road card: #/road/16/B23?m=static_fire&e=<event id>. 'general' for the General card. */
+export const roadLink = (flight, who, step, eventId) => `#/road/${flight}/${who}` + (step ? `?m=${step}` + (eventId ? `&e=${eventId}` : "") : "");
+
+/**
+ * One row per progress-chip dot: { milestone, state: done|progress|none, text, pill (date row only), lines: [{ text, link, vehicle, step, eventId }] }.
+ * Lines: per active vehicle (booster first), newest first, the Road page's own card sentences.
+ */
+export function overviewRows(events, flight, cfg, now, ll2) {
+  const ov = cfg.raw.steps.progressChip.overview;
+  const trackers = trackerDatesOf(events, flight);
+  const dateLine = launchDateLine(ll2, trackers, cfg);
+  const chip = progressChip(events, flight, cfg, dateLine);
+  const active = vehiclesForFlight(events, flight).filter((v) => !v.removed).map((v) => v.id);
+  const list = (ids) => ids.map(vehicleName).join(ov.and);
+  const line = (who, text, date) => (date ? fill(ov.line, { who, text, date }) : fill(ov.lineNoDate, { who, text }));
+  return cfg.raw.steps.progressChip.dots.map((d, i) => {
+    const m = d.milestone, [src, what] = d.from.split(":"), state = STATE[chip.dots[i].fill];
+    if (src === "steps") {
+      const states = Object.fromEntries(active.map((v) => [v, stepStates(events, v, cfg)[what]]));
+      const done = active.filter((v) => isDone(states[v])), todo = active.filter((v) => !isDone(states[v]));
+      const text = !done.length ? (todo.some((v) => states[v] && states[v].state === "inProgress") ? fill(ov.progress, { list: list(todo) }) : ov.empty)
+        : !todo.length ? (active.length === 2 ? ov.fullTwo : fill(ov.full, { list: list(done) }))
+        : fill(ov.half, { done: list(done), todo: list(todo) });
+      const lines = active.flatMap((v) => vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m && !c.aborted)
+        .map((c) => ({ text: line(vehicleName(v), c.text, c.date), link: roadLink(flight, v, c.type, c.event && c.event.id), vehicle: v, step: c.type, eventId: c.event ? c.event.id : null })));
+      return { milestone: m, state, text, lines };
+    }
+    if (what === "licence") {
+      const g = generalCards(events, flight, cfg, now, ll2, trackers).find((c) => c.milestone === "licence");
+      const lines = events.filter((e) => e.type === "licence" && e.flight === flight && e.status === "done").sort(byTimeDesc)
+        .map((e) => ({ text: line(ov.licenceLabel, fill(cfg.eventTypes.licence.wording.done, { flight }), shortDate(e.at)), link: roadLink(flight, "general", "licence", e.id), vehicle: null, step: "licence", eventId: e.id }));
+      return { milestone: m, state, text: fill(ov.sentence, { text: g.text }), lines };
+    }
+    const w = cfg.eventTypes.launch_date.wording;
+    const lines = events.filter((e) => e.type === "launch_date" && e.flight === flight && e.status !== "cancelled" && e.detail && e.detail.net).sort(byTimeDesc)
+      .map((e) => ({ text: line(ov.dateLabel, fill(w.done, { date: shortDate(e.detail.net + "T12:00:00Z") }), shortDate(e.at)), link: roadLink(flight, "general", "launch_date", e.id), vehicle: null, step: "launch_date", eventId: e.id }));
+    return { milestone: m, state, text: fill(ov.sentence, { text: dateLine.text }), pill: launchDateRow(ll2, trackers, cfg).text, lines };
+  });
+}
+
+/**
+ * The past card's Road for a launched flight, from its (archived) record: { done: [milestones], total, boxes: [{ milestone, vehicle, lines: [2] }] }.
+ * Ships first, then boosters. A milestone with no record gets no box (never guessed). Launch date counts as done (the flight flew).
+ */
+export function archivedRoad(events, flight, cfg) {
+  const A = cfg.raw.steps.archivedRoad, dots = cfg.raw.steps.progressChip.dots;
+  const vs = vehiclesForFlight(events, flight).filter((v) => !v.removed).map((v) => v.id)
+    .sort((a, b) => (vehicleKind(a) === "ship" ? 0 : 1) - (vehicleKind(b) === "ship" ? 0 : 1));
+  const done = [], boxes = [];
+  for (const d of dots) {
+    const m = d.milestone, [src, what] = d.from.split(":");
+    if (src === "steps") {
+      let all = vs.length > 0;
+      for (const v of vs) {
+        const s = stepStates(events, v, cfg)[what];
+        if (!isDone(s)) { all = false; continue; }
+        const evs = s.events.filter((e) => e.status === "done").sort(byTimeAsc), last = evs[evs.length - 1];
+        const lines = !evs.length ? [A[m].implied, fill(A.when.implied, { date: shortDate(s.at) })]
+          : [firstLine(m, evs, v, cfg, A), fill(A.when.done, { date: shortDate(last.at) })];
+        boxes.push({ milestone: m, vehicle: vehicleName(v), lines });
+      }
+      if (all) done.push(m);
+    } else if (what === "licence") {
+      const lic = events.filter((e) => e.type === "licence" && e.flight === flight && e.status === "done").sort(byTimeAsc)[0];
+      if (lic) { boxes.push({ milestone: m, vehicle: A.licence.vehicle, lines: [fill(A.licence.one, { date: shortDate(lic.at) })] }); done.push(m); }
+    } else done.push(m);
+  }
+  return { done, total: dots.length, boxes };
+}
+
+function firstLine(m, evs, v, cfg, A) {
+  const n = evs.length, last = evs[n - 1];
+  if (m === "cryo") return n === 1 ? A.cryo.one : fill(A.cryo.many, { n });
+  if (m === "engines") return fill(A.engines.one, { engines: cfg.vehicleTypes[vehicleKind(v)].engineCount });
+  if (m === "static") return n > 1 ? fill(A.static.many, { n }) : last.detail && last.detail.engines ? fill(A.static.one, { engines: last.detail.engines }) : A.static.oneNoCount;
+  if (m === "pad") return fill(A.pad.one, { place: (cfg.places[last.place] || {}).name || "" }).trim();
+  return "";
+}

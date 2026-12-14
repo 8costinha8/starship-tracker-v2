@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const FILES = {
   events: ["events.json", { events: [] }], state: ["state.json", {}], pushes: ["pushes.json", { pushes: [] }],
   review: ["review.json", {}], usage: ["usage.json", { runs: [], days: {} }], aiLog: ["ai-log.json", { calls: [] }],
-  flightsAuto: ["flights-auto.json", { flights: [] }],
+  flightsAuto: ["flights-auto.json", { flights: [] }], seen: ["posts.json", { posts: [] }],
 };
 const REVIEW_KEYS = ["newType", "unnamed", "rejected", "photoReview", "filterSuggestions", "conflicts"];
 
@@ -71,4 +71,12 @@ export function readCache(cacheDir) {
 export function writeCache(cacheDir, c) {
   mkdirSync(cacheDir, { recursive: true });
   writeFileSync(join(cacheDir, "checker-cache.json"), JSON.stringify(c));
+}
+
+/** data/posts.json: every post the live checker read, so a rebuild (backfill) never loses a live-found post. */
+export function keepSeen(d, posts, cfg) {
+  const have = new Set(d.seen.posts.map((p) => p.id));
+  d.seen.posts.push(...posts.filter((p) => !have.has(p.id)));
+  d.seen.posts.sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
+  if (d.seen.posts.length > cfg.checker.seenKeep) d.seen.posts.splice(0, d.seen.posts.length - cfg.checker.seenKeep);
 }

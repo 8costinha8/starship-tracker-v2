@@ -17,7 +17,7 @@ function PhotoSlot({ size, src, alt, onClick, eager }) {
   );
 }
 
-/** Archived Road to Flight N (static content from v1): dots, count and the boxes grid. */
+/** Archived Road to Flight N: dots, count and the boxes grid. Flights 1-15: content/flights road block; from Flight 16: archivedRoad() via flights-auto.json. */
 function PastRoad({ f, open }) {
   const [pastOpen, setPastOpen] = useState(false);
   const r = f.road;
@@ -28,7 +28,7 @@ function PastRoad({ f, open }) {
         tabIndex={open ? 0 : -1} onClick={(e) => { e.stopPropagation(); setPastOpen((v) => !v); }} onKeyDown={(e) => e.stopPropagation()}>
         <span className="past-toggle-title">{"Road to Flight " + f.n}</span>
         <span className="road-dots">{r.done.map((m) => <i key={m} className="dot dot-done" data-cat={m} style={milestoneVars(m)} role="img" aria-label={milestoneLabel(m) + ": done"} />)}</span>
-        <span className="road-count"><span className="rc-full">{r.done.length + " of " + r.done.length + " done"}</span><span className="rc-slash">{r.done.length + "/" + r.done.length}</span></span>
+        <span className="road-count"><span className="rc-full">{r.done.length + " of " + (r.total || r.done.length) + " done"}</span><span className="rc-slash">{r.done.length + "/" + (r.total || r.done.length)}</span></span>
         <svg className="past-chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <div className={"past-wrap" + (pastOpen ? " open" : "")} id={id} aria-hidden={!pastOpen}><div className="past-wrap-inner">

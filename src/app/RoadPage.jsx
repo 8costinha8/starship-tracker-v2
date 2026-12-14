@@ -1,21 +1,102 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { BACK_ICON } from "./Header.jsx";
+import { Section, RoadPost, Chip, SourceLink } from "./RoadCards.jsx";
+import { milestoneVars, reduceMotion } from "./theme.js";
+import { T, fill, agoText, ukTime, mainSource } from "./live.js";
+import { sinceLabel } from "../core/index.mjs";
 
-/** Road page pane (v1's right column on desktop, second page on phones). Content arrives in Phase 4. */
-export default function RoadPage({ flight, wide, shown, onBack, scrollRef }) {
+/** A General card row as a Road card (date line, licence, notices). */
+const generalCard = (g) => ({ kind: g.kind, milestone: g.milestone, text: g.text, date: g.date || "", event: g.event || null, type: g.event ? g.event.type : g.milestone === "date" ? "launch_date" : g.milestone });
+
+/** Updates page (#/updates): record entries, newest first, grouped by London day. */
+function UpdatesList({ groups, onRoad, flight }) {
   return (
-    <aside className="feed-pane" aria-label={"Road to Flight " + flight} aria-hidden={!wide && !shown}>
+    <>
+      <button type="button" className="all-upd" onClick={onRoad}>{fill(T.backToRoad, { flight })}</button>
+      {groups.length ? groups.map((g) => (
+        <React.Fragment key={g.day}>
+          <div className="fdiv"><span><b>{g.day}</b></span></div>
+          {g.items.map((it, i) => (
+            <article key={i} className="post post-done upd-row" style={milestoneVars(it.milestone)} data-entry={it.event ? it.event.id : undefined}>
+              <div className="post-top"><Chip milestone={it.milestone} /><span className="post-date">{ukTime(it.at)}</span></div>
+              <p className="post-text">{it.text}</p>
+              <div className="card-foot"><SourceLink url={(mainSource(it.event) || {}).url} /></div>
+            </article>
+          ))}
+        </React.Fragment>
+      )) : <p className="rtf-soon">{T.nothingYet}</p>}
+    </>
+  );
+}
+
+/** Road page (guide 11.3): flight switch, where they are now, one card per vehicle, General card. Deep links open and highlight a card. */
+export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef, route, onRoute, now }) {
+  const [sel, setSel] = useState(0);
+  const [openMap, setOpenMap] = useState({});
+  const [hl, setHl] = useState(null);
+  const updates = route && route.page === "updates";
+  const ready = !!model;
+  useEffect(() => {
+    if (!ready || !route || route.page !== "road") return;
+    const i = model.flights.findIndex((f) => f.flight === route.flight);
+    if (i >= 0) setSel(i);
+    if (route.who) { setOpenMap((m) => ({ ...m, [route.flight + "|" + route.who]: true })); setHl({ ...route, at: Date.now() }); }
+  }, [route, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { // scroll the deep-linked card into view, then light it up (v1's highlight)
+    if (!hl || !scrollRef.current) return;
+    const pane = scrollRef.current;
+    const t = setTimeout(() => {
+      const sec = pane.querySelector('[data-vehicle="' + hl.who + '"]');
+      if (!sec) return;
+      const target = (hl.e && sec.querySelector('[data-entry="' + hl.e + '"]')) || (hl.m && sec.querySelector('[data-step="' + hl.m + '"]')) || sec;
+      const top = target.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - (wide ? 24 : 120); // phone: clear the fixed header
+      pane.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? "auto" : "smooth" });
+      if (target.classList.contains("post")) setTimeout(() => { target.classList.remove("hl"); void target.offsetWidth; target.classList.add("hl"); }, reduceMotion() ? 0 : 420);
+    }, 380);
+    return () => clearTimeout(t);
+  }, [hl, scrollRef, wide]);
+  const fm = ready ? model.flights[sel] : null;
+  const isOpen = (id, removed) => openMap[fm.flight + "|" + id] ?? (sel === 0 && !removed);
+  const toggle = (id, removed) => setOpenMap((m) => ({ ...m, [fm.flight + "|" + id]: !isOpen(id, removed) }));
+  return (
+    <aside className="feed-pane" aria-label={updates ? T.updatesTitle : "Road to Flight " + flight} aria-hidden={!wide && !shown}>
       <div className="feed" ref={scrollRef}>
         <header className="feed-head">
           {wide ? <span /> : <button className="round-btn" onClick={onBack} aria-label="Back to the flight log" tabIndex={shown ? 0 : -1}>{BACK_ICON}</button>}
-          <div className="brand">Road to<span>{"Flight " + flight}</span></div>
+          <div className="brand">{updates ? <>{T.updatesTitle}<span>{fill(T.updatesSub, { a: flight, b: flight + 1 })}</span></> : <>Road to<span>{"Flight " + flight}</span></>}</div>
           <span />
         </header>
         <div className="feed-list">
-          <article className="card road-soon">
-            <h2>{"Road to Flight " + flight}</h2>
-            <p>Coming soon</p>
-          </article>
+          {!ready ? <p className="rtf-soon">{T.loading}</p> : updates ? <UpdatesList groups={model.updates} flight={flight} onRoad={() => onRoute({ page: "road" })} /> : <>
+            <div className="flight-switch" role="tablist">
+              {model.flights.map((f, i) => (
+                <button key={f.flight} type="button" role="tab" aria-selected={i === sel} className={"fs-seg" + (i === sel ? " on" : "")} onClick={() => setSel(i)}>
+                  {i === 0 ? fill(T.flightTabDate, { flight: f.flight, date: f.dateLine.text }) : fill(T.flightTab, { flight: f.flight })}
+                </button>
+              ))}
+            </div>
+            <h3 className="tiles-title">{T.tilesTitle}</h3>
+            <div className="tiles">
+              {fm.vehicles.filter((v) => !v.removed).map((v) => (
+                <div className="tile" key={v.id}>
+                  <b className="tile-name">{v.name}</b>
+                  <span className="tile-phrase">{v.tile.phrase}</span>
+                  {v.tile.place && <span className="tile-place">{v.tile.place}</span>}
+                  {v.tile.since && <span className="tile-since">{sinceLabel(v.tile.since)}</span>}
+                </div>
+              ))}
+            </div>
+            {fm.lastPost && <p className="last-upd">{fill(T.lastUpdate, { ago: agoText(fm.lastPost, now) })}</p>}
+            {fm.vehicles.map((v) => (
+              <Section key={fm.flight + v.id} id={v.id} title={v.name} pill={v.removed ? v.tile.phrase : null} dots={v.dots} open={isOpen(v.id, v.removed)} onToggle={() => toggle(v.id, v.removed)}>
+                {v.cards.length ? v.cards.map((c, i) => <RoadPost key={(c.event ? c.event.id : c.kind + c.type) + i} c={c} />) : <p className="rtf-soon">{T.nothingYet}</p>}
+              </Section>
+            ))}
+            <Section id="general" title={T.general} open={isOpen("general", false)} onToggle={() => toggle("general", false)}>
+              {fm.general.map((g, i) => <RoadPost key={i} c={generalCard(g)} />)}
+            </Section>
+            <button type="button" className="all-upd" onClick={() => onRoute({ page: "updates" })}>{T.allUpdates}</button>
+          </>}
         </div>
       </div>
     </aside>

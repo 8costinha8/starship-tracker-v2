@@ -93,6 +93,8 @@ starship-tracker-v2/
     sources.json         accounts, ranks, credit patterns, photo rules, APIs
     words.json           free filter words
     theme.json           v1's look as tokens
+    checker.json         the checker's numbers (cadence, AI, keeps, backfill window)
+    app.json             app wording + where the app reads the data branch (Phase 4)
   src/
     core/                PURE rules, shared by app + checker. No network, no DOM, no clock.
       index.mjs          re-exports everything
@@ -109,11 +111,14 @@ starship-tracker-v2/
       guards.mjs         sanity guards
       push.mjs           push decision, push text, 08:45 recap
       views.mjs          General card, Updates feed, upcoming-card dots
+      overview.mjs       upcoming overview rows + milestone lines (overviewRows), archivedRoad(), trackerDatesOf()
+      cadence.mjs        checker cadence
       extract.mjs        AI schema + prompt (no network)
-    app/                 React UI (Phase 2+). Components small, one per file.
+    app/                 React UI (Phase 2+). Components small, one per file. Phase 4: data.js (loader), live.js (one model for every screen), route.js (deep links), RoadPage.jsx, RoadCards.jsx, road.css
     checker/             Node scripts run by Actions (Phase 3+): fetch, ai, firebase, write.
   content/
     flights/16.json ...  CURATED flight log text + photos (humans edit; bot never touches)
+    upcoming/16.json     CURATED upcoming-card facts: site, vehicle label, mission note (the rest comes from the record)
   public/                icons, manifest.json, firebase-messaging-sw.js, images/
   tests/scenarios.json   saved scenarios (the tests)
   test/*.test.mjs        test runners
@@ -135,6 +140,7 @@ starship-tracker-v2/
 | `data/state.json` | sinceId, last run, last good Launch Library answer, lastRecapDay, health | checker |
 | `data/review.json` | For Bernardo: newType, unnamed, rejected, photoReview, filterSuggestions, conflicts | checker |
 | `data/ai-log.json` | Last 50 AI requests/answers (debugging without paying again) | checker |
+| `data/posts.json` | Every post the live checker read (newest 3000). A rebuild (backfill) re-reads these, so it never loses a live-found post | checker |
 | `data/usage.json` | One row per real checker run (X calls, posts read, Grok calls, input/output/reasoning tokens, Launch Library and news calls) plus UK-day totals | checker |
 
 These URLs are public on purpose: Bernardo's social-media bot (Sasha) can read `events.json` and `pushes.json`.
@@ -409,6 +415,8 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - Seeding mode (`SEEDING=1`): process posts without sending any push (used for backfills).
 - **As built (Phase 3, 14 Dec):** files in `src/checker/`: `run.mjs` (order above), `x.mjs`, `ai.mjs`, `feeds.mjs` (Launch Library + news), `pipeline.mjs`, `dropped.mjs`, `archive.mjs`, `store.mjs`, `usage.mjs`, `alert.mjs` (no-op until Phase 5), `backfill.mjs`. Numbers live in `config/checker.json`; cadence logic in `src/core/cadence.mjs`. The keeper dispatches a tick every 5 min and the cadence decides whether it runs. Quiet runs commit nothing: their run time and usage row wait in the Actions cache and are written with the next real change, or after an hour at most. A run that fails keeps `sinceId`, so the same posts are read again. Manual runs: Actions → Checker → Run workflow (`mode: backfill` or `force`).
 - **Roundups and places (14 Dec):** a roundup or recap post (the AI's `recap` flag, or a title in `config/words.json > recapPosts`) can only add a source to an event already recorded: it never creates an event or moves a date; if nothing matches it is listed in `review.json > rejected`. A place with `variants` in `places.json` becomes the variant when the vehicle is already at that site (`localisePlace()`): Gigabay for a vehicle in Florida is `gigabay_florida`. `mode=backfill` rebuilds the history from scratch (seeds kept), so a re-run never doubles it.
+- **Rebuilds and merge rules (14 Dec, Phase 4 step 1):** the backfill is a full rebuild: v1's review-sources posts + `data/posts.json` + X recent search from `state.liveSince` (when live checking began, at most 7 days), one copy per post, nothing else kept. Same-event windows are in `steps.json > merge.matchHours` (test steps 48 h); the closest match wins. News headlines that sum up earlier milestones are recaps (`words.json > recapPosts`, a pattern match beats the AI's 'false'). Ids include place and status, and a clash gets `-2`. Guards reject assignments with no vehicle or flight and moves whose start and end are the same place. A planned or started step older than `nextMove.staleAfterHours` no longer makes the next line.
+- **Phase 4 (14 Dec):** the app reads `events.json`, `state.json` and `flights-auto.json` (refresh every 2 min and on focus). The upcoming card, its overview (`overviewRows`), the Road page and `#/updates` all read one model (`src/app/live.js`). Deep links: `#/road/16/S43?m=static_fire&e=<event id>` opens the Road page at that card and lights it up (v1's highlight). From Flight 16 on, archiving writes `archivedRoad()` into `flights-auto.json` once (`checker.json > archivedRoadFrom`).
 
 ---
 

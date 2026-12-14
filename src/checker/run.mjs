@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
 import { cadenceInputs, shouldRunTick } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
-import { loadData, writeData, meaningful, gitCommit, readCache, writeCache } from "./store.mjs";
+import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen } from "./store.mjs";
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
 import { refreshLaunchLibrary, refreshNews } from "./feeds.mjs";
@@ -53,7 +53,7 @@ export async function runChecker(o) {
   const usage = newCounters(mode, now), notes = [];
   const seeding = env.SEEDING === "1" || mode === "backfill" || !st.sinceId;
   const ai = { cfg, key: env.XAI_API_KEY, model: env.AI_MODEL || cfg.checker.ai.model, fetch, usage, aiLog: d.aiLog.calls, now };
-  const ctx = { cfg, now, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
+  const ctx = { cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
   let ok = true, error = null;
   try {
     if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
@@ -65,6 +65,8 @@ export async function runChecker(o) {
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, fetch });
       usage.xCalls += x.calls; usage.xPosts += x.read;
+      keepSeen(d, x.posts, cfg);
+      if (!st.liveSince) st.liveSince = ((d.usage.runs || []).find((u) => u.mode === "run") || {}).at || now; // when live checking began
       await processPosts(d, x.posts, ctx);
       if (x.newestId) st.sinceId = x.newestId; // only after the posts are merged: a failed run reads them again
       await droppedCheck(d, ctx);

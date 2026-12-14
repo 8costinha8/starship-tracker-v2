@@ -4,6 +4,7 @@ import { applyTheme } from "./theme.js";
 import { initMotion } from "./motion.js";
 import App from "./App.jsx";
 import "./styles.css";
+import "./road.css";
 
 applyTheme();
 initMotion();

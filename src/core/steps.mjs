@@ -38,8 +38,8 @@ function impliedEvent(mine, step, kind, cfg) {
   const types = (step.impliedBy && step.impliedBy[kind]) || [];
   const cands = mine.filter((e) => isDone(e) && types.includes(e.type)).sort(byTimeAsc);
   for (const e of cands) {
-    // A booster static fire only implies 'to_pad' when it happened at a pad (ships fire at Massey's).
-    if (step.id === "to_pad" && e.type === "static_fire") {
+    // A step only implies 'to_pad' when it happened at a pad (ships fire at Massey's; a ship is stacked in a Mega Bay).
+    if (step.id === "to_pad") {
       const place = cfg.places[e.place];
       if (!place || place.kind !== "pad") continue;
     }
@@ -84,7 +84,7 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
     if (s.state === "doneBy" && s.step.kind === "core") {
       const w = wordingOf(cfg, s.step.id);
       // sorts just below the event that implies it
-      cards.push({ kind: "implied", type: s.step.id, milestone: s.step.milestone, text: fill(w.doneBy, { date: shortDate(s.at) }), date: "", at: new Date(Date.parse(s.at) - 1).toISOString(), event: null });
+      cards.push({ kind: "implied", type: s.step.id, milestone: s.step.milestone, text: fill(w.doneBy, { date: shortDate(s.at), place: s.impliedBy && cfg.places[s.impliedBy.place] ? cfg.places[s.impliedBy.place].name : "" }), date: "", at: new Date(Date.parse(s.at) - 1).toISOString(), event: null });
     }
   }
   for (const e of events.filter((x) => x.vehicle === vehicle && cfg.eventTypes[x.type] && cfg.eventTypes[x.type].section === "vehicle" && x.status === "done")) {

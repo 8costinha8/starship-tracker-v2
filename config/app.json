@@ -1,0 +1,36 @@
+{
+  "_about": "App wording and where the app reads the checker's data (Phase 4). Change words here, not in components. British spelling, no hedge words, no source names.",
+  "data": {
+    "base": "https://raw.githubusercontent.com/8costinha8/starship-tracker-v2/data/data/",
+    "refreshMinutes": 2,
+    "_about": "events.json + state.json + flights-auto.json from the data branch; read again every refreshMinutes while open and whenever the app comes back to the front."
+  },
+  "text": {
+    "asOf": "as of {time} UK",
+    "lastUpdate": "Last update {ago}",
+    "ago": {
+      "now": "just now",
+      "minutes": "{n} min ago",
+      "hour": "1h ago",
+      "hours": "{n}h ago",
+      "day": "1 day ago",
+      "days": "{n} days ago"
+    },
+    "tilesTitle": "Where they are now",
+    "flightTab": "Flight {flight}",
+    "flightTabDate": "Flight {flight} · {date}",
+    "general": "General",
+    "nothingYet": "Nothing reported yet",
+    "viewOnX": "View on X",
+    "viewSource": "View source",
+    "earlier": "Earlier updates",
+    "allUpdates": "All updates",
+    "backToRoad": "Road to Flight {flight}",
+    "updatesTitle": "Updates",
+    "loading": "Loading the latest updates",
+    "open": "Open",
+    "close": "Close",
+    "count": "{done} of {total}",
+    "updatesSub": "Flights {a} and {b}"
+  }
+}

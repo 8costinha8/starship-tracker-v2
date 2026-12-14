@@ -1,7 +1,10 @@
-// One-off history: v1's data/review-sources.json X posts from listed accounts (Flight 16/17, Oct-Dec 2026),
-// through the same filter -> AI -> resolve -> guards -> merge as live posts, in batches of 25. Always seeding (no pushes).
+// Rebuild the record from posts: v1's data/review-sources.json X posts from listed accounts, every post the live checker read
+// (data/posts.json) and, when posts.json is short, X recent search from when live checking began (state.liveSince, max 7 days).
+// Same filter -> AI -> resolve -> guards -> merge as live posts, in batches of 25. Always seeding (no pushes).
 import { account } from "../core/config.mjs";
 import { processPosts } from "./pipeline.mjs";
+import { fetchPosts } from "./x.mjs";
+import { keepSeen } from "./store.mjs";
 
 export function backfillPostsFrom(json, cfg) {
   return (json.sources || []).filter((s) => s.kind === "x_post")
@@ -11,19 +14,34 @@ export function backfillPostsFrom(json, cfg) {
     .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
 }
 
+/** X recent search from live checking's start (an hour's overlap), never further back than X allows. */
+async function livePostsFromX(d, ctx) {
+  const since = d.state.liveSince, b = ctx.cfg.checker.backfill;
+  if (!since || !ctx.xToken) return [];
+  const floor = Date.parse(ctx.now) - (b.xMaxDays * 24 - 1) * 3600000;
+  const start = new Date(Math.max(Date.parse(since) - 3600000, floor)).toISOString();
+  const x = await fetchPosts({ cfg: ctx.cfg, token: ctx.xToken, sinceId: null, fetch: ctx.fetch, startTime: start, maxPages: b.xMaxPages });
+  ctx.stats.xCalls += x.calls; ctx.stats.xPosts += x.read;
+  return x.posts;
+}
+
 export async function backfill(d, ctx) {
   const res = await ctx.fetch(ctx.cfg.checker.backfill.url);
   if (!res.ok) throw new Error("backfill source HTTP " + res.status);
-  const posts = backfillPostsFrom(await res.json(), ctx.cfg);
+  const v1 = backfillPostsFrom(await res.json(), ctx.cfg);
+  keepSeen(d, await livePostsFromX(d, ctx), ctx.cfg);
+  // one copy per post; the live copy wins (it has the media)
+  const byId = new Map(v1.map((p) => [p.id, p]));
+  for (const p of d.seen.posts) byId.set(p.id, p);
+  const posts = [...byId.values()].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt) || (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
   ctx.stats.backfillPosts = posts.length;
-  // A re-run rebuilds the history from scratch (never doubles it): fresh seeded assignments, nothing else kept.
-  const since = d.state.backfill && d.state.backfill.at; // events the live checker added after the last backfill stay
-  d.events = since ? d.events.filter((e) => e.type !== "assignment" && Date.parse(e.createdAt) > Date.parse(since)) : [];
+  // A re-run rebuilds the history from scratch (never doubles it): fresh seeded assignments, then every post again.
+  d.events = [];
   ctx.seed();
   for (const k of ["newType", "unnamed", "rejected", "photoReview"]) d.review[k] = [];
   await processPosts(d, posts, { ...ctx, seeding: true, noDroppedList: true });
-  d.state.backfill = { at: ctx.now, posts: posts.length, source: "v1 data/review-sources.json" };
-  // Guide 9.2: the first live run starts after the newest backfilled post, not from 'now'.
+  d.state.backfill = { at: ctx.now, posts: posts.length, source: "v1 data/review-sources.json + data/posts.json" };
+  // Guide 9.2: the next live run starts after the newest post read here, not from 'now'.
   const newest = posts.reduce((m, p) => (!m || BigInt(p.id) > BigInt(m) ? p.id : m), null);
   if (newest && (!d.state.sinceId || BigInt(newest) > BigInt(d.state.sinceId))) d.state.sinceId = newest;
 }

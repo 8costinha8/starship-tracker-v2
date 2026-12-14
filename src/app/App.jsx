@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import PhoneHeader, { ABOUT_ICON, FEED_ICON } from "./Header.jsx";
 import UpcomingCard from "./UpcomingCard.jsx";
 import FlightCard from "./FlightCard.jsx";
@@ -6,8 +6,10 @@ import Connector from "./Connector.jsx";
 import RoadPage from "./RoadPage.jsx";
 import About from "./About.jsx";
 import Lightbox from "./Lightbox.jsx";
-import upcoming from "./fixtures/upcoming.json";
 import { flights } from "./flights.js";
+import { useLiveData } from "./data.js";
+import { liveModel, upcomingInfo } from "./live.js";
+import { parseRoute } from "./route.js";
 import { daysBetween, daysLabel } from "./format.js";
 import { motion, reduceMotion } from "./theme.js";
 
@@ -34,6 +36,26 @@ export default function App() {
   const [feedOn, setFeedOn] = useState(false);
   const [dragging, setDragging] = useState(false);
   const wide = useMedia(WIDE);
+  // Live record (Phase 4): one model for the upcoming card, its overview, the Road page and the Updates page.
+  const data = useLiveData();
+  const [now, setNow] = useState(() => new Date().toISOString());
+  useEffect(() => { const id = setInterval(() => setNow(new Date().toISOString()), 60000); return () => clearInterval(id); }, []);
+  const nextFlight = (flights.length ? flights[0].n : 0) + 1;
+  const model = useMemo(() => liveModel(data, nextFlight, now), [data, nextFlight, now]);
+  const shownFlights = useMemo(() => flights.map((f) => { const a = data && data.flightsAuto.find((x) => x.flight === f.n && x.road); return a ? { ...f, road: a.road } : f; }), [data]);
+  // Deep links: #/road/16/B23?m=static_fire&e=<id>, #/updates. A tap on a milestone line goes through the same path.
+  const [route, setRoute] = useState(() => parseRoute(window.location.hash));
+  const goTo = useCallback((link) => {
+    try { window.history.replaceState(null, "", link); } catch { /* file:// previews */ }
+    setRoute({ ...parseRoute(link), at: Date.now() });
+  }, []);
+  useEffect(() => { const on = () => setRoute({ ...parseRoute(window.location.hash), at: Date.now() }); window.addEventListener("hashchange", on); return () => window.removeEventListener("hashchange", on); }, []);
+  useEffect(() => { if (route.page !== "log" && !wide) setFeedOpen(true); }, [route, wide]);
+  const closeRoad = useCallback(() => {
+    setFeedOpen(false);
+    try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch { /* ignore */ }
+    setRoute({ page: "log" });
+  }, []);
   const rootRef = useRef(null), feedScroll = useRef(null);
   const cardEls = useRef({}), pending = useRef(null);
   const blocked = aboutOpen || !!lightbox;
@@ -192,20 +214,20 @@ export default function App() {
 
   return (
     <div className={"st fx-xfade" + (feedOn ? " feed-on" : "") + (dragging ? " feed-drag" : "") + (feedOpen && !dragging ? " feed-open" : "")} ref={rootRef}>
-      {!wide && <PhoneHeader flight={upcoming.flight} feedOpen={feedOpen} onAbout={() => setAboutOpen(true)} onFeed={() => setFeedOpen(true)} onBack={() => setFeedOpen(false)} />}
+      {!wide && <PhoneHeader flight={nextFlight} feedOpen={feedOpen} onAbout={() => setAboutOpen(true)} onFeed={() => setFeedOpen(true)} onBack={closeRoad} />}
       <div className="st-layout">
         <div className="st-wrap" aria-hidden={!wide && feedOpen ? true : undefined}>
           <header className="top">
             <button className="round-btn" onClick={() => setAboutOpen(true)} aria-label="Open about">{ABOUT_ICON}</button>
             <div className="brand-row">
               <div className="brand">Starship<span>Flight Log</span></div>
-              <button className="road-chip" onClick={openRoad} aria-label={"Road to Flight " + upcoming.flight + ": open"}>{"Road to Flight " + upcoming.flight}{CHIP_CHEVRON}</button>
+              <button className="road-chip" onClick={openRoad} aria-label={"Road to Flight " + nextFlight + ": open"}>{"Road to Flight " + nextFlight}{CHIP_CHEVRON}</button>
             </div>
-            <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + upcoming.flight}>{FEED_ICON}</button>
+            <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + nextFlight}>{FEED_ICON}</button>
           </header>
-          <UpcomingCard u={upcoming} />
+          <UpcomingCard info={upcomingInfo(nextFlight)} live={model && model.flights[0]} asOf={model && model.asOf} onOpenLink={goTo} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
-          {flights.map((f, i) => (
+          {shownFlights.map((f, i) => (
             <div key={f.n}>
               <FlightCard f={f} open={openId === f.n} onTap={handleTap} onPhotoTap={(src, alt) => setLightbox({ src, alt })} register={register} eager={i < 2} />
               {i < flights.length - 1 && <Connector label={daysLabel(daysBetween(flights[i + 1].date, f.date))} />}
@@ -213,7 +235,8 @@ export default function App() {
           ))}
           <p className="end">That's every flight so far.</p>
         </div>
-        <RoadPage flight={upcoming.flight} wide={wide} shown={feedOn} onBack={() => setFeedOpen(false)} scrollRef={feedScroll} />
+        <RoadPage flight={nextFlight} model={model} wide={wide} shown={feedOn} onBack={closeRoad} scrollRef={feedScroll} route={route} now={now}
+          onRoute={(r) => goTo(r.page === "updates" ? "#/updates" : "#/road/" + nextFlight)} />
       </div>
       <About open={aboutOpen} onClose={closeAbout} />
       <Lightbox src={lightbox && lightbox.src} alt={lightbox && lightbox.alt} onClose={closeLightbox} />

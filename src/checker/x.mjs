@@ -31,14 +31,15 @@ export function normalise(json) {
   }).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
 }
 
-/** { posts, newestId, calls, read }. Throws an Error with .status on HTTP errors. */
-export async function fetchPosts({ cfg, token, sinceId, fetch }) {
+/** { posts, newestId, calls, read }. Throws an Error with .status on HTTP errors. startTime / maxPages: the backfill's window. */
+export async function fetchPosts({ cfg, token, sinceId, fetch, startTime = null, maxPages = null }) {
   const x = cfg.raw.sources.x;
   let next = null, newestId = null, calls = 0, dropSince = false;
   const posts = [];
-  for (let page = 0; page < x.maxPagesPerRun; page++) {
+  for (let page = 0; page < (maxPages || x.maxPagesPerRun); page++) {
     const p = new URLSearchParams({ query: buildQuery(cfg), max_results: String(x.pageSize), ...x.fields });
     if (sinceId && !dropSince) p.set("since_id", sinceId);
+    if (startTime) p.set("start_time", startTime);
     if (next) p.set("next_token", next);
     const res = await fetch(x.endpoint + "?" + p.toString(), { headers: { authorization: "Bearer " + token } });
     calls++;

@@ -64,6 +64,7 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
     "- A launch date named by a tracker -> launch_date with net and official=false. Only SpaceX/FAA/Launch Library make official=true.",
     "- Test tanks, test articles, '43.1' style sections -> test_article (notable=true only for Moon/HLS/depot/first-of-its-kind).",
     "- Roundups and recaps (weekly summaries, 'this week at Starbase', 'week in review'): set recap=true. They restate earlier events; give each event the day it happened if the post says so, otherwise the post time.",
+    "- News headlines and summaries that sum up milestones already reported ('SpaceX has achieved a double milestone by shipping Booster 24 to KSC..., while Booster 23 has completed its static fire') are recaps too: recap=true. Never turn their wording into a new move or test.",
     "- Anything that does not fit any type -> type 'unknown' (it goes to a human).",
     "- photoOfThis: true only if the attached photo/video shows THIS event itself. Example: 'Ship 43 rolled back to Mega Bay 2 after completing its cryo test' + a photo of the rollback -> the move draft gets photoOfThis=true, the cryo draft gets photoOfThis=false.",
     "- No outcome (landing, flight_event) for a flight that has not launched.",
@@ -93,7 +94,7 @@ export function toMergeDraft(a, post, cfg) {
   if (detail.official && c.factTier !== "confirmed") detail.official = false;
   const vehicle = normaliseVehicle(a.vehicle);
   return {
-    post: a.post, photoOfThis: a.photoOfThis, recap: a.recap === true || (a.recap == null && isRecapPost(post.text, cfg)),
+    post: a.post, photoOfThis: a.photoOfThis, recap: a.recap === true || isRecapPost(post.text, cfg),
     vehicle, vehicleKind: vehicle ? vehicleKind(vehicle) : a.vehicleKind || null,
     type: a.type, status: a.status, place: a.place || null,
     at: a.at || post.createdAt, atPrecision: a.atPrecision || "minute",

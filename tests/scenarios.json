@@ -2824,14 +2824,14 @@
             }
           },
           {
-            "label": "live post: a genuine second six-engine fire is news",
+            "label": "live post: a genuine second six-engine fire more than 48 h later is news",
             "draft": {
               "type": "static_fire",
               "status": "done",
               "vehicle": "S43",
               "place": "masseys",
               "flight": 16,
-              "at": "2026-12-06T21:00:00Z",
+              "at": "2026-12-08T21:00:00Z",
               "atPrecision": "minute",
               "detail": {
                 "engines": 6
@@ -2839,7 +2839,7 @@
               "source": {
                 "handle": "TrackingTheSB",
                 "url": "https://x.com/TrackingTheSB/status/904",
-                "postedAt": "2026-12-06T21:00:00Z",
+                "postedAt": "2026-12-08T21:00:00Z",
                 "credit": "TrackingTheSB",
                 "factTier": "reported",
                 "photoRank": null,
@@ -3020,6 +3020,765 @@
       "expect": {
         "place": null,
         "events": 1
+      }
+    },
+    {
+      "name": "merge: repeat posts about one static fire up to 48 h later join it; a different engine count stays separate",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-08T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-05T00:12:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 1
+            },
+            "source": {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/1",
+              "postedAt": "2026-12-05T00:12:00Z",
+              "credit": "TrackingTheSB",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-05T16:15:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 6
+            },
+            "source": {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/2",
+              "postedAt": "2026-12-05T16:15:00Z",
+              "credit": "TrackingTheSB",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-06T17:15:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 6
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/3",
+              "postedAt": "2026-12-06T17:15:00Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-07T06:27:00Z",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/4",
+              "postedAt": "2026-12-07T06:27:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 2,
+        "last": {
+          "sources": 3,
+          "detail": {
+            "engines": 6
+          }
+        }
+      }
+    },
+    {
+      "name": "recap: a news headline summing up earlier milestones is a recap even when the AI says it is not",
+      "fn": "recapDetectCases",
+      "input": {
+        "cases": [
+          {
+            "text": "SpaceX has achieved a double milestone by shipping Booster 24 to KSC ahead of testing for the first LC-39A Starship launch, while Flight 16's Booster 23 has completed its static fire test. ➡️https://t.co/wZJq9Gac92",
+            "recap": false
+          },
+          {
+            "text": "STATIC FIRE! Booster 23 fires up ahead of Starship Flight 16 from Starbase Pad 2. ➡️https://t.co/IxkZArJcZh",
+            "recap": false
+          },
+          {
+            "text": "Starship Flight 17: Booster 24 is rolling to SpaceX's Robert's Road Gigabay: ➡️https://t.co/yfdqlozV1P",
+            "recap": false
+          }
+        ]
+      },
+      "expect": {
+        "recap": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "ids: events in the same hour get different ids when place or status differ",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": null,
+            "vehicleKind": null,
+            "type": "road_closure",
+            "status": "cancelled",
+            "place": "masseys",
+            "at": "2026-12-13T05:59:00Z",
+            "detail": {},
+            "source": {
+              "handle": "CameronCountyTX",
+              "url": "https://x.com/CameronCountyTX/status/31",
+              "postedAt": "2026-12-12T20:00:00Z",
+              "credit": "CameronCountyTX",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "vehicle": null,
+            "vehicleKind": null,
+            "type": "road_closure",
+            "status": "planned",
+            "place": "masseys",
+            "at": "2026-12-13T05:59:00Z",
+            "detail": {},
+            "source": {
+              "handle": "CameronCountyTX",
+              "url": "https://x.com/CameronCountyTX/status/32",
+              "postedAt": "2026-12-12T20:00:00Z",
+              "credit": "CameronCountyTX",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "vehicle": null,
+            "vehicleKind": null,
+            "type": "road_closure",
+            "status": "happening",
+            "place": "highway_4",
+            "at": "2026-12-13T05:59:00Z",
+            "detail": {},
+            "source": {
+              "handle": "CameronCountyTX",
+              "url": "https://x.com/CameronCountyTX/status/33",
+              "postedAt": "2026-12-12T20:00:00Z",
+              "credit": "CameronCountyTX",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 3,
+        "uniqueIds": true
+      }
+    },
+    {
+      "name": "guards: an assignment needs a vehicle and a flight; a move must change place",
+      "fn": "guardCases",
+      "now": "2026-12-14T12:00:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "vehicle": null,
+            "vehicleKind": "booster",
+            "type": "assignment",
+            "status": "planned",
+            "at": "2026-12-07T21:27:00Z",
+            "detail": {
+              "forVehicle": "B24"
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "assignment",
+            "status": "done",
+            "at": "2026-12-07T21:27:00Z",
+            "detail": {}
+          },
+          {
+            "vehicle": "B24",
+            "type": "assignment",
+            "status": "done",
+            "flight": 17,
+            "at": "2026-12-07T21:27:00Z",
+            "detail": {
+              "flight": 17
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "done",
+            "place": "port_brownsville",
+            "at": "2026-12-07T16:25:00Z",
+            "detail": {
+              "from": "port_brownsville"
+            }
+          },
+          {
+            "vehicle": "S42",
+            "type": "move",
+            "status": "done",
+            "place": "ringyard",
+            "at": "2026-12-12T02:00:00Z",
+            "detail": {
+              "from": "ringyard"
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "done",
+            "place": "port_canaveral",
+            "at": "2026-12-12T15:28:00Z",
+            "detail": {
+              "from": "port_brownsville"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "overview: the upcoming card's rows, milestone lines and links come from the Road page's record",
+      "fn": "overviewRows",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "events": [
+        {
+          "id": "sf-s43-1",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T00:12:00Z",
+          "detail": {
+            "engines": 1
+          }
+        },
+        {
+          "id": "cryo-s43",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-10-23T12:00:00Z",
+          "detail": {}
+        },
+        {
+          "id": "sf-s43-6",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T16:15:00Z",
+          "detail": {
+            "engines": 6,
+            "allEngines": true,
+            "fullDuration": true
+          }
+        },
+        {
+          "id": "pad-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-09T11:33:00Z",
+          "detail": {}
+        },
+        {
+          "id": "sf-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-11T21:27:00Z",
+          "detail": {
+            "engines": 33,
+            "allEngines": true,
+            "fullDuration": true
+          }
+        },
+        {
+          "id": "date-16",
+          "vehicle": null,
+          "type": "launch_date",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-11T19:05:00Z",
+          "detail": {
+            "net": "2026-12-20",
+            "official": false
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/1",
+              "postedAt": "2026-12-11T19:05:00Z"
+            },
+            {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/2",
+              "postedAt": "2026-12-11T20:00:00Z"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "ll2": {
+          "net": "2026-12-31T00:00:00Z",
+          "precision": "month"
+        },
+        "openRow": "static"
+      },
+      "expect": {
+        "milestones": [
+          "cryo",
+          "engines",
+          "static",
+          "pad",
+          "licence",
+          "date"
+        ],
+        "states": [
+          "done",
+          "done",
+          "done",
+          "progress",
+          "none",
+          "progress"
+        ],
+        "texts": [
+          "Both vehicles done.",
+          "Both vehicles done.",
+          "Both vehicles done.",
+          "Booster 23 done. Ship 43 to go.",
+          "No Flight 16 licence yet.",
+          "NET 20 Dec."
+        ],
+        "datePill": "NET 20 Dec",
+        "lines": [
+          "Booster 23 · Fired all 33 engines in a full-duration static fire · 11 Dec",
+          "Ship 43 · Fired all six engines in a full-duration static fire · 5 Dec",
+          "Ship 43 · Completed a single-engine static fire · 5 Dec"
+        ],
+        "firstLink": "#/road/16/B23?m=static_fire&e=sf-b23",
+        "dateLines": [
+          "Launch date · NET 20 Dec · 11 Dec"
+        ]
+      }
+    },
+    {
+      "name": "archived Road: a launched flight's boxes come from its record; a milestone with no record is left out",
+      "fn": "archivedRoad",
+      "use": [
+        "fleet"
+      ],
+      "events": [
+        {
+          "id": "sf-s43-1",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T00:12:00Z",
+          "detail": {
+            "engines": 1
+          }
+        },
+        {
+          "id": "cryo-s43",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-10-23T12:00:00Z",
+          "detail": {}
+        },
+        {
+          "id": "sf-s43-6",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T16:15:00Z",
+          "detail": {
+            "engines": 6,
+            "allEngines": true,
+            "fullDuration": true
+          }
+        },
+        {
+          "id": "pad-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-09T11:33:00Z",
+          "detail": {}
+        },
+        {
+          "id": "sf-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-11T21:27:00Z",
+          "detail": {
+            "engines": 33,
+            "allEngines": true,
+            "fullDuration": true
+          }
+        },
+        {
+          "id": "date-16",
+          "vehicle": null,
+          "type": "launch_date",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-11T19:05:00Z",
+          "detail": {
+            "net": "2026-12-20",
+            "official": false
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/1",
+              "postedAt": "2026-12-11T19:05:00Z"
+            },
+            {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/2",
+              "postedAt": "2026-12-11T20:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "lic-16",
+          "vehicle": null,
+          "type": "licence",
+          "status": "done",
+          "flight": 16,
+          "at": "2026-12-13T15:00:00Z",
+          "detail": {}
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "done": [
+          "cryo",
+          "engines",
+          "static",
+          "licence",
+          "date"
+        ],
+        "total": 6,
+        "boxes": [
+          {
+            "milestone": "cryo",
+            "vehicle": "Ship 43",
+            "lines": [
+              "Cryo test",
+              "Completed 23 Oct"
+            ]
+          },
+          {
+            "milestone": "cryo",
+            "vehicle": "Booster 23",
+            "lines": [
+              "Cryo tested",
+              "By 11 Dec"
+            ]
+          },
+          {
+            "milestone": "engines",
+            "vehicle": "Ship 43",
+            "lines": [
+              "Raptors installed",
+              "By 5 Dec"
+            ]
+          },
+          {
+            "milestone": "engines",
+            "vehicle": "Booster 23",
+            "lines": [
+              "Raptors installed",
+              "By 11 Dec"
+            ]
+          },
+          {
+            "milestone": "static",
+            "vehicle": "Ship 43",
+            "lines": [
+              "2 static fires",
+              "Completed 5 Dec"
+            ]
+          },
+          {
+            "milestone": "static",
+            "vehicle": "Booster 23",
+            "lines": [
+              "33-engine static fire",
+              "Completed 11 Dec"
+            ]
+          },
+          {
+            "milestone": "pad",
+            "vehicle": "Booster 23",
+            "lines": [
+              "Rolled out to Pad 2",
+              "Completed 9 Dec"
+            ]
+          },
+          {
+            "milestone": "licence",
+            "vehicle": "Licence",
+            "lines": [
+              "Launch licence issued 13 Dec"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "next: a started or planned step with no news for more than a day is not the next move",
+      "fn": "nextMove",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "events": [
+        {
+          "id": "pad-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-09T11:33:00Z",
+          "detail": {}
+        },
+        {
+          "id": "sf-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-11T21:27:00Z",
+          "detail": {
+            "engines": 33
+          }
+        },
+        {
+          "id": "sf-s43",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T16:15:00Z",
+          "detail": {
+            "engines": 6
+          }
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "thenAdd": {
+          "id": "tank-b23",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "tanking_test",
+          "status": "happening",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-11T20:55:00Z",
+          "detail": {}
+        }
+      },
+      "expect": {
+        "before": "Booster 23 · Stacking next",
+        "after": "Booster 23 · Stacking next"
+      }
+    },
+    {
+      "name": "implied steps: a step done away from a pad never implies a roll to the pad, and no card shows an unfilled {place}",
+      "fn": "vehicleCards",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "events": [
+        {
+          "id": "st-s44",
+          "vehicle": "S44",
+          "vehicleKind": "ship",
+          "type": "stacked",
+          "status": "done",
+          "place": "mega_bay_2",
+          "flight": 17,
+          "at": "2026-12-08T14:32:00Z",
+          "detail": {}
+        }
+      ],
+      "input": {
+        "vehicle": "S44"
+      },
+      "expect": {
+        "texts": [
+          "Stacked on Mega Bay 2",
+          "Cryo tested by 8 Dec"
+        ]
+      }
+    },
+    {
+      "name": "next: launch is never next while a vehicle on the flight still has a step before launch",
+      "fn": "nextMove",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "events": [
+        {
+          "id": "n-b23-sf",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-11T20:00:00Z",
+          "detail": {}
+        },
+        {
+          "id": "n-b23-pad",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-09T11:00:00Z",
+          "detail": {}
+        },
+        {
+          "id": "n-b23-st",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "stacked",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-09T13:10:00Z",
+          "detail": {}
+        },
+        {
+          "id": "n-s43-sf",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "static_fire",
+          "status": "done",
+          "place": "massey",
+          "flight": 16,
+          "at": "2026-12-06T17:15:00Z",
+          "detail": {}
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "text": "Ship 43 · Roll to the pad next",
+        "imminent": false
       }
     }
   ]

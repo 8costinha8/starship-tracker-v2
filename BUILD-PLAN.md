@@ -135,6 +135,8 @@ Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo ca
 
 **Do not**: show live-layer signals (moves, closures) as cards. They belong in tiles, General notices and pushes.
 
+**Status (14 Dec)**: built (one push with the step 1 data fixes). Live data on the upcoming card, overview, Road page and Updates page; deep links with highlight; `archivedRoad` into `flights-auto.json` from Flight 16. Not built here: live countdown (precision is month today), Phase 5 pushes, Phase 6 photo logo badges.
+
 ---
 
 ## Phase 5: Pushes (shadow first, then live to Bernardo only)

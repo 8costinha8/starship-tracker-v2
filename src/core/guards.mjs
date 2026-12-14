@@ -17,5 +17,7 @@ export function rejectReason(d, ctx) {
   if (d.type === "landing" && d.flight === lastFlownFlight + 1 && !ctx.launchHappened) return "outcome for a flight that has not launched";
   if ((d.status === "done" || d.status === "aborted") && d.at && hoursBetween(now, d.at) > 1) return "finished event dated in the future";
   if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
+  if (d.type === "assignment" && (!d.vehicle || !(d.flight ?? (d.detail && d.detail.flight)))) return "assignment without a vehicle or a flight";
+  if (d.type === "move" && d.place && d.detail && d.detail.from === d.place) return "move to the place it started from";
   return null;
 }
