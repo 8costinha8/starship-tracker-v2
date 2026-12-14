@@ -5528,6 +5528,82 @@
       }
     },
     {
+      "name": "history: a late post repeating a launch date that was already replaced is old news, not a move back",
+      "fn": "launchHistory",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "ld",
+          "type": "launch_date",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-11T19:05:00Z",
+          "detail": {
+            "net": "2026-12-20"
+          },
+          "sources": [
+            {
+              "handle": "Hl1",
+              "url": "l1",
+              "postedAt": "2026-12-03T10:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-16"
+            },
+            {
+              "handle": "Hl2",
+              "url": "l2",
+              "postedAt": "2026-12-06T10:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-16"
+            },
+            {
+              "handle": "Hl3",
+              "url": "l3",
+              "postedAt": "2026-12-11T12:14:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-20"
+            },
+            {
+              "handle": "Hl4",
+              "url": "l4",
+              "postedAt": "2026-12-11T19:05:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-20"
+            },
+            {
+              "handle": "Hl5",
+              "url": "l5",
+              "postedAt": "2026-12-13T21:01:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "lines": [
+          "Moved to NET 20 Dec · 11 Dec",
+          "NET 16 Dec · announced 3 Dec"
+        ]
+      }
+    },
+    {
       "name": "readers: 'Super Heavy has arrived at Kennedy Space Center' becomes a finished move there for a booster, when the AI read nothing",
       "fn": "arrivalCases",
       "input": {

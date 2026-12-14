@@ -14,12 +14,14 @@ export function launchDateHistory(events, flight, cfg) {
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const out = [];
   let prev = null;
+  const seen = new Set();
   for (const r of rows) {
-    if (prev === r.net) continue; // the same news again: never shown
+    if (seen.has(r.net)) continue; // the same news again (or an old day reposted after it was replaced): never shown
     const date = shortDate(r.net + "T12:00:00Z"), when = shortDate(r.at);
     const k = prev == null ? "first" : r.net > prev ? "later" : "earlier";
     out.push({ line: fill(H[k], { date, when }), text: fill(H[k + "Text"], { date }), when, net: r.net, eventId: r.id });
     prev = r.net;
+    seen.add(r.net);
   }
   return out.reverse();
 }
