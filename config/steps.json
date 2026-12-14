@@ -31,27 +31,36 @@
     "implied": "Worked out from a later step (see impliedBy)."
   },
   "milestones": {
-    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card.",
+    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card. shortLabel is the pill on archived Road boxes; dotVars are extra CSS variables for that milestone's dots and boxes (v1's black Raptor look).",
     "cryo": {
       "label": "Cryo tests",
       "colour": "#BFE6FF",
-      "icon": "❄️"
+      "icon": "❄️",
+      "shortLabel": "Cryo"
     },
     "engines": {
       "label": "Raptor engines",
       "colour": "#0E0F11",
       "accentColour": "#C9D2E6",
-      "icon": "🔥"
+      "icon": "🔥",
+      "shortLabel": "Raptor",
+      "dotVars": {
+        "bg": "#0E0F11",
+        "on": "#E8EAEE",
+        "t": "#0E0F11"
+      }
     },
     "static": {
       "label": "Static fires",
-      "colour": "#FF6A3D",
-      "icon": "💥"
+      "colour": "#FF9A3D",
+      "icon": "💥",
+      "shortLabel": "Static fire"
     },
     "pad": {
       "label": "Pad",
       "colour": "#A88BFF",
-      "icon": "🏗️"
+      "icon": "🏗️",
+      "shortLabel": "Pad"
     },
     "stack": {
       "label": "Stacking",
@@ -61,12 +70,14 @@
     "licence": {
       "label": "FAA licence",
       "colour": "#2FD3B0",
-      "icon": "📜"
+      "icon": "📜",
+      "shortLabel": "FAA licence"
     },
     "date": {
       "label": "Launch date",
       "colour": "#FFC93D",
-      "icon": "🗓️"
+      "icon": "🗓️",
+      "shortLabel": "Launch date"
     },
     "flight": {
       "label": "Flight",

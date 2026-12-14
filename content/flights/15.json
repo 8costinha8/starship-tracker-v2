@@ -25,5 +25,81 @@
       "images/f15-story/09-ship-landing-burn-at-tower.jpg",
       "images/f15-story/10-aftermath-tower-team.jpg"
     ]
+  },
+  "road": {
+    "_about": "Archived Road to Flight 15, copied from v1's card. Static; the checker never writes content/.",
+    "done": [
+      "cryo",
+      "engines",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 42",
+        "lines": [
+          "3 rounds of Cryo tests",
+          "Completed by October"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 22",
+        "lines": [
+          "1st full Cryo test",
+          "By September"
+        ]
+      },
+      {
+        "milestone": "engines",
+        "vehicle": "Ship 42",
+        "lines": [
+          "All 6 Raptors installed",
+          "Completed by October"
+        ]
+      },
+      {
+        "milestone": "engines",
+        "vehicle": "Booster 22",
+        "lines": [
+          "All 33 Raptors installed",
+          "Completed by October"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 42",
+        "lines": [
+          "1 engine, then all 6",
+          "Completed by October"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 22",
+        "lines": [
+          "33-engine static fire",
+          "Completed by October"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 42 on Booster 22",
+          "Stacked on the 12th"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued 13 Nov"
+        ]
+      }
+    ]
   }
 }

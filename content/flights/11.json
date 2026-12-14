@@ -13,8 +13,8 @@
   "photo": {
     "thumb": "images/thumbs/f11.jpg",
     "gallery": [
-      "images/f11-a.jpg",
-      "images/f11-b.jpg"
+      "images/f11-b.jpg",
+      "images/f11-a.jpg"
     ]
   }
 }

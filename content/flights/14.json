@@ -13,8 +13,84 @@
   "photo": {
     "thumb": "images/thumbs/f14.jpg",
     "gallery": [
-      "images/f14-a.jpg",
-      "images/f14-b.jpg"
+      "images/f14-b.jpg",
+      "images/f14-a.jpg"
+    ]
+  },
+  "road": {
+    "_about": "Archived Road to Flight 14, copied from v1's card. Static; the checker never writes content/.",
+    "done": [
+      "cryo",
+      "engines",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 41",
+        "lines": [
+          "2+ rounds of Cryo tests",
+          "Completed by June"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 21",
+        "lines": [
+          "2+ rounds of Cryo tests",
+          "Completed by July"
+        ]
+      },
+      {
+        "milestone": "engines",
+        "vehicle": "Ship 41",
+        "lines": [
+          "Engine installation",
+          "Completed by August"
+        ]
+      },
+      {
+        "milestone": "engines",
+        "vehicle": "Booster 21",
+        "lines": [
+          "Engine installation",
+          "Completed by August"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 41",
+        "lines": [
+          "Two static fires",
+          "Completed by August"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 21",
+        "lines": [
+          "One static fire",
+          "Completed by August"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Stacked 23rd",
+          "Fuelling rehearsal 24th"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued 26 Sep"
+        ]
+      }
     ]
   }
 }

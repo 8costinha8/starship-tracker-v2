@@ -218,3 +218,16 @@ test("content: every flight has the card fields, a highlights field and no hedge
     assert.deepEqual(allWording({ h: fl.headline, s: fl.story }).filter(([, s]) => BANNED.test(s)), [], f);
   }
 });
+test("content: archived Road boxes use known milestones, have text and no hedge words", () => {
+  const dir = join(repo, "content", "flights");
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const fl = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    if (!fl.road) continue;
+    for (const m of fl.road.done) assert.ok(cfg.milestones[m], f + ": done " + m);
+    for (const b of fl.road.boxes) {
+      assert.ok(cfg.milestones[b.milestone], f + ": box " + b.milestone);
+      assert.ok(b.vehicle && b.lines.length, f + ": box text");
+      assert.deepEqual(b.lines.filter((l) => BANNED.test(l)), [], f);
+    }
+  }
+});
