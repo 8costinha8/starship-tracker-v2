@@ -1,15 +1,95 @@
 {
- "lastRunAt": "2026-12-14T14:09:58.365Z",
+ "lastRunAt": "2026-12-14T14:17:49.856Z",
  "backfill": {
   "at": "2026-12-14T14:09:58.365Z",
   "posts": 331,
   "source": "v1 data/review-sources.json"
  },
- "sinceId": "2132472493109588240",
+ "sinceId": "2132479906483413230",
  "health": {
-  "lastRun": "2026-12-14T14:09:58.365Z",
-  "lastRunMs": 350907,
-  "lastSuccess": "2026-12-14T14:09:58.365Z",
+  "lastRun": "2026-12-14T14:17:49.856Z",
+  "lastRunMs": 62328,
+  "lastSuccess": "2026-12-14T14:17:49.856Z",
   "failuresInRow": 0
+ },
+ "ll2": {
+  "fetchedAt": "2026-12-14T14:17:49.856Z",
+  "launches": [
+   {
+    "flight": 16,
+    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "month",
+    "status": "TBD"
+   },
+   {
+    "flight": 17,
+    "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+    "net": "2027-01-31T00:00:00Z",
+    "precision": "month",
+    "status": "TBD"
+   }
+  ]
+ },
+ "news": {
+  "fetchedAt": "2026-12-14T14:17:49.856Z",
+  "articles": [
+   {
+    "id": 41425,
+    "title": "SpaceX’s Starship Super Heavy booster arrives in Florida for pre-launch testing",
+    "url": "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/",
+    "site": "Spaceflight Now",
+    "publishedAt": "2026-12-14T03:15:41Z"
+   },
+   {
+    "id": 41421,
+    "title": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
+    "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-12-13T13:23:52Z"
+   },
+   {
+    "id": 41420,
+    "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
+    "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
+    "site": "Spaceflight Now",
+    "publishedAt": "2026-12-13T12:59:40Z"
+   },
+   {
+    "id": 41014,
+    "title": "Starship V3 build and test timelines point toward rapid cadence",
+    "url": "https://www.nasaspaceflight.com/2026/12/starship-v3-build-timelines/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-12-01T15:44:49Z"
+   },
+   {
+    "id": 40843,
+    "title": "Live Coverage: Starship Flight 15 attempts to recover full vehicle in double launch pad catch",
+    "url": "https://spaceflightnow.com/2026/11/13/live-coverage-starship-flight-15-attempts-to-recover-full-vehicle-in-double-launch-pad-catch/",
+    "site": "Spaceflight Now",
+    "publishedAt": "2026-11-13T19:15:11Z"
+   },
+   {
+    "id": 40833,
+    "title": "Starship Flight 15 to attempt first catch of both stages",
+    "url": "https://www.nasaspaceflight.com/2026/11/starship-flight-15-spacex-history/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-11-13T04:24:28Z"
+   },
+   {
+    "id": 40793,
+    "title": "Launch Preview: Starship, Vulcan, and Electron launches scheduled for busy week",
+    "url": "https://www.nasaspaceflight.com/2026/11/launch-preview-11092026/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-11-09T22:37:05Z"
+   },
+   {
+    "id": 40762,
+    "title": "Starship Flight 15, a dual catch attempt, awaits FAA green light",
+    "url": "https://www.nasaspaceflight.com/2026/11/starship-flight-15-awaits-faa/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-11-06T15:31:51Z"
+   }
+  ]
  }
 }
