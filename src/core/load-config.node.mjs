@@ -14,5 +14,6 @@ export function loadConfig(configDir = join(here, "..", "..", "config")) {
     places: read(configDir, "places.json"),
     sources: read(configDir, "sources.json"),
     words: read(configDir, "words.json"),
+    checker: read(configDir, "checker.json"),
   });
 }

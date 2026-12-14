@@ -1,0 +1,60 @@
+{
+  "_about": "The checker's numbers (Phase 3). Code reads these; change them here, not in src/checker.",
+  "cadence": {
+    "_about": "Ported from v1 checker-cadence.js (Bernardo, 30 Nov; v2 cadence approved 14 Dec): every 5 min from 24 h before T-0 to 2 h after liftoff (or T-0) and while a hold is active, otherwise every 15 min. The keeper dispatches a tick every 5 min; ticks in between are skipped.",
+    "launchMinutes": 5,
+    "normalMinutes": 15,
+    "beforeHours": 24,
+    "afterHours": 2,
+    "jitterGraceMinutes": 13,
+    "holdCountsForHours": 12
+  },
+  "ai": {
+    "model": "grok-4.3",
+    "_model": "AI_MODEL env overrides this. Changing the model needs Bernardo's yes.",
+    "endpoint": "https://api.x.ai/v1/responses",
+    "batchSize": 25,
+    "retries": 2,
+    "maxOutputTokens": 16000,
+    "timeoutMs": 120000,
+    "logKeep": 50
+  },
+  "ll2EveryMinutes": 15,
+  "newsEveryMinutes": 30,
+  "newsKeep": 20,
+  "droppedCheck": {
+    "_about": "Once a day after this UK time, all posts the word filter dropped go to the AI in one batch (guide 9.3).",
+    "afterUk": "08:30",
+    "keep": 300
+  },
+  "usage": {
+    "_about": "data/usage.json: one row per real run (X calls, posts read, Grok calls, tokens). Quiet runs are carried in the Actions cache and written at most once an hour, so quiet runs make no commit of their own.",
+    "flushMinutes": 60,
+    "keepRuns": 3000
+  },
+  "reviewKeep": 200,
+  "pushesKeep": 500,
+  "seeds": [
+    {
+      "vehicle": "B23",
+      "flight": 16
+    },
+    {
+      "vehicle": "S43",
+      "flight": 16
+    },
+    {
+      "vehicle": "B24",
+      "flight": 17
+    },
+    {
+      "vehicle": "S44",
+      "flight": 17
+    }
+  ],
+  "archiveAfterHours": 2,
+  "backfill": {
+    "_about": "One-off (BUILD-PLAN Phase 3 item 3). Read-only GET of v1's public file.",
+    "url": "https://raw.githubusercontent.com/8costinha8/starship-tracker/main/data/review-sources.json"
+  }
+}

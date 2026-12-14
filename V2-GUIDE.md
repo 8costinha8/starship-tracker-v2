@@ -131,10 +131,11 @@ starship-tracker-v2/
 | `data/events.json` | All events for the next two flights, unassigned vehicles, last 30 days | checker |
 | `data/archive/flight-N.json` | Events of a flown flight (moved there after landing) | checker |
 | `data/flights-auto.json` | Facts of flown flights: n, date, pad, vehicles, results | checker |
-| `data/pushes.json` | Log of pushes sent (eventId, status, level, at, title, body) | checker |
+| `data/pushes.json` | Log of push decisions (eventId, status, rev, level, at, title, body, sent). Until Phase 5 every record has sent: false | checker |
 | `data/state.json` | sinceId, last run, last good Launch Library answer, lastRecapDay, health | checker |
 | `data/review.json` | For Bernardo: newType, unnamed, rejected, photoReview, filterSuggestions, conflicts | checker |
 | `data/ai-log.json` | Last 50 AI requests/answers (debugging without paying again) | checker |
+| `data/usage.json` | One row per real checker run (X calls, posts read, Grok calls, input/output/reasoning tokens, Launch Library and news calls) plus UK-day totals | checker |
 
 These URLs are public on purpose: Bernardo's social-media bot (Sasha) can read `events.json` and `pushes.json`.
 
@@ -400,12 +401,13 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 ## 12. The checker (GitHub Actions)
 
 - `checker.yml`: runs `node src/checker/run.mjs`. Cadence like v1: every 15 min; every 5 min from 24 h before the target launch until 2 h after liftoff, or while a hold is active (port v1's `checker-cadence.js`, it is pure and tested). `concurrency: { group: checker, cancel-in-progress: false }`.
-- `keeper.yml`: GitHub's own cron is often late or skipped. Port v1's keeper (one long job that dispatches the checker every 15 min and re-dispatches itself). Keep the hourly cron only as a revival fallback.
+- `keeper.yml`: GitHub's own cron is often late or skipped. Port v1's keeper (one long job that dispatches the checker on every 5-minute slot and re-dispatches itself; the cadence decides which ticks run). Keep the hourly cron only as a revival fallback.
 - **No one-off cron lines.** Cron has no year field: v1's "14 Nov" Flight 15 alerts will fire again every 14 November. Timed things (recap, launch windows) are decided in code from `now`.
 - Steps per run: load state → fetch (X since_id; Launch Library if 15 min passed; news API if 30 min passed) → filter → AI → resolve → guards → merge → push → archive flown flights → write files → commit to `data` **only if any file changed** (`git pull --rebase` + retry up to 3 times).
 - Secrets: `X_BEARER_TOKEN`, `XAI_API_KEY`, `FIREBASE_SERVICE_ACCOUNT` (v2 project). Never print them. Never put them in files.
 - Health: `state.health` = last run, last success, failures in a row, posts read, drafts, rejects. 3 failures in a row → one admin push "Checker failing: <reason>".
 - Seeding mode (`SEEDING=1`): process posts without sending any push (used for backfills).
+- **As built (Phase 3, 14 Dec):** files in `src/checker/`: `run.mjs` (order above), `x.mjs`, `ai.mjs`, `feeds.mjs` (Launch Library + news), `pipeline.mjs`, `dropped.mjs`, `archive.mjs`, `store.mjs`, `usage.mjs`, `alert.mjs` (no-op until Phase 5), `backfill.mjs`. Numbers live in `config/checker.json`; cadence logic in `src/core/cadence.mjs`. The keeper dispatches a tick every 5 min and the cadence decides whether it runs. Quiet runs commit nothing: their run time and usage row wait in the Actions cache and are written with the next real change, or after an hour at most. A run that fails keeps `sinceId`, so the same posts are read again. Manual runs: Actions → Checker → Run workflow (`mode: backfill` or `force`).
 
 ---
 

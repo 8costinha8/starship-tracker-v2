@@ -1,0 +1,70 @@
+name: Checker
+
+# One checker tick (guide section 12, BUILD-PLAN Phase 3). The keeper dispatches it every 5 minutes;
+# src/core/cadence.mjs decides whether this tick does a real run (every 5 min near a launch or during a hold,
+# every 15 min otherwise). Writes ONLY to the data branch. Phase 3 sends no pushes.
+# Manual runs: mode=backfill (one-off history from v1) or force=true (run even if the cadence says skip).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run or backfill"
+        required: false
+        default: run
+        type: choice
+        options: [run, backfill]
+      force:
+        description: "run even if the cadence says skip"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: checker
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore checker cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .checker-cache
+          key: checker-${{ github.run_id }}
+          restore-keys: checker-
+      - name: Run
+        id: run
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DATA_DIR: data-branch
+          CACHE_DIR: .checker-cache
+          MODE: ${{ inputs.mode || 'run' }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          git -C data-branch config user.name "v2-checker"
+          git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node src/checker/run.mjs
+      - name: Save checker cache
+        if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .checker-cache
+          key: checker-${{ github.run_id }}-${{ github.run_attempt }}

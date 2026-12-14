@@ -1,6 +1,8 @@
 // The ONE AI job in v2: read a batch of posts and fill in event drafts using ONLY ids from the config.
 // No sentences are written by the AI. This file builds the JSON schema (xAI Responses API, text.format json_schema,
-// strict) and the prompt. The network call lives in the checker (scripts/), not here.
+// strict) and the prompt. The network call lives in the checker (src/checker/ai.mjs), not here.
+import { creditOf } from "./sources.mjs";
+import { normaliseVehicle, vehicleKind } from "./util.mjs";
 
 export function draftSchema(cfg) {
   const types = [...cfg.steps.map((s) => s.id), ...Object.keys(cfg.eventTypes).filter((k) => k !== "_about")];
@@ -73,4 +75,27 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
     "POSTS:",
     ...posts.map((p) => JSON.stringify({ id: p.id, by: p.handle, at: p.createdAt, text: p.text, hasMedia: Boolean(p.media && p.media.length) })),
   ].join("\n");
+}
+
+const DETAIL_KEYS = ["from", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "what", "notable", "net", "official", "state", "phase"];
+
+/**
+ * One AI draft + its post -> the draft mergeDraft() takes: flat AI fields go into detail, vehicle ids are normalised,
+ * the post becomes the source (credit, factTier, photo rank). Only a confirmed source (SpaceX, FAA) can make a date official.
+ */
+export function toMergeDraft(a, post, cfg) {
+  const detail = {};
+  for (const k of DETAIL_KEYS) if (a[k] !== null && a[k] !== undefined) detail[k] = a[k];
+  if (a.type === "assignment" && a.flight != null) detail.flight = a.flight;
+  const c = creditOf(post, cfg);
+  if (detail.official && c.factTier !== "confirmed") detail.official = false;
+  const vehicle = normaliseVehicle(a.vehicle);
+  return {
+    post: a.post, photoOfThis: a.photoOfThis,
+    vehicle, vehicleKind: vehicle ? vehicleKind(vehicle) : a.vehicleKind || null,
+    type: a.type, status: a.status, place: a.place || null,
+    at: a.at || post.createdAt, atPrecision: a.atPrecision || "minute",
+    flight: a.flight ?? null, detail,
+    source: { handle: post.handle, url: post.url, postedAt: post.createdAt, credit: c.credit, creditUrl: c.creditUrl, media: post.media || [], factTier: c.factTier, photoRank: c.photoRank },
+  };
 }

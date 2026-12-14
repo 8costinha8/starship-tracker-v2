@@ -2273,6 +2273,345 @@
           false
         ]
       }
+    },
+    {
+      "name": "checker cadence: 5 min near launch and during holds, 15 min otherwise (v1 port)",
+      "fn": "cadenceCases",
+      "input": {
+        "cases": [
+          {
+            "label": "two days out",
+            "now": "2026-12-14T12:00:00Z",
+            "t0": "2026-12-16T23:30:00Z"
+          },
+          {
+            "label": "23 h before T-0",
+            "now": "2026-12-16T00:30:00Z",
+            "t0": "2026-12-16T23:30:00Z"
+          },
+          {
+            "label": "1 h after liftoff",
+            "now": "2026-12-17T00:35:00Z",
+            "t0": "2026-12-16T23:30:00Z",
+            "liftoffAt": "2026-12-16T23:35:00Z"
+          },
+          {
+            "label": "3 h after liftoff",
+            "now": "2026-12-17T02:40:00Z",
+            "t0": "2026-12-16T23:30:00Z",
+            "liftoffAt": "2026-12-16T23:35:00Z"
+          },
+          {
+            "label": "hold, far from T-0",
+            "now": "2026-12-14T12:00:00Z",
+            "t0": "2026-12-20T23:30:00Z",
+            "holdActive": true
+          },
+          {
+            "label": "hold after liftoff no longer counts",
+            "now": "2026-12-17T03:00:00Z",
+            "t0": "2026-12-16T23:30:00Z",
+            "holdActive": true,
+            "liftoffAt": "2026-12-16T23:35:00Z"
+          },
+          {
+            "label": "no T-0",
+            "now": "2026-12-14T12:00:00Z",
+            "t0": null
+          }
+        ]
+      },
+      "expect": {
+        "minutes": [
+          15,
+          5,
+          5,
+          15,
+          5,
+          15,
+          15
+        ]
+      }
+    },
+    {
+      "name": "checker cadence: on the 15-min cadence a tick runs only 13+ min after the last run",
+      "fn": "tickCases",
+      "input": {
+        "cases": [
+          {
+            "now": "2026-12-14T12:05:00Z",
+            "t0": null,
+            "lastRunAt": "2026-12-14T12:00:00Z"
+          },
+          {
+            "now": "2026-12-14T12:13:00Z",
+            "t0": null,
+            "lastRunAt": "2026-12-14T12:00:00Z"
+          },
+          {
+            "now": "2026-12-14T12:05:00Z",
+            "t0": null,
+            "lastRunAt": null
+          },
+          {
+            "now": "2026-12-16T12:05:00Z",
+            "t0": "2026-12-16T23:30:00Z",
+            "lastRunAt": "2026-12-16T12:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "run": [
+          false,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "checker cadence: T-0 from Launch Library (day or better), hold from the latest launch status",
+      "fn": "cadenceInputsCase",
+      "now": "2026-12-16T12:00:00Z",
+      "events": [
+        {
+          "id": "h1",
+          "type": "launch_status",
+          "status": "happening",
+          "flight": 16,
+          "at": "2026-12-16T11:00:00Z",
+          "detail": {
+            "state": "hold"
+          }
+        },
+        {
+          "id": "h0",
+          "type": "launch_status",
+          "status": "happening",
+          "flight": 16,
+          "at": "2026-12-16T09:00:00Z",
+          "detail": {
+            "state": "go"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "ll2": [
+          {
+            "flight": 16,
+            "net": "2026-12-16T23:30:00Z",
+            "precision": "hour"
+          },
+          {
+            "flight": 17,
+            "net": "2027-01-31T00:00:00Z",
+            "precision": "month"
+          }
+        ]
+      },
+      "expect": {
+        "t0": "2026-12-16T23:30:00Z",
+        "holdActive": true,
+        "liftoffAt": null,
+        "flight17t0": null
+      }
+    },
+    {
+      "name": "AI draft to merge draft: detail fields, vehicle ids, credit, and only SpaceX/FAA can make a date official",
+      "fn": "aiDraftCases",
+      "input": {
+        "cases": [
+          {
+            "post": {
+              "id": "1",
+              "url": "https://x.com/SpaceX/status/1",
+              "handle": "SpaceX",
+              "text": "Targeting 20 Dec",
+              "createdAt": "2026-12-14T10:00:00Z",
+              "media": []
+            },
+            "draft": {
+              "photoOfThis": false,
+              "vehicle": null,
+              "vehicleKind": null,
+              "place": null,
+              "from": null,
+              "atPrecision": "day",
+              "flight": 16,
+              "engines": null,
+              "allEngines": null,
+              "fullDuration": null,
+              "result": null,
+              "forStep": null,
+              "forVehicle": null,
+              "reason": null,
+              "what": null,
+              "notable": null,
+              "net": "2026-12-20",
+              "official": true,
+              "state": null,
+              "phase": null,
+              "post": "1",
+              "type": "launch_date",
+              "status": "planned",
+              "at": "2026-12-14T10:00:00Z"
+            }
+          },
+          {
+            "post": {
+              "id": "2",
+              "url": "https://x.com/TrackingTheSB/status/2",
+              "handle": "TrackingTheSB",
+              "text": "NET 20 Dec",
+              "createdAt": "2026-12-14T10:00:00Z",
+              "media": []
+            },
+            "draft": {
+              "photoOfThis": false,
+              "vehicle": null,
+              "vehicleKind": null,
+              "place": null,
+              "from": null,
+              "atPrecision": "day",
+              "flight": 16,
+              "engines": null,
+              "allEngines": null,
+              "fullDuration": null,
+              "result": null,
+              "forStep": null,
+              "forVehicle": null,
+              "reason": null,
+              "what": null,
+              "notable": null,
+              "net": "2026-12-20",
+              "official": true,
+              "state": null,
+              "phase": null,
+              "post": "2",
+              "type": "launch_date",
+              "status": "planned",
+              "at": "2026-12-14T10:00:00Z"
+            }
+          },
+          {
+            "post": {
+              "id": "3",
+              "url": "https://x.com/NASASpaceflight/status/3",
+              "handle": "NASASpaceflight",
+              "text": "Ship 43 six-engine static fire",
+              "createdAt": "2026-12-05T18:00:00Z",
+              "media": [
+                {
+                  "url": "https://pbs.twimg.com/a.jpg",
+                  "width": 1600,
+                  "height": 900,
+                  "type": "photo"
+                }
+              ]
+            },
+            "draft": {
+              "photoOfThis": true,
+              "vehicle": "Ship 43",
+              "vehicleKind": "ship",
+              "place": "masseys",
+              "from": null,
+              "atPrecision": "hour",
+              "flight": null,
+              "engines": 6,
+              "allEngines": true,
+              "fullDuration": null,
+              "result": null,
+              "forStep": null,
+              "forVehicle": null,
+              "reason": null,
+              "what": null,
+              "notable": null,
+              "net": null,
+              "official": null,
+              "state": null,
+              "phase": null,
+              "post": "3",
+              "type": "static_fire",
+              "status": "done",
+              "at": "2026-12-05T17:40:00Z"
+            }
+          },
+          {
+            "post": {
+              "id": "4",
+              "url": "https://x.com/SpaceX/status/4",
+              "handle": "SpaceX",
+              "text": "Booster 24 for Flight 17",
+              "createdAt": "2026-12-10T10:00:00Z",
+              "media": []
+            },
+            "draft": {
+              "photoOfThis": false,
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "place": null,
+              "from": null,
+              "atPrecision": "day",
+              "flight": 17,
+              "engines": null,
+              "allEngines": null,
+              "fullDuration": null,
+              "result": null,
+              "forStep": null,
+              "forVehicle": null,
+              "reason": null,
+              "what": null,
+              "notable": null,
+              "net": null,
+              "official": null,
+              "state": null,
+              "phase": null,
+              "post": "4",
+              "type": "assignment",
+              "status": "done",
+              "at": "2026-12-10T10:00:00Z"
+            }
+          }
+        ]
+      },
+      "expect": [
+        {
+          "vehicle": null,
+          "detail": {
+            "net": "2026-12-20",
+            "official": true
+          },
+          "factTier": "confirmed",
+          "media": 0
+        },
+        {
+          "vehicle": null,
+          "detail": {
+            "net": "2026-12-20",
+            "official": false
+          },
+          "factTier": "reported",
+          "media": 0
+        },
+        {
+          "vehicle": "S43",
+          "detail": {
+            "engines": 6,
+            "allEngines": true
+          },
+          "factTier": "reported",
+          "media": 1
+        },
+        {
+          "vehicle": "B24",
+          "detail": {
+            "flight": 17
+          },
+          "factTier": "confirmed",
+          "media": 0
+        }
+      ]
     }
   ]
 }

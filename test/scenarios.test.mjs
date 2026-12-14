@@ -147,6 +147,19 @@ const RUN = {
     assert.deepEqual(got.map((g) => g.text), sc.expect.texts);
     assert.deepEqual(got.map((g) => g.confirmed), sc.expect.confirmed);
   },
+  cadenceCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.cadenceMinutes(c, cfg)), sc.expect.minutes),
+  tickCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.shouldRunTick(c, cfg).run), sc.expect.run),
+  cadenceInputsCase: (sc, ev) => {
+    const got = core.cadenceInputs(ev, sc.input.ll2, sc.input.flight, sc.now, cfg);
+    assert.equal(got.t0, sc.expect.t0); assert.equal(got.holdActive, sc.expect.holdActive); assert.equal(got.liftoffAt, sc.expect.liftoffAt);
+    assert.equal(core.cadenceInputs(ev, sc.input.ll2, 17, sc.now, cfg).t0, sc.expect.flight17t0);
+  },
+  aiDraftCases: (sc) => sc.input.cases.forEach((c, i) => {
+    const d = core.toMergeDraft(c.draft, c.post, cfg), x = sc.expect[i];
+    assert.equal(d.vehicle, x.vehicle, "vehicle " + i);
+    for (const [k, v] of Object.entries(x.detail)) assert.equal(d.detail[k], v, "detail." + k + " " + i);
+    assert.equal(d.source.factTier, x.factTier, "factTier " + i); assert.equal(d.source.media.length, x.media, "media " + i);
+  }),
   guardCases: (sc) => {
     const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg }) !== null);
     assert.deepEqual(got, sc.expect.rejected);

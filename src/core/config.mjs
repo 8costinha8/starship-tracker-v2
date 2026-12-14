@@ -1,7 +1,7 @@
 // Turns the four config files into quick lookups. The browser imports the JSON through Vite;
 // Node scripts use loadConfig() from ./load-config.node.mjs. Core functions always receive `cfg`.
 
-export function makeCfg({ steps, places, sources, words }) {
+export function makeCfg({ steps, places, sources, words, checker = null }) {
   const stepById = Object.fromEntries(steps.steps.map((s) => [s.id, s]));
   const placeById = Object.fromEntries(places.places.map((p) => [p.id, p]));
   const accountByHandle = Object.fromEntries(sources.accounts.map((a) => [a.handle.toLowerCase(), a]));
@@ -20,6 +20,7 @@ export function makeCfg({ steps, places, sources, words }) {
     credit: sources.credit,
     photos: sources.photos,
     words,
+    checker,
   };
 }
 

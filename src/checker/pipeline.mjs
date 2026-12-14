@@ -1,0 +1,67 @@
+// Posts -> events: filter -> AI (batches) -> post media rule -> resolve -> guards -> merge -> push decision (recorded only).
+import { passesFilter } from "../core/sources.mjs";
+import { applyPostMediaRule, mergeDraft, resolveVehicle } from "../core/merge.mjs";
+import { toMergeDraft } from "../core/extract.mjs";
+import { rejectReason } from "../core/guards.mjs";
+import { pushDecision } from "../core/push.mjs";
+import { photoReviewItem } from "../core/photos.mjs";
+import { trackerTile } from "../core/tracker.mjs";
+import { activeVehicles } from "../core/fleet.mjs";
+import { draftsFor } from "./ai.mjs";
+
+const WORDS_DROP = new Set(["no Starship words", "not about Starship"]);
+const cap = (arr, n) => { if (arr.length > n) arr.splice(0, arr.length - n); return arr; };
+
+/**
+ * ctx = { cfg, now, seeding, nextFlights, lastFlownFlight, ai (askJson ctx), skipFilter, stats }
+ * Mutates d.events, d.pushes, d.review, d.state.dropped.
+ */
+export async function processPosts(d, posts, ctx) {
+  const { cfg, now } = ctx, s = ctx.stats;
+  const passed = [];
+  for (const p of posts) {
+    s.posts++;
+    const f = ctx.skipFilter ? { pass: true } : passesFilter(p, cfg);
+    if (f.pass) { passed.push(p); continue; }
+    const known = (d.state.dropped || []).some((x) => x.id === p.id);
+    if (WORDS_DROP.has(f.why) && !ctx.noDroppedList && !known) d.state.dropped = cap([...(d.state.dropped || []), { ...p }], cfg.checker.droppedCheck.keep);
+  }
+  s.passed += passed.length;
+  const firstPrev = new Map(), touched = new Map();
+  const size = cfg.checker.ai.batchSize;
+  for (let i = 0; i < passed.length; i += size) {
+    const batch = passed.slice(i, i + size), byId = Object.fromEntries(batch.map((p) => [p.id, p]));
+    const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
+    const drafts = applyPostMediaRule(await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights));
+    s.drafts += drafts.length;
+    for (const a of drafts) {
+      const post = byId[a.post];
+      if (!post) continue;
+      const m = toMergeDraft(a, post, cfg);
+      if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
+      const launchHappened = d.events.some((e) => e.type === "launch" && e.status === "done" && e.flight === ctx.lastFlownFlight + 1);
+      const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened });
+      if (why) {
+        s.rejected++;
+        const item = { at: now, post: post.url, type: m.type, vehicle: m.vehicle, status: m.status, reason: why };
+        cap(d.review[why.startsWith("unknown type") ? "newType" : "rejected"], cfg.checker.reviewKeep).push(item);
+        continue;
+      }
+      const r = mergeDraft(d.events, m, cfg, now);
+      d.events = r.events; s.merged++;
+      if (!firstPrev.has(r.event.id)) firstPrev.set(r.event.id, r.prev);
+      touched.set(r.event.id, r.event);
+    }
+  }
+  for (const [id, ev] of touched) {
+    const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding });
+    if (p) { d.pushes.pushes.push({ eventId: id, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "Phase 3: recorded, not sent" }); s.pushesRecorded++; }
+    const item = photoReviewItem(ev, cfg, now);
+    d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);
+    if (item) d.review.photoReview.push(item);
+  }
+  cap(d.pushes.pushes, cfg.checker.pushesKeep);
+  d.review.unnamed = d.events.filter((e) => !e.vehicle && e.vehicleKind).map((e) => ({ eventId: e.id, type: e.type, vehicleKind: e.vehicleKind, at: e.at, post: e.sources[0] && e.sources[0].url }));
+}
+
+const pick = (t) => (t ? { phrase: t.phrase, place: t.place || null, since: t.since || null } : {});

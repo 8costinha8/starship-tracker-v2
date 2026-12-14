@@ -1,0 +1,177 @@
+// The checker end to end with fake X / xAI / Launch Library / news APIs and a temp data folder. No network, no git.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { loadConfig } from "../src/core/load-config.node.mjs";
+import { runChecker } from "../src/checker/run.mjs";
+import { normalise, buildQuery } from "../src/checker/x.mjs";
+
+const cfg = loadConfig();
+const ALLOWED = ["https://api.x.com/", "https://api.x.ai/", "https://ll.thespacedevs.com/", "https://api.spaceflightnewsapi.net/"];
+
+function world() {
+  const w = { tweets: [], users: { 1: "NASASpaceflight", 2: "LabPadre", 3: "SpaceX" }, ai: [], aiStatus: 200, calls: [], ll2: [{ name: "Starship | Flight 16", net: "2026-12-20T00:00:00Z", net_precision: { name: "Day" }, status: { abbrev: "TBD" } }] };
+  w.fetch = async (url, opts = {}) => {
+    url = String(url); w.calls.push(url);
+    assert.ok(ALLOWED.some((a) => url.startsWith(a)), "unexpected host: " + url);
+    const reply = (body, status = 200) => ({ ok: status < 400, status, text: async () => JSON.stringify(body), json: async () => body });
+    if (url.startsWith("https://api.x.com/2/tweets/search/recent")) {
+      const since = new URL(url).searchParams.get("since_id");
+      const data = w.tweets.filter((t) => !since || BigInt(t.id) > BigInt(since)).sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : -1));
+      return reply(data.length ? { data, includes: { users: Object.entries(w.users).map(([id, username]) => ({ id, username })), media: [{ media_key: "m1", type: "photo", url: "https://pbs.twimg.com/m1.jpg", width: 1600, height: 900 }] }, meta: { newest_id: data[0].id, result_count: data.length } } : { meta: { result_count: 0 } });
+    }
+    if (url.startsWith("https://api.x.ai/")) {
+      if (w.aiStatus !== 200) return reply({ error: "Your team has used all available credits" }, w.aiStatus);
+      const body = JSON.parse(opts.body);
+      assert.equal(body.model, "grok-4.3"); assert.equal(body.text.format.strict, true); assert.equal(body.store, false);
+      const next = w.ai.shift(), answer = Array.isArray(next) || next === undefined ? { drafts: next || [] } : next;
+      return reply({ status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(answer) }] }], usage: { input_tokens: 1000, output_tokens: 200, output_tokens_details: { reasoning_tokens: 150 } } });
+    }
+    if (url.startsWith("https://ll.thespacedevs.com/")) return reply({ results: w.ll2 });
+    return reply({ results: [] });
+  };
+  return w;
+}
+const D = { photoOfThis: true, vehicle: null, vehicleKind: null, place: null, from: null, atPrecision: "minute", flight: null, engines: null, allEngines: null, fullDuration: null, result: null, forStep: null, forVehicle: null, reason: null, what: null, notable: null, net: null, official: null, state: null, phase: null };
+const tw = (id, author, text, at, media = false) => ({ id, author_id: author, text, created_at: at, ...(media ? { attachments: { media_keys: ["m1"] } } : {}) });
+
+function setup() {
+  const dir = mkdtempSync(join(tmpdir(), "chk-"));
+  mkdirSync(join(dir, "data", "data"), { recursive: true });
+  for (const [f, v] of Object.entries({ "events.json": { events: [] }, "state.json": { droppedCheckDay: "2026-12-14" }, "pushes.json": { pushes: [] }, "review.json": {} })) writeFileSync(join(dir, "data", "data", f), JSON.stringify(v));
+  const commits = [];
+  const opts = { cfg, dataDir: join(dir, "data"), cacheDir: join(dir, "cache"), env: { X_BEARER_TOKEN: "x", XAI_API_KEY: "k" }, mode: "run", commit: async (msg) => { commits.push(msg); return true; }, log: () => {} };
+  const read = (f) => JSON.parse(readFileSync(join(dir, "data", "data", f), "utf8"));
+  return { dir, commits, opts, read };
+}
+
+test("x: query lists every account and stays under 512 characters", () => {
+  const q = buildQuery(cfg);
+  assert.ok(q.length < 512); assert.match(q, /from:SpaceX/); assert.match(q, /-is:retweet/);
+});
+
+test("x: normalise keeps self-replies, long text, media and quoted credit", () => {
+  const posts = normalise({ data: [{ id: "9", author_id: "1", text: "short", note_tweet: { text: "the long text" }, created_at: "2026-12-14T10:00:00Z", attachments: { media_keys: ["m1"] }, referenced_tweets: [{ type: "quoted", id: "8" }] }], includes: { users: [{ id: "1", username: "NASASpaceflight" }, { id: "2", username: "RGVaerialphotos" }], media: [{ media_key: "m1", type: "photo", url: "https://pbs.twimg.com/m1.jpg", width: 10, height: 5 }], tweets: [{ id: "8", author_id: "2" }] } });
+  assert.equal(posts[0].text, "the long text"); assert.equal(posts[0].handle, "NASASpaceflight");
+  assert.equal(posts[0].url, "https://x.com/NASASpaceflight/status/9"); assert.equal(posts[0].media[0].url, "https://pbs.twimg.com/m1.jpg");
+  assert.deepEqual(posts[0].quoted, { handle: "RGVaerialphotos", url: "https://x.com/RGVaerialphotos/status/8" });
+});
+
+test("checker: first run seeds Flights 16/17, merges posts, records no pushes, logs usage, commits once", async () => {
+  const w = world(), s = setup();
+  w.tweets.push(tw("100", "1", "Ship 43 completes a six-engine static fire at Massey's", "2026-12-14T09:00:00Z", true), tw("101", "2", "Good morning from the beach", "2026-12-14T09:05:00Z"));
+  w.ai.push([{ ...D, post: "100", vehicle: "S43", vehicleKind: "ship", type: "static_fire", status: "done", place: "masseys", at: "2026-12-14T08:50:00Z", engines: 6, allEngines: true }]);
+  const r = await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:00:00Z" });
+  assert.equal(r.ran, true);
+  const ev = s.read("events.json").events;
+  assert.deepEqual(ev.filter((e) => e.type === "assignment").map((e) => e.vehicle + ">" + e.detail.flight + (e.detail.seeded ? "s" : "")).sort(), ["B23>16s", "B24>17s", "S43>16s", "S44>17s"]);
+  const sf = ev.find((e) => e.type === "static_fire");
+  assert.equal(sf.vehicle, "S43"); assert.equal(sf.detail.engines, 6); assert.equal(sf.photo.url, "https://pbs.twimg.com/m1.jpg");
+  assert.equal(s.read("pushes.json").pushes.length, 0, "first run is seeding");
+  const st = s.read("state.json");
+  assert.equal(st.sinceId, "101"); assert.equal(st.dropped.length, 1); assert.equal(st.health.failuresInRow, 0);
+  assert.equal(st.ll2.launches[0].flight, 16);
+  const u = s.read("usage.json");
+  assert.equal(u.runs.length, 1);
+  assert.deepEqual([u.runs[0].xCalls, u.runs[0].xPosts, u.runs[0].aiCalls, u.runs[0].inputTokens, u.runs[0].outputTokens, u.runs[0].reasoningTokens], [1, 2, 1, 1000, 200, 150]);
+  assert.equal(u.days["2026-12-14"].runs, 1);
+  assert.equal(s.commits.length, 1);
+  assert.ok(existsSync(join(s.opts.dataDir, "data", "ai-log.json")));
+});
+
+test("checker: quiet run makes no commit, 5-min tick on the 15-min cadence is skipped, usage flushes within the hour", async () => {
+  const w = world(), s = setup();
+  w.tweets.push(tw("100", "1", "Ship 43 static fire", "2026-12-14T09:00:00Z"));
+  w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:00:00Z" });
+  assert.equal(s.commits.length, 1);
+  const skip = await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:05:00Z" });
+  assert.equal(skip.ran, false);
+  const n = w.calls.length;
+  const quiet = await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:15:00Z" });
+  assert.equal(quiet.ran, true); assert.equal(s.commits.length, 1, "quiet run: no commit");
+  assert.ok(w.calls.slice(n).every((u) => !u.startsWith("https://api.x.ai/")), "quiet run: no Grok call");
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:30:00Z" });
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:45:00Z" });
+  assert.equal(s.commits.length, 1);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T11:16:00Z" });
+  assert.equal(s.commits.length, 2, "usage flushed once the oldest pending run is an hour old");
+  assert.equal(s.read("usage.json").runs.length, 5);
+});
+
+test("checker: pushes are recorded with rev (a moved date is news again) and never sent", async () => {
+  const w = world(), s = setup();
+  w.tweets.push(tw("100", "1", "Ship 43 static fire", "2026-12-14T09:00:00Z")); w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:00:00Z" });
+  w.tweets.push(tw("200", "3", "Targeting 20 December for Flight 16", "2026-12-14T10:10:00Z"));
+  w.ai.push([{ ...D, post: "200", type: "launch_date", status: "done", flight: 16, at: "2026-12-14T10:10:00Z", atPrecision: "day", net: "2026-12-20", official: true }]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:15:00Z" });
+  w.tweets.push(tw("300", "3", "Now targeting 21 December for Flight 16", "2026-12-14T10:25:00Z"));
+  w.ai.push([{ ...D, post: "300", type: "launch_date", status: "done", flight: 16, at: "2026-12-14T10:25:00Z", atPrecision: "day", net: "2026-12-21", official: true }]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:30:00Z" });
+  const p = s.read("pushes.json").pushes;
+  assert.deepEqual(p.map((x) => [x.rev, x.status, x.sent]), [[0, "done", false], [1, "done", false]]);
+  assert.ok(p.every((x) => x.level && x.title && x.body && x.eventId));
+});
+
+test("checker: a credit error stops the run, keeps since_id, counts a failure", async () => {
+  const w = world(), s = setup();
+  w.tweets.push(tw("100", "1", "Ship 43 static fire", "2026-12-14T09:00:00Z")); w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:00:00Z" });
+  w.tweets.push(tw("200", "1", "Booster 23 static fire", "2026-12-14T10:10:00Z")); w.aiStatus = 402;
+  const r = await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:15:00Z" });
+  assert.equal(r.ok, false);
+  const st = s.read("state.json");
+  assert.equal(st.sinceId, "100", "posts are read again next run"); assert.equal(st.health.failuresInRow, 1);
+  assert.match(st.health.lastError, /credits/);
+  assert.equal(s.commits.length, 2);
+});
+
+test("checker: the daily dropped-posts check runs once after 08:30 UK and fills review.filterSuggestions", async () => {
+  const w = world(), s = setup();
+  w.tweets.push(tw("100", "2", "Big arms are swinging around up there this morning", "2026-12-14T09:00:00Z"));
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-14T10:00:00Z" });
+  assert.equal(s.read("state.json").dropped.length, 1);
+  const n = w.calls.length;
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-15T08:15:00Z" });
+  assert.equal(w.calls.slice(n).filter((u) => u.startsWith("https://api.x.ai/")).length, 0, "not before 08:30 UK");
+  w.ai.push({ relevant: ["100"], words: [{ word: "big arms", why: "the tower arms" }] });
+  w.ai.push([{ ...D, post: "100", type: "pad_work", status: "happening", place: "pad_2", at: "2026-12-14T09:00:00Z", what: "tower arms moving" }]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-15T08:31:00Z" });
+  const st = s.read("state.json"), rv = s.read("review.json");
+  assert.equal(st.dropped.length, 0); assert.equal(st.droppedCheckDay, "2026-12-15");
+  assert.equal(rv.filterSuggestions[0].word, "big arms");
+  assert.ok(s.read("events.json").events.some((e) => e.type === "pad_work"));
+});
+
+test("backfill: v1 review-sources X posts from listed accounts only, oldest first, handles cleaned", async () => {
+  const { backfillPostsFrom } = await import("../src/checker/backfill.mjs");
+  const posts = backfillPostsFrom({ sources: [
+    { kind: "x_post", handle_or_outlet: "@elonmusk", url: "https://x.com/elonmusk/status/3", text: "Starship soon", published_utc: "2026-12-02T00:00:00Z" },
+    { kind: "x_post", handle_or_outlet: "NASASpaceflight", url: "https://x.com/NASASpaceflight/status/2", text: "S43 rolls", published_utc: "2026-12-01T00:00:00Z" },
+    { kind: "x_post", handle_or_outlet: "ENNEPS", url: "https://x.com/ENNEPS/status/1", text: "not listed", published_utc: "2026-11-01T00:00:00Z" },
+    { kind: "article", handle_or_outlet: "NASASpaceflight", url: "https://nasaspaceflight.com/a", text: "article", published_utc: "2026-11-01T00:00:00Z" },
+  ] }, cfg);
+  assert.deepEqual(posts.map((p) => p.handle + ":" + p.id), ["NASASpaceflight:2", "elonmusk:3"]);
+});
+
+test("backfill: seeds, merges with seeding on, and the first live run starts after the newest backfilled post", async () => {
+  const w = world(), s = setup();
+  const src = { sources: [{ kind: "x_post", handle_or_outlet: "NASASpaceflight", url: "https://x.com/NASASpaceflight/status/500", text: "Booster 23 rolls to Pad 2", published_utc: "2026-12-08T10:00:00Z" }] };
+  const f0 = w.fetch;
+  const fetch = async (url, o) => (String(url).startsWith("https://raw.githubusercontent.com/") ? { ok: true, status: 200, json: async () => src } : f0(url, o));
+  w.ai.push([{ ...D, post: "500", vehicle: "B23", vehicleKind: "booster", type: "to_pad", status: "done", place: "pad_2", at: "2026-12-08T10:00:00Z" }]);
+  const r = await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  assert.equal(r.ok, true); assert.equal(r.seeding, true);
+  assert.ok(s.read("events.json").events.some((e) => e.type === "to_pad" && e.vehicle === "B23"));
+  assert.equal(s.read("pushes.json").pushes.length, 0);
+  assert.equal(s.read("state.json").sinceId, "500");
+  assert.equal(s.commits[0].startsWith("backfill"), true);
+});
+
+test("safety: the checker has no push sender in Phase 3 (no FCM, no Firebase)", () => {
+  const dir = join(import.meta.dirname, "..", "src", "checker");
+  for (const f of readdirSync(dir)) assert.doesNotMatch(readFileSync(join(dir, f), "utf8"), /fcm|firebase|messaging/i, f);
+});

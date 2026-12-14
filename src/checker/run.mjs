@@ -1,0 +1,115 @@
+// One checker run (guide section 12). Writes only the data branch checkout in DATA_DIR. Phase 3: no pushes are sent.
+// Order: cadence -> Launch Library / news (cached) -> X (since_id) -> filter -> AI -> resolve -> guards -> merge
+// -> push decisions (recorded) -> daily dropped check -> archive flown flights -> write -> commit only if something changed.
+import { readdirSync, appendFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadConfig } from "../core/load-config.node.mjs";
+import { cadenceInputs, shouldRunTick } from "../core/cadence.mjs";
+import { vehicleKind } from "../core/util.mjs";
+import { loadData, writeData, meaningful, gitCommit, readCache, writeCache } from "./store.mjs";
+import { fetchPosts } from "./x.mjs";
+import { ProviderFault } from "./ai.mjs";
+import { refreshLaunchLibrary, refreshNews } from "./feeds.mjs";
+import { processPosts } from "./pipeline.mjs";
+import { droppedCheck } from "./dropped.mjs";
+import { archiveFlown } from "./archive.mjs";
+import { adminAlert } from "./alert.mjs";
+import { newCounters, flushUsage } from "./usage.mjs";
+import { backfill } from "./backfill.mjs";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const later = (a, b) => (!a ? b || null : !b ? a : Date.parse(a) >= Date.parse(b) ? a : b);
+const fresher = (a, b) => (!a ? b || null : !b ? a : Date.parse(a.fetchedAt || 0) >= Date.parse(b.fetchedAt || 0) ? a : b);
+
+export function lastFlownFlight(dir = join(repo, "content", "flights")) {
+  return Math.max(0, ...readdirSync(dir).map((f) => Number((f.match(/^(\d+)\.json$/) || [])[1]) || 0));
+}
+
+/** Seed assignments (BUILD-PLAN Phase 3 item 2) when the record has none for that vehicle. */
+export function seedAssignments(d, cfg, now) {
+  for (const s of cfg.checker.seeds) {
+    if (d.events.some((e) => e.type === "assignment" && e.vehicle === s.vehicle)) continue;
+    d.events.push({ id: "seed-" + s.vehicle.toLowerCase(), vehicle: s.vehicle, vehicleKind: vehicleKind(s.vehicle), type: "assignment", status: "done", place: null, at: now, atPrecision: "day", flight: s.flight, detail: { flight: s.flight, seeded: true }, certainty: "confirmed", sources: [], photo: null, photoLock: false, createdAt: now, updatedAt: now });
+  }
+}
+
+export async function runChecker(o) {
+  const { cfg, dataDir, cacheDir, env, fetch, mode = "run", commit } = o;
+  const now = o.now || new Date().toISOString(), log = o.log || console.log, started = Date.now();
+  const d = loadData(dataDir), cache = readCache(cacheDir), st = d.state;
+  st.lastRunAt = later(st.lastRunAt, cache.lastRunAt);
+  st.ll2 = fresher(st.ll2, cache.ll2); st.news = fresher(st.news, cache.news);
+  if (!st.ll2) delete st.ll2;
+  if (!st.news) delete st.news;
+  const lastFlown = o.lastFlownFlight ?? lastFlownFlight(), nextFlights = [lastFlown + 1, lastFlown + 2];
+  seedAssignments(d, cfg, now);
+  if (mode === "run" && !o.force) {
+    const tick = shouldRunTick({ ...cadenceInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], now, cfg), now, lastRunAt: st.lastRunAt }, cfg);
+    if (!tick.run) { log("skip: " + tick.reason); return { ran: false, reason: tick.reason }; }
+    log("run: " + tick.reason);
+  }
+  const before = meaningful(loadData(dataDir));
+  const usage = newCounters(mode, now), notes = [];
+  const seeding = env.SEEDING === "1" || mode === "backfill" || !st.sinceId;
+  const ai = { cfg, key: env.XAI_API_KEY, model: env.AI_MODEL || cfg.checker.ai.model, fetch, usage, aiLog: d.aiLog.calls, now };
+  const ctx = { cfg, now, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes };
+  let ok = true, error = null;
+  try {
+    if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
+    if (mode === "backfill") await backfill(d, ctx);
+    else {
+      if (!env.X_BEARER_TOKEN) throw new ProviderFault("X_BEARER_TOKEN is not set");
+      const feeds = { cfg, fetch, now, usage, notes };
+      await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
+      await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
+      const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, fetch });
+      usage.xCalls += x.calls; usage.xPosts += x.read;
+      await processPosts(d, x.posts, ctx);
+      if (x.newestId) st.sinceId = x.newestId; // only after the posts are merged: a failed run reads them again
+      await droppedCheck(d, ctx);
+    }
+    const archived = archiveFlown(d, cfg, now);
+    if (archived.length) notes.push("archived flights " + archived.join(", "));
+  } catch (e) {
+    ok = false; error = String(e.message || e).slice(0, 300);
+    if (e.status === 401 || e.status === 402 || e.status === 403) e = new ProviderFault(error);
+    st.health = st.health || {};
+    const fails = (st.health.failuresInRow || 0) + 1;
+    if (e instanceof ProviderFault || fails >= 3) adminAlert(st, error, now);
+  }
+  const h = (st.health = st.health || {});
+  h.lastRun = now; h.lastRunMs = Date.now() - started;
+  if (ok) { h.lastSuccess = now; h.failuresInRow = 0; } else { h.failuresInRow = (h.failuresInRow || 0) + 1; h.lastError = error; h.lastErrorAt = now; }
+  st.lastRunAt = now;
+  const row = { ...usage, ok, ms: Date.now() - started };
+  cache.pending = [...(cache.pending || []), row];
+  const changed = meaningful(d) !== before;
+  const oldest = cache.pending[0];
+  const flushDue = oldest && Date.parse(now) - Date.parse(oldest.at) >= cfg.checker.usage.flushMinutes * 60000;
+  let committed = false;
+  if (changed || flushDue || mode === "backfill") {
+    flushUsage(d.usage, cache.pending, cfg);
+    cache.pending = [];
+    writeData(dataDir, d);
+    const what = changed ? [usage.merged + " drafts merged", usage.pushesRecorded + " pushes recorded (not sent)", ok ? null : "failed"].filter(Boolean).join(", ") : "usage";
+    committed = await commit((mode === "backfill" ? "backfill: " : "checker: ") + what);
+  }
+  cache.lastRunAt = now; cache.ll2 = st.ll2 || null; cache.news = st.news || null;
+  writeCache(cacheDir, cache);
+  log("done: " + JSON.stringify({ ok, error, seeding, changed, committed, ...row, notes }));
+  return { ran: true, ok, error, seeding, changed, committed, usage: row, notes };
+}
+
+async function main() {
+  const env = process.env;
+  const dataDir = env.DATA_DIR || "data-branch";
+  const r = await runChecker({
+    cfg: loadConfig(), dataDir, cacheDir: env.CACHE_DIR || ".checker-cache", env, fetch: globalThis.fetch,
+    mode: env.MODE || "run", force: env.FORCE === "true", commit: async (msg) => gitCommit(dataDir, msg),
+  });
+  if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, "ran=" + Boolean(r.ran) + "\n");
+  if (r.ran && !r.ok) process.exitCode = 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
