@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-14T22:00:21.790Z",
+ "lastRunAt": "2026-12-14T21:20:09.651Z",
  "backfill": {
-  "at": "2026-12-14T21:46:33.048Z",
-  "posts": 398,
+  "at": "2026-12-14T20:49:46.163Z",
+  "posts": 395,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132594278836916477",
+ "sinceId": "2132585270344048961",
  "health": {
-  "lastRun": "2026-12-14T22:00:21.790Z",
-  "lastRunMs": 30759,
-  "lastSuccess": "2026-12-14T22:00:21.790Z",
+  "lastRun": "2026-12-14T21:20:09.651Z",
+  "lastRunMs": 19657,
+  "lastSuccess": "2026-12-14T21:20:09.651Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T22:00:21.790Z",
+  "fetchedAt": "2026-12-14T21:20:09.651Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-14T22:00:21.790Z",
+  "fetchedAt": "2026-12-14T21:20:09.651Z",
   "articles": [
    {
     "id": 41425,
@@ -2855,237 +2855,6 @@
    }
   ],
   "2132055323179368731": [],
-  "2132055343597244436": [],
-  "2132566857391423862": [],
-  "2132565357537964397": [],
-  "2132556473146413415": [],
-  "2132553055078138131": [],
-  "2132551774242529734": [],
-  "2132512953668952156": [],
-  "2132496932971167783": [],
-  "2132496445718810637": [],
-  "2132482703811608695": [],
-  "2132479906483413230": [],
-  "2132445519121195070": [
-   {
-    "url": "https://pbs.twimg.com/media/HZf35izWoAAxK1V.png",
-    "width": 1200,
-    "height": 675,
-    "type": "photo"
-   }
-  ],
-  "2132356919864275351": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132355779877646336/img/ihA9E0WXNvqdslQF.jpg",
-    "width": 3840,
-    "height": 2160,
-    "type": "video"
-   }
-  ],
-  "2132240867981246652": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132240396616949760/img/lMmQwGxun3x7lbbe.jpg",
-    "width": 1280,
-    "height": 720,
-    "type": "video"
-   }
-  ],
-  "2132219263335166180": [
-   {
-    "url": "https://pbs.twimg.com/media/HZcoF1aWcAAPHkh.jpg",
-    "width": 1994,
-    "height": 1617,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcoF1UWIAAi3OU.jpg",
-    "width": 1825,
-    "height": 1362,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcoF1oXcAEr3uw.jpg",
-    "width": 4096,
-    "height": 1179,
-    "type": "photo"
-   }
-  ],
-  "2132216657577656424": [],
-  "2132216195453685873": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132215618061340672/img/XAHMET8zsV_GiT_y.jpg",
-    "width": 1280,
-    "height": 720,
-    "type": "video"
-   }
-  ],
-  "2132215157979775220": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132214977637326848/img/9WuPlqy3JCe1eclf.jpg",
-    "width": 1280,
-    "height": 720,
-    "type": "video"
-   }
-  ],
-  "2132206893313724745": [],
-  "2132201318991454239": [
-   {
-    "url": "https://pbs.twimg.com/media/HZcZzHSbUAAZ3c-.jpg",
-    "width": 1365,
-    "height": 2048,
-    "type": "photo"
-   }
-  ],
-  "2132196745656356975": [
-   {
-    "url": "https://pbs.twimg.com/media/HZcRnd-XkAAQLz6.jpg",
-    "width": 2048,
-    "height": 1365,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcR-opXAAAsWeH.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcSBDOWUAAxLUu.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcSDx2XgAAMt4E.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcSIZOWQAAU5uQ.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcSKe7XAAA97HM.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcSMIkXQAESulf.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcUPINWMAAuGBj.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcUSXwWcAAFUs2.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcUeeGXQAENzSq.jpg",
-    "width": 2000,
-    "height": 3000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcUgdaXcAA1Zrr.jpg",
-    "width": 3000,
-    "height": 2000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcUiEmXgAAVwkW.jpg",
-    "width": 2000,
-    "height": 3000,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZcVgGyXYAAPkvm.jpg",
-    "width": 2048,
-    "height": 1152,
-    "type": "photo"
-   }
-  ],
-  "2132182051918877025": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132181693469511680/img/6WZHr5N9gvDP9WCM.jpg",
-    "width": 1280,
-    "height": 720,
-    "type": "video"
-   }
-  ],
-  "2132169156162437437": [
-   {
-    "url": "https://pbs.twimg.com/media/HZb8ixiXYAA5jk9.jpg",
-    "width": 2048,
-    "height": 1478,
-    "type": "photo"
-   }
-  ],
-  "2132158634339504477": [
-   {
-    "url": "https://pbs.twimg.com/media/HZby-pIXcAAr2Ri.png",
-    "width": 1200,
-    "height": 675,
-    "type": "photo"
-   }
-  ],
-  "2132117920121528815": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132117876970557440/img/J8w8x5qmH9XrKKRu.jpg",
-    "width": 1160,
-    "height": 660,
-    "type": "video"
-   }
-  ],
-  "2132109578255147286": [
-   {
-    "url": "https://pbs.twimg.com/media/HZbGWR8aQAA3n_V.jpg",
-    "width": 2340,
-    "height": 1080,
-    "type": "photo"
-   },
-   {
-    "url": "https://pbs.twimg.com/media/HZbGWvAaAAAm6pF.jpg",
-    "width": 2340,
-    "height": 1080,
-    "type": "photo"
-   }
-  ],
-  "2132108586021237179": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132108527019630592/img/WOsjCnFCeVtP1nr5.jpg",
-    "width": 1160,
-    "height": 660,
-    "type": "video"
-   }
-  ],
-  "2132104724153585961": [],
-  "2132096953840443508": [
-   {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2132096886613876736/img/SDuHTLSxt6aM15Al.jpg",
-    "width": 1160,
-    "height": 652,
-    "type": "video"
-   }
-  ],
-  "2132083140239724796": [
-   {
-    "url": "https://pbs.twimg.com/media/HZauUUDXQAAR9lD.png",
-    "width": 1200,
-    "height": 675,
-    "type": "photo"
-   }
-  ]
+  "2132055343597244436": []
  }
 }

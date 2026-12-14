@@ -852,42 +852,6 @@
     }
    ],
    "quoted": null
-  },
-  {
-   "id": "2132590520517964085",
-   "url": "https://x.com/elonmusk/status/2132590520517964085",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "SpaceX just announced Starship Flight 16 is targeting launch as early as Sunday, December 20, pending regulatory approval.\n\nSpaceX will try to catch BOTH Super Heavy and Starship at the launch site. If it works, it would be the first full recovery of an orbital launch system in history.\n\n• Launch window opens 3: 00 PM CT and lasts 75 minutes\n• Backup attempts Dec 21 and 22, then Jan 4 if needed\n• Super Heavy returns and gets caught by the tower about 6.5 minutes after liftoff\n• Starship deploys 24 Starlink V3 satellites, each adding 1 Tbps of capacity\n• 3 of those satellites carry cameras to scan Starship's heatshield\n• Starship comes back for a tower catch at Starbase about 22.5 hours after launch\n• Fixes from Flight 15 include more propellant held in reserve for the boostback and landing burns\n• Heatshield upgrades include more tile retention and new curved tiles\n• Live webcast starts about 30 minutes before liftoff on SpaceX X account, with possible hours of live views from orbit via Starlink.",
-   "createdAt": "2026-12-14T21:36:16.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2132552634133336064/img/KHCZ5D48r8W09giM.jpg",
-     "width": 1278,
-     "height": 1126,
-     "type": "video"
-    }
-   ],
-   "quoted": {
-    "handle": "cb_doge",
-    "url": "https://x.com/cb_doge/status/2132552713984512434"
-   },
-   "reposted": true
-  },
-  {
-   "id": "2132594278836916477",
-   "url": "https://x.com/StarshipGazer/status/2132594278836916477",
-   "handle": "StarshipGazer",
-   "authorId": "1348638512267079683",
-   "text": "Starship Flight 16 is officially scheduled to launch as soon as 3:00 pm central time on Sunday December 20th. There will be catch attempts of both Booster 23 and Ship 43 and the orbital deployment of 24 Starlink V3 satellites. https://t.co/7L5D3xhbmk\n\n@SpaceX: One month since the first Starship catch.\n\nFlight 16 is targeting to launch as early as Sunday, December 20, pending regulatory approval → https://t.co/nMgQ5gsI4K https://t.co/DnW8wezqJb",
-   "createdAt": "2026-12-14T21:51:12.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": {
-    "handle": "SpaceX",
-    "url": "https://x.com/SpaceX/status/2132551060375933140"
-   }
   }
  ]
 }
