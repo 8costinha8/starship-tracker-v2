@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-14T23:00:09.520Z",
+ "lastRunAt": "2026-12-14T23:15:12.263Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132611527568175238",
+ "sinceId": "2132613232447914133",
  "health": {
-  "lastRun": "2026-12-14T23:00:09.520Z",
-  "lastRunMs": 20685,
-  "lastSuccess": "2026-12-14T23:00:09.520Z",
+  "lastRun": "2026-12-14T23:15:12.263Z",
+  "lastRunMs": 10478,
+  "lastSuccess": "2026-12-14T23:15:12.263Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T22:45:13.507Z",
+  "fetchedAt": "2026-12-14T23:15:12.263Z",
   "launches": [
    {
     "flight": 16,
@@ -267,6 +267,18 @@
     "url": "https://x.com/davidellison/status/2132547934088786104"
    },
    "reposted": true
+  },
+  {
+   "id": "2132611812260823052",
+   "url": "https://x.com/efraser77/status/2132611812260823052",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@wyshynski Who cares.\n\nSigned, Joe Thornton, the 101st best player in NHL history.\n\n@wyshynski: Was having this debate recently: Does Connor McDavid need a Stanley Cup ring to truly achieve all-time hockey god status?",
+   "createdAt": "2026-12-14T23:00:52.000Z",
+   "inReplyToUserId": "28035990",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-14",

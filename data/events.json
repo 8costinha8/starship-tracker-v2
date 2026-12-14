@@ -5198,12 +5198,29 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2132611670555951165",
+     "postedAt": "2026-12-14T23:00:18.000Z",
+     "credit": "colleenadastra",
+     "creditUrl": "https://x.com/colleenadastra/status/2132601338508853262",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZiFjWUXYAAZMhr.jpg",
+       "width": 2305,
+       "height": 4096,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T23:00:09.520Z",
-   "updatedAt": "2026-12-14T23:00:09.520Z",
+   "updatedAt": "2026-12-14T23:15:12.263Z",
    "versions": [
     {
      "changedAt": "2026-12-14T22:59:44.000Z",

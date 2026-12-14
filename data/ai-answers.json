@@ -7200,6 +7200,46 @@
      "phase": null
     }
    ]
+  },
+  "2132611670555951165": {
+   "v": 1,
+   "at": "2026-12-14T23:15:12.263Z",
+   "drafts": [
+    {
+     "post": "2132611670555951165",
+     "photoOfThis": true,
+     "vehicle": "S45",
+     "vehicleKind": "ship",
+     "type": "cryo",
+     "status": "happening",
+     "place": "masseys",
+     "from": null,
+     "at": "2026-12-14T23:00:18.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2132613232447914133": {
+   "v": 1,
+   "at": "2026-12-14T23:15:12.263Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

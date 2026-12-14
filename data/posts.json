@@ -990,6 +990,51 @@
     "url": "https://x.com/colleenadastra/status/2132601338508853262"
    },
    "reposted": true
+  },
+  {
+   "id": "2132611670555951165",
+   "url": "https://x.com/NASASpaceflight/status/2132611670555951165",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "S45 is currently undergoing cryogenic testing at Masseys!\n\n@NASASpaceflight | https://t.co/tPjkWXg4a4 https://t.co/qNT0RWOFX4",
+   "createdAt": "2026-12-14T23:00:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZiFjWUXYAAZMhr.jpg",
+     "width": 2305,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "colleenadastra",
+    "url": "https://x.com/colleenadastra/status/2132601338508853262"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132611812260823052",
+   "url": "https://x.com/efraser77/status/2132611812260823052",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@wyshynski Who cares.\n\nSigned, Joe Thornton, the 101st best player in NHL history.\n\n@wyshynski: Was having this debate recently: Does Connor McDavid need a Stanley Cup ring to truly achieve all-time hockey god status?",
+   "createdAt": "2026-12-14T23:00:52.000Z",
+   "inReplyToUserId": "28035990",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132613232447914133",
+   "url": "https://x.com/NASASpaceflight/status/2132613232447914133",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "A busy week of launches, potentially with a Starship flight on Sunday.\n\nBy Joe Kangas (@KangasSpaceroo).\n\nhttps://t.co/NriOhrOipA",
+   "createdAt": "2026-12-14T23:06:31.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
