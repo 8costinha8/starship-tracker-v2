@@ -160,22 +160,12 @@
      ],
      "factTier": "reported",
      "photoRank": 3
-    },
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2108857024977268944",
-     "postedAt": "2026-10-10T09:47:50.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2108857024977268944",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T20:49:46.163Z",
+   "createdAt": "2026-12-14T22:14:54.747Z",
+   "updatedAt": "2026-12-14T22:14:54.747Z",
    "round": 1,
    "versions": [
     {
@@ -183,77 +173,6 @@
      "post": "https://x.com/LabPadre/status/2108486994401825101",
      "status": "done",
      "at": "2026-10-09T12:00:00.000Z",
-     "windowStart": null,
-     "windowEnd": null
-    }
-   ]
-  },
-  {
-   "id": "ev_261xz0",
-   "vehicle": "S42",
-   "vehicleKind": "ship",
-   "type": "move",
-   "status": "done",
-   "place": "production_site",
-   "at": "2026-10-10T12:41:17.000Z",
-   "atPrecision": "minute",
-   "flight": null,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2108857024977268944",
-     "postedAt": "2026-10-10T09:47:50.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2108857024977268944",
-     "media": [
-      {
-       "url": "https://pbs.twimg.com/amplify_video_thumb/2108856873059581952/img/RbdGGHNKpjW6_5dl.jpg",
-       "width": 1920,
-       "height": 1080,
-       "type": "video"
-      }
-     ],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2108900674947915789",
-     "postedAt": "2026-10-10T12:41:17.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2108900674947915789",
-     "media": [
-      {
-       "url": "https://pbs.twimg.com/amplify_video_thumb/2108900565204062208/img/DsV4bnLhyvJpx_Sx.jpg",
-       "width": 1920,
-       "height": 1080,
-       "type": "video"
-      }
-     ],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T20:49:46.163Z",
-   "versions": [
-    {
-     "changedAt": "2026-10-10T09:47:50.000Z",
-     "post": "https://x.com/Blobifie/status/2108857024977268944",
-     "status": "happening",
-     "at": "2026-10-10T09:47:50.000Z",
-     "windowStart": null,
-     "windowEnd": null
-    },
-    {
-     "changedAt": "2026-10-10T12:41:17.000Z",
-     "post": "https://x.com/Blobifie/status/2108900674947915789",
-     "status": "done",
-     "at": "2026-10-10T12:41:17.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -1988,7 +1907,7 @@
    "type": "launch_date",
    "status": "planned",
    "place": null,
-   "at": "2026-12-20T21:00:00.000Z",
+   "at": "2026-12-14T21:51:12.000Z",
    "atPrecision": "day",
    "flight": 16,
    "detail": {
@@ -2007,17 +1926,6 @@
      "factTier": "reported",
      "photoRank": 2,
      "net": "2026-12-16"
-    },
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2128681817087824295",
-     "postedAt": "2026-12-04T02:44:28.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2128681817087824295",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2,
-     "net": "2026-12-15"
     },
     {
      "handle": "TrackingTheSB",
@@ -2151,13 +2059,35 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "net": "2026-12-20"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2132590520517964085",
+     "postedAt": "2026-12-14T21:36:16.000Z",
+     "credit": "cb_doge",
+     "creditUrl": "https://x.com/cb_doge/status/2132552713984512434",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": null,
+     "net": "2026-12-20"
+    },
+    {
+     "handle": "StarshipGazer",
+     "url": "https://x.com/StarshipGazer/status/2132594278836916477",
+     "postedAt": "2026-12-14T21:51:12.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2132551060375933140",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T21:20:09.651Z",
-   "rev": 2
+   "createdAt": "2026-12-14T22:14:54.747Z",
+   "updatedAt": "2026-12-14T22:14:54.747Z",
+   "rev": 3
   },
   {
    "id": "ev_10d6749",
@@ -3915,7 +3845,7 @@
    "atPrecision": "hour",
    "flight": 16,
    "detail": {
-    "task": "other",
+    "task": "chopstick_test",
     "what": "supported by BQD systems"
    },
    "certainty": "reported",
@@ -3957,8 +3887,8 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T20:49:46.163Z"
+   "createdAt": "2026-12-14T22:14:54.747Z",
+   "updatedAt": "2026-12-14T22:14:54.747Z"
   },
   {
    "id": "ev_9k5gst",
@@ -4013,7 +3943,7 @@
    "flight": null,
    "detail": {
     "forVehicle": "B23",
-    "task": "other"
+    "task": "chopstick_test"
    },
    "certainty": "reported",
    "sources": [
@@ -4096,8 +4026,8 @@
     "height": 2160
    },
    "photoLock": false,
-   "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T20:49:46.163Z"
+   "createdAt": "2026-12-14T22:14:54.747Z",
+   "updatedAt": "2026-12-14T22:14:54.747Z"
   },
   {
    "id": "ev_1cjnez5",
