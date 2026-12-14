@@ -1,7 +1,7 @@
 // Push decisions. One push per event per status step UP (planned < happening < done). Implied never pushes.
 // Levels: big | normal | silent (agreed 9 Dec). Plus the 08:45 UK overnight recap.
 import { configuredPushLevel, statusRank, wordingOf, milestoneOf, purposeOf } from "./config.mjs";
-import { hoursBetween, vehicleName, fill, relativeWhen, londonParts, londonToUtc } from "./util.mjs";
+import { hoursBetween, vehicleName, fill, relativeWhen, londonParts, londonToUtc, shortDate } from "./util.mjs";
 import { stepSentence } from "./steps.mjs";
 
 const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancelled: 12 };
@@ -15,16 +15,17 @@ const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancel
 export function pushDecision(prev, ev, cfg, ctx) {
   if (ctx.seeding) return null;
   if (ev.certainty === "implied") return null;
-  const sentForEvent = ctx.pushLog.filter((p) => p.eventId === ev.id);
+  const rev = ev.rev || 0; // a changed value (newerValueWins) is news again at the same status
+  const sentForEvent = ctx.pushLog.filter((p) => p.eventId === ev.id && (p.rev || 0) === rev);
   const bestSent = Math.max(0, ...sentForEvent.map((p) => statusRank(cfg, p.status)));
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
-  if (prev && prev.status === ev.status) return null; // only new sources, no news
+  if (prev && prev.status === ev.status && (prev.rev || 0) === rev) return null; // only new sources, no news
   if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
   let level = configuredPushLevel(cfg, ev.type, ev.status);
   level = applyRules(level, prev, ev, cfg, ctx, sentForEvent);
   if (!level || level === "silent") return null;
-  return { level, ...pushText(ev, cfg, ctx.now) };
+  return { level, rev, ...pushText(ev, cfg, ctx.now) };
 }
 
 function applyRules(level, prev, ev, cfg, ctx, sentForEvent) {
@@ -63,8 +64,8 @@ export function pushText(ev, cfg, now) {
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
-  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: ev.at ? relativeWhen(ev.at, now) : "", purpose: purposeOf(cfg, d.forStep), what: d.what || "", reason: d.reason || "" };
-  let tpl = w[ev.status] || w.done || "";
+  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: ev.at ? relativeWhen(ev.at, now) : "", purpose: purposeOf(cfg, d.forStep), what: d.what || "", reason: d.reason || "", date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
+  let tpl = (ev.rev && w.moved) || w[ev.status] || w.done || "";
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
   let body = fill(tpl, vars);
   if (cfg.stepById[ev.type] && (ev.status === "done" || ev.status === "aborted")) body = stepSentence(ev, ev.round || 1, cfg);

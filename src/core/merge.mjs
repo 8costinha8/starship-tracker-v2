@@ -62,6 +62,7 @@ export function mergeDraft(events, draft0, cfg, now) {
   if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
   for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
+  applyNewerValues(ev, prev, draft, cfg);
   if (!ev.place && draft.place) ev.place = draft.place;
   const before = ev.photo && ev.photo.url;
   ev.photo = choosePhoto(ev, cfg, now);
@@ -69,6 +70,20 @@ export function mergeDraft(events, draft0, cfg, now) {
   ev.updatedAt = now;
   const next = [...events]; next[idx] = ev;
   return { events: next, event: ev, prev, created: false };
+}
+
+const TIER = { reported: 1, confirmed: 2 };
+/** Keys in the type's newerValueWins (e.g. a launch date's net): a newer post from an equal or better source replaces them and raises ev.rev. */
+function applyNewerValues(ev, prev, draft, cfg) {
+  const keys = (cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {}).newerValueWins || [];
+  if (!keys.length || !draft.at || Date.parse(draft.at) <= Date.parse(prev.at)) return;
+  if ((TIER[draft.source && draft.source.factTier] || 1) < (TIER[prev.certainty] || 1)) return;
+  const d = draft.detail || {};
+  const changed = keys.filter((k) => d[k] !== undefined && d[k] !== null && d[k] !== prev.detail[k]);
+  if (!changed.length) return;
+  for (const k of changed) ev.detail[k] = d[k];
+  ev.at = draft.at;
+  ev.rev = (prev.rev || 0) + 1;
 }
 
 function makeId(d) {

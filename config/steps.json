@@ -852,6 +852,11 @@
         "precision",
         "official"
       ],
+      "newerValueWins": [
+        "net",
+        "official"
+      ],
+      "_newerValueWins": "A newer post from an equal or better source (factTier) with a different value for these detail keys replaces them, raises event.rev and can push again (wording.moved).",
       "push": {
         "done": "big"
       },

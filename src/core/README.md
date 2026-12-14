@@ -22,8 +22,8 @@ Pure rules (no network, no DOM, no clock): pass `cfg` and `now`. Import from `in
 - applyPostMediaRule(drafts): when one post gives several drafts, only photoOfThis drafts keep its photo. Run before merging.
 - resolveVehicle(draft, events, flights, cfg) -> vehicle id or null (unnamed). currentPlace(events, vehicle) -> place id.
 - rejectReason(draft, {now, lastFlownFlight, launchHappened, cfg}) -> null or a reason (goes to review.json).
-- sameEvent(existing, draft) -> bool. mergeDraft(events, draft, cfg, now) -> {events, event, prev, created}.
-- pushDecision(prev, ev, cfg, {now, pushLog, seeding}) -> {level, title, body, link} or null. pushText(ev, cfg, now) -> same without level.
+- sameEvent(existing, draft) -> bool. mergeDraft(events, draft, cfg, now) -> {events, event, prev, created}; newerValueWins keys update and raise ev.rev.
+- pushDecision(prev, ev, cfg, {now, pushLog, seeding}) -> {level, rev, title, body, link} or null (log rev with the push). pushText(ev, cfg, now) -> {title, body, link}.
 - recap(pushLog, now, lastRecapDay) -> {day, push} or null: the 08:45 UK overnight summary.
 - ll2Precision(p) -> month, day, hour, minute or second from a Launch Library value.
 ## Small helpers
