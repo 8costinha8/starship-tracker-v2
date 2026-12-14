@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-14T17:45:09.704Z",
+ "lastRunAt": "2026-12-14T17:45:40.596Z",
  "backfill": {
-  "at": "2026-12-14T16:58:33.613Z",
-  "posts": 344,
+  "at": "2026-12-14T17:45:40.596Z",
+  "posts": 347,
   "source": "v1 data/review-sources.json + data/posts.json"
  },
  "sinceId": "2132528678101746063",
  "health": {
-  "lastRun": "2026-12-14T17:45:09.704Z",
-  "lastRunMs": 6557,
-  "lastSuccess": "2026-12-14T17:45:09.704Z",
+  "lastRun": "2026-12-14T17:45:40.596Z",
+  "lastRunMs": 414244,
+  "lastSuccess": "2026-12-14T17:45:40.596Z",
   "failuresInRow": 0
  },
  "ll2": {
