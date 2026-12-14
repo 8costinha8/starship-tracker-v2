@@ -6542,6 +6542,115 @@
         "phrase": "Back in production",
         "place": "Production site"
       }
+    },
+    {
+      "name": "rich wording: a card names the place only when it is one of the step's usual places (no 'cryo test at Mega Bay 1')",
+      "fn": "vehicleCards",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-12-01T07:11:00Z",
+          "place": "mega_bay_1",
+          "sources": [
+            {
+              "handle": "RGVaerialphotos",
+              "url": "https://x.com/RGVaerialphotos/status/1",
+              "postedAt": "2026-12-01T07:11:00Z",
+              "credit": "RGVaerialphotos",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "texts": [
+          "Completed a cryo test"
+        ]
+      }
+    },
+    {
+      "name": "dates: a more exact time from a later post only sharpens the date it already has (same day), never moves it days later",
+      "fn": "atAfterMerge",
+      "now": "2026-12-14T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-05T16:15:00Z",
+            "atPrecision": "hour",
+            "detail": {
+              "engines": 6
+            },
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/1",
+              "postedAt": "2026-12-05T16:15:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-07T06:27:00Z",
+            "atPrecision": "minute",
+            "detail": {
+              "engines": 6
+            },
+            "source": {
+              "handle": "RGVaerialphotos",
+              "url": "https://x.com/RGVaerialphotos/status/2",
+              "postedAt": "2026-12-07T06:27:00Z",
+              "credit": "RGVaerialphotos",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-05T15:40:00Z",
+            "atPrecision": "minute",
+            "detail": {
+              "engines": 6
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/3",
+              "postedAt": "2026-12-06T17:15:00Z",
+              "credit": "SpaceX",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "at": [
+          "2026-12-05T16:15:00Z",
+          "2026-12-05T16:15:00Z",
+          "2026-12-05T15:40:00Z"
+        ]
+      }
     }
   ]
 }

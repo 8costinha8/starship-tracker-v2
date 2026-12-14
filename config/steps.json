@@ -1305,7 +1305,9 @@
       "happening": "On the move to {place} since {time}",
       "done": "Arrived at {place} on {date}"
     },
-    "repeat": "{sentence} at {place}"
+    "repeat": "{sentence} at {place}",
+    "placeOnlyIfTypical": true,
+    "_placeOnlyIfTypical": "A card names the place only when it is one of the step's typicalPlaces (a misread place never shows)."
   },
   "endedTests": {
     "_about": "A repeat test (the step already has a done round) that started (happening) and ended when the vehicle left that place, with no 'completed' post, is its own round, dated when it started. A first test with no 'completed' post stays in progress.",

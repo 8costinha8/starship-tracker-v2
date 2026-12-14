@@ -12,6 +12,7 @@ export { currentPlace };
 
 const BY_FLIGHT = new Set(["launch_date", "licence", "mishap_investigation", "launch", "landing"]);
 const PRECISION = { month: 0, day: 1, hour: 2, minute: 3 };
+const PERIOD_HOURS = { month: 31 * 24, day: 24, hour: 1 };
 
 /** Are draft and existing event the same real-world thing? Time windows: config/steps.json > merge.matchHours. */
 export function sameEvent(ex, d, cfg) {
@@ -90,7 +91,8 @@ function mergeDraft0(events, draft0, cfg, now) {
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push(draft.source);
   if (!ev.vehicle && draft.vehicle) { ev.vehicle = draft.vehicle; ev.vehicleKind = vehicleKind(draft.vehicle); }
   if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
-  if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
+  // a more exact time only sharpens the date it already has (within its period), never moves it days later
+  if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status && Math.abs(hoursBetween(ev.at, draft.at)) <= (PERIOD_HOURS[ev.atPrecision] ?? 0)) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
   for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
   applyNewerValues(ev, prev, draft, cfg);

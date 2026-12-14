@@ -210,6 +210,7 @@ const RUN = {
   locationRecap: (sc, ev) => assert.deepEqual(sc.input.drafts.map((d) => core.mergeDraft(ev, d, cfg, sc.now).created === true), sc.expect.created),
   versionCases: (sc, ev) => { let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; assert.deepEqual((events[0].versions || []).map((v) => v.status), sc.expect.versions); },
   mergeThenTile: (sc, ev) => { let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; const t = core.trackerTile(events, sc.input.vehicle, cfg, sc.now); for (const [k, v] of Object.entries(sc.expect)) assert.equal(t[k], v, k); },
+  atAfterMerge: (sc, ev) => { let events = ev; const got = []; for (const d of sc.input.drafts) { const r = core.mergeDraft(events, d, cfg, sc.now); events = r.events; got.push(r.event.at); } assert.deepEqual(got, sc.expect.at); },
   launchHistory: (sc, ev) => assert.deepEqual(core.launchDateHistory(ev, sc.input.flight, cfg).map((h) => h.line), sc.expect.lines),
   arrivalCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.addArrivals(c.post, c.drafts, cfg).filter((d) => d.type === "move").map((d) => ({ vehicle: d.vehicle, vehicleKind: d.vehicleKind ?? null, place: d.place, status: d.status }))), sc.expect.got),
   progressChip: (sc, ev) => {
