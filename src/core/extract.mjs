@@ -110,7 +110,7 @@ export function toMergeDraft(a, post, cfg) {
     type: a.type, status, place: a.place || null,
     at: a.at || post.createdAt, atPrecision: a.atPrecision || "minute",
     flight: a.flight ?? null, detail,
-    source: { handle: post.handle, url: post.url, postedAt: post.createdAt, credit: c.credit, creditUrl: c.creditUrl, media: post.media || [], factTier: c.factTier, photoRank: c.photoRank, ...(a.type === "launch_date" && detail.net ? { net: detail.net } : {}) },
+    source: { handle: post.handle, url: post.url, postedAt: post.createdAt, credit: c.credit, creditUrl: c.creditUrl, media: post.media || [], factTier: c.factTier, photoRank: c.photoRank, ...(a.type === "launch_date" && detail.net ? { net: detail.net, ...(a.netAt ? { netAt: a.netAt } : {}) } : {}) },
   };
 }
 

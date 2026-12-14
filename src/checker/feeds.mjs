@@ -11,7 +11,7 @@ export async function refreshLaunchLibrary(state, ctx) {
   const json = await res.json();
   const launches = (json.results || []).map((l) => {
     const m = String(l.name || "").match(/Flight (\d+)/i);
-    return { flight: m ? Number(m[1]) : null, name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null };
+    return { flight: m ? Number(m[1]) : null, name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null };
   }).filter((l) => l.flight);
   state.ll2 = { fetchedAt: ctx.now, launches };
   return true;

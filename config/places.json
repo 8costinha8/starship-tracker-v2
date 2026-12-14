@@ -144,7 +144,9 @@
         "olp-1",
         "olp 1",
         "orbital launch pad 1",
-        "pad a"
+        "pad a",
+        "orbital launch pad a",
+        "orbital launch mount a"
       ],
       "tracker": "On the pad",
       "trackerStacked": "Stacked on Pad 1"
@@ -160,7 +162,9 @@
         "olp-2",
         "olp 2",
         "orbital launch pad 2",
-        "pad b"
+        "pad b",
+        "orbital launch pad b",
+        "orbital launch mount b"
       ],
       "tracker": "On the pad",
       "trackerStacked": "Stacked on Pad 2"
@@ -189,7 +193,8 @@
         "starship barge"
       ],
       "tracker": "On the barge",
-      "trackerToFlorida": "Shipping to Florida"
+      "trackerToFlorida": "Shipping to Florida",
+      "journeyText": "Set sail"
     },
     {
       "id": "port_brownsville",

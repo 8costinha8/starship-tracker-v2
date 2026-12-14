@@ -47,7 +47,7 @@ function Overview({ rows, main, onOpenLink }) {
 
 /**
  * The upcoming flight (v1 hero look): Date, Site, Vehicle, the description, then the 'Road to Flight N' pill and its overview.
- * One home per fact (Bernardo, 14 Dec): the next step lives on the Road page's vehicle cards, not here.
+ * Site comes from Launch Library (flightSite), never hand-written. A short yellow next line sits under the description (Bernardo, 14 Dec).
  */
 export default function UpcomingCard({ info, live, onOpenLink }) {
   const [open, setOpen] = useState(false);
@@ -60,10 +60,11 @@ export default function UpcomingCard({ info, live, onOpenLink }) {
       <div className="next-title"><span className="t-word">Starship Flight</span><span className="t-num">{n}</span></div>
       <dl className="facts">
         {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}</dd></>}
-        {info.site && <><dt>Site</dt><dd>{info.site}</dd></>}
+        {live && <><dt>{T.siteLabel}</dt><dd>{live.site}</dd></>}
         {names && <><dt>{info.vehicleLabel || "Vehicles"}</dt><dd>{names}</dd></>}
       </dl>
       {info.note && <p className="next-note">{info.note}</p>}
+      {live && live.nextLines.map((l) => <p className="next-line" key={l}>{l}</p>)}
       {live && <section className={"road" + (open ? " main-open" : "")} aria-label={title}>
         <button className="road-head" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           <span className="road-title"><h2>{title}</h2></span>

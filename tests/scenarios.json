@@ -328,7 +328,7 @@
       }
     },
     {
-      "name": "steps: a booster static fire at the pad implies it rolled to the pad; a ship static fire at Massey's does not",
+      "name": "steps: a booster static fire at the pad is not the final roll-out to the pad (14 Dec); a ship static fire at Massey's is not either",
       "fn": "stepStates",
       "use": [
         "fleet"
@@ -359,7 +359,7 @@
         "alsoVehicle": "S43"
       },
       "expect": {
-        "B23.to_pad": "doneBy",
+        "B23.to_pad": "notYet",
         "S43.to_pad": "notYet"
       }
     },
@@ -453,7 +453,7 @@
       }
     },
     {
-      "name": "dots: booster order puts the pad before the static fire",
+      "name": "dots: the final roll-out to the pad comes after the static fire for boosters too (14 Dec)",
       "fn": "vehicleDots",
       "use": [
         "fleet",
@@ -467,8 +467,8 @@
         "order": [
           "cryo",
           "engines",
-          "to_pad",
           "static_fire",
+          "to_pad",
           "stacked"
         ]
       }
@@ -546,7 +546,7 @@
         "flight": 16
       },
       "expect": {
-        "text": "Booster 23 · Stacking next"
+        "text": "Booster 23 · Roll to the pad next"
       }
     },
     {
@@ -1951,7 +1951,7 @@
       }
     },
     {
-      "name": "general: exactly three rows (date, licence, airspace); the newest notice only, old ones disappear",
+      "name": "general: four rows (date, licence, airspace, pad); the newest notice only, old ones disappear",
       "fn": "generalCards",
       "use": [
         "fleet"
@@ -2025,7 +2025,8 @@
         "texts": [
           "NET 16 Dec",
           "No Flight 16 licence yet",
-          "Closures for a static fire on 10 Dec, from 08:00 UK"
+          "Closures for a static fire on 10 Dec, from 08:00 UK",
+          "Chopstick test at Pad 1"
         ]
       }
     },
@@ -2080,7 +2081,7 @@
           "full",
           "full",
           "half",
-          "half",
+          "empty",
           "empty",
           "half"
         ],
@@ -2196,7 +2197,7 @@
       }
     },
     {
-      "name": "dates: overview row shows NET D Mon until confirmed, then the exact time in UK time",
+      "name": "dates: the launch date pill says NET until SpaceX confirms the date and time, then Confirmed",
       "fn": "launchDateRowCases",
       "input": {
         "cases": [
@@ -2229,7 +2230,8 @@
             "label": "confirmed time, winter",
             "ll2": {
               "net": "2026-12-20T12:30:00Z",
-              "precision": "minute"
+              "precision": "minute",
+              "status": "Go"
             },
             "trackers": []
           },
@@ -2237,7 +2239,8 @@
             "label": "confirmed time, summer (BST)",
             "ll2": {
               "net": "2027-06-01T12:30:00Z",
-              "precision": "second"
+              "precision": "second",
+              "status": "Go"
             },
             "trackers": []
           },
@@ -2258,12 +2261,12 @@
       },
       "expect": {
         "texts": [
-          "NET 20 Dec",
-          "NET 20 Dec",
-          "20 Dec · 12:30 UK",
-          "1 Jun · 13:30 UK",
-          "NET December",
-          "No date yet"
+          "NET",
+          "NET",
+          "Confirmed",
+          "Confirmed",
+          "NET",
+          "NET"
         ],
         "confirmed": [
           false,
@@ -3428,7 +3431,7 @@
           "No Flight 16 licence yet.",
           "NET 20 Dec."
         ],
-        "datePill": "NET 20 Dec",
+        "datePill": "NET",
         "lines": [
           "Booster 23 · Fired all 33 engines in a full-duration static fire at Pad 2 · 11 Dec",
           "Ship 43 · Fired all six engines in a full-duration static fire at Massey's (2nd round) · 5 Dec",
@@ -3608,14 +3611,6 @@
             ]
           },
           {
-            "milestone": "pad",
-            "vehicle": "Booster 23",
-            "lines": [
-              "Rolled out to Pad 2",
-              "Completed 9 Dec"
-            ]
-          },
-          {
             "milestone": "licence",
             "vehicle": "Licence",
             "lines": [
@@ -3686,8 +3681,8 @@
         }
       },
       "expect": {
-        "before": "Booster 23 · Stacking next",
-        "after": "Booster 23 · Stacking next"
+        "before": "Booster 23 · Roll to the pad next",
+        "after": "Booster 23 · Roll to the pad next"
       }
     },
     {
@@ -4979,7 +4974,8 @@
         "texts": [
           "NET 20 Dec",
           "No Flight 16 licence yet",
-          "Closures for a launch on 21 Dec, from 06:27 UK"
+          "Closures for a launch on 21 Dec, from 06:27 UK",
+          "No pad work posted yet"
         ]
       }
     },
@@ -5264,7 +5260,8 @@
           {
             "ll2": {
               "net": "2026-12-20T12:30:00Z",
-              "precision": "minute"
+              "precision": "minute",
+              "status": "Go"
             },
             "dateLine": {
               "text": "NET 20 Dec",
@@ -6650,6 +6647,1180 @@
           "2026-12-05T16:15:00Z",
           "2026-12-05T15:40:00Z"
         ]
+      }
+    },
+    {
+      "name": "chip: a minute-exact date still 'to be confirmed' shows NET on the chip, so the Date row stays hidden (regression 14 Dec)",
+      "fn": "dateRowCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "TBC"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec"
+            }
+          },
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "chip": [
+          "net",
+          "countdown"
+        ],
+        "dateRow": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "name": "launch date pill: says NET until SpaceX confirms the date and time, then Confirmed; never a time while unconfirmed",
+      "fn": "datePill",
+      "input": {
+        "cases": [
+          {
+            "flight": 16,
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "minute",
+            "status": "TBC"
+          },
+          {
+            "flight": 16,
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "day",
+            "status": "TBD"
+          },
+          {
+            "flight": 16,
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "minute",
+            "status": "Go"
+          }
+        ]
+      },
+      "expect": {
+        "pill": [
+          "NET",
+          "NET",
+          "Confirmed"
+        ],
+        "text": [
+          "NET 20 Dec",
+          "NET 20 Dec",
+          "NET 20 Dec"
+        ]
+      }
+    },
+    {
+      "name": "history: a post that gave the time shows it in its entry ('Moved to NET 20 Dec, 01:00 UK · 11 Dec')",
+      "fn": "launchHistory",
+      "events": [
+        {
+          "id": "ld",
+          "type": "launch_date",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-11T19:05:00Z",
+          "detail": {
+            "net": "2026-12-20"
+          },
+          "sources": [
+            {
+              "handle": "Hl1",
+              "url": "https://x.com/Hl1/status/l1",
+              "postedAt": "2026-12-03T10:00:00Z",
+              "credit": "Hl1",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-16"
+            },
+            {
+              "handle": "Hl3",
+              "url": "https://x.com/Hl3/status/l3",
+              "postedAt": "2026-12-11T12:14:00Z",
+              "credit": "Hl3",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-20",
+              "netAt": "2026-12-20T01:00:00Z"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "lines": [
+          "Moved to NET 20 Dec, 01:00 UK · 11 Dec",
+          "NET 16 Dec · announced 3 Dec"
+        ]
+      }
+    },
+    {
+      "name": "readers: a launch day with a UTC time keeps the time (netAt) for the earlier updates",
+      "fn": "launchDateFromPostsAt",
+      "input": {
+        "post": {
+          "id": "1",
+          "text": "Starship Flight 16 is now targeting NET December 20, 01:00 UTC",
+          "createdAt": "2026-12-11T12:14:00Z"
+        }
+      },
+      "expect": {
+        "netAt": "2026-12-20T01:00:00.000Z"
+      }
+    },
+    {
+      "name": "to the pad: a roll-out before the static fire is not the milestone; the final roll-out after cryo and static fire is",
+      "fn": "stepStates",
+      "events": [
+        {
+          "id": "c",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-16T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-10-16T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "a",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "at": "2026-12-09T11:33:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-09T11:33:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "forStep": "static_fire"
+          }
+        },
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-11T21:26:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-11T21:26:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 33
+          }
+        },
+        {
+          "id": "c2",
+          "vehicle": "S43",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-23T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c2",
+              "postedAt": "2026-10-23T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-05T00:12:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/d",
+              "postedAt": "2026-12-05T00:12:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 6
+          }
+        },
+        {
+          "id": "e",
+          "vehicle": "S43",
+          "type": "to_pad",
+          "status": "done",
+          "at": "2026-12-16T08:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/e",
+              "postedAt": "2026-12-16T08:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B23",
+        "alsoVehicle": "S43"
+      },
+      "expect": {
+        "B23.to_pad": "notYet",
+        "S43.to_pad": "done"
+      }
+    },
+    {
+      "name": "pad activity: vehicle pad work with no milestone (chopstick test) is a Pad activity card; pad work for a milestone is that card's earlier update",
+      "fn": "vehicleCardsHist",
+      "events": [
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-11T21:26:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-11T21:26:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 33
+          }
+        },
+        {
+          "id": "w1",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-10T09:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/w1",
+              "postedAt": "2026-12-10T09:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "task": "lifted_onto_mount",
+            "forVehicle": "B23",
+            "forStep": "static_fire"
+          }
+        },
+        {
+          "id": "w2",
+          "vehicle": "B23",
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-12T09:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/w2",
+              "postedAt": "2026-12-12T09:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "task": "chopstick_test",
+            "forVehicle": "B23"
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "cards": [
+          [
+            "Chopstick test at Pad 2",
+            []
+          ],
+          [
+            "Fired all 33 engines in a static fire at Pad 2",
+            [
+              "Lifted onto the launch mount at Pad 2 · 10 Dec"
+            ]
+          ],
+          [
+            "Cryo tested by 11 Dec",
+            []
+          ],
+          [
+            "Raptors installed by 11 Dec",
+            []
+          ]
+        ]
+      }
+    },
+    {
+      "name": "general: a fourth row, Pad, for site-wide pad work with its own history",
+      "fn": "generalPad",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "asB23",
+          "vehicle": "B23",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-11-01T00:00:00Z",
+          "place": null,
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/asB23",
+              "postedAt": "2026-11-01T00:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "flight": 16
+          }
+        },
+        {
+          "id": "p1",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-05T10:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/p1",
+              "postedAt": "2026-12-05T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "task": "deluge_test"
+          }
+        },
+        {
+          "id": "p2",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-12T10:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/p2",
+              "postedAt": "2026-12-12T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "task": "chopstick_test"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "kinds": [
+          "date",
+          "none",
+          "none",
+          "pad"
+        ],
+        "text": "Chopstick test at Pad 2",
+        "history": [
+          "Chopstick test at Pad 2 · 12 Dec",
+          "Deluge test at Pad 2 · 5 Dec"
+        ]
+      }
+    },
+    {
+      "name": "where now: the tile's next line, yellow: 'Next → Roll to the pad for stacking / testing' while the purpose is unknown",
+      "fn": "nextLineCases",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "asB23",
+          "vehicle": "B23",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-11-01T00:00:00Z",
+          "place": null,
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/asB23",
+              "postedAt": "2026-11-01T00:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "flight": 16
+          }
+        },
+        {
+          "id": "asS43",
+          "vehicle": "S43",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-11-01T00:00:00Z",
+          "place": null,
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/asS43",
+              "postedAt": "2026-11-01T00:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "flight": 16
+          }
+        },
+        {
+          "id": "c",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-16T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-10-16T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-11T21:26:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-11T21:26:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 33
+          }
+        },
+        {
+          "id": "c2",
+          "vehicle": "S43",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-23T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c2",
+              "postedAt": "2026-10-23T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-05T00:12:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/d",
+              "postedAt": "2026-12-05T00:12:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 6
+          }
+        }
+      ],
+      "input": {
+        "vehicles": [
+          "B23",
+          "S43"
+        ],
+        "flight": 16
+      },
+      "expect": {
+        "lines": [
+          "Next → Roll to the pad for stacking / testing",
+          "Next → Roll to the pad for stacking / testing"
+        ],
+        "flight": [
+          "Next → Both vehicles · Roll to the pad for stacking / testing"
+        ]
+      }
+    },
+    {
+      "name": "next line: the stated purpose replaces 'stacking / testing' once a post says it",
+      "fn": "nextLineCases",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "asB23",
+          "vehicle": "B23",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-11-01T00:00:00Z",
+          "place": null,
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/asB23",
+              "postedAt": "2026-11-01T00:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "flight": 16
+          }
+        },
+        {
+          "id": "asS43",
+          "vehicle": "S43",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-11-01T00:00:00Z",
+          "place": null,
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/asS43",
+              "postedAt": "2026-11-01T00:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "flight": 16
+          }
+        },
+        {
+          "id": "c",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-16T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-10-16T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-11T21:26:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-11T21:26:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 33
+          }
+        },
+        {
+          "id": "p",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "planned",
+          "at": "2026-12-18T08:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/p",
+              "postedAt": "2026-12-18T08:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "forStep": "stacked"
+          }
+        },
+        {
+          "id": "c2",
+          "vehicle": "S43",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-23T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c2",
+              "postedAt": "2026-10-23T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicles": [
+          "B23",
+          "S43"
+        ],
+        "flight": 16
+      },
+      "expect": {
+        "lines": [
+          "Next → Roll to the pad for stacking",
+          "Next → Static fire"
+        ],
+        "flight": [
+          "Next → Booster 23 · Roll to the pad for stacking",
+          "Next → Ship 43 · Static fire"
+        ]
+      }
+    },
+    {
+      "name": "journey: a transport leg between sites is one Pad activity card with a condensed story (3 to 5 entries)",
+      "fn": "vehicleCardsHist",
+      "events": [
+        {
+          "id": "m1",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-05T01:17:00Z",
+          "place": "gigabay",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m1",
+              "postedAt": "2026-12-05T01:17:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "happening",
+          "at": "2026-12-06T22:23:00Z",
+          "place": "highway_4",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m2",
+              "postedAt": "2026-12-06T22:23:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "from": "gigabay"
+          }
+        },
+        {
+          "id": "m3",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-07T16:25:00Z",
+          "place": "port_brownsville",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m3",
+              "postedAt": "2026-12-07T16:25:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "happening",
+          "at": "2026-12-08T02:37:00Z",
+          "place": "barge",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m4",
+              "postedAt": "2026-12-08T02:37:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "from": "port_brownsville"
+          }
+        },
+        {
+          "id": "m5",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T15:28:00Z",
+          "place": "port_canaveral",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m5",
+              "postedAt": "2026-12-12T15:28:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T21:59:00Z",
+          "place": "ksc",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m6",
+              "postedAt": "2026-12-12T21:59:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "gigabay_florida",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m7",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "cards": [
+          [
+            "Journey to Gigabay, Florida",
+            [
+              "Arrived at Gigabay, Florida · 13 Dec",
+              "Arrived at Port Canaveral · 12 Dec",
+              "Set sail · 8 Dec",
+              "At Port of Brownsville · 7 Dec",
+              "Left Gigabay · 6 Dec"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "site: each flight's site comes from Launch Library's pad; none -> 'Site to come'",
+      "fn": "flightSiteCases",
+      "input": {
+        "cases": [
+          {
+            "flight": 17,
+            "pad": "Launch Complex 39A"
+          },
+          {
+            "flight": 16,
+            "pad": "Orbital Launch Pad B"
+          },
+          {
+            "flight": 18
+          }
+        ]
+      },
+      "expect": {
+        "texts": [
+          "LC-39A, Kennedy Space Center, Florida",
+          "Pad 2, Starbase, Texas",
+          "Site to come"
+        ]
+      }
+    },
+    {
+      "name": "where now: a vehicle staying in Florida never expires (Florida is a launch base)",
+      "fn": "trackerTile",
+      "now": "2027-01-20T12:00:00Z",
+      "events": [
+        {
+          "id": "m7",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "gigabay_florida",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/m7",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "place": "Gigabay, Florida"
+      }
+    },
+    {
+      "name": "overview: an open pill category shows the whole story newest first, earlier updates included (like v1)",
+      "fn": "overviewStory",
+      "now": "2026-12-14T16:00:00Z",
+      "input": {
+        "flight": 16,
+        "milestone": "static"
+      },
+      "events": [
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-11T21:26:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-11T21:26:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 33
+          },
+          "flight": 16
+        },
+        {
+          "id": "w1",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-10T09:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/w1",
+              "postedAt": "2026-12-10T09:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "task": "lifted_onto_mount",
+            "forVehicle": "B23",
+            "forStep": "static_fire"
+          },
+          "flight": 16
+        },
+        {
+          "id": "w2",
+          "vehicle": "B23",
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-12T09:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/w2",
+              "postedAt": "2026-12-12T09:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "task": "chopstick_test",
+            "forVehicle": "B23"
+          },
+          "flight": 16
+        }
+      ],
+      "expect": {
+        "texts": [
+          "Fired all 33 engines in a static fire at Pad 2",
+          "Lifted onto the launch mount at Pad 2"
+        ]
+      },
+      "use": [
+        "fleet"
+      ]
+    },
+    {
+      "name": "journey: with no earlier arrival on record, the trip starts where its first leg came from (detail.from)",
+      "fn": "journeyShape",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "input": {
+        "vehicle": "B24"
+      },
+      "events": [
+        {
+          "id": "m0",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "happening",
+          "at": "2026-12-04T04:33:28Z",
+          "place": "ringyard",
+          "detail": {
+            "from": "mega_bay_1"
+          }
+        },
+        {
+          "id": "m1",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "planned",
+          "at": "2026-12-04T20:28:18Z",
+          "place": "port_brownsville",
+          "detail": {
+            "from": "gigabay"
+          }
+        },
+        {
+          "id": "m2",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "happening",
+          "at": "2026-12-06T22:23:54Z",
+          "place": "highway_4",
+          "detail": {
+            "from": "gigabay"
+          }
+        },
+        {
+          "id": "m3",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-07T16:25:16Z",
+          "place": "port_brownsville",
+          "detail": {
+            "from": "highway_4"
+          }
+        },
+        {
+          "id": "m4",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T14:53:38Z",
+          "place": "port_canaveral",
+          "detail": {
+            "from": "port_brownsville"
+          }
+        },
+        {
+          "id": "m5",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T21:53:01Z",
+          "place": "ksc",
+          "detail": {
+            "from": "port_canaveral"
+          }
+        },
+        {
+          "id": "m6",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:33Z",
+          "place": "gigabay_florida",
+          "detail": {
+            "from": "barge"
+          }
+        }
+      ],
+      "expect": {
+        "title": "Journey to Gigabay, Florida",
+        "first": "Left Gigabay",
+        "lastStartsWith": "Arrived at",
+        "min": 3,
+        "max": 5
       }
     }
   ]

@@ -75,14 +75,14 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
                 </button>
               ))}
             </div>
+            <p className="road-site"><span>{T.siteLabel}</span>{fm.site}</p>
             <h3 className="tiles-title">{T.tilesTitle}</h3>
             <div className="tiles">
               {fm.vehicles.filter((v) => !v.removed).map((v) => (
                 <div className="tile" key={v.id}>
                   <b className="tile-name">{v.name}</b>
-                  <span className="tile-phrase">{v.tile.phrase}</span>
-                  {v.tile.place && <span className="tile-place">{v.tile.place}</span>}
-                  {v.tile.since && <span className="tile-since">{sinceLabel(v.tile.since)}</span>}
+                  {(v.tile.place || v.tile.since) && <span className="tile-place">{[v.tile.place, sinceLabel(v.tile.since)].filter(Boolean).join(" · ")}</span>}
+                  {v.nextLine && <span className="next-line">{v.nextLine}</span>}
                 </div>
               ))}
             </div>

@@ -16,7 +16,7 @@ export function stepStates(events, vehicle, cfg) {
   const out = {};
   for (const step of cfg.steps) {
     if (!step.appliesTo.includes(kind)) continue;
-    const evs = mine.filter((e) => e.type === step.id).sort(byTimeAsc);
+    const evs = mine.filter((e) => e.type === step.id && countsForStep(e, step, mine, kind, cfg)).sort(byTimeAsc);
     const done = evs.filter(isDone);
     let state, at = null, by = null;
     if (done.length) { state = "done"; at = done[done.length - 1].at; }
@@ -31,6 +31,12 @@ export function stepStates(events, vehicle, cfg) {
     out[step.id] = { step, order: orderOf(step, kind), state, at, rounds: done.length, events: evs, impliedBy: by };
   }
   return out;
+}
+
+/** step.countsOnlyAfter: an event counts for the step only once those steps are done (the final roll-out to the pad). */
+function countsForStep(e, step, mine, kind, cfg) {
+  const after = (step.countsOnlyAfter || []).filter((id) => cfg.stepById[id] && cfg.stepById[id].appliesTo.includes(kind));
+  return after.every((id) => mine.some((x) => x.type === id && x.status === "done" && Date.parse(x.at) <= Date.parse(e.at)));
 }
 
 /** The earliest done event that implies `step` (e.g. a static fire implies Raptors). */
@@ -101,6 +107,8 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
     }
   }
   for (const c of endedTestCards(events, vehicle, states, cfg)) cards.push(c);
+  for (const c of padWorkCards(events, vehicle, cards, cfg)) cards.push(c);
+  for (const c of journeyCards(events, vehicle, cfg)) cards.push(c);
   cards.sort(byTimeDesc);
   // `next` = a step id, or { step, text } from vehicleNext() so the card says 'Static fire tomorrow' like the tile.
   const nextStep = next && typeof next === "object" ? next.step : next;
@@ -130,6 +138,64 @@ function endedTestCards(events, vehicle, states, cfg) {
       const place = cfg.places[e.place];
       out.push({ kind: "step", type, milestone: s.step.milestone, text: fill(E.wording, { Ordinal: E.ordinals[round - 1] || ordinal(round), purpose: s.step.purpose || type, place: place ? place.name : "" }), date: shortDate(e.at), at: e.at, event: e });
     }
+  }
+  return out;
+}
+
+const histLine = (text, at, cfg) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: shortDate(at) }), text, at });
+
+/** Pad work text from fixed task names: '{task} at {place}'. */
+export function padWorkText(e, cfg) {
+  const P = cfg.eventTypes.pad_work, task = (e.detail && e.detail.task) || "other";
+  return fill(P.wording.done, { task: P.tasks[task] || P.tasks.other, place: (cfg.places[e.place] || {}).name || "" }).replace(/ at $/, "");
+}
+
+/** A vehicle's pad work: with a milestone (forStep) it joins that milestone's newest card as an earlier update; else its own Pad activity card. */
+function padWorkCards(events, vehicle, cards, cfg) {
+  const out = [];
+  const mine = events.filter((e) => e.type === "pad_work" && ((e.detail && e.detail.forVehicle) || e.vehicle) === vehicle && e.status !== "cancelled").sort(byTimeDesc);
+  for (const e of mine) {
+    const text = padWorkText(e, cfg), fs = e.detail && e.detail.forStep;
+    const host = fs && cards.filter((c) => c.type === fs && c.kind === "step").sort(byTimeDesc).find((c) => Date.parse(c.at) >= Date.parse(e.at)) || (fs && cards.filter((c) => c.type === fs && c.kind === "step").sort(byTimeDesc)[0]);
+    if (host) { (host.history = host.history || []).push(histLine(text, e.at, cfg)); continue; }
+    out.push({ kind: "event", type: "pad_work", milestone: cfg.eventTypes.pad_work.milestone, text, date: shortDate(e.at), at: e.at, event: e });
+  }
+  return out;
+}
+
+/** steps.json journey: a transport leg between sites, condensed, newest first. Shown once the vehicle arrived. */
+export function journeyCards(events, vehicle, cfg) {
+  const J = cfg.raw.steps.journey, P = cfg.places;
+  const moves = events.filter((e) => e.vehicle === vehicle && e.type === "move" && P[e.place] && ["happening", "done"].includes(e.status)).sort(byTimeAsc);
+  const out = [];
+  let i = 0;
+  while (i < moves.length) {
+    const startIdx = i - 1, prev = startIdx >= 0 ? moves[startIdx] : null;
+    // The trip starts at the last arrival on record; with none, where its first leg came from (detail.from).
+    const from = moves[i].detail && moves[i].detail.from;
+    const start = prev && prev.status === "done" && P[prev.place].kind !== "transit" ? prev
+      : P[from] && P[from].kind !== "transit" ? { place: from, at: moves[i].at, status: "done" } : null;
+    if (!start || P[moves[i].place].kind !== "transit") { i++; continue; }
+    let j = i;
+    while (j < moves.length && P[moves[j].place].kind === "transit") j++;
+    const end = moves[j];
+    if (!end || end.status !== "done" || P[end.place].site === P[start.place].site) { i = j + 1; continue; }
+    const legs = moves.slice(i, j + 1), dest = P[end.place].site;
+    const items = [{ text: fill(J.left, { place: P[start.place].name }), at: legs[0].at }];
+    let arrivedInDest = false;
+    for (const m of legs) {
+      const p = P[m.place];
+      if (m === end) { items.push({ text: fill(J.arrived, { place: p.name }), at: m.at }); break; }
+      if (m === legs[0] && p.kind === "transit" && !p.journeyText && m.status !== "done") continue; // the departure itself
+      if (p.journeyText) { items.push({ text: p.journeyText, at: m.at }); continue; }
+      if (m.status !== "done") continue;
+      if (p.site === dest) { if (arrivedInDest) continue; arrivedInDest = true; items.push({ text: fill(J.arrived, { place: p.name }), at: m.at }); }
+      else items.push({ text: fill(J.at, { place: p.name }), at: m.at });
+    }
+    while (items.length > J.maxItems) items.splice(items.length - 2, 1);
+    out.push({ kind: "journey", type: "move", milestone: "pad", text: fill(J.title, { place: P[end.place].name }), date: shortDate(end.at), at: end.at, event: end,
+      history: items.reverse().map((x) => histLine(x.text, x.at, cfg)) });
+    i = j + 1;
   }
   return out;
 }

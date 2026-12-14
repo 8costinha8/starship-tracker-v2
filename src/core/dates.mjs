@@ -38,11 +38,8 @@ export function ll2Precision(p) {
 export function launchDateRow(ll2, trackerDates, cfg) {
   const row = cfg.dates.overviewRow;
   const p = ll2 && String(ll2.precision).toLowerCase();
-  if (ll2 && ll2.net && row.confirmedPrecisions.includes(p)) {
-    const t = londonParts(ll2.net), pad = (n) => String(n).padStart(2, "0");
-    return { text: fill(row.confirmed, { date: shortDate(ll2.net), time: pad(t.h) + ":" + pad(t.mi) }), confirmed: true };
-  }
-  return { text: fill(row.unconfirmed, { line: launchDateLine(ll2, trackerDates, cfg).text }), confirmed: false };
+  void p; void londonParts;
+  return dateConfirmed(ll2, cfg) ? { text: row.pillConfirmed, confirmed: true } : { text: row.pillNet, confirmed: false };
 }
 
 /** The upcoming card's chip state (steps.json > dates.chip): a Launch Library status state, else countdown at hour precision or better, else net. */
@@ -50,8 +47,24 @@ export function chipState(ll2, dateLine, cfg) {
   const C = cfg.raw.steps.dates.chip;
   const st = ll2 && ll2.status && C.statusStates[typeof ll2.status === "object" ? ll2.status.name : ll2.status];
   if (st) return st;
-  if (ll2 && C.countdownPrecisions.includes(String(ll2.precision || "").toLowerCase())) return "countdown";
+  if (dateConfirmed(ll2, cfg)) return "countdown";
   return "net";
 }
 /** The Date row shows only when the chip is not already showing the date (one home per fact). */
 export const dateRowShown = (state, cfg) => !cfg.raw.steps.dates.chip.hideDateRowWhen.includes(state);
+
+/** SpaceX has confirmed the date and time: Launch Library status in confirmedStatuses (Go) at a confirmed precision (minute). */
+export function dateConfirmed(ll2, cfg) {
+  const row = cfg.dates.overviewRow, st = ll2 && ll2.status && (typeof ll2.status === "object" ? ll2.status.name : ll2.status);
+  return Boolean(ll2 && ll2.net && (row.confirmedStatuses || []).includes(st) && row.confirmedPrecisions.includes(String(ll2.precision).toLowerCase()));
+}
+
+/** A flight's site from Launch Library's pad name (places.json aliases), else steps.json flightSite.none. Never assumed. */
+export function flightSite(ll2, cfg) {
+  const F = cfg.raw.steps.flightSite, name = String((ll2 && ll2.pad) || "").toLowerCase();
+  let best = null, len = 0;
+  if (name) for (const p of Object.values(cfg.places)) for (const a of p.aliases || []) {
+    if (p.kind === "pad" && a.length > len && new RegExp("(^|[^a-z0-9])" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(name)) { best = p; len = a.length; }
+  }
+  return best ? fill(F.pattern, { pad: best.name, site: F.siteNames[best.site] || "" }) : F.none;
+}

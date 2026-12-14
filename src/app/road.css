@@ -153,8 +153,10 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 18px; background: #10151F; border: 1px solid rgba(255,255,255,.07); min-width: 0; }
 .tile-name { font-size: 15px; font-weight: 800; color: var(--text, #E8ECF7); }
-.tile-phrase { font-size: 13.5px; font-weight: 700; color: #FFB02E; }
-.tile-place, .tile-since { font-size: 12.5px; color: var(--muted, #AAB6D6); }
+.tile-place { font-size: 12.5px; color: var(--text, #E8ECF7); }
+.next-line { font-size: 12.5px; font-weight: 700; color: #FFB02E; margin: 2px 0 0; }
+.road-site { font-size: 13px; color: var(--text, #E8ECF7); margin: 4px 0 8px; }
+.road-site span { color: var(--muted, #AAB6D6); margin-right: 6px; }
 .last-upd { margin: 10px 2px 16px; font-size: 12px; color: var(--faint, #8592B5); }
 .road-sec .feed-pill-title { overflow: hidden; text-overflow: ellipsis; }
 .sec-pill { --c: #AAB6D6; padding: 3px 8px; font-size: 10.5px; }

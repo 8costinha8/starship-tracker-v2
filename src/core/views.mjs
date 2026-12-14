@@ -1,6 +1,6 @@
 // Screen helpers built on the core rules. Still pure: the app passes events, cfg, now and the cached Launch Library answer.
 import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen, londonParts } from "./util.mjs";
-import { stepStates, stepSentence } from "./steps.mjs";
+import { stepStates, stepSentence, padWorkText } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
@@ -29,7 +29,17 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
         : { kind: "none", milestone: "licence", text: fill(lw.none, { flight }), at: null },
     notice ? { kind: "live", milestone: aw.milestone, text: airspaceText(notice, purpose(notice), shortDate(when(notice)), when(notice), cfg), date: shortDate(notice.at), at: notice.at, event: notice }
            : { kind: "none", milestone: aw.milestone, text: aw.wording.none, at: null },
+    padRow(events, cfg),
   ];
+}
+
+/** The General card's Pad row (14 Dec): site-wide pad work (no vehicle), the newest as the text, all of it as its history. */
+function padRow(events, cfg) {
+  const P = cfg.eventTypes.pad_work;
+  const site = events.filter((e) => e.type === "pad_work" && !e.vehicle && !(e.detail && e.detail.forVehicle) && e.status !== "cancelled").sort(byTimeDesc);
+  const history = site.map((e) => ({ line: fill(cfg.raw.steps.historyLine, { text: padWorkText(e, cfg), date: shortDate(e.at) }), at: e.at }));
+  return site.length ? { kind: "pad", milestone: P.milestone, text: padWorkText(site[0], cfg), date: shortDate(site[0].at), at: site[0].at, event: site[0], history }
+    : { kind: "pad", milestone: P.milestone, text: P.none, at: null, history: [] };
 }
 
 /** richWording (off until approved): 'Closures for a launch on 21 Dec, from 06:27 UK' when the window start is known. */

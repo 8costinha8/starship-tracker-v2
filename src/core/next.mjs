@@ -101,3 +101,26 @@ export function vehicleNext(events, vehicle, cfg, now) {
   const w = wordingOf(cfg, c.step);
   return { step: c.step, text: c.imminent && c.time ? fill(w.nextWhen, { when: relativeWhen(c.time, now) }) : w.next };
 }
+
+/** Yellow next line (steps.json nextLine): 'Next → Roll to the pad for stacking / testing'. {purpose} = a post's stated purpose for that step. */
+export function nextStepText(events, vehicle, cfg, now) {
+  const nx = vehicleNext(events, vehicle, cfg, now);
+  if (!nx) return null;
+  const w = wordingOf(cfg, nx.step), N = cfg.raw.steps.nextLine;
+  const stated = events.filter((e) => e.vehicle === vehicle && e.type === nx.step && ["planned", "happening"].includes(e.status) && e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep])
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  const purpose = stated ? cfg.stepById[stated.detail.forStep].purpose || stated.detail.forStep : N.unknownPurpose;
+  return fill(w.nextLine || w.card || nx.step, { purpose });
+}
+export function nextLine(events, vehicle, cfg, now) {
+  const t = nextStepText(events, vehicle, cfg, now);
+  return t ? fill(cfg.raw.steps.nextLine.pattern, { text: t }) : null;
+}
+/** The upcoming card's next line(s): one 'Both vehicles' line when they share it, else one per vehicle (booster first). */
+export function flightNextLines(events, flight, cfg, now) {
+  const N = cfg.raw.steps.nextLine;
+  const vs = vehiclesForFlight(events, flight).filter((v) => !v.removed).map((v) => v.id).sort((a, b) => (a[0] === "B" ? 0 : 1) - (b[0] === "B" ? 0 : 1));
+  const xs = vs.map((v) => ({ v, t: nextStepText(events, v, cfg, now) })).filter((x) => x.t);
+  if (xs.length === 2 && xs[0].t === xs[1].t) return [fill(N.both, { text: xs[0].t })];
+  return xs.map((x) => (xs.length === 1 ? fill(N.pattern, { text: x.t }) : fill(N.perVehicle, { vehicle: vehicleName(x.v), text: x.t })));
+}

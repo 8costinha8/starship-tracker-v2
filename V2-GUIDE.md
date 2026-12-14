@@ -491,3 +491,13 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - endedTests: a repeat test that started and ended when the vehicle left is its own round, dated when it started.
 - merge.keepVersions: events store versions (status, at, window, when changed). Not shown yet.
 - richWording is ON (approved 14 Dec 19:12).
+
+### b39 (14 Dec, night)
+- Launch date: chip countdown and the "Confirmed" pill only when SpaceX confirms date and time (Launch Library status Go + minute precision: dates.chip.countdownStatuses, dates.overviewRow.confirmedStatuses); otherwise the pill says "NET" and the Date row stays hidden while the chip shows the date. Headline is the date only; earlier updates carry the UK time (launch_date.history *At patterns).
+- To the pad (to_pad.countsOnlyAfter cryo + static fire, booster order 45): only the final roll-out for stacking and launch. A booster static fire no longer implies it.
+- Pad activity: vehicle pad work with no milestone gets its own card; pad work for a milestone is that card's earlier update (pad_work detail.forStep). Site-wide pad work is the General card's fourth row, Pad. Moves for a milestone or with no reason stay notification candidates (nothing sends).
+- Journey (steps.journey): a transport leg between sites is condensed into 3 to 5 earlier updates on one Pad activity card.
+- Next line (steps.nextLine, wording.nextLine): yellow, under the tile and under the upcoming card's description; "stacking / testing" until a post states the purpose.
+- Site (steps.flightSite): from Launch Library's pad name via places aliases; "Site to come" with no source. Never hand-written.
+- Open pill category: each card's earlier updates follow it (the whole story, newest first).
+

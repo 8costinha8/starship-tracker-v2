@@ -41,13 +41,15 @@ function flightModel(events, state, f, now) {
   const vehicles = core.vehiclesForFlight(events, f).map((v) => {
     const next = v.removed ? null : core.vehicleNext(events, v.id, cfg, now);
     const cards = core.vehicleCards(events, v.id, cfg, next);
-    return { ...v, count: core.updateCount(cards, cfg), name: core.vehicleName(v.id), tile: core.trackerTile(events, v.id, cfg, now), cards };
+    return { ...v, count: core.updateCount(cards, cfg), name: core.vehicleName(v.id), tile: core.trackerTile(events, v.id, cfg, now), nextLine: v.removed ? null : core.nextLine(events, v.id, cfg, now), cards };
   });
   const ids = vehicles.map((v) => v.id);
   const posts = events.filter((e) => e.flight === f || ids.includes(e.vehicle)).flatMap((e) => (e.sources || []).map((s) => s.postedAt)).filter(Boolean);
   const lastPost = posts.sort().pop() || null;
   return {
     flight: f, ll2, dateLine, vehicles, lastPost,
+    site: core.flightSite(ll2, cfg),
+    nextLines: core.flightNextLines(events, f, cfg, now),
     general: core.generalCards(events, f, cfg, now, ll2, trackers),
     rows: core.overviewRows(events, f, cfg, now, ll2),
     chip: core.progressChip(events, f, cfg, dateLine),

@@ -31,6 +31,7 @@
     "open": "Open",
     "close": "Close",
     "count": "{done} of {total}",
-    "updatesSub": "Flights {a} and {b}"
+    "updatesSub": "Flights {a} and {b}",
+    "siteLabel": "Site"
   }
 }

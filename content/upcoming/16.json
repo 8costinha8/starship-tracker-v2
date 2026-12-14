@@ -1,7 +1,6 @@
 {
-  "_about": "Hand-written facts for the upcoming card (site, vehicle label, mission note). Everything else on the card comes from the record.",
+  "_about": "Hand-written facts for the upcoming card (vehicle label, mission note). The site comes from Launch Library; everything else from the record.",
   "flight": 16,
-  "site": "Pad 2, Starbase, Texas",
   "vehicleLabel": "Vehicle V3",
   "note": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites into Low Earth Orbit."
 }

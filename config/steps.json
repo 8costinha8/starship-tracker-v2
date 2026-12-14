@@ -179,7 +179,8 @@
         "happening": "{vehicle} is in a cryo test at {place}",
         "planned": "{vehicle} cryo test {when}",
         "aborted": "Cryo test stopped early",
-        "card": "Cryo tests"
+        "card": "Cryo tests",
+        "nextLine": "Cryo test"
       },
       "purpose": "cryo test"
     },
@@ -240,7 +241,8 @@
         "happening": "{vehicle} is getting its Raptors",
         "planned": "{vehicle} Raptor install {when}",
         "aborted": "Raptor work paused",
-        "card": "Raptor engines"
+        "card": "Raptor engines",
+        "nextLine": "Raptor install"
       },
       "purpose": "Raptor install",
       "_impliedBy": "The steps that need engines (14 Dec). 'Raptors installed by' is the earliest of these that is done (a booster's roll to the pad)."
@@ -287,7 +289,8 @@
         "happening": "{vehicle} spin prime under way at {place}",
         "planned": "{vehicle} spin prime {when}",
         "aborted": "Spin prime attempt stopped",
-        "card": "Spin prime"
+        "card": "Spin prime",
+        "nextLine": "Spin prime"
       },
       "purpose": "spin prime"
     },
@@ -347,7 +350,8 @@
         "aborted": "Static fire attempt stopped",
         "card": "Static fires",
         "repeatRound": "{sentence} ({ordinal} round)",
-        "_repeatRound": "A real repeat (a second firing after the first one finished) keeps its own sentence and adds the round, e.g. 'Fired all six engines in a full-duration static fire (2nd round)'."
+        "_repeatRound": "A real repeat (a second firing after the first one finished) keeps its own sentence and adds the round, e.g. 'Fired all six engines in a full-duration static fire (2nd round)'.",
+        "nextLine": "Static fire"
       },
       "purpose": "static fire"
     },
@@ -359,7 +363,7 @@
         "ship"
       ],
       "order": {
-        "booster": 30,
+        "booster": 45,
         "ship": 40
       },
       "milestone": "pad",
@@ -368,7 +372,6 @@
       "canRepeat": true,
       "impliedBy": {
         "booster": [
-          "static_fire",
           "stacked",
           "wdr",
           "launch"
@@ -410,10 +413,16 @@
         "happening": "{vehicle} is on the move to {place}",
         "planned": "{vehicle} roll to {place} {when}",
         "aborted": "Rollout called off",
-        "card": "To the pad"
+        "card": "To the pad",
+        "nextLine": "Roll to the pad for {purpose}"
       },
-      "_orderNote": "Boosters roll to the pad BEFORE their static fire (they fire at the pad). Ships static fire at Massey's, then roll to the pad.",
-      "purpose": "rollout"
+      "_orderNote": "14 Dec: 'To the pad' is the final roll-out (after cryo and static fires) for booster and ship alike, so it comes after the static fire for both. A booster's roll-out for its static fire is a move for the static fire, not this step.",
+      "purpose": "rollout",
+      "countsOnlyAfter": [
+        "cryo",
+        "static_fire"
+      ],
+      "_countsOnlyAfter": "14 Dec: 'To the pad' is the final roll-out for stacking and launch, after cryo and static fires (booster and ship alike). An earlier roll-out (for a static fire) is a move for that milestone: a notification candidate only, never a card."
     },
     {
       "id": "stacked",
@@ -466,7 +475,8 @@
         "happening": "Stacking under way at {place}",
         "planned": "Stacking {when}",
         "aborted": "Stacking paused",
-        "card": "Stacking"
+        "card": "Stacking",
+        "nextLine": "Stacking"
       },
       "purpose": "stacking",
       "needsPlaceKind": "pad",
@@ -515,7 +525,8 @@
         "happening": "Wet dress rehearsal under way at {place}",
         "planned": "Wet dress rehearsal {when}",
         "aborted": "Wet dress rehearsal stopped early",
-        "card": "Wet dress rehearsal"
+        "card": "Wet dress rehearsal",
+        "nextLine": "Wet dress rehearsal"
       },
       "purpose": "wet dress rehearsal"
     },
@@ -561,7 +572,8 @@
         "happening": "{vehicle} propellant loading test at {place}",
         "planned": "{vehicle} propellant loading test {when}",
         "aborted": "Loading test stopped early",
-        "card": "Loading test"
+        "card": "Loading test",
+        "nextLine": "Propellant loading test"
       },
       "purpose": "loading test"
     },
@@ -604,7 +616,8 @@
         "happening": "{vehicle} payload loading at {place}",
         "planned": "{vehicle} payload loading {when}",
         "aborted": "Payload loading paused",
-        "card": "Payload"
+        "card": "Payload",
+        "nextLine": "Payload loading"
       },
       "purpose": "payload loading"
     },
@@ -657,7 +670,8 @@
         "happening": "Liftoff! Flight {flight} is on its way",
         "planned": "Flight {flight} launch {when}",
         "aborted": "Launch attempt scrubbed",
-        "card": "Launch"
+        "card": "Launch",
+        "nextLine": "Launch"
       },
       "purpose": "launch"
     },
@@ -925,7 +939,13 @@
         "earlier": "Brought forward to NET {date} · {when}",
         "firstText": "NET {date} announced.",
         "laterText": "Moved to NET {date}.",
-        "earlierText": "Brought forward to NET {date}."
+        "earlierText": "Brought forward to NET {date}.",
+        "firstAt": "NET {date}, {time} UK · announced {when}",
+        "laterAt": "Moved to NET {date}, {time} UK · {when}",
+        "earlierAt": "Brought forward to NET {date}, {time} UK · {when}",
+        "firstTextAt": "NET {date}, {time} UK announced.",
+        "laterTextAt": "Moved to NET {date}, {time} UK.",
+        "earlierTextAt": "Brought forward to NET {date}, {time} UK."
       }
     },
     "launch_status": {
@@ -1005,8 +1025,14 @@
         "mount_work": "Launch mount work",
         "tower_work": "Tower work",
         "tank_farm": "Tank farm work",
-        "other": "Pad work"
-      }
+        "other": "Pad work",
+        "lifted_onto_mount": "Lifted onto the launch mount",
+        "removed_from_mount": "Removed from the launch mount",
+        "pusher_test": "Pusher test",
+        "fit_check": "Fit check"
+      },
+      "_vehicles": "Pad work for a vehicle (forVehicle) with a milestone (forStep) is that milestone card's earlier update; with no milestone it is a Pad activity card. Site-wide pad work (no vehicle) is the General card's Pad row, with its own history.",
+      "none": "No pad work posted yet"
     },
     "mission_plan": {
       "layer": "record",
@@ -1087,7 +1113,13 @@
         "hour",
         "minute",
         "second"
-      ]
+      ],
+      "confirmedStatuses": [
+        "Go"
+      ],
+      "pillNet": "NET",
+      "pillConfirmed": "Confirmed",
+      "_pill": "The Launch date category's status pill: NET until SpaceX confirms the date and time (status Go, minute precision), then Confirmed. The headline is the date only."
     },
     "chip": {
       "_about": "The upcoming card's top-left chip. 'net' while the date is provisional; countdown when Launch Library gives an hour or better; a Launch Library status can set another state. The Date row hides while the chip shows a state in hideDateRowWhen, so the date appears once (Bernardo, 14 Dec).",
@@ -1106,7 +1138,11 @@
       },
       "hideDateRowWhen": [
         "net"
-      ]
+      ],
+      "countdownStatuses": [
+        "Go"
+      ],
+      "_countdown": "The chip counts down only once SpaceX has confirmed the date and time (Launch Library status Go at minute precision). Until then it shows the NET date, so the Date row stays hidden."
     }
   },
   "merge": {
@@ -1331,5 +1367,30 @@
     "_about": "Vehicle card count on the Road page (14 Dec): the update cards shown, repeats included, never the dashed next step.",
     "one": "{n} update",
     "many": "{n} updates"
+  },
+  "nextLine": {
+    "_about": "Yellow means next (14 Dec): the tile's bottom line and the upcoming card's line under the description. {purpose} = the purpose a post stated for that step (forStep), else unknownPurpose.",
+    "pattern": "Next → {text}",
+    "both": "Next → Both vehicles · {text}",
+    "perVehicle": "Next → {vehicle} · {text}",
+    "unknownPurpose": "stacking / testing"
+  },
+  "historyLine": "{text} · {date}",
+  "journey": {
+    "_about": "A transport leg between sites (e.g. Starbase to Florida) is one Pad activity card: the departure, transit stops and arrivals, condensed to maxItems (intermediate arrivals in the destination region dropped). Shown once the vehicle arrives.",
+    "maxItems": 5,
+    "title": "Journey to {place}",
+    "left": "Left {place}",
+    "at": "At {place}",
+    "arrived": "Arrived at {place}"
+  },
+  "flightSite": {
+    "_about": "Each flight's site comes from Launch Library's pad (matched to places.json aliases), never assumed.",
+    "pattern": "{pad}, {site}",
+    "none": "Site to come",
+    "siteNames": {
+      "starbase_pads": "Starbase, Texas",
+      "florida_pads": "Kennedy Space Center, Florida"
+    }
   }
 }

@@ -91,11 +91,14 @@ function subCards(events, active, m, flight, cfg) {
   const vs = [...active].sort((a, b) => (vehicleKind(a) === "ship" ? 0 : 1) - (vehicleKind(b) === "ship" ? 0 : 1));
   return vs.map((v) => {
     const cards = vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m);
-    const items = cards.map((c) => {
+    const items = cards.flatMap((c) => {
       const same = cards.filter((x) => x.kind === "step" && x.type === c.type).reverse(); // oldest first
       const n = c.kind === "step" ? same.indexOf(c) + 1 : 0;
       const label = !c.date ? "" : n && same.length > 1 ? fill(ov.roundLabel, { n, date: c.date }) : fill(ov.dateLabelOnly, { date: c.date });
-      return { label, text: fill(ov.subText, { sentence: c.text }), link: roadLink(flight, v, c.type, c.event && c.event.id) };
+      const link = roadLink(flight, v, c.type, c.event && c.event.id);
+      // The whole story (like v1): each card's earlier updates follow it, newest first.
+      const hist = (c.history || []).filter((h) => h.text).map((h) => ({ label: h.at ? fill(ov.dateLabelOnly, { date: shortDate(h.at) }) : "", text: fill(ov.subText, { sentence: h.text }), link }));
+      return [{ label, text: fill(ov.subText, { sentence: c.text }), link }, ...hist];
     });
     return { vehicle: vehicleName(v), items };
   }).filter((g) => g.items.length);

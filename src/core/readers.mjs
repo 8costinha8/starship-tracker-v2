@@ -55,8 +55,21 @@ export function addLaunchDates(post, drafts, cfg, nextFlight = null) {
   if (!found) return drafts;
   const flight = found.flight ?? (drafts.find((d) => d.flight != null) || {}).flight ?? nextFlight;
   if (flight == null) return drafts;
-  if (drafts.some((d) => d.type === "launch_date")) return drafts.map((d) => (d.type === "launch_date" ? { ...d, net: found.net, flight: d.flight ?? flight } : d));
-  return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "launch_date", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "day", flight, net: found.net, official: false, recap: null }];
+  const netAt = launchTimeOf(post.text, found.net, cfg);
+  if (drafts.some((d) => d.type === "launch_date")) return drafts.map((d) => (d.type === "launch_date" ? { ...d, net: found.net, flight: d.flight ?? flight, netAt } : d));
+  return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "launch_date", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "day", flight, net: found.net, netAt, official: false, recap: null }];
+}
+
+/** The launch time a post gives for that day ('01:00 UTC', '7:00 PM CT'): one distinct time with a zone, else null. */
+function launchTimeOf(text, net, cfg) {
+  const R = cfg.words.readers.closure, t = String(text || ""), y = +net.slice(0, 4), mo = +net.slice(5, 7) - 1, day = +net.slice(8, 10);
+  const out = new Set(), rx = /\b(\d{1,2}):(\d{2})\s*(AM|PM)?\s*(UTC|GMT|CT|CST|CDT)\b/gi;
+  let m;
+  while ((m = rx.exec(t))) {
+    const h = (+m[1] % (m[3] ? 12 : 24)) + (m[3] && m[3].toUpperCase() === "PM" ? 12 : 0), z = m[4].toUpperCase() === "GMT" ? "UTC" : m[4].toUpperCase();
+    out.add(toUtc(y, mo, day, h, +m[2], z, R));
+  }
+  return out.size === 1 ? [...out][0] : null;
 }
 
 /**

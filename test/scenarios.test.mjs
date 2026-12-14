@@ -211,12 +211,29 @@ const RUN = {
   versionCases: (sc, ev) => { let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; assert.deepEqual((events[0].versions || []).map((v) => v.status), sc.expect.versions); },
   mergeThenTile: (sc, ev) => { let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; const t = core.trackerTile(events, sc.input.vehicle, cfg, sc.now); for (const [k, v] of Object.entries(sc.expect)) assert.equal(t[k], v, k); },
   atAfterMerge: (sc, ev) => { let events = ev; const got = []; for (const d of sc.input.drafts) { const r = core.mergeDraft(events, d, cfg, sc.now); events = r.events; got.push(r.event.at); } assert.deepEqual(got, sc.expect.at); },
+  datePill: (sc) => { assert.deepEqual(sc.input.cases.map((l) => core.launchDateRow(l, [], cfg).text), sc.expect.pill, "pill"); assert.deepEqual(sc.input.cases.map((l) => core.launchDateLine(l, [], cfg).text), sc.expect.text, "headline"); },
+  launchDateFromPostsAt: (sc) => assert.equal(core.addLaunchDates(sc.input.post, [], cfg, 16).find((d) => d.type === "launch_date").netAt, sc.expect.netAt),
+  vehicleCardsHist: (sc, ev) => assert.deepEqual(core.vehicleCards(ev, sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.text, (c.history || []).map((h) => h.line)]), sc.expect.cards),
+  generalPad: (sc, ev) => { const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, null, []); assert.deepEqual(g.map((c) => c.kind), sc.expect.kinds); const p = g.find((c) => c.kind === "pad"); assert.equal(p.text, sc.expect.text); assert.deepEqual(p.history.map((h) => h.line), sc.expect.history); },
+  nextLineCases: (sc, ev) => { assert.deepEqual(sc.input.vehicles.map((v) => core.nextLine(ev, v, cfg, sc.now)), sc.expect.lines, "tiles"); assert.deepEqual(core.flightNextLines(ev, sc.input.flight, cfg, sc.now), sc.expect.flight, "card"); },
+  flightSiteCases: (sc) => assert.deepEqual(sc.input.cases.map((l) => core.flightSite(l, cfg)), sc.expect.texts),
   launchHistory: (sc, ev) => assert.deepEqual(core.launchDateHistory(ev, sc.input.flight, cfg).map((h) => h.line), sc.expect.lines),
   arrivalCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.addArrivals(c.post, c.drafts, cfg).filter((d) => d.type === "move").map((d) => ({ vehicle: d.vehicle, vehicleKind: d.vehicleKind ?? null, place: d.place, status: d.status }))), sc.expect.got),
   progressChip: (sc, ev) => {
     const c = core.progressChip(ev, sc.input.flight, cfg, sc.input.dateLine);
     assert.deepEqual(c.dots.map((d) => d.fill), sc.expect.fills);
     assert.equal(c.done, sc.expect.done); assert.equal(c.total, sc.expect.total);
+  },
+  journeyShape: (sc, ev) => {
+    const c = core.journeyCards(ev, sc.input.vehicle, cfg)[0];
+    assert.ok(c, "no journey card");
+    const h = c.history.map((x) => x.text);
+    assert.equal(c.text, sc.expect.title); assert.equal(h[h.length - 1], sc.expect.first); assert.ok(h[0].startsWith(sc.expect.lastStartsWith), h[0]);
+    assert.ok(h.length >= sc.expect.min && h.length <= sc.expect.max, String(h.length));
+  },
+  overviewStory: (sc, ev) => {
+    const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
+    assert.deepEqual((row.groups || []).flatMap((g) => g.items.map((i) => i.text.replace(/\.$/, ""))), sc.expect.texts);
   },
   overviewRows: (sc, ev) => {
     const rows = core.overviewRows(ev, sc.input.flight, cfg, sc.now, sc.input.ll2 || null);
