@@ -181,6 +181,7 @@ Every fact in the app is one of these. Shape (stored in `data/events.json` as `{
 | `at` | when it happened (or is planned). UTC ISO. Displayed in Europe/London |
 | `certainty` | `confirmed` / `reported` (internal only, NEVER displayed) |
 | `round` | for repeatable steps: 1st, 2nd, 3rd done round |
+| `rev` | how many times a value in the type's `newerValueWins` changed (a moved official launch date). Missing = 0 |
 | `detail` | small structured extras: `engines`, `allEngines`, `fullDuration`, `result` (caught/splashdown/lost), `from`, `via`, `forStep`, `forVehicle`, `windowStart`, `windowEnd`, `reason`, `what`, `notable`, `net`, `official`, `state`, `phase`, `flight` (assignment), `replaces`, `seeded` |
 
 **Implied steps are NOT stored as events.** They are worked out at display time (`stepStates()` → state `doneBy`).
@@ -212,7 +213,7 @@ Every fact in the app is one of these. Shape (stored in `data/events.json` as `{
 **Rules agreed with Bernardo**
 - An **aborted** attempt always shows as a card in that vehicle's section ("Static fire attempt stopped"). If the step was never completed it stays open (can be "next"). If it was completed before, it **stays done** (never downgraded to in progress).
 - **Repeat rounds** read: "Completed a 3rd round of cryo tests", date small in the top right. Static fires with engine detail use the detail sentence instead ("Fired all six engines in a full-duration static fire").
-- **Optional steps** (wet dress rehearsal, spin prime, extra rounds, loading tests, payload loading) never appear in the dots unless they happen, and can only become "next" when announced.
+- **Optional steps** (wet dress rehearsal, spin prime, extra rounds, loading tests, payload loading) appear in the dots once they are announced or have happened: a planned wet dress rehearsal shows as an empty dot. They can only become "next" when announced.
 - **Moves are never cards.** A move updates the tracker and can push. A card appears only when a move completes a step (arriving at a pad completes `to_pad`: ONE card, "Rolled out to Pad 2").
 
 **The one 'next' line** (on the upcoming card; `nextMove()`):
@@ -223,7 +224,7 @@ Every fact in the app is one of these. Shape (stored in `data/events.json` as `{
 5. Flights without an upcoming card (Flight 17 today) show each vehicle's own next inside its tracker tile instead.
 
 **Dots**
-- Per vehicle section: the pre-launch core steps in that vehicle's order + optional steps that happened. Full = done/doneBy, half = in progress, hollow = not yet. Label "3 of 5".
+- Per vehicle section: the pre-launch core steps in that vehicle's order + optional steps that are announced or happened. Full = done/doneBy, half = in progress, hollow = not yet. Label "3 of 5".
 - Upcoming card chip ("Road to Flight 16 · ●●◐◐○◐ · 2 of 6 done"): keeps v1's six dots (cryo, Raptors, static fire, pad, licence, launch date). A vehicle milestone is full when every active vehicle has it, half when one does.
 
 ---
@@ -341,13 +342,13 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 | **Normal** | step completed (cryo, to the pad, stacked), moves between sites, road closure for a known purpose, aborted tests, new vehicle lined up | Immediately, one per event |
 | **Silent** | shuffles inside one site, repeat posts about the same event, test articles (unless notable), tracker-only dates, implied steps, anything stale | Never pushed |
 
-**One push per event per status step up.** A second push for the same event only when its status rises (happening → done). An arrival push is skipped if the "on the move" push went out under 2 hours earlier. Stale events (e.g. a `done` older than 24 h, a `happening` older than 6 h) never push: this also makes backfills silent.
+**One push per event per status step up.** A second push for the same event only when its status rises (happening → done), or when a `newerValueWins` value changes (`rev` goes up: an official launch date moves, Big push "Flight 16 moved to NET 20 Dec"). An arrival push is skipped if the "on the move" push went out under 2 hours earlier. Stale events (e.g. a `done` older than 24 h, a `happening` older than 6 h) never push: this also makes backfills silent.
 
 ### 10.2 Format (like v1)
 Title: `{milestone icon} {milestone label} · Flight {n}` e.g. `💥 Static fires · Flight 16`. Body: the card sentence with the vehicle, e.g. `Ship 43: Fired all six engines in a full-duration static fire`. Link: `#/road/16/S43` or `#/updates`.
 
 ### 10.3 The 08:45 recap
-At the first checker run at or after **08:45 Europe/London** (DST-aware; `recap()`), send ONE push summing up every Big/Normal push sent since 23:00 the evening before: `☀️ Overnight at Starbase`, up to 3 items + "and N more", opening `#/updates`. Nothing overnight → no recap. Once per day (`state.lastRecapDay`). Pushes during the night still go out as they happen; the recap is extra.
+At the first checker run at or after **08:45 Europe/London** (DST-aware; `recap()`), send ONE push summing up every Big/Normal push sent since 23:00 the evening before: `☀️ Overnight at Starbase`, up to 3 items + "and N more", opening `#/updates`. Nothing overnight → no recap. Once per day (`state.lastRecapDay`). Cut-off 12:00 Europe/London: if no run reaches it before 12:00 (for example the checker was down), there is no recap that day. Pushes during the night still go out as they happen; the recap is extra.
 
 ### 10.4 Firebase (new project for v2)
 - New Firebase project (not v1's), so v1 subscribers never get v2 test pushes.
