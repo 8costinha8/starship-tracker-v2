@@ -1,5 +1,5 @@
 {
-  "_about": "v1's current look ('energy design'), written down so v2 matches it. Use these as CSS custom properties (--bg, --card ...). Change the look here, not in components.",
+  "_about": "v1's current look ('Energy v10' design), written down so v2 matches it. theme.js writes these into CSS custom properties (--bg, --card ...) and the components read the motion numbers from here. src/app/styles.css is v1's stylesheet ported as-is; change tokens here, not in components.",
   "version": 1,
   "colours": {
     "bg": "#0D111D",
@@ -28,13 +28,29 @@
   },
   "fonts": {
     "body": "Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
-    "bodyWeights": [400, 500, 600, 700],
+    "bodyWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
     "display": "'Space Grotesk', Manrope, system-ui, sans-serif",
-    "displayWeights": [500, 700],
+    "displayWeights": [
+      500,
+      700
+    ],
     "displayUse": "Flight numbers, countdown digits, 'N days' gap labels.",
     "loading": "Load both with ONE <link> in index.html (an @import inside CSS blocked v1's whole stylesheet)."
   },
-  "radius": { "card": "18px", "inner": "12px", "pill": "999px", "headerPill": "16px" },
+  "radius": {
+    "card": "22px",
+    "hero": "26px",
+    "thumb": "14px",
+    "photo": "12px",
+    "inner": "12px",
+    "pill": "999px",
+    "headerPill": "16px"
+  },
   "layout": {
     "mobileColumnMax": "440px",
     "desktopFrom": "900px",
@@ -46,7 +62,27 @@
   "motion": {
     "slide": ".38s cubic-bezier(.2,1,.3,1)",
     "press": "transform .38s cubic-bezier(.3,1.65,.5,1)",
-    "reduceMotion": "Respect prefers-reduced-motion: no slides, no springs."
+    "reduceMotion": "Respect prefers-reduced-motion: no slides, no springs.",
+    "hdrEase": ".38s cubic-bezier(.2,1,.3,1)",
+    "spring": ".42s cubic-bezier(.34,1.32,.64,1)",
+    "expandMs": 300,
+    "_expandMs": "Past card open/close: heights and scroll move together on one ease-out cubic curve; one card open at a time.",
+    "header": {
+      "inactiveScale": 0.9,
+      "pillGapPx": 10
+    },
+    "swipe": {
+      "commitDistance": 0.18,
+      "flickPxPerMs": 0.3,
+      "pageSlideMs": 400
+    },
+    "carousel": {
+      "autoplayPxPerSec": 30,
+      "rampMs": 600,
+      "resumeMs": 3000,
+      "showDotsOnPastCards": false
+    },
+    "revealStaggerMs": 55
   },
   "cards": {
     "doneStep": "1px solid {milestoneColour} at ~60% opacity + background {milestoneColour} at ~8% + optional INSET glow. Never an outer glow (v1 lesson 29 Nov: outer glows spill and get clipped into hard boxes).",

@@ -2,9 +2,11 @@
   "_about": "Phase 2 fixture for the upcoming card. Real data replaces it in Phase 4.",
   "flight": 16,
   "net": "16 Dec",
-  "site": "Starbase",
-  "vehicles": "Booster 23 / Ship 43",
+  "site": "Pad 2, Starbase, Texas",
+  "vehicleLabel": "Vehicle V3",
+  "vehicles": "Booster 23, Ship 43",
   "next": "Booster 23 · Static fire next",
+  "note": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites into Low Earth Orbit.",
   "chip": {
     "dots": [
       {

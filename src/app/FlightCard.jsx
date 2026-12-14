@@ -1,46 +1,94 @@
 import React, { useState } from "react";
-import Gallery from "./Gallery.jsx";
+import PhotoCarousel from "./PhotoCarousel.jsx";
 import { asset, longDate } from "./format.js";
+import { milestoneVars, milestoneLabel, milestoneShort } from "./theme.js";
 
 const OUTCOME = { success: "Success", partial: "Partial", failure: "Failure" };
+const CHEV = <svg className="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const PLAY = <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M4 2.5l7 4-7 4z" fill="currentColor" /></svg>;
+
+/** A photo tile. Cover-cropped, never padded with flat bars. Source credit: logo badge comes in Phase 6 (no names in text). */
+function PhotoSlot({ size, src, alt, onClick, eager }) {
+  const sizes = size === "thumb" ? "120px" : "(max-width: 899px) 48vw, 220px";
+  return (
+    <div className={"photo photo-" + size + " has-img" + (onClick ? " tappable" : "")} onClick={onClick}>
+      <img src={src} alt={alt || ""} loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : "low"} sizes={sizes} />
+    </div>
+  );
+}
+
+/** Archived Road to Flight N (static content from v1): dots, count and the boxes grid. */
+function PastRoad({ f, open }) {
+  const [pastOpen, setPastOpen] = useState(false);
+  const r = f.road;
+  const id = "past-" + f.n;
+  return (
+    <>
+      <button type="button" className={"past-toggle" + (pastOpen ? " open" : "")} aria-expanded={pastOpen} aria-controls={id}
+        tabIndex={open ? 0 : -1} onClick={(e) => { e.stopPropagation(); setPastOpen((v) => !v); }} onKeyDown={(e) => e.stopPropagation()}>
+        <span className="past-toggle-title">{"Road to Flight " + f.n}</span>
+        <span className="road-dots">{r.done.map((m) => <i key={m} className="dot dot-done" data-cat={m} style={milestoneVars(m)} role="img" aria-label={milestoneLabel(m) + ": done"} />)}</span>
+        <span className="road-count"><span className="rc-full">{r.done.length + " of " + r.done.length + " done"}</span><span className="rc-slash">{r.done.length + "/" + r.done.length}</span></span>
+        <svg className="past-chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      <div className={"past-wrap" + (pastOpen ? " open" : "")} id={id} aria-hidden={!pastOpen}><div className="past-wrap-inner">
+        <div className="past-sum" aria-label={"Road to Flight " + f.n}>
+          {r.boxes.map((b, i) => (
+            <div className="past-box" key={i} data-id={b.milestone} style={milestoneVars(b.milestone)}>
+              <div className="past-box-top"><span className="past-veh">{b.vehicle}</span><span className="past-pill">{milestoneShort(b.milestone)}</span></div>
+              <p className="past-text">{b.lines.map((l, k) => <React.Fragment key={k}>{k ? <br /> : null}{l}</React.Fragment>)}</p>
+            </div>
+          ))}
+        </div>
+      </div></div>
+    </>
+  );
+}
 
 /** ONE template for every past flight (guide 11.2). Data: content/flights/N.json. */
-export default function FlightCard({ f, eager }) {
-  const [open, setOpen] = useState(false);
-  const vehicles = [f.booster, f.ship].filter(Boolean).join(" / ");
+export default function FlightCard({ f, open, onTap, onPhotoTap, register, eager }) {
+  const name = "Starship Flight " + f.n;
+  const thumb = asset(f.photo.thumb);
+  const onKey = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(f.n); } };
+  // closed: the thumb opens the card like the rest of the header; open: it opens the photo
+  const thumbTap = open ? (e) => { e.stopPropagation(); onPhotoTap(asset(f.photo.gallery[0] || f.photo.thumb), name); } : undefined;
   return (
-    <article className={"card fc" + (open ? " is-open" : "")}>
-      <button type="button" className="fc-head" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <img className="fc-thumb" src={asset(f.photo.thumb)} alt="" width="72" height="72" loading={eager ? "eager" : "lazy"} decoding="async" />
-        <span className="fc-info">
-          <span className="fc-top">
-            <span className="fc-title"><small>Flight</small> <b>{f.n}</b></span>
+    <article ref={(el) => register(f.n, el)} className={"card" + (open ? " is-open" : "")}>
+      <div className="card-head" role="button" tabIndex={0} aria-expanded={open} onClick={() => onTap(f.n)} onKeyDown={onKey}>
+        <PhotoSlot size="thumb" src={thumb} alt={name} onClick={thumbTap} eager={eager} />
+        <div className="info">
+          <div className="info-top">
+            <div className="title"><span className="t-word">Starship Flight</span> <span className="t-num">{f.n}</span></div>
             <span className={"pill pill-" + f.outcome}>{OUTCOME[f.outcome]}</span>
-          </span>
-          <span className="fc-sub">{longDate(f.date)}</span>
-          <span className="fc-sub">{`${f.pad}, ${f.site}`}</span>
-          <span className="fc-sub">{vehicles ? `${f.block} · ${vehicles}` : f.block}</span>
-        </span>
-        <svg className="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-      {open && (
-        <div className="fc-more">
-          <h3 className="fc-headline">{f.headline}</h3>
-          <p className="fc-story">{f.story}</p>
-          <Gallery photos={f.photo.gallery} alt={`Starship Flight ${f.n}`} />
-          {f.highlights ? (
-            <a className="hl" href={f.highlights} target="_blank" rel="noopener noreferrer">
-              <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M4 2.5l7 4-7 4z" fill="currentColor" /></svg>
-              Watch the flight highlights
-            </a>
-          ) : (
-            <span className="hl hl-soon" aria-disabled="true">
-              <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M4 2.5l7 4-7 4z" fill="currentColor" /></svg>
-              Highlights coming soon
-            </span>
-          )}
+          </div>
+          <div className="date">{longDate(f.date)}</div>
+          <div className="sub">{f.pad + ", " + f.site}</div>
+          <div className="sub">{f.block}{f.booster || f.ship ? " · " + (f.booster || "TBC") + " / " + (f.ship || "TBC") : null}</div>
         </div>
-      )}
+        {CHEV}
+      </div>
+      <div className="more">
+        <div className="more-inner">
+          <div className="more-pad">
+            <h3 className="headline">{f.headline}</h3>
+            <p className="story">{f.story}</p>
+            {f.road && <PastRoad f={f} open={open} />}
+            {open ? (
+              <PhotoCarousel>
+                {f.photo.gallery.map((p, i) => (
+                  <PhotoSlot key={p} size="wide" src={asset(p)} eager={i < 2} alt={f.headline + " — photo " + (i + 1)}
+                    onClick={() => onPhotoTap(asset(p), f.headline + " — photo " + (i + 1))} />
+                ))}
+              </PhotoCarousel>
+            ) : null}
+            {f.highlights ? (
+              <a className="highlights-link" href={f.highlights} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>{PLAY}Watch the flight highlights</a>
+            ) : (
+              <span className="highlights-link highlights-soon" aria-disabled="true">{PLAY}Highlights coming soon</span>
+            )}
+          </div>
+        </div>
+      </div>
     </article>
   );
 }

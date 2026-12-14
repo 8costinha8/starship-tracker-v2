@@ -1,140 +1,792 @@
-/* All colours, fonts, radii and motion come from CSS variables set by theme.js (config/theme.json). */
-*, *::before, *::after { box-sizing: border-box; }
-html, body, #root { height: 100%; margin: 0; }
-body {
-  background: var(--grad-page-glow);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.45;
+/* Starship Tracker v2 look = v1's look. Tokens: config/theme.json (written as CSS variables by theme.js). */
+/* ===== v1 base stylesheet, ported as-is from v1 app.js css. Colour and motion tokens come from config/theme.json (theme.js). ===== */
+
+.st {
+  --sat: env(safe-area-inset-top, 0px); /* status bar / Dynamic Island (standalone PWA, viewport-fit=cover) */
+  min-height: 100vh; color: var(--text);
+  background: radial-gradient(130% 55% at 50% -8%, #2E3D63 0%, #1A2236 62%), #1A2236;
+  font-family: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  overflow: hidden;
 }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
-a { color: var(--link); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.st *, .st *::before, .st *::after { box-sizing: border-box; }
+button, input, textarea, select { font: inherit; } /* 24 Nov: buttons and fields use the app font (Manrope), never the browser default */
+html, body, .st { overflow-anchor: none; } /* we handle scroll position ourselves */
+.title { min-width: 0; } /* 15 Nov: "Starship Flight 15" wraps as text so the status pill stays whole and top-right */
+.t-word { overflow-wrap: break-word; }
+.st-wrap { max-width: 440px; margin: 0 auto; padding: calc(18px + var(--sat)) 18px 72px; }
 
-.app { height: 100%; display: flex; flex-direction: column; }
-
-/* Header */
-.hdr {
-  display: flex; align-items: center; gap: 10px;
-  padding: calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) 10px calc(env(safe-area-inset-left) + 14px);
-  background: var(--header);
-  border-bottom: 1px solid var(--line);
-}
+/* header */
+.top { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; margin-bottom: 22px; }
 .round-btn {
-  flex: 0 0 var(--tap); width: var(--tap); height: var(--tap); border-radius: 50%;
-  display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); color: var(--muted);
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); color: var(--muted);
 }
-.hdr-pills { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; }
-.hdr-pill {
-  min-height: var(--tap); border-radius: var(--r-header-pill); padding: 6px 12px;
-  display: flex; flex-direction: column; justify-content: center; background: var(--card); border: 1px solid var(--line);
-  transition: var(--press);
+.round-btn:focus-visible, .card-head:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 3px; }
+.brand { text-align: center; font-weight: 600; font-size: 15px; }
+.brand span { display: block; font-weight: 400; font-size: 12px; color: var(--faint); margin-top: 1px; }
+
+/* next flight */
+.next {
+  border-radius: 24px; padding: 18px 18px 20px;
+  background: linear-gradient(160deg, #3B4878 0%, #2B3558 100%);
+  border: 1px solid rgba(170,190,245,.25);
+  box-shadow: 0 24px 48px -28px rgba(8,12,28,.9);
 }
-.hdr-pill small { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
-.hdr-pill b { font-size: 15px; font-weight: 700; }
-.hdr-pill.is-on { background: var(--grad-header-pill); border-color: transparent; }
-.hdr-pill.is-on small { color: rgba(255,255,255,.85); }
-
-/* Pages: swipe on mobile, two columns on desktop */
-.pages {
-  flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+.next-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.watch-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 600;
+  white-space: nowrap; text-decoration: none;
+  color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1);
 }
-.pages::-webkit-scrollbar { display: none; }
-.page {
-  flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 16px calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 14px);
+.watch-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+a.watch-badge-live {
+  color: #fff; background: var(--red); border-color: var(--red); cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(238,107,110,.8);
 }
-.col { max-width: var(--col-max); margin: 0 auto; display: flex; flex-direction: column; }
-@media (min-width: 900px) {
-  .pages { overflow-x: hidden; scroll-snap-type: none; }
-  .page { flex: 1 1 50%; }
-  .hdr-pill { pointer-events: none; }
-  .hdr-pill:not(.is-on) { background: var(--card); }
+a.watch-badge-live:active { transform: scale(.96); }
+.watch-badge-live .watch-dot { background: #fff; animation: watch-pulse 1.1s ease-in-out infinite; }
+@keyframes watch-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+.cd { display: inline-flex; border-radius: 10px; overflow: hidden; font-size: 13px; font-weight: 600; }
+.cd-tag { background: var(--red); color: #fff; padding: 6px 9px; }
+.cd-val { background: #F4F6FB; color: #1D2540; padding: 6px 10px; font-variant-numeric: tabular-nums; }
+.cd-tbc { background: rgba(255,255,255,.1); color: #fff; }
+.cd-inflight .cd-tag-live {
+  background: linear-gradient(135deg, #EE6B6E 0%, #F0A05A 100%);
+  animation: inflight-pulse 1.4s ease-in-out infinite;
 }
-
-/* Cards */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
-
-/* Upcoming card */
-.up { padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), inset 0 0 40px rgba(255,106,61,.06); }
-.up-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.up-label { color: var(--hot2); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.up-num { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; margin-top: 4px; }
-.net-badge {
-  display: flex; flex-direction: column; align-items: center; padding: 8px 12px; border-radius: var(--r-inner);
-  border: 1px solid rgba(255,201,61,.4); background: rgba(255,201,61,.08); color: var(--net-badge-text);
+.cd-tag-outcome.cd-tag-success { background: #3E8F6A; }
+.cd-tag-outcome.cd-tag-partial { background: #A8893A; }
+.cd-tag-outcome.cd-tag-failure { background: #C45656; }
+.cd-tag-outcome.cd-tag-pending { background: rgba(255,255,255,.18); }
+@keyframes inflight-pulse {
+  0%, 100% { filter: brightness(1); box-shadow: 0 0 0 0 rgba(238,107,110,.45); }
+  50% { filter: brightness(1.12); box-shadow: 0 0 0 6px rgba(238,107,110,0); }
 }
-.net-badge small { font-size: 11px; font-weight: 700; letter-spacing: .1em; }
-.net-badge b { font-family: var(--font-display); font-size: 17px; }
-.up-rows { margin: 16px 0 0; display: grid; gap: 6px; }
-.up-rows div { display: flex; gap: 12px; }
-.up-rows dt { width: 64px; color: var(--faint); font-size: 13px; }
-.up-rows dd { margin: 0; font-weight: 600; }
-.up-next { margin: 14px 0 0; color: var(--hot2); font-weight: 700; }
-.road-chip {
-  margin-top: 14px; width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: 10px;
-  padding: 8px 14px; border-radius: var(--r-pill); background: var(--card-open); border: 1px solid var(--line); font-size: 13px; font-weight: 600;
+.next-title { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 16px; }
+.next-title .t-word { font-size: 21px; font-weight: 600; color: var(--text); }
+.next-title .t-num { font-size: 30px; font-weight: 400; line-height: .9; letter-spacing: -.015em; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13.5px; margin: 0 0 14px; }
+.facts dt { color: #AAB6D6; }
+.facts dd { margin: 0; }
+.facts .pred-basis { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.next-note { font-size: 13.5px; line-height: 1.55; color: #CDD6EE; margin: 0; }
+.next-upd { font-size: 13.5px; line-height: 1.55; color: #CDD6EE; margin: 6px 0 0; overflow-wrap: break-word; } /* one flowing mission paragraph, same look as the note */
+
+/* connector between cards */
+.gap { position: relative; height: 46px; }
+.gap-line { position: absolute; left: 54px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.gap-line.dashed { background: none; border-left: 1px dashed #5A6A9A; }
+.gap-label { position: absolute; left: 68px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* flight card */
+.card { background: var(--card); border-radius: 18px; transition: background-color .3s; }
+.card.is-open { background: var(--card-open); }
+.card-head { -webkit-tap-highlight-color: transparent; touch-action: manipulation; position: relative; display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 12px; cursor: pointer; border-radius: 18px; }
+.photo {
+  position: relative; overflow: hidden; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(165deg, #34466E 0%, #1C263D 100%); color: #8EA3D4;
 }
-.chip-count { margin-left: auto; color: var(--muted); font-weight: 500; white-space: nowrap; }
-
-/* Dots */
-.dots { display: inline-flex; gap: 5px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--c); display: inline-block; }
-.dot-full { background: var(--c); }
-.dot-half { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); }
-.dot[data-m="engines"] { box-shadow: 0 0 0 1px var(--m-engines-accent); }
-
-/* Connectors between cards */
-.gap { display: flex; align-items: center; gap: 10px; padding: 10px 0 10px 34px; color: var(--faint); }
-.gap-line { width: 2px; height: 22px; background: var(--line); }
-.gap-line.dashed { background: repeating-linear-gradient(var(--line) 0 4px, transparent 4px 8px); }
-.gap-label { font-family: var(--font-display); font-size: 12px; font-weight: 500; }
-
-/* Past flight card: one template */
-.fc-head { width: 100%; min-height: var(--tap); display: flex; gap: 14px; align-items: center; padding: 12px 14px 12px 12px; }
-.fc-thumb { flex: 0 0 72px; width: 72px; height: 72px; border-radius: var(--r-inner); object-fit: cover; background: var(--card-open); }
-.fc-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.fc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
-.fc-title small { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.fc-title b { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
-.fc-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chev { flex: 0 0 14px; color: var(--faint); transition: transform var(--slide); }
-.fc.is-open { background: var(--card-open); }
-.fc.is-open .chev { transform: rotate(180deg); }
-.pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid currentColor; }
-.pill-success { color: var(--success); }
-.pill-partial { color: var(--partial); }
-.pill-failure { color: var(--failure); }
-.fc-more { padding: 0 14px 14px; }
-.fc-headline { margin: 4px 0 6px; font-size: 17px; font-weight: 700; }
-.fc-story { margin: 0 0 12px; color: var(--muted); }
-
-/* Gallery: 16:9, cover */
-.gal { margin: 0 -2px 12px; }
-.gal-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-inner); }
-.gal-track::-webkit-scrollbar { display: none; }
-.gal-img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; scroll-snap-align: start; background: var(--bg); }
-.gal-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
-.gal-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
-.gal-dots i.on { background: var(--text); }
-
-/* Highlights block: on every flight card */
-.hl {
-  min-height: var(--tap); display: flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: var(--r-inner); border: 1px solid var(--line); font-weight: 600; text-decoration: none; color: var(--text);
+.photo svg { height: 62%; width: auto; opacity: .28; }
+.photo-thumb { width: 84px; height: 104px; }
+.photo-wide { aspect-ratio: 4 / 3; }
+.photo-wide svg { height: 48%; }
+.photo-cap { position: absolute; left: 9px; bottom: 7px; font-size: 10.5px; color: rgba(220,228,245,.55); }
+.photo.has-img img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(88%) contrast(104%) brightness(92%);
 }
-.hl-soon { color: var(--faint); }
+.photo.has-img::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(26,34,54,0) 55%, rgba(26,34,54,.85) 100%),
+    linear-gradient(200deg, rgba(59,72,120,.35) 0%, rgba(26,34,54,0) 55%);
+}
+.photo-label { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 700; color: rgba(240,244,252,.92); z-index: 1; } /* the vehicle name (pipeline-photo-credit) */
+.photo-credit { position: absolute; right: 8px; bottom: 6px; font-size: 9.5px; letter-spacing: .02em; color: rgba(228,234,246,.65); z-index: 1; }
+.photo-thumb .photo-credit { display: none; } /* keep the small thumbnail clean; credit shows on the bigger gallery images */
+.photo.tappable { cursor: pointer; }
 
-/* Road placeholder */
-.road-empty { padding: 18px; }
-.road-empty h2 { margin: 0 0 4px; font-size: 18px; }
-.road-empty p { margin: 0; color: var(--muted); }
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px;
+  background: rgba(8,12,24,0); opacity: 0; pointer-events: none;
+  transition: opacity .25s, background-color .25s;
+}
+.lightbox.show { opacity: 1; pointer-events: auto; background: rgba(8,12,24,.9); }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+.info { min-width: 0; padding-top: 2px; }
+.info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-width: 0; } /* no wrap: the pill stays top-right; the title shrinks and wraps instead */
+.title { display: block; min-width: 0; line-height: 1.15; } /* inline wrap: "Flight 15" can share a line when "Starship Flight" does not fit */
+.title .t-word { font-size: 17px; font-weight: 600; color: var(--text); }
+.title .t-num { font-size: 21px; font-weight: 400; line-height: 1; letter-spacing: -.01em; }
+.date { font-size: 14px; font-weight: 500; margin-top: 8px; }
+.sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.pill { font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; } /* Success / Failure / Partial / Upcoming: never shrink or ellipsize */
+.pill-success { background: rgba(124,200,158,.14); color: #9EDBB8; }
+.pill-partial { background: rgba(230,200,115,.15); color: #EBD38C; }
+.pill-failure { background: rgba(238,120,120,.15); color: #F2A2A2; }
+.chev { position: absolute; right: 14px; bottom: 14px; color: var(--faint); transition: transform .35s; }
+.card.is-open .chev { transform: rotate(180deg); }
+
+/* expand in place */
+.more { display: grid; grid-template-rows: 0fr; } /* animated in JS, see useLayoutEffect */
+.card.is-open .more { grid-template-rows: 1fr; }
+.more-inner { overflow: hidden; }
+.more-pad { padding: 2px 16px 16px; opacity: 0; transition: opacity .25s; }
+.card.is-open .more-pad { opacity: 1; transition: opacity .35s .12s; }
+.headline { font-size: 16px; font-weight: 600; margin: 6px 0 8px; }
+.story { font-size: 14px; line-height: 1.62; color: #C9D2E6; margin: 0 0 14px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.past-toggle { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px 8px 14px; margin: 0 0 12px;
+  border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: rgba(12,16,32,.55); border: 1px solid rgba(170,190,245,.16); transition: background-color .15s, border-color .15s; }
+.past-toggle-title { flex: none; white-space: nowrap; }
+.past-toggle .road-count { flex: 1 0 auto; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.past-toggle:active { border-color: rgba(170,190,245,.3); }
+.past-toggle:focus-visible { outline: 2px solid rgba(170,190,245,.5); outline-offset: 2px; }
+.past-chev { color: var(--text); flex: none; transition: transform .35s; }
+.past-toggle.open .past-chev { transform: rotate(180deg); }
+.past-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.past-wrap.open { grid-template-rows: 1fr; }
+.past-wrap-inner { overflow: hidden; min-height: 0; }
+/* Every past box is ONE fixed size at every width: border + padding + title row + gap + 2 text lines (= 76.1px). Text is summarised to fit (PastText tiers). */
+.past-sum { --past-lh: calc(12px * 1.38); --past-top: 19px; --past-gap: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px;
+  grid-auto-rows: minmax(calc(2px + 8px + 9px + var(--past-top) + var(--past-gap) + 2 * var(--past-lh)), auto); } /* 15 Nov: a box grows instead of cutting text; boxes in a row share its height */
+.past-box { background: #1A2338; border: 1px solid rgba(170,190,245,.12); border-radius: 12px; padding: 8px 10px 9px; min-width: 0; height: 100%; box-sizing: border-box; overflow: hidden; }
+.past-box-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 6px; row-gap: 3px; min-height: var(--past-top); min-width: 0; } /* the pill drops below the name when both can't fit */
+.past-veh { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; flex-shrink: 0; } /* vehicle names are never cut */
+.past-box p { margin: var(--past-gap) 0 0; font-size: 12px; line-height: var(--past-lh); color: #C9D2E6; overflow-wrap: break-word; } /* shorter wording tiers first; the last one wraps in full, never an ellipsis */
+.past-pill { font-size: 9.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  color: var(--t, var(--c)); background: var(--bg, color-mix(in srgb, var(--c) 14%, transparent)); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); }
+.past-sum[data-photos] { --past-ph: 64px; grid-auto-rows: minmax(calc(2px + 8px + 9px + var(--past-ph) + 6px + var(--past-top) + var(--past-gap) + 2 * var(--past-lh)), auto); } /* a flight with photos: one photo strip per box, same size every box */
+.past-photo { display: block; width: 100%; height: var(--past-ph, 64px); object-fit: cover; border-radius: 8px; margin: 0 0 6px; background: #121A2B; }
+.past-photo.crop-top, .box-photo.crop-top { object-position: center top; } .past-photo.crop-bottom, .box-photo.crop-bottom { object-position: center bottom; } /* same crop as the Page 2 picture */
+.box-photo { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 132px; object-fit: cover; border-radius: 8px; margin: 7px 0 0; background: #121A2B; }
+.past-box[data-id="engines"] .past-pill { color: #F2F4F8; background: rgba(14,15,17,.35); border: 1.5px solid #0E0F11; box-shadow: 0 0 0 1px rgba(255,255,255,.35); } /* same as .chip.chip-raptor: readable label on the near-black fill */
+.highlights-link {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin-top: 12px; padding: 9px 14px; border-radius: 11px;
+  background: rgba(150,165,235,.12); border: 1px solid rgba(170,190,245,.32);
+  color: #C9D3F5; font-size: 12.5px; font-weight: 600; text-decoration: none;
+}
+.highlights-link:active { background: rgba(150,165,235,.2); }
+.highlights-link svg { flex: none; }
+.highlights-soon { background: rgba(255,255,255,.03); border-style: dashed; border-color: rgba(170,190,245,.2); color: var(--faint); font-weight: 500; cursor: default; }
+.highlights-soon:active { background: rgba(255,255,255,.03); }
+.end { text-align: center; color: var(--faint); font-size: 12px; margin-top: 28px; }
+
+/* about panel */
+.scrim { position: fixed; inset: 0; z-index: 20; background: rgba(8,12,24,.55); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.scrim.show { opacity: 1; pointer-events: auto; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; } /* cursor:pointer makes iOS Safari fire the tap */
+.about {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 21; width: min(84vw, 340px); overflow-y: auto;
+  padding: 18px 22px calc(28px + env(safe-area-inset-bottom)); background: #202A42; border-right: 1px solid rgba(255,255,255,.06);
+  overscroll-behavior: contain; /* scrolling to the end of the menu doesn't scroll the page behind it */
+  transform: translateX(-102%); visibility: hidden;
+  transition: transform .4s cubic-bezier(.2,.75,.2,1), visibility 0s .4s;
+}
+.about.show { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2,.75,.2,1); }
+.about h2 { font-size: 20px; font-weight: 600; margin: 14px 0 8px; }
+.about p { font-size: 14px; line-height: 1.6; color: #C9D2E6; margin: 0; }
+.about dl { margin: 8px 0 0; }
+.about dt { font-size: 12.5px; color: var(--faint); margin-top: 18px; }
+.about dd { margin: 4px 0 0; font-size: 14px; line-height: 1.55; }
+.about .about-foot { margin-top: 32px; font-size: 12px; color: var(--faint); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .st *, .st *::before, .st *::after { transition: none !important; animation: none !important; }
 }
+/* road to flight N (data in road.json) */
+.road {
+  margin: 16px 0 0; background: none; border: 0; box-shadow: none;
+}
+.road-head { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 14px; border-radius: 999px; background: rgba(12,16,32,.55); border: 1px solid rgba(170,190,245,.16);
+  -webkit-tap-highlight-color: transparent; color: var(--text); }
+.road-head:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 2px; border-radius: 999px; }
+.road-title { flex: none; }
+.road-title h2 { font-size: 13px; font-weight: 700; margin: 0; white-space: nowrap; }
+.road-sum:has(.road-xoff) { gap: 8px; } /* room for the chip on a 390px phone */
+.road-sum:has(.road-xoff) .road-count { white-space: nowrap; }
+.road-xoff { flex: none; font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 999px; background: rgba(238,120,120,.15); color: #F2A2A2; white-space: nowrap; } /* 9 Nov: X feed offline chip (pill-failure colours) */
+.road-sum { display: flex; align-items: center; gap: 8px; margin-top: 0; flex: 1; min-width: 0; color: var(--muted); font-size: 12px; }
+.road-dots { display: flex; gap: 5px; flex: none; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: block; border: 1.5px solid var(--c); background: transparent; } /* ○ empty = not yet */
+.dot-progress { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); } /* ◐ half = one vehicle / one test completed */
+.dot-done, .dot-complete { background: var(--c); } /* ● full = every Flight N vehicle done, or official; ring and fill always the same colour */
+.road-count { flex: 1 0 auto; white-space: nowrap; }
+/* Page 1 Road bars (hero + past): full count → N/N → tighter dots → wrap. The title and chevron never clip. */
+.past-toggle .rc-slash, .road-head .rc-slash { display: none; }
+.past-toggle[data-fit="slash"] .rc-full, .past-toggle[data-fit^="st"] .rc-full, .past-toggle[data-fit="wrap"] .rc-full,
+.road-head[data-fit="slash"] .rc-full, .road-head[data-fit^="st"] .rc-full, .road-head[data-fit="wrap"] .rc-full { display: none; }
+.past-toggle[data-fit="slash"] .rc-slash, .past-toggle[data-fit^="st"] .rc-slash, .past-toggle[data-fit="wrap"] .rc-slash,
+.road-head[data-fit="slash"] .rc-slash, .road-head[data-fit^="st"] .rc-slash, .road-head[data-fit="wrap"] .rc-slash { display: inline; }
+/* tight: keep "N of N done", only shave padding/gaps so a 360px bar still fits */
+.past-toggle[data-fit="tight"], .road-head[data-fit="tight"] { padding-right: 8px; gap: 6px; }
+.road-head[data-fit="tight"] .road-sum { gap: 6px; }
+.past-toggle[data-fit^="st"], .road-head[data-fit^="st"] { gap: 6px; }
+.past-toggle[data-fit^="st"] .road-dots, .road-head[data-fit^="st"] .road-dots, .road-head[data-fit^="st"] .road-sum { gap: 4px; }
+.past-toggle[data-fit^="st"] .road-dots .dot, .road-head[data-fit^="st"] .road-dots .dot { width: 8px; height: 8px; }
+.past-toggle[data-fit="st2"], .road-head[data-fit="st2"] { gap: 5px; }
+.past-toggle[data-fit="st2"] .road-dots, .road-head[data-fit="st2"] .road-dots, .road-head[data-fit="st2"] .road-sum { gap: 3px; }
+.past-toggle[data-fit="st2"] .road-dots .dot, .road-head[data-fit="st2"] .road-dots .dot { width: 7px; height: 7px; }
+.past-toggle[data-fit="wrap"], .road-head[data-fit="wrap"] { flex-wrap: wrap; row-gap: 4px; }
+.past-toggle[data-fit="wrap"] .past-toggle-title { flex-basis: 100%; }
+.road-chev { flex: none; transition: transform .35s; }
+.main-open .road-chev { transform: rotate(180deg); }
+.road-list { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1); }
+.main-open .road-list { grid-template-rows: 1fr; }
+.road-list-inner { overflow: hidden; padding: 0; }
+.main-open .road-list-inner { padding-top: 10px; padding-bottom: 0; }
+.callout {
+  position: relative; border-radius: 18px; margin-bottom: 10px; overflow: hidden;
+  background: var(--card); /* solid, like the flight log cards */
+  border: 1px solid color-mix(in srgb, var(--c) 22%, rgba(170,190,245,.12));
+  box-shadow: inset 4px 0 0 var(--c), 0 10px 26px -20px color-mix(in srgb, var(--c) 60%, transparent);
+  transition: box-shadow .3s, background .3s;
+}
+.callout.open { box-shadow: inset 4px 0 0 var(--c), 0 0 26px -6px color-mix(in srgb, var(--c) 55%, transparent); }
+.callout-head {
+  all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid;
+  grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; padding: 14px 14px 14px 18px;
+}
+.callout-icon { font-size: 22px; line-height: 1.2; }
+.callout-head.callout-static { cursor: default; -webkit-tap-highlight-color: transparent; } /* 13 Nov: item with no drawer: not tappable */
+/* updates feed */
+.feed { position: relative; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+@media (min-width: 900px) { .feed { scrollbar-width: none; } .feed::-webkit-scrollbar { display: none; } } /* desktop column: no bar; phone Road page keeps its own (it owns the scroll) */
+.feed-head {
+  position: sticky; top: 0; z-index: 3;
+  display: grid; grid-template-columns: 40px 1fr 40px; align-items: center;
+  padding: calc(18px + var(--sat)) 18px 12px;
+  background: linear-gradient(180deg, rgba(38,51,84,.985) 0%, rgba(33,44,72,.975) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(170,190,245,.10);
+}
+.feed-head .brand { line-height: 1.3; }
+.feed-list { padding: 14px 18px calc(72px + env(safe-area-inset-bottom)); max-width: 440px; margin: 0 auto; }
+.feed-list .end { margin-top: 24px; }
+.feed-list > .post:has(+ .end) { margin-bottom: 0; }
+@media (max-width: 899px) { /* phone: two pages side by side; the content slides, the background stays */
+  .st { position: relative; isolation: isolate; background: #1A2236; }
+  .st::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(130% 55% at 50% -8%, #2E3D63 0%, #1A2236 62%), #1A2236; }
+  /* Each page is its own clipped viewport, and they crossfade with the swipe, so only
+     one page's content is legible at any moment (a brief mid-swipe blend at most). */
+  .feed-pane {
+    position: fixed; inset: 0; z-index: 15; background: none; overflow: hidden; contain: paint;
+    -webkit-transform: translate3d(calc((1 - var(--fp)) * 100%), 0, 0); transform: translate3d(calc((1 - var(--fp)) * 100%), 0, 0);
+    opacity: calc(var(--fp) * 2 - .4); visibility: hidden;
+    transition: transform var(--slide), opacity var(--slide); will-change: transform, opacity;
+  }
+  .feed-pane .feed { height: 100%; scrollbar-width: thin; scrollbar-color: rgba(170,190,245,.35) transparent; }
+  html.feed-lock, html.feed-lock body { overflow: hidden; scrollbar-gutter: stable; } /* Road open: the window doesn't scroll (no stale bar), .feed does */
+  html.feed-lock .st-wrap { position: fixed; top: var(--lock-y, 0); left: 0; right: 0; } /* Road open: the Flight Log is out of the flow, so the page is one screen tall (no blank area below Road) */
+  .feed-on .feed-pane { visibility: visible; }
+  .feed-on .st-wrap {
+    -webkit-transform: translate3d(calc(var(--fp) * -100%), 0, 0); transform: translate3d(calc(var(--fp) * -100%), 0, 0);
+    opacity: calc(1.6 - var(--fp) * 2); transition: transform var(--slide), opacity var(--slide); will-change: transform, opacity;
+  }
+  .feed-open .st-wrap { visibility: hidden; transition-property: transform, opacity, visibility; transition-delay: 0s, 0s, .5s; }
+  .feed-drag .feed-pane, .feed-drag .st-wrap { transition: none; }
+  /* Bug B (flag "xfade"): sequenced crossfade. The Flight Log is fully gone by fp .45, Road starts at .55,
+     so the two pages are never visible on top of each other (before: both ~60% at the midpoint = ghosting). */
+  .st.fx-xfade .feed-pane { opacity: calc((var(--fp) - .55) * 2.2); transition: transform var(--slide), opacity .12s ease-out; }
+  .st.fx-xfade.feed-on .st-wrap { opacity: calc(1 - var(--fp) * 2.2); transition: transform var(--slide), opacity .2s ease-out .14s; }
+  .st.fx-xfade.feed-open .st-wrap { transition: transform var(--slide), opacity .12s ease-out, visibility 0s linear .5s; }
+  .st.fx-xfade.feed-open .feed-pane { transition: transform var(--slide), opacity .2s ease-out .14s; }
+  .st.fx-xfade.feed-drag .feed-pane, .st.fx-xfade.feed-drag .st-wrap { transition: none; }
+  .st.feed-on { overflow-x: hidden; }
+  html, body { overflow-x: hidden; }
+  /* the fixed header stands in for both pages' own header rows, which stay as spacers */
+  .st-wrap > .top, .feed-head > * { visibility: hidden; }
+  .feed-head { position: static; background: none; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* no bar: pills + buttons sit on the page; content scrolling under them fades out into the page colour */
+  .hdr-bar { position: fixed; left: 0; right: 0; top: 0; height: calc(var(--sat) + 84px); z-index: 16; pointer-events: none;
+    background: linear-gradient(180deg, #1F2840 0%, #1F2840 calc(var(--sat) + 52px), rgba(31,40,64,0) 100%); }
+  .hdr { position: fixed; z-index: 17; top: calc(var(--sat) + 5px); left: 0; right: 0; height: 64px; overflow: hidden; pointer-events: none; opacity: 0; }
+  .hdr.hdr-ready { opacity: 1; transition: opacity .2s; }
+  .hdr > * { pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+  .hdr-left { position: absolute; left: 18px; top: 13px; }
+  .hdr-right { position: absolute; right: 18px; top: 13px; will-change: transform, opacity; opacity: calc(1 - var(--fp) * 1.5);
+    -webkit-transform: translate3d(calc(var(--fp) * -24px), 0, 0); transform: translate3d(calc(var(--fp) * -24px), 0, 0);
+    transition: opacity var(--slide), transform var(--slide); }
+  .hdr-ic { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity var(--slide); }
+  /* crossfade overlaps (each icon at .5 when --fp = .5) so mid-swipe the button never shows an empty circle */
+  .hdr-ic-a { opacity: calc(1.5 - var(--fp) * 2); }
+  .hdr-ic-b { opacity: calc(var(--fp) * 2 - .5); }
+  .hdr-feed .hdr-right { pointer-events: none; }
+  /* pills: --act 1 = active page. Width T of the pair is linear in --fp, so the pair stays centred */
+  .hdr-p { position: absolute; left: 0; top: 10px; display: block; width: max-content; white-space: nowrap; text-align: center;
+    padding: 7px 14px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer;
+    line-height: 1.2; isolation: isolate; will-change: transform; -webkit-transform-origin: 0 50%; transform-origin: 0 50%;
+    --s: calc(var(--k, .72) + (1 - var(--k, .72)) * var(--act));
+    --T: calc(var(--wa, 0px) * (1 - (1 - var(--k, .72)) * var(--fp)) + var(--pg, 10px) + var(--wb, 0px) * (var(--k, .72) + (1 - var(--k, .72)) * var(--fp)));
+    transition: transform var(--hdr-ease); }
+  /* one pill (fill + border) that only the active title wears: it slides and resizes from one to the other with --fp */
+  .hdr-pill { position: absolute; left: 0; top: 10px; height: var(--ph, 54px); border-radius: 14px; pointer-events: none !important; will-change: transform, width;
+    background: #4A5684; border: 1px solid rgba(190,205,255,.28); box-sizing: border-box;
+    --xa: calc(var(--cx, 0px) - (var(--wa, 0px) + var(--pg, 10px) + var(--wb, 0px) * var(--k, .72)) / 2);
+    --xb: calc(var(--cx, 0px) - (var(--wa, 0px) * var(--k, .72) + var(--pg, 10px) + var(--wb, 0px)) / 2 + var(--wa, 0px) * var(--k, .72) + var(--pg, 10px));
+    width: calc(var(--wa, 0px) + (var(--wb, 0px) - var(--wa, 0px)) * var(--fp));
+    -webkit-transform: translate3d(calc(var(--xa) + (var(--xb) - var(--xa)) * var(--fp)), 0, 0); transform: translate3d(calc(var(--xa) + (var(--xb) - var(--xa)) * var(--fp)), 0, 0);
+    transition: transform var(--hdr-ease), width var(--hdr-ease); }
+  .hdr-p b, .hdr-p span { display: block; will-change: opacity; opacity: calc(.5 + .5 * var(--act)); transition: opacity var(--hdr-ease); }
+  .hdr-p b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .hdr-p span { font-size: 11px; font-weight: 600; color: #DCE3F5; margin-top: 1px; }
+  .hdr-a { --act: calc(1 - var(--fp));
+    -webkit-transform: translate3d(calc(var(--cx, 0px) - var(--T) / 2), 0, 0) scale(var(--s)); transform: translate3d(calc(var(--cx, 0px) - var(--T) / 2), 0, 0) scale(var(--s)); }
+  .hdr-b { --act: var(--fp);
+    -webkit-transform: translate3d(calc(var(--cx, 0px) - var(--T) / 2 + var(--wa, 0px) * (1 - (1 - var(--k, .72)) * var(--fp)) + var(--pg, 10px)), 0, 0) scale(var(--s));
+    transform: translate3d(calc(var(--cx, 0px) - var(--T) / 2 + var(--wa, 0px) * (1 - (1 - var(--k, .72)) * var(--fp)) + var(--pg, 10px)), 0, 0) scale(var(--s)); }
+  .feed-drag .hdr * { transition: none !important; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .feed-pane, .feed-on .st-wrap, .hdr, .hdr * { transition: none !important; }
+}
+@media (min-width: 900px) { /* desktop: main page + feed column */
+  .st-layout { display: grid; grid-template-columns: 476px 420px; justify-content: center; align-items: start; }
+  .st-layout .st-wrap { width: 100%; }
+  .feed-btn { visibility: visible; }
+  .feed-pane { position: sticky; top: 0; height: 100vh; border-left: 1px solid rgba(170,190,245,.10); border-right: 1px solid rgba(170,190,245,.10); }
+  .feed-pane .feed { height: 100%; }
+  .feed-head { background: linear-gradient(180deg, rgba(44,58,94,.985) 0%, rgba(38,51,84,.975) 100%); }
+}
+
+/* Road to Flight N as a slim pill at the bottom of the next-flight card */
+.next .road { margin: 16px 0 0; }
+.next .road-chev { color: var(--text); flex: none; margin-right: -2px; }
+
+/* header: small "Road to Flight N ›" link next to the title */
+.brand-row { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+.brand-row .brand { text-align: left; }
+.road-chip { display: inline-flex; align-items: center; gap: 2px; padding: 6px 2px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 11.5px; color: var(--muted); white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: color .3s ease; }
+.road-chip svg { opacity: .8; transition: transform .3s ease; }
+.road-chip:hover, .road-chip:active { color: var(--text); }
+.road-chip:hover svg { transform: translateX(2px); }
+.road-chip:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 2px; border-radius: 6px; }
+
+
+/* ===== v1 Energy v10 layer, ported as-is from v1 app.js VARIANT_CSS ===== */
+/* v2: Space Grotesk is now loaded by <link> in index.html (an @import here blocked the whole stylesheet) */
+/* ───────── Variant B · Live Launch Energy ─────────
+   Deep space black, one hot accent (ignition orange), bold display numbers, snappy springs,
+   swipeable landscape photo cards, press-in states that feel like a tap engine. */
+.st {
+  background: #0D111D;
+}
+@media (max-width: 899px) {
+  .st { background: #0D111D; }
+  .st::before { background: radial-gradient(90% 40% at 50% -6%, rgba(255,106,61,.22) 0%, rgba(255,106,61,0) 70%), radial-gradient(130% 60% at 50% -10%, #1B2238 0%, #0D111D 65%), #0D111D; }
+  /* 29 Nov: contain the red Flight Log / Road pill glow inside the rounded pill
+     (Bernardo: "its glow is overflowing outside the box and looks bad").
+     The previous outer shadow (0 8px 22px -8px rgba(255,106,61,.7)) spilled past the
+     pill and was cut into a hard rectangle by .hdr { overflow: hidden; height: 64px }.
+     Inset glow only — do not use a rectangular clip to hide an outer glow. */
+  .hdr-pill { background: linear-gradient(135deg, #FF6A3D 0%, #F04E6A 100%); border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 14px rgba(255,180,140,.35); border-radius: 16px; }
+  .hdr-p b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+  .hdr-p span { font-size: 11px; font-weight: 700; color: #fff; opacity: calc(.55 + .45 * var(--act)); }
+  .round-btn:active { transform: scale(.9) !important; transition: transform .08s !important; }
+  /* 24 Nov: the header titles are positioned BY their transform (translate3d(...) scale(var(--s))); a press must never replace it
+     (scale(.9) alone sent the tapped title to x=0 over the menu button, then slid it back). Press feedback goes on the label lines. */
+  .hdr-p:active > b, .hdr-p:active > span { transform: scale(.92); transition: transform .08s, opacity var(--hdr-ease); }
+}
+.round-btn { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); color: #D5DBEA; transition: var(--press); }
+
+/* hero: bold, live, glowing */
+.next { position: relative; overflow: hidden; border-radius: 26px; padding: 18px 18px 18px; border: 1px solid rgba(255,140,90,.35);
+  background: linear-gradient(165deg, #2A1F2E 0%, #1B1E33 45%, #141A2B 100%); box-shadow: 0 30px 60px -30px rgba(255,90,50,.55), inset 0 1px 0 rgba(255,255,255,.06); }
+.next::before { content: ""; position: absolute; left: 50%; top: 64px; width: 760px; height: 760px; margin: -380px 0 0 -380px; pointer-events: none; z-index: 0;
+  /* v5 radar: one soft wedge of light. Tail fades in over ~100deg, brightest just behind a feathered leading edge; a radial mask fades it to nothing
+     before the box edge, so there is no hard line anywhere. The box is fixed px and top-anchored (centre 64px below the card top): opening the card cannot move it. */
+  background: conic-gradient(from 0deg, rgba(255,150,100,0) 0deg, rgba(255,150,100,.03) 26deg, rgba(255,150,100,.08) 52deg, rgba(255,154,106,.15) 74deg, rgba(255,160,112,.23) 90deg, rgba(255,166,118,.28) 98deg, rgba(255,164,116,.22) 106deg, rgba(255,160,112,.14) 115deg, rgba(255,158,110,.07) 126deg, rgba(255,158,110,.025) 138deg, rgba(255,158,110,0) 150deg, rgba(255,158,110,0) 360deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 6%, #000 15%, rgba(0,0,0,.84) 26%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.36) 58%, rgba(0,0,0,.16) 78%, rgba(0,0,0,.04) 92%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 6%, #000 15%, rgba(0,0,0,.84) 26%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.36) 58%, rgba(0,0,0,.16) 78%, rgba(0,0,0,.04) 92%, transparent 100%);
+  animation: v-sweep 7s linear infinite; will-change: transform; transform: rotate(0deg); }
+@keyframes v-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .next::before { display: none; } }
+.next-title { flex-direction: column; align-items: flex-start; gap: 0; margin: 18px 0 14px; }
+.next-title .t-word { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--hot2); }
+.next-title .t-num { font-size: 76px; line-height: .95; font-weight: 800; letter-spacing: -.05em; color: #fff; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #FFFFFF 30%, #FFC9B4 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* countdown emphasis */
+.cd { border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 10px 24px -12px rgba(255,77,79,.7); }
+.cd-tag { background: linear-gradient(135deg, #FF4D4F, #FF6A3D); padding: 8px 11px; letter-spacing: .04em; }
+.cd-val { padding: 8px 12px; font-size: 16px; font-feature-settings: "tnum"; background: #fff; color: #0D111D; }
+.cd-tbc { background: rgba(255,176,46,.14); color: #FFD08A; border: 1px solid rgba(255,176,46,.35); border-radius: 12px; }
+.watch-badge { border-radius: 12px; font-weight: 800; }
+a.watch-badge-live { background: linear-gradient(135deg, #FF4D4F, #FF6A3D); box-shadow: 0 0 0 0 rgba(255,77,79,.6); animation: v-live 1.6s ease-out infinite; }
+@keyframes v-live { 0% { box-shadow: 0 0 0 0 rgba(255,77,79,.6); } 100% { box-shadow: 0 0 0 14px rgba(255,77,79,0); } }
+.facts { font-size: 14px; gap: 6px 16px; }
+.facts dt { color: var(--faint); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; padding-top: 2px; }
+.facts dd { font-weight: 600; }
+.next-note, .next-upd { color: #D8DDEA; font-size: 14.5px; }
+.v-tbc { color: #FFD08A !important; }
+
+/* connectors: glowing timeline */
+.gap-line { background: linear-gradient(180deg, rgba(255,106,61,.5), rgba(42,51,80,1)); left: 64px; width: 2px; }
+.gap-line.dashed { border-left: 2px dashed rgba(255,106,61,.55); }
+.gap-label { left: 78px; font-weight: 700; color: var(--muted); font-size: 12px; }
+
+/* cards: punchy, press-in */
+.card { border-radius: 22px; background: var(--card); border: 1px solid rgba(255,255,255,.06); box-shadow: 0 16px 34px -24px rgba(0,0,0,.9); transition: var(--press), background-color .2s, border-color .2s; }
+.card.is-open { border-color: rgba(255,106,61,.35); background: var(--card-open); }
+.card-head { grid-template-columns: 120px 1fr; gap: 14px; padding: 12px; border-radius: 22px; transition: var(--press); }
+.card-head:active { transform: scale(.965); transition: transform .08s ease-out; }
+.photo { border-radius: 14px; }
+.photo-thumb { width: 120px; height: 90px; }
+.photo.has-img img { filter: saturate(112%) contrast(108%); }
+.photo.has-img::after { background: linear-gradient(180deg, rgba(13,17,29,0) 55%, rgba(13,17,29,.8) 100%); }
+.title .t-word { white-space: nowrap; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); display: block; }
+.title .t-num { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+
+.date { font-size: 13px; font-weight: 700; margin-top: 4px; }
+.sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.pill { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 8px; }
+.pill-success { background: rgba(62,207,142,.16); color: #5FE0A6; }
+.chev { right: 14px; bottom: 14px; width: 18px; height: 18px; color: var(--hot); }
+.headline { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.story { font-size: 14.5px; color: #D3D9E8; }
+/* swipeable photo cards: one landscape frame per vehicle, snap from one to the next */
+.gallery.v-car { display: block; overflow: hidden; margin: 0 -16px; padding: 2px 0 8px; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
+.v-track { display: flex; gap: 8px; padding: 0 16px; width: max-content; will-change: transform; transform: translate3d(0,0,0); }
+.v-track > .photo-wide { flex: 0 0 auto; width: var(--sw, calc((100% - 8px) / 2)); aspect-ratio: 4 / 3; border-radius: 12px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.9); transition: var(--press); -webkit-user-drag: none; }
+.v-track img { -webkit-user-drag: none; pointer-events: none; }
+.v-car.v-dragging { cursor: grabbing; }
+.v-car.v-dragging .photo-wide { transition: none; }
+.v-track > .photo-wide:active { transform: scale(.985); transition: transform .08s; }
+/* iOS-style scrolling dots: ~7 visible, centre larger/brighter, edges smaller and fading; positions are written live while dragging */
+.v-ind { position: relative; height: 20px; margin: 0 auto 2px; width: 100%; }
+.v-ind > i { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; opacity: 0; will-change: transform, opacity; }
+.photo-label { left: 12px; bottom: 10px; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.photo-credit { right: 12px; bottom: 10px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.85); }
+.highlights-link { border-radius: 14px; background: linear-gradient(135deg, rgba(255,77,79,.18), rgba(255,106,61,.12)); border-color: rgba(255,106,61,.45); color: #FFD9CB; font-weight: 800; transition: var(--press); }
+.highlights-link:active { transform: scale(.96); transition: transform .08s; }
+.highlights-soon { display: flex; background: transparent; border: 1px dashed rgba(232, 210, 200, .32); color: rgba(232, 220, 214, .58); font-weight: 500; box-shadow: none; }
+.highlights-soon:active { transform: none; background: transparent; border-color: rgba(232, 210, 200, .32); }
+
+.road-head, .past-toggle { background: rgba(255,255,255,.04); border-color: rgba(255,106,61,.3); transition: var(--press); }
+.road-head:active, .past-toggle:active { transform: scale(.97); transition: transform .08s; }
+.dot { width: 10px; height: 10px; }
+.dot-done, .dot-complete { box-shadow: 0 0 8px var(--c); }
+.past-box { background: #10151F; border-color: rgba(255,255,255,.07); }
+
+/* menu */
+.about { background: #121726; border-right: 1px solid rgba(255,106,61,.25); transition: transform .42s cubic-bezier(.2,1.15,.32,1), visibility 0s .42s; }
+.about.show { transition: transform .42s cubic-bezier(.2,1.15,.32,1); }
+.about h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.about dt { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 800; color: var(--hot2); }
+.notify-manage-btn { background: linear-gradient(135deg, #FF4D4F, #FF6A3D) !important; color: #fff !important; border: 0 !important; font-weight: 800; }
+
+/* entrance: quick spring pop-up with a light stagger */
+html.v-ready [data-v-pending]:not([data-v-in]) { opacity: 0; transform: translateY(22px) scale(.97); }
+html.v-ready [data-v-in] { transition: opacity .3s ease-out, transform .55s cubic-bezier(.2,1.35,.35,1), background-color .2s, border-color .2s; }
+
+/* video bug A (whole page shrinks on a pull/pinch) is fixed by the noPinch patch in index.html; overscroll-behavior on html+body was tried and dropped: it blocked page scrolling in Chromium */
+
+@media (prefers-reduced-motion: reduce) {
+  html.v-ready [data-v-pending]:not([data-v-in]) { opacity: 1; transform: none; }
+  .next::before, a.watch-badge-live { animation: none !important; }
+  .st *, .st *::before, .st *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .card-head:active, .post:active, .gallery > .photo-wide:active { transform: none; }
+}
+.next-title .t-num, .title .t-num, .cd-val, .gap-label { font-family: "Space Grotesk", Manrope, system-ui, sans-serif; }
+.feed-section.rfs { box-shadow: inset 0 2px 0 rgba(255,106,61,.55), 0 20px 40px -28px rgba(255,90,50,.45); }
+.feed-pill-title { font-weight: 800; }
+.rfs-live { box-shadow: 0 0 0 0 rgba(255,77,79,.5); }
+/* DaVinci #3: when date and site are both TBC, say it once (the facts row); the pill returns as soon as there is a NET or countdown */
+.next:has(.v-tbc) .cd:has(.cd-tbc) { display: none; }
+.next:has(.v-tbc) .next-top:not(:has(.watch-badge)):not(:has(.cd:not(:has(.cd-tbc)))) { display: none; }
+.next:has(.v-tbc) .next-title { margin-top: 4px; }
+
+/* title row fix (same approach as sandbox/app html.sb-title): the number matches the words in size and weight, never wraps onto its own line; the status pill drops below when the row is too narrow */
+.info-top { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
+.info-top .title { flex: 1 0 auto; white-space: nowrap; min-width: min-content; }
+.info-top .pill { flex: 0 0 auto; margin-left: auto; }
+
+/* ═════════ v2 · fixes ═════════ */
+:root { --tap: 44px; }
+/* contrast: white text on the orange/red gradients was 2.8–3.5:1; the gradients are deeper now (white on them is 4.6:1 or better) */
+.hdr-pill, .cd-tag, a.watch-badge-live, .notify-manage-btn { background-image: linear-gradient(135deg, #D93A12 0%, #CC2F45 100%) !important; }
+.hdr-pill { background: linear-gradient(135deg, #D93A12 0%, #CC2F45 100%); }
+.cd-tag { background: linear-gradient(135deg, #CC2F45, #D93A12); }
+.notify-manage-btn { background: linear-gradient(135deg, #D93A12, #CC2F45) !important; }
+/* 44 pt hit targets (visual size of the little X source badge is unchanged) */
+.round-btn, .hdr-left, .hdr-right { width: var(--tap); height: var(--tap); }
+.road-head, .past-toggle, .highlights-link, .notify-manage-btn, .feed-pill, button.feed-pill, a.watch-badge, .watch-badge, .hdr-p { min-height: var(--tap); }
+.highlights-link { padding-top: 0; padding-bottom: 0; }
+.st .buildup summary, .st .post > .buildup.feed-bu > summary, .st .buildup:not(.feed-bu) summary { min-height: var(--tap); display: flex; align-items: center; }
+/* 44px tap targets for small links (not the old pill min-width hack test-pills guards against) */
+.post-link, .xm-foot a, .post-src a, a.post-link { display: inline-flex; align-items: center; min-height: var(--tap); min-width:var(--tap); font-size: 12px; }
+.xm-grid > a.src-badge, .xm-split > a.src-badge { width: 44px; height: 44px; right: 0; bottom: 0; background: none; box-shadow: none; overflow: visible; }
+.xm-grid > a.src-badge img, .xm-split > a.src-badge img { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85), 0 2px 6px rgba(0,0,0,.45); }
+.notify-manage-btn { padding: 0 16px; }
+/* nothing under 11 px */
+.pill, .badge-txt, .st .pill { font-size: 11px; }
+.road-head, .past-toggle { flex-wrap: wrap; height: auto; row-gap: 4px; }
+.road-head .road-chev, .past-chev { margin-left: auto; }
+/* menu: explicit close button (the drawer only closed by tapping the dimmed page) */
+.v-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 8px; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: rgba(255,255,255,.07); color: #E8ECF8; font-size: 20px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.v-close:active { transform: scale(.9); background: rgba(255,255,255,.14); }
+/* 24 Nov (iPhone standalone PWA): the About panel starts below the status bar / Dynamic Island (viewport-fit=cover is set in
+   index.html, so env(safe-area-inset-top) is real there and 0 elsewhere). Title + close share one centred header row. */
+.about { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.about .about-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); margin: 0 -8px 10px 0; }
+.about .about-head h2 { margin: 0; min-width: 0; line-height: 1.15; }
+.about .about-head .v-close { position: static; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ═════════ v2 · less on screen ═════════ */
+/* cards say "Flight 15", not "Starship Flight 15" 15 times */
+.card .title .t-word { font-size: 0; line-height: 0; }
+.card .title .t-word::before { content: "Flight"; font-size: 11px; line-height: 1.3; }
+/* a closed card shows the date and the vehicle; the pad line appears once it is opened */
+.card:not(.is-open) .card-head .sub:has(+ .sub) { display: none; }
+/* launch-day facts: the Window row repeats the date, so it is folded away (JS adds .v-fold) */
+.v-fold { display: none !important; }
+/* hero notes stay short; the full text is one tap away in the Road bar */
+.next-note, .next-upd { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* 6 Dec: the note is pre-fitted at a whole word (heroNoteFit); 5 lines so it is never clipped mid-word at 320/360/390 */
+.next-note { -webkit-line-clamp: 5; }
+
+/* ═════════ v2 · motion layer (energy, ≤400 ms each, all off under Reduce Motion) ═════════ */
+/* 1 · staggered entrance: each batch of cards that scrolls in fans up 55 ms apart */
+html.v-ready [data-v-in] { transition: opacity .3s ease-out var(--d, 0ms), transform .38s cubic-bezier(.2,1.2,.35,1) var(--d, 0ms), background-color .2s, border-color .2s; }
+/* 2 · countdown tick: only the digit that changed rolls up (220 ms) */
+.cd { position: relative; }
+.cd-val { font-variant-numeric: tabular-nums; }
+.cd-val.v-rolling { color: transparent; }
+.v-roll { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; color: #0D111D; white-space: pre; pointer-events: none; font-variant-numeric: tabular-nums; }
+.v-ch { position: relative; display: inline-block; overflow: hidden; line-height: 1.5; height: 1.5em; vertical-align: middle; }
+.v-ch > i { display: block; font-style: normal; }
+.v-ch > i.v-prev { position: absolute; left: 0; top: 0; }
+/* 3 · Road progress: a thin line under the flight bar fills to done/total (400 ms) each time Page 2 comes into view */
+.feed-pill { position: relative; }
+.v-prog { position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; pointer-events: none; }
+.v-prog::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(90deg, #FF6A3D, #FFB02E); transform-origin: 0 50%; transform: scaleX(0); }
+.v-prog.v-on::after { transform: scaleX(var(--p, 0)); transition: transform .4s cubic-bezier(.2,.9,.3,1) .08s; }
+@keyframes v-dot { 0% { transform: scale(.7); box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 70%, transparent); } 55% { transform: scale(1.35); } 100% { transform: scale(1); box-shadow: 0 0 0 8px transparent; } }
+.dot.v-filled { animation: v-dot .4s ease-out; }
+/* 4 · press: a warm tint joins the springy scale */
+.card-head:active { background: rgba(255,106,61,.07); }
+.post:active, .road-head:active, .past-toggle:active, .feed-pill:active { background-color: rgba(255,106,61,.07); }
+:where(a, button, [role="button"], summary):active { filter: brightness(1.25); }
+/* 5 · launch day: a soft pulse on the hero edge (only when the launch is within a day or in flight) */
+@keyframes v-edge { 0%, 100% { box-shadow: 0 30px 60px -30px rgba(255,90,50,.55), 0 0 0 0 rgba(255,106,61,0), inset 0 1px 0 rgba(255,255,255,.06); } 50% { box-shadow: 0 30px 60px -30px rgba(255,90,50,.55), 0 0 0 5px rgba(255,106,61,.16), inset 0 1px 0 rgba(255,255,255,.06); } }
+.next[data-v-live] { animation: v-edge 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .next::before, .next[data-v-live], .next[data-v-live]::before, .dot.v-filled, .road-head .dot, .past-toggle .dot { animation: none !important; }
+  .v-roll { display: none !important; } .cd-val.v-rolling { color: #0D111D; }
+  .v-prog.v-on::after, .v-prog::after { transition: none; } .v-prog::after { transform: scaleX(var(--p, 0)); }
+  :where(a, button, [role="button"], summary):active { filter: none; }
+}
+html.v-rm .next::before, html.v-rm .next[data-v-live], html.v-rm .next[data-v-live]::before, html.v-rm .dot.v-filled, html.v-rm .road-head .dot, html.v-rm .past-toggle .dot { animation: none !important; }
+html.v-rm .v-roll { display: none !important; } html.v-rm .cd-val.v-rolling { color: #0D111D; }
+html.v-rm .v-prog::after { transition: none; transform: scaleX(var(--p, 0)); }
+/* header labels: unscaled height 50 px so the smaller (inactive) one is still ≥ 44 px after the 0.9 scale */
+@media (max-width: 899px) { .hdr-p { min-height: 50px; display: flex; flex-direction: column; justify-content: center; } }
+.v-roll { user-select: none; -webkit-user-select: none; }
+
+/* v3 · originals restored
+   Radar: Energy v1 '.next::before' conic sweep, 7s linear infinite (variants/energy/variant.css). Always on the hero card again (v2 had limited it to launch day).
+   Dots: prototype motion.css mo-pop, 0.42s spring, 30ms stagger, plays when Road to Flight in the card is pressed open. */
+.road-head[aria-expanded="true"] .dot,
+.past-toggle.open .dot,
+.past-toggle[aria-expanded="true"] .dot { animation: mo-pop .42s cubic-bezier(.34,1.36,.64,1) both; }
+.road-head[aria-expanded="true"] .road-dots .dot:nth-child(2),
+.past-toggle[aria-expanded="true"] .road-dots .dot:nth-child(2),
+.past-toggle.open .road-dots .dot:nth-child(2){ animation-delay: .03s }
+.road-head[aria-expanded="true"] .road-dots .dot:nth-child(3),
+.past-toggle[aria-expanded="true"] .road-dots .dot:nth-child(3),
+.past-toggle.open .road-dots .dot:nth-child(3){ animation-delay: .06s }
+.road-head[aria-expanded="true"] .road-dots .dot:nth-child(4),
+.past-toggle[aria-expanded="true"] .road-dots .dot:nth-child(4),
+.past-toggle.open .road-dots .dot:nth-child(4){ animation-delay: .09s }
+.road-head[aria-expanded="true"] .road-dots .dot:nth-child(5),
+.past-toggle[aria-expanded="true"] .road-dots .dot:nth-child(5),
+.past-toggle.open .road-dots .dot:nth-child(5){ animation-delay: .12s }
+.road-head[aria-expanded="true"] .road-dots .dot:nth-child(6),
+.past-toggle[aria-expanded="true"] .road-dots .dot:nth-child(6),
+.past-toggle.open .road-dots .dot:nth-child(6){ animation-delay: .15s }
+@keyframes mo-pop{ 0%{ transform: scale(.4) } 60%{ transform: scale(1.25) } 100%{ transform: scale(1) } }
+/* v7 · close: a smooth reverse pop (scale 1 → .4 → 1) with reversed stagger, only when the panel actually closes */
+.road-head.v-dots-close .dot,
+.past-toggle.v-dots-close .dot,
+.road-head[data-v-dots-close] .dot,
+.past-toggle[data-v-dots-close] .dot { animation: mo-unpop .42s cubic-bezier(.34,1.36,.64,1) both; }
+.v-dots-close .road-dots .dot:nth-last-child(1),
+[data-v-dots-close] .road-dots .dot:nth-last-child(1){ animation-delay: 0s }
+.v-dots-close .road-dots .dot:nth-last-child(2),
+[data-v-dots-close] .road-dots .dot:nth-last-child(2){ animation-delay: .03s }
+.v-dots-close .road-dots .dot:nth-last-child(3),
+[data-v-dots-close] .road-dots .dot:nth-last-child(3){ animation-delay: .06s }
+.v-dots-close .road-dots .dot:nth-last-child(4),
+[data-v-dots-close] .road-dots .dot:nth-last-child(4){ animation-delay: .09s }
+.v-dots-close .road-dots .dot:nth-last-child(5),
+[data-v-dots-close] .road-dots .dot:nth-last-child(5){ animation-delay: .12s }
+.v-dots-close .road-dots .dot:nth-last-child(6),
+[data-v-dots-close] .road-dots .dot:nth-last-child(6){ animation-delay: .15s }
+@keyframes mo-unpop{ 0%{ transform: scale(1) } 40%{ transform: scale(.4) } 100%{ transform: scale(1) } }
+.road-head[data-v-hiding-dots] .road-dots,
+.past-toggle[data-v-hiding-dots] .road-dots { visibility: hidden !important; }
+
+
+/* v3 · past flight cards at 390px: shrink the big number and keep the text block aligned with the thumbnail, clear of the chevron */
+.card-head { align-items: center; }
+.title .t-num { font-size: 24px; line-height: 1.15; }
+.info { min-width: 0; padding-right: 22px; display: flex; flex-direction: column; justify-content: center; }
+/* v3 · compact carousel dots: a short row of pills, or a 3/12 counter when there are many */
+
+
+
+/* ═════════ v5 ═════════ */
+/* 1 · header. Safari tab (html.v-browser): a sticky wrapper at the top of the document + opaque cap that reaches far above the screen (rubber-band safe).
+   Home Screen app (standalone): the proven fixed header, now with the same opaque cap and an opaque band down to the pills' bottom edge. */
+@media (max-width: 899px) {
+  .hdr-wrap { --capH: calc(var(--sat) + 76px); }
+  .hdr-cap, .hdr-bar { pointer-events: none; }
+  html.v-browser .hdr-wrap { position: sticky; top: 0; height: 0; z-index: 18; }
+  html.v-browser .hdr-cap { position: absolute; left: 0; right: 0; top: -800px; height: calc(800px + var(--capH)); background: #0F1424; }
+  html.v-browser .hdr-bar { position: absolute; left: 0; right: 0; top: var(--capH); height: 24px; background: linear-gradient(180deg, #0F1424 0%, rgba(15,20,36,0) 100%); }
+  html.v-browser .hdr { position: absolute; top: calc(var(--sat) + 4px); height: 64px; z-index: 2; }
+  html:not(.v-browser) .hdr-wrap { display: contents; }
+  html:not(.v-browser) .hdr-cap { position: fixed; left: 0; right: 0; top: 0; height: var(--capH); z-index: 16; background: #0F1424; }
+  html:not(.v-browser) .hdr-bar { position: fixed; left: 0; right: 0; top: var(--capH); height: 24px; z-index: 16; background: linear-gradient(180deg, #0F1424 0%, rgba(15,20,36,0) 100%); }
+  html:not(.v-browser) .hdr { top: calc(var(--sat) + 4px); height: 64px; }
+  .hdr-left, .hdr-right { top: 10px; }
+  /* Safari: a div with overflow-x:hidden on html AND body makes body a scroll container and misplaces fixed/sticky chrome; clip does not. */
+  html.v-browser, html.v-browser body, html.v-browser .st.feed-on { overflow-x: clip; }
+  html.v-browser { background-color: #0F1424; }
+}
+/* 2 · no text-selection handles, callouts or tap flashes on the app chrome (inputs stay selectable) */
+.st, .st * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.st input, .st textarea { -webkit-user-select: text; user-select: text; }
+/* 3 · a card clips whatever its body is doing while it opens or closes */
+.card { overflow: hidden; }
+html.v-rm .next::before { display: none !important; }
+
+
+/* ═════════ v6 ═════════ */
+/* Radar stays a top-anchored background layer. Content (including the Road to Flight pill) stacks above it.
+   The pill is an opaque slice of the hero so the beam cannot show through. */
+.next { isolation: isolate; }
+.next::before { z-index: 0; }
+.next > * { position: relative; z-index: 1; }
+/* 6 Dec (Bernardo: the radar glows over the 'Date to be confirmed' pill and text): the sweep is always the bottom
+   layer, under every piece of content, and translucent chips in the hero are opaque so the beam never shows through. */
+.next::before { z-index: -1 !important; }
+.next .cd-tbc, .next .cd, .next .watch-badge:not(.watch-badge-live) { background-color: #48332E; }
+.next .cd { box-shadow: none; }
+.next .road-head {
+  background: #1A1E30;
+  border-color: rgba(255,106,61,.35);
+}
+.next .road-head:active { background: #241E32; background-color: #241E32; }
+
+/* Captions off the flight-log carousel; source only, tiny and faint, bottom-right. Dots unchanged. */
+.photo-wide .photo-label { display: none !important; }
+.photo-wide .photo-credit {
+  left: auto; right: 10px; bottom: 8px; z-index: 2;
+  font-size: 9px; font-weight: 500; letter-spacing: .03em; text-transform: none;
+  color: rgba(255,255,255,.42);
+  text-shadow: 0 1px 2px rgba(0,0,0,.75);
+}
+
+/* ═════════ v7 ═════════ */
+/* Past flight Road sections are text only — no photos, no reserved photo row. */
+.past-sum[data-photos] { --past-ph: 0px; grid-auto-rows: auto; }
+.past-sum .past-photo, .card .past-photo { display: none !important; }
+
+/* Header: the Page 2 shortcut is gone; keep the left menu and a centred pill, no empty right hit target. */
+.hdr-right { display: none !important; pointer-events: none !important; }
+
+/* Overscroll / rubber-band: html canvas is header navy at the top and page navy at the bottom.
+   Do not set overscroll-behavior on html/body (it previously blocked scrolling). */
+html {
+  background-color: #0D111D;
+  background-image: linear-gradient(#0F1424, #0F1424);
+  background-repeat: no-repeat;
+  background-size: 100% 50vh;
+}
+body, #root { background-color: #0D111D; background-image: none; }
+html.v-browser, html.v-standalone, html.v-browser body, html.v-standalone body {
+  background-color: #0D111D;
+}
+
+
+/* ═════════ v10 ═════════ */
+/* Instant press (is-pressed is set on pointerdown so iOS doesn't wait on :active). */
+.card-head.is-pressed { transform: scale(.965); }
+.road-head.is-pressed, .past-toggle.is-pressed { transform: scale(.97); }
+.round-btn.is-pressed { transform: scale(.9); }
+.hdr-p.is-pressed > b, .hdr-p.is-pressed > span { transform: scale(.92); } /* never on .hdr-p itself: its transform is its position */
+.highlights-link.is-pressed { transform: scale(.96); }
+.post.is-pressed { transform: scale(.985); }
+.callout-head.is-pressed { transform: scale(.99); }
+
+/* Remove 300ms-style tap delay on tappable chrome. Carousel keeps pan-y. */
+.card-head, .road-head, .past-toggle, .round-btn, .hdr-p, .hdr-left, .highlights-link,
+.feed-pill, .callout-head, .v-close, button, a, [role="button"] { touch-action: manipulation; }
+.gallery.v-car { touch-action: pan-y; }
+
+/* will-change only while a carousel is actually moving */
+.v-track { will-change: auto; }
+.v-car.v-dragging .v-track, .v-car.v-animating .v-track { will-change: transform; }
+
+/* 24 Nov 18:28 UK · Raptor C4 (Bernardo: "just push C4"; original raptor-dot-variants/index4.py, not the index5 thin-rim half).
+   Every road-dot size, including the st / st2 shrink. Other categories unchanged. Size stays 10×10 (soft glow only; no hard
+   outer ring, no rgba(255,255,255,.4) inset ring). Glow alpha/colour change vs v6 is intentional. */
+.dot[data-cat="engines"] { background: transparent; border-color: #000 !important; box-shadow: 0 0 8px rgba(201,206,214,.35); }
+.dot.dot-progress[data-cat="engines"] { background: linear-gradient(90deg,#0E0F11 50%,transparent 50%); border-color: #000 !important; box-shadow: 0 0 8px rgba(201,206,214,.35); }
+.dot.dot-done[data-cat="engines"], .dot.dot-complete[data-cat="engines"] { background: #0E0F11; border-color: #0E0F11 !important; box-shadow: 0 0 3px rgba(226,232,240,.35), 0 0 10px 1px rgba(74,80,89,.9); }
+
+
+/* ═════════ Direction B · minimal launch-day hero (Bernardo, 6 Dec 2026: "Go with Direction B") ═════════
+   Visual only, hero card (.next) + header pill colour. Spec: DaVinci's direction-B.png / DIRECTIONS.md (hex values below).
+   Smaller, quieter pills; orange stays ONLY on the Watch live button, the "STARSHIP FLIGHT" label and the Road dots.
+   Behaviour, copy, countdown/T+/result/handoff logic, the header tab pill SIZE, photos and past-flight cards are untouched.
+   44 pt tap targets: the visual shrinks, the hit area does not (an invisible ::after pads the Watch live button and the Road bar to 44 px). */
+.next .cd { font-size: 12px; border-radius: 9px; box-shadow: none; }
+.next .cd-tag, .next .cd-inflight .cd-tag-live { padding: 4px 8px; font-size: 12px; background-image: none !important; background: rgba(255,255,255,.12) !important; color: #FFD3C0 !important; }
+.next .cd-inflight .cd-tag-live { animation: inflight-pulse-b 1.4s ease-in-out infinite; }
+@keyframes inflight-pulse-b { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+.next .cd-val { padding: 4px 9px; font-size: 12.5px; }
+.next .cd-val:not(.cd-tbc) { background: #E6E9F2; }
+.next a.watch-badge-live, .next .watch-badge { position: relative; font-size: 11.5px; padding: 3px 9px; min-height: 32px; gap: 6px; border-radius: 10px; }
+.next a.watch-badge-live { background-image: linear-gradient(135deg, #B0462B 0%, #9E3A4A 100%) !important; border-color: rgba(255,130,100,.5); box-shadow: 0 0 0 0 rgba(235,100,80,.28); animation: v-live-b 1.6s ease-out infinite; }
+@keyframes v-live-b { 0% { box-shadow: 0 0 0 0 rgba(235,100,80,.28); } 100% { box-shadow: 0 0 0 9px rgba(235,100,80,0); } }
+.next a.watch-badge::after, .next .road-head::after { content: ""; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; }
+.next .road-head::after { top: -5px; bottom: -5px; }
+.next .watch-dot { width: 5px; height: 5px; }
+.hdr-pill { background-image: none !important; background: rgba(255,255,255,.10) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.10) !important; }
+section.next { border-color: rgba(255,255,255,.08); padding: 22px 20px 22px; box-shadow: 0 30px 60px -34px rgba(255,90,50,.22), inset 0 1px 0 rgba(255,255,255,.05); }
+.next::before { opacity: .4; }
+@keyframes v-edge-b { 0%, 100% { box-shadow: 0 30px 60px -34px rgba(255,90,50,.22), 0 0 0 0 rgba(255,255,255,0), inset 0 1px 0 rgba(255,255,255,.05); } 50% { box-shadow: 0 30px 60px -34px rgba(255,90,50,.22), 0 0 0 4px rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.05); } }
+.next[data-v-live] { animation: v-edge-b 2.4s ease-in-out infinite; }
+.next .next-title { margin: 20px 0 18px; }
+.next .next-title .t-word { color: #E9AE55; }
+.next .facts { gap: 9px 16px; margin-bottom: 18px; }
+.next .next-note { margin-bottom: 2px; }
+.next .road-head { position: relative; min-height: 34px; padding: 4px 12px 4px 13px; border: 0; background: rgba(255,255,255,.05); }
+.next .road-head .road-title h2 { font-size: 12px; font-weight: 600; }
+.next .road-head .dot { width: 8px; height: 8px; }
+.chev, .next .road-chev { color: #8A93AE; }
+.gap-line.dashed { border-left-color: rgba(138,147,174,.4); }
+
+
+
+
+/* ===== v2 · page basics (v1 had these in index.html) ===== */
+html { margin: 0; background-color: #0D111D; background-image: linear-gradient(#0F1424, #0F1424); background-repeat: no-repeat; background-size: 100% 50vh; }
+body { margin: 0; background-color: #0D111D; }
+.st { --fp: 0; }
+
+/* ===== v2 · the guide's changes ===== */
+/* 'next' line on the upcoming card: what comes next, in amber, under the facts */
+.next .next-line { margin: -6px 0 14px; font-size: 14px; font-weight: 700; line-height: 1.4; color: #E9AE55; }
+/* Road page placeholder until Phase 4, in the v1 card style */
+.road-soon { padding: 22px 20px; }
+.road-soon h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+.road-soon p { margin: 0; font-size: 14px; color: var(--muted); }

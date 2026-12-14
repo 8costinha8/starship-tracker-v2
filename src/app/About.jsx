@@ -1,0 +1,24 @@
+import React, { useEffect } from "react";
+
+/** v1's menu drawer. Notifications and feedback join it in Phase 5; flight-data health in Phase 4. */
+export default function About({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return;
+    const onEsc = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, [open, onClose]);
+  return (
+    <>
+      <div className={"scrim" + (open ? " show" : "")} onClick={onClose} role="button" aria-label="Close menu" />
+      <aside className={"about" + (open ? " show" : "")} aria-label="About">
+        <div className="about-head"><h2>About</h2><button type="button" className="v-close" aria-label="Close menu" onClick={onClose}>✕</button></div>
+        <p>A personal log of every Starship flight. No ads, no tracking.</p>
+        <dl>
+          <dt>Photos</dt><dd>Each photo is credited to whoever published it.</dd>
+        </dl>
+        <p className="about-foot">Version 2</p>
+      </aside>
+    </>
+  );
+}

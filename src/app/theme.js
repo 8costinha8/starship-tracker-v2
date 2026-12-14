@@ -5,6 +5,8 @@ import steps from "../../config/steps.json";
 
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 
+export const motion = theme.motion;
+
 export function applyTheme(root = document.documentElement) {
   const set = (k, v) => root.style.setProperty(k, v);
   for (const [k, v] of Object.entries(theme.colours)) set("--" + kebab(k), v);
@@ -15,6 +17,8 @@ export function applyTheme(root = document.documentElement) {
   set("--col-max", theme.layout.mobileColumnMax);
   set("--tap", theme.layout.tapTarget);
   set("--slide", theme.motion.slide);
+  set("--hdr-ease", theme.motion.hdrEase);
+  set("--spring", theme.motion.spring);
   set("--press", theme.motion.press);
   for (const [k, m] of Object.entries(steps.milestones)) {
     if (k.startsWith("_") || !m.colour) continue;
@@ -22,3 +26,14 @@ export function applyTheme(root = document.documentElement) {
     set("--m-" + kebab(k) + "-accent", m.accentColour || m.colour);
   }
 }
+
+/** Inline CSS variables for one milestone's dots and boxes: --c plus any dotVars (steps.json). */
+export function milestoneVars(id) {
+  const m = steps.milestones[id] || {};
+  const out = { "--c": m.colour };
+  for (const [k, v] of Object.entries(m.dotVars || {})) out["--" + k] = v;
+  return out;
+}
+export const milestoneLabel = (id) => (steps.milestones[id] || {}).label || id;
+export const milestoneShort = (id) => (steps.milestones[id] || {}).shortLabel || milestoneLabel(id);
+export const reduceMotion = () => (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.classList.contains("v-rm");
