@@ -11,7 +11,7 @@ import { currentPlace, repeatArrivalIdx, tidyMove, stepIdxForMove, absorbMoves, 
 export { currentPlace };
 
 const BY_FLIGHT = new Set(["launch_date", "licence", "mishap_investigation", "launch", "landing"]);
-const PRECISION = { month: 0, day: 1, hour: 2, minute: 3 };
+const PRECISION = { by: -1, month: 0, day: 1, hour: 2, minute: 3 };
 const PERIOD_HOURS = { month: 31 * 24, day: 24, hour: 1 };
 
 /** Are draft and existing event the same real-world thing? Time windows: config/steps.json > merge.matchHours. */
@@ -64,6 +64,11 @@ function mergeDraft0(events, draft0, cfg, now) {
   // a roundup's location fact (readers.sections) is kept only while the vehicle has no known place
   if (draft.recap && draft.detail && draft.detail.locationOnly && draft.type === "move" && draft.vehicle && !currentPlace(events, draft.vehicle)) draft = { ...draft, recap: false };
   if (draft.recap) return mergeRecap(events, draft, now, cfg);
+  // A post reporting a done test without saying when (atPrecision 'by') joins the latest one already on record.
+  if (draft.atPrecision === "by" && draft.status === "done" && draft.vehicle) {
+    const k = events.map((e, i) => [e, i]).filter(([e]) => e.vehicle === draft.vehicle && e.type === draft.type && e.status === "done" && Date.parse(e.at) <= Date.parse(draft.at)).sort((a, b) => Date.parse(b[0].at) - Date.parse(a[0].at))[0];
+    if (k) return addSource(events, k[1], draft, now, cfg);
+  }
   const again = repeatArrivalIdx(events, draft);
   if (again !== -1) return addSource(events, again, draft, now, cfg);
   const idx = asStep !== -1 ? asStep : closestMatch(events, draft, cfg);

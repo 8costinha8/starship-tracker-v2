@@ -5,7 +5,7 @@ import { toMergeDraft } from "../core/extract.mjs";
 import { addLaunchDates, addNotices, addArrivals, addSections } from "../core/readers.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
 import { pushDecision } from "../core/push.mjs";
-import { photoReviewItem } from "../core/photos.mjs";
+import { photoReviewItem, needsFill } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
 import { activeVehicles } from "../core/fleet.mjs";
 import { draftsFor } from "./ai.mjs";
@@ -71,6 +71,8 @@ export async function processPosts(d, posts, ctx) {
     const item = photoReviewItem(ev, cfg, now);
     d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);
     if (item) d.review.photoReview.push(item);
+    d.review.needsFill = (d.review.needsFill || []).filter((x) => x.eventId !== id);
+    if (needsFill(ev.photo, cfg)) d.review.needsFill.push({ eventId: id, type: "needs-fill", image: ev.photo.url, post: ev.photo.creditUrl || null, at: now });
   }
   cap(d.pushes.pushes, cfg.checker.pushesKeep);
   d.review.unnamed = d.events.filter((e) => !e.vehicle && e.vehicleKind).map((e) => ({ eventId: e.id, type: e.type, vehicleKind: e.vehicleKind, at: e.at, post: e.sources[0] && e.sources[0].url }));

@@ -224,3 +224,4 @@ Next: Phase N+1 (<name>). Reply "go" to start.
 - 14 Dec b38: date row/chip, launch-date history, Road label/count tidy, Raptors glow, S45 merge, pad row now, arrival reader. richWording held (off).
 - 14 Dec b38b: reposts/quotes/replies, N updates, building names, launch prep, engines by roll-out, bay stacking = location, ended test rounds, stored versions, rich wording on.
 - 14 Dec b39: NET/Confirmed pill, date-only headline, final roll-out rule, Pad activity + General Pad row, journeys, yellow next lines, site from Launch Library, whole story in open pills.
+- 14 Dec b40: keep known values, v1 records + photo lookup in the backfill, photo badge/needs fill, renumbering repeats, newest-first pill groups, pad activity rules, by-dates, siteName, journey stages.

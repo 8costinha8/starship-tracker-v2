@@ -231,6 +231,63 @@ const RUN = {
     assert.equal(c.text, sc.expect.title); assert.equal(h[h.length - 1], sc.expect.first); assert.ok(h[0].startsWith(sc.expect.lastStartsWith), h[0]);
     assert.ok(h.length >= sc.expect.min && h.length <= sc.expect.max, String(h.length));
   },
+  ll2Keep: async (sc) => {
+    const { refreshLaunchLibrary } = await import("../src/checker/feeds.mjs");
+    const state = { ll2: { fetchedAt: "2000-01-01T00:00:00Z", launches: sc.input.before } };
+    await refreshLaunchLibrary(state, { cfg, now: "2026-12-14T20:00:00Z", usage: { ll2Calls: 0 }, notes: [], fetch: async () => ({ ok: true, json: async () => ({ results: sc.input.answer }) }) });
+    assert.deepEqual(state.ll2.launches.map((l) => l.pad), sc.expect.pads);
+  },
+  overviewGroups: (sc, ev) => {
+    const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
+    assert.deepEqual(row.groups.map((g) => [g.vehicle, g.items.map((i) => i.text)]), sc.expect.groups);
+    assert.deepEqual(row.groups.flatMap((g) => g.items.map((i) => i.label)), sc.expect.labels);
+  },
+  padOverview: (sc, ev) => {
+    const rows = core.overviewRows(ev, sc.input.flight, cfg, sc.now, sc.input.ll2), row = rows.find((r) => r.milestone === "pad");
+    const chip = core.progressChip(ev, sc.input.flight, cfg, null, sc.input.ll2);
+    assert.equal(row.state, sc.expect.state); assert.equal(chip.dots.find((d) => d.milestone === "pad").fill, sc.expect.fill); assert.equal(row.text, sc.expect.text);
+    assert.deepEqual(row.groups.map((g) => [g.vehicle, g.items.map((i) => i.text)]), sc.expect.groups);
+  },
+  histUrls: (sc, ev) => {
+    const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, { flight: 16, pad: "Orbital Launch Pad B" }, []);
+    assert.deepEqual(g.find((c) => c.kind === "date").history.map((h) => h.url), sc.expect.date);
+    assert.deepEqual(g.find((c) => c.kind === "pad").history.map((h) => h.url), sc.expect.pad);
+  },
+  generalPadSite: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.generalCards(ev, c.flight, cfg, sc.now, c.ll2, []).find((x) => x.kind === "pad").text), sc.expect.texts),
+  backfillV1: async (sc) => {
+    const { backfillPostsFrom } = await import("../src/checker/backfill.mjs");
+    const posts = backfillPostsFrom(sc.input.review, cfg, { vehicles: sc.input.vehicles, road: sc.input.road });
+    assert.deepEqual(posts.map((p) => [p.id, p.handle, p.media.length]), sc.expect.posts);
+  },
+  keepPlaces: async (sc, ev) => {
+    const { keepKnownPlaces } = await import("../src/checker/backfill.mjs");
+    const out = keepKnownPlaces(sc.input.old.map((e) => ({ ...e })), ev, cfg);
+    assert.equal(core.currentPlace(out, sc.input.vehicles[0]), sc.expect.place);
+  },
+  byDrafts: (sc, ev) => {
+    let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events;
+    assert.deepEqual(events.filter((e) => e.type === "cryo").map((e) => [e.vehicle, e.at, e.sources.length]), sc.expect.cryo);
+    for (const [v, txt] of Object.entries(sc.expect.texts)) assert.equal(core.vehicleCards(events, v, cfg).find((c) => c.type === "cryo").text, txt);
+  },
+  tilePlaces: (sc, ev) => assert.deepEqual(sc.input.vehicles.map((v) => core.trackerTile(ev, v, cfg, sc.now).place), sc.expect.places),
+  lookupMediaCase: async (sc) => {
+    const { lookupMedia } = await import("../src/checker/backfill.mjs");
+    const d = { state: {} }, urls = [];
+    const ctx = { cfg, xToken: "t", stats: { xCalls: 0, xPosts: 0 }, fetch: async (u) => { urls.push(u); return { ok: true, json: async () => sc.input.answer }; } };
+    const posts = sc.input.posts.map((p) => ({ ...p, media: [...p.media] }));
+    await lookupMedia(d, posts, ctx);
+    const again = sc.input.posts.map((p) => ({ ...p, media: [...p.media] }));
+    await lookupMedia(d, again, ctx);
+    assert.deepEqual(posts.map((p) => p.media.length), sc.expect.media);
+    assert.deepEqual(again.map((p) => p.media.length), sc.expect.media);
+    assert.deepEqual([urls.length, 0], sc.expect.calls);
+    assert.equal(new URL(urls[0]).searchParams.get("ids"), sc.expect.ids);
+  },
+  needsFillCase: (sc, ev) => {
+    assert.deepEqual(sc.input.photos.map((p) => core.needsFill(p, cfg)), sc.expect.flags);
+    const p = core.choosePhoto(ev[0], cfg, sc.now);
+    assert.deepEqual([p.width, p.height], sc.expect.chosen);
+  },
   overviewStory: (sc, ev) => {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
     assert.deepEqual((row.groups || []).flatMap((g) => g.items.map((i) => i.text.replace(/\.$/, ""))), sc.expect.texts);
@@ -278,10 +335,10 @@ const RUN = {
 };
 
 for (const sc of file.scenarios) {
-  test(sc.name, () => {
+  test(sc.name, async () => {
     const fn = RUN[sc.fn];
     assert.ok(fn, `no runner for fn '${sc.fn}'`);
-    fn(sc, eventsOf(sc));
+    await fn(sc, eventsOf(sc));
   });
 }
 
@@ -302,7 +359,7 @@ test("wording: no hedge words in any wording pattern or tracker phrase", () => {
   assert.deepEqual(bad, []);
 });
 test("config: every step has every wording key the code uses", () => {
-  const keys = ["done", "doneRepeat", "doneBy", "next", "nextWhen", "happening", "planned", "aborted", "card"];
+  const keys = ["done", "doneBy", "next", "nextWhen", "happening", "planned", "aborted", "card"];
   for (const s of cfg.steps) for (const k of keys) assert.ok(s.wording[k] !== undefined, `${s.id}.wording.${k}`);
 });
 test("config: merge time windows live in config/steps.json (static fires 48 h)", () => {

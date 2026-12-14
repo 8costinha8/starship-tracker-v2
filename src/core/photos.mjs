@@ -17,7 +17,7 @@ export function photoCandidates(ev, cfg) {
       if (m.type === "video" && !rules.videoPreviewAllowed) continue;
       if (rules.minWidth && m.width && m.width < rules.minWidth) continue;
       if (rules.landscapeOnly && m.width && m.height && m.height > m.width) continue;
-      out.push({ url: m.url, rank: s.photoRank, postedAt: s.postedAt, credit: s.credit || s.handle, creditUrl: s.creditUrl || s.url });
+      out.push({ url: m.url, rank: s.photoRank, postedAt: s.postedAt, credit: s.credit || s.handle, creditUrl: s.creditUrl || s.url, ...(m.width && m.height ? { width: m.width, height: m.height } : {}) });
     }
   }
   return out.sort((a, b) => a.rank - b.rank || Date.parse(b.postedAt) - Date.parse(a.postedAt));
@@ -59,4 +59,10 @@ export function photoReviewItem(ev, cfg, now) {
   if (!isCard) return null;
   if (hoursBetween(ev.at, now) < (cfg.photos.reviewAfterHours || 24)) return null;
   return { eventId: ev.id, candidates: photoCandidates(ev, cfg) };
+}
+
+/** Photo rules (14 Dec): too square for the 16:9 frame -> 'needs fill' (the card still crops to fill, never bars). */
+export function needsFill(photo, cfg) {
+  const r = cfg.photos.needsFillBelowRatio;
+  return Boolean(photo && r && photo.width && photo.height && photo.width / photo.height < r);
 }

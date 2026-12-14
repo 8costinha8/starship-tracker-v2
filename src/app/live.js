@@ -52,7 +52,7 @@ function flightModel(events, state, f, now) {
     nextLines: core.flightNextLines(events, f, cfg, now),
     general: core.generalCards(events, f, cfg, now, ll2, trackers),
     rows: core.overviewRows(events, f, cfg, now, ll2),
-    chip: core.progressChip(events, f, cfg, dateLine),
+    chip: core.progressChip(events, f, cfg, dateLine, ll2),
     next: core.nextMove(events, f, cfg, now),
     dateRow: core.dateRowShown(core.chipState(ll2, dateLine, cfg), cfg),
   };

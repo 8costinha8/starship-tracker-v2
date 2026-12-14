@@ -1,8 +1,8 @@
 // Screen helpers built on the core rules. Still pure: the app passes events, cfg, now and the cached Launch Library answer.
 import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen, londonParts } from "./util.mjs";
-import { stepStates, stepSentence, padWorkText } from "./steps.mjs";
+import { stepStates, stepSentence, padWorkText, histLine } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
-import { launchDateLine } from "./dates.mjs";
+import { launchDateLine, flightPad } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
 import { currentPlace } from "./moves.mjs";
 import { launchDateHistory } from "./history.mjs";
@@ -29,15 +29,18 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
         : { kind: "none", milestone: "licence", text: fill(lw.none, { flight }), at: null },
     notice ? { kind: "live", milestone: aw.milestone, text: airspaceText(notice, purpose(notice), shortDate(when(notice)), when(notice), cfg), date: shortDate(notice.at), at: notice.at, event: notice }
            : { kind: "none", milestone: aw.milestone, text: aw.wording.none, at: null },
-    padRow(events, cfg),
+    padRow(events, cfg, flightPad(ll2, cfg)),
   ];
 }
 
 /** The General card's Pad row (14 Dec): site-wide pad work (no vehicle), the newest as the text, all of it as its history. */
-function padRow(events, cfg) {
+export function sitePadWork(events, pad) {
+  return events.filter((e) => e.type === "pad_work" && !e.vehicle && !(e.detail && e.detail.forVehicle) && e.status !== "cancelled" && pad && e.place === pad).sort(byTimeDesc);
+}
+function padRow(events, cfg, pad) {
   const P = cfg.eventTypes.pad_work;
-  const site = events.filter((e) => e.type === "pad_work" && !e.vehicle && !(e.detail && e.detail.forVehicle) && e.status !== "cancelled").sort(byTimeDesc);
-  const history = site.map((e) => ({ line: fill(cfg.raw.steps.historyLine, { text: padWorkText(e, cfg), date: shortDate(e.at) }), at: e.at }));
+  const site = sitePadWork(events, pad); // 14 Dec: only work at the flight's own launch site (from the flight's data)
+  const history = site.map((e) => histLine(padWorkText(e, cfg), e.at, cfg, (e.sources && e.sources[0] && e.sources[0].url) || null));
   return site.length ? { kind: "pad", milestone: P.milestone, text: padWorkText(site[0], cfg), date: shortDate(site[0].at), at: site[0].at, event: site[0], history }
     : { kind: "pad", milestone: P.milestone, text: P.none, at: null, history: [] };
 }
@@ -58,7 +61,8 @@ export function updateCount(cards, cfg) {
 /** Record entries for the given flights, newest first, grouped by Europe/London day: [{ day: '9 Dec', items: [...] }]. */
 export function updatesFeed(events, flights, cfg) {
   const items = [];
-  const rounds = {};
+  const rounds = {}, totals = {};
+  for (const e of events) if (cfg.stepById[e.type] && e.status === "done" && e.vehicle) totals[e.vehicle + "|" + e.type] = (totals[e.vehicle + "|" + e.type] || 0) + 1;
   const onFlights = new Set(flights.flatMap((f) => vehiclesForFlight(events, f).map((v) => v.id)));
   const extra = new Set((cfg.raw.steps.updates || {}).eventTypes || []);
   for (const e of [...events].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
@@ -70,7 +74,7 @@ export function updatesFeed(events, flights, cfg) {
     if (step && e.status === "done" && e.vehicle) {
       const k = `${e.vehicle}|${e.type}`;
       rounds[k] = (rounds[k] || 0) + 1;
-      items.push({ at: e.at, milestone: step.milestone, vehicle: e.vehicle, text: `${vehicleName(e.vehicle)}: ${stepSentence(e, rounds[k] || 1, cfg)}`, event: e });
+      items.push({ at: e.at, milestone: step.milestone, vehicle: e.vehicle, text: `${vehicleName(e.vehicle)}: ${stepSentence(e, rounds[k] || 1, cfg, totals[k] || 1)}`, event: e });
     } else if (def && (def.layer === "record" || def.layer === "both") && def.section !== "hidden" && def.section !== "none" && e.status === "done") {
       if (!recordShown(def, e)) continue;
       const text = recordText(def, { ...e, status: "done" }, cfg);
@@ -91,7 +95,7 @@ export function updatesFeed(events, flights, cfg) {
  * The six dots of the upcoming card ('Road to Flight 16'). Vehicle milestones: full when every active vehicle has it
  * (done/doneBy), half when at least one does or one is in progress. Licence: full when granted. Date: full when official.
  */
-export function progressChip(events, flight, cfg, dateLine) {
+export function progressChip(events, flight, cfg, dateLine, ll2 = null) {
   const active = vehiclesForFlight(events, flight).filter((v) => !v.removed).map((v) => v.id);
   const states = Object.fromEntries(active.map((v) => [v, stepStates(events, v, cfg)]));
   const dots = cfg.raw.steps.progressChip.dots.map((d) => {
@@ -101,7 +105,8 @@ export function progressChip(events, flight, cfg, dateLine) {
       const here = (v) => !d.onlyWhileAt || (cfg.places[currentPlace(events, v)] || {}).kind === d.onlyWhileAt; // the pad dot: only while there
       const ok = active.map((v) => states[v][what] && ["done", "doneBy"].includes(states[v][what].state) && here(v));
       const prog = active.some((v) => states[v][what] && states[v][what].state === "inProgress");
-      fillState = active.length && ok.every(Boolean) ? "full" : ok.some(Boolean) || prog ? "half" : "empty";
+      const work = d.padWorkHalf && (events.some((e) => e.type === "pad_work" && e.status !== "cancelled" && active.includes((e.detail && e.detail.forVehicle) || e.vehicle)) || sitePadWork(events, flightPad(ll2, cfg)).length > 0);
+      fillState = active.length && ok.every(Boolean) ? "full" : ok.some(Boolean) || prog || work ? "half" : "empty";
     } else if (what === "licence") {
       fillState = events.some((e) => e.type === "licence" && e.flight === flight && e.status === "done") ? "full" : "empty";
     } else if (what.startsWith("launch_date")) {

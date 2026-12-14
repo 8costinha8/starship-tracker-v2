@@ -2,6 +2,14 @@ import React from "react";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, reduceMotion } from "./theme.js";
 import { T, fill, whenText, mainSource, isX } from "./live.js";
+import avatars from "../../public/icons/avatars/index.json";
+
+/** Photo rules (14 Dec): a small logo badge of the photo's credited source, bottom-right; never its name. Unknown -> initial. */
+function PhotoBadge({ photo }) {
+  const h = String(photo.credit || "").replace(/^@/, "").toLowerCase(), a = (avatars.avatars || {})[h];
+  return <a className="src-badge" href={photo.creditUrl || undefined} target="_blank" rel="noopener noreferrer" aria-label="Photo source" onClick={(e) => e.stopPropagation()}>
+    {a ? <img src={asset(a.file)} alt="" /> : <span className="src-init">{h.charAt(0).toUpperCase()}</span>}</a>;
+}
 
 const LINK = <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const CHEVRON = (open) => <svg className={"rtf-chevron" + (open ? " open" : "")} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.25 4.25 L6 8 L9.75 4.25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -23,7 +31,7 @@ function History({ items }) {
   return (
     <details className="buildup feed-bu" onClick={(e) => e.stopPropagation()}>
       <summary>{T.earlier}</summary>
-      <ul>{items.map((h, i) => <li key={i} className="bu-pill"><div className="bu-text">{h.line}</div></li>)}</ul>
+      <ul>{items.map((h, i) => <li key={i} className="bu-pill"><div className="bu-text">{h.line}</div>{h.url && <SourceLink url={h.url} />}</li>)}</ul>
     </details>
   );
 }
@@ -38,7 +46,7 @@ export function RoadPost({ c, hl }) {
       data-ms={c.milestone} data-step={c.type || undefined} data-entry={ev ? ev.id : undefined}>
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
       <p className="post-text">{c.text}</p>
-      {ev && ev.photo && ev.photo.url && <div className="post-photo"><img src={ev.photo.url} alt="" loading="lazy" decoding="async" /></div>}
+      {ev && ev.photo && ev.photo.url && <div className="post-photo"><img src={ev.photo.url} alt="" loading="lazy" decoding="async" /><PhotoBadge photo={ev.photo} /></div>}
       {(ev && main) || (c.history && c.history.length) ? <div className="card-foot">{ev && main && <SourceLink url={main.url} />}<History items={c.history} /></div> : null}
     </article>
   );

@@ -55,37 +55,39 @@ function impliedEvent(mine, step, kind, cfg) {
 }
 
 /** Card sentence for one done/aborted step event. `round` is 1-based among that step's done events. */
-export function stepSentence(e, round, cfg) {
-  const base = plainSentence(e, round, cfg);
-  const R = cfg.raw.steps.richWording, pat = R && R.enabled && R.steps && (round >= 2 && R.repeat ? R.repeat : R.steps[e.type]);
+export function stepSentence(e, round, cfg, total = 1) {
+  const base = plainSentence(e, round, cfg, total);
+  const R = cfg.raw.steps.richWording, pat = R && R.enabled && R.steps && (total >= 2 && R.repeat ? R.repeat : R.steps[e.type]);
   if (!pat || e.status !== "done") return base;
   const step = cfg.stepById[e.type], typical = step && step.typicalPlaces && step.typicalPlaces[vehicleKind(e.vehicle)];
   const place = (!R.placeOnlyIfTypical || !typical || typical.includes(e.place)) ? cfg.places[e.place] : null; // never 'cryo test at Mega Bay 1'
   const fs = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep];
   const vars = { sentence: base, place: place ? place.name : "", purpose: fs ? fs.purpose || fs.id : "" };
   if (/{place}/.test(pat) && !vars.place || /{purpose}/.test(pat) && !vars.purpose) return base;
-  return fill(pat, vars).replace(/^(.*?)( \([^)]*\))( at .+)$/, "$1$3$2"); // the place goes before a trailing '(2nd round)'
+  return fill(pat, vars);
 }
 
-function plainSentence(e, round, cfg) {
-  const w = wordingOf(cfg, e.type);
+function plainSentence(e, round, cfg, total = 1) {
+  const w0 = wordingOf(cfg, e.type), nth = total >= 2 ? (cfg.raw.steps.ordinalWords || [])[round - 1] || ordinal(round) : null;
+  // 14 Dec: with two or more done, every card is numbered (doneNth patterns, {nth} = first, second ...)
+  const w = nth ? Object.fromEntries(Object.entries(w0).map(([k, v]) => [k, w0[k + "Nth"] || v])) : w0;
   const kind = vehicleKind(e.vehicle);
   const place = cfg.places[e.place];
-  const vars = { vehicle: vehicleName(e.vehicle), place: place ? place.name : "", flight: e.flight, ordinal: ordinal(round) };
+  const vars = { vehicle: vehicleName(e.vehicle), place: place ? place.name : "", flight: e.flight, ordinal: ordinal(round), nth: nth || "" };
   if (e.status === "aborted") return fill(w.aborted, vars);
   if (e.type === "static_fire" && e.detail && e.detail.engines) {
     const all = cfg.vehicleTypes[kind].engineCount;
     const n = e.detail.engines;
     const text = n === 1 ? w.doneSingle
-      : n === all || e.detail.allEngines ? fill(e.detail.fullDuration ? w.doneAllFull : w.doneAll, { engineCount: numberWord(all) })
-      : fill(w.doneCount, { engines: numberWord(n) });
-    return round >= 2 && w.repeatRound ? fill(w.repeatRound, { sentence: text, ordinal: ordinal(round) }) : text;
+      : n === all || e.detail.allEngines ? fill(e.detail.fullDuration ? w.doneAllFull : w.doneAll, { engineCount: numberWord(all), nth: vars.nth })
+      : fill(w.doneCount, { engines: numberWord(n), nth: vars.nth });
+    return fill(text, vars);
   }
   if (e.type === "landing" && e.detail && e.detail.result) {
     const key = { caught: "doneCaught", splashdown: "doneSplashdown", lost: "doneLost" }[e.detail.result];
     return fill(w[key] || w.done, vars);
   }
-  if (round >= 2 && w.doneRepeat) return fill(w.doneRepeat, vars);
+  if (e.atPrecision === "by" && w.doneBy) return fill(w.doneBy, { ...vars, date: shortDate(e.at) }); // reported later, no date given
   return fill(w.done, vars);
 }
 
@@ -99,7 +101,7 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
   const cards = [];
   for (const s of Object.values(states)) {
     const done = s.events.filter((e) => e.status === "done").sort(byTimeAsc);
-    done.forEach((e, i) => cards.push({ kind: "step", type: e.type, milestone: s.step.milestone, text: stepSentence(e, i + 1, cfg), date: shortDate(e.at), at: e.at, event: e }));
+    done.forEach((e, i) => cards.push({ kind: "step", type: e.type, milestone: s.step.milestone, text: stepSentence(e, i + 1, cfg, done.length), date: shortDate(e.at), at: e.at, event: e }));
     if (s.state === "doneBy" && s.step.kind === "core") {
       const w = wordingOf(cfg, s.step.id);
       // sorts just below the event that implies it
@@ -142,7 +144,8 @@ function endedTestCards(events, vehicle, states, cfg) {
   return out;
 }
 
-const histLine = (text, at, cfg) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: shortDate(at) }), text, at });
+export const histLine = (text, at, cfg, url = null) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: shortDate(at) }), text, at, url });
+const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || null;
 
 /** Pad work text from fixed task names: '{task} at {place}'. */
 export function padWorkText(e, cfg) {
@@ -150,22 +153,21 @@ export function padWorkText(e, cfg) {
   return fill(P.wording.done, { task: P.tasks[task] || P.tasks.other, place: (cfg.places[e.place] || {}).name || "" }).replace(/ at $/, "");
 }
 
-/** A vehicle's pad work: with a milestone (forStep) it joins that milestone's newest card as an earlier update; else its own Pad activity card. */
+/** A vehicle's pad work: always its own Pad activity card on that vehicle's section. */
 function padWorkCards(events, vehicle, cards, cfg) {
   const out = [];
   const mine = events.filter((e) => e.type === "pad_work" && ((e.detail && e.detail.forVehicle) || e.vehicle) === vehicle && e.status !== "cancelled").sort(byTimeDesc);
   for (const e of mine) {
-    const text = padWorkText(e, cfg), fs = e.detail && e.detail.forStep;
-    const host = fs && cards.filter((c) => c.type === fs && c.kind === "step").sort(byTimeDesc).find((c) => Date.parse(c.at) >= Date.parse(e.at)) || (fs && cards.filter((c) => c.type === fs && c.kind === "step").sort(byTimeDesc)[0]);
-    if (host) { (host.history = host.history || []).push(histLine(text, e.at, cfg)); continue; }
+    const text = padWorkText(e, cfg); // 14 Dec: a vehicle's pad work is its own Pad activity card, even when it was for another milestone
     out.push({ kind: "event", type: "pad_work", milestone: cfg.eventTypes.pad_work.milestone, text, date: shortDate(e.at), at: e.at, event: e });
   }
   return out;
 }
 
-/** steps.json journey: a transport leg between sites, condensed, newest first. Shown once the vehicle arrived. */
+/** steps.json journey: a transport leg between sites, real stages only (left, loaded at a port, departed, first arrival in the region, arrived). */
 export function journeyCards(events, vehicle, cfg) {
   const J = cfg.raw.steps.journey, P = cfg.places;
+  const say = (pat, id, extra = {}) => fill(pat, { the: P[id] && P[id].the ? "the " : "", place: P[id] ? P[id].siteName || P[id].name : "", ...extra });
   const moves = events.filter((e) => e.vehicle === vehicle && e.type === "move" && P[e.place] && ["happening", "done"].includes(e.status)).sort(byTimeAsc);
   const out = [];
   let i = 0;
@@ -181,20 +183,20 @@ export function journeyCards(events, vehicle, cfg) {
     const end = moves[j];
     if (!end || end.status !== "done" || P[end.place].site === P[start.place].site) { i = j + 1; continue; }
     const legs = moves.slice(i, j + 1), dest = P[end.place].site;
-    const items = [{ text: fill(J.left, { place: P[start.place].name }), at: legs[0].at }];
+    const items = [{ text: say(J.left, start.place), at: legs[0].at, url: urlOf(start.sources ? start : legs[0]) }];
     let arrivedInDest = false;
+    const departed = new Set();
     for (const m of legs) {
-      const p = P[m.place];
-      if (m === end) { items.push({ text: fill(J.arrived, { place: p.name }), at: m.at }); break; }
-      if (m === legs[0] && p.kind === "transit" && !p.journeyText && m.status !== "done") continue; // the departure itself
-      if (p.journeyText) { items.push({ text: p.journeyText, at: m.at }); continue; }
-      if (m.status !== "done") continue;
-      if (p.site === dest) { if (arrivedInDest) continue; arrivedInDest = true; items.push({ text: fill(J.arrived, { place: p.name }), at: m.at }); }
-      else items.push({ text: fill(J.at, { place: p.name }), at: m.at });
+      const p = P[m.place], d = m.detail || {};
+      if (m === end) { items.push({ text: say(J.arrived, m.place), at: m.at, url: urlOf(m) }); break; }
+      if (p.site === dest) { if (m.status === "done" && !arrivedInDest) { arrivedInDest = true; items.push({ text: say(J.arrived, m.place), at: m.at, url: urlOf(m) }); } continue; }
+      if (p.stage === "port" && m.status === "done") { items.push({ text: d.vessel ? say(J.loaded, m.place, { vessel: d.vessel }) : say(J.loadedNoVessel, m.place), at: m.at, url: urlOf(m) }); continue; }
+      if (p.stage === "vessel" && P[d.from] && P[d.from].stage === "port" && !departed.has(d.from)) { departed.add(d.from); items.push({ text: say(J.departed, d.from), at: m.at, url: urlOf(m) }); continue; }
+      // roads and other stops: notifications only
     }
     while (items.length > J.maxItems) items.splice(items.length - 2, 1);
-    out.push({ kind: "journey", type: "move", milestone: "pad", text: fill(J.title, { place: P[end.place].name }), date: shortDate(end.at), at: end.at, event: end,
-      history: items.reverse().map((x) => histLine(x.text, x.at, cfg)) });
+    out.push({ kind: "journey", type: "move", milestone: "pad", text: say(J.title, end.place), date: shortDate(end.at), at: end.at, event: end,
+      history: items.reverse().map((x) => histLine(x.text, x.at, cfg, x.url)) });
     i = j + 1;
   }
   return out;

@@ -61,11 +61,13 @@
           ],
           "use": "gigabay_florida"
         }
-      ]
+      ],
+      "siteName": "Gigabay, Starbase",
+      "the": true
     },
     {
       "id": "gigabay_florida",
-      "name": "Gigabay, Florida",
+      "name": "Gigabay",
       "site": "florida",
       "kind": "production",
       "aliases": [
@@ -76,7 +78,9 @@
         "robert's road"
       ],
       "tracker": "In production",
-      "hint": "Florida (Roberts Road, near KSC). Use for a vehicle that is in Florida, e.g. Booster 24 after Port Canaveral."
+      "hint": "Florida (Roberts Road, near KSC). Use for a vehicle that is in Florida, e.g. Booster 24 after Port Canaveral.",
+      "siteName": "Gigabay, Florida",
+      "the": true
     },
     {
       "id": "production_site",
@@ -194,7 +198,7 @@
       ],
       "tracker": "On the barge",
       "trackerToFlorida": "Shipping to Florida",
-      "journeyText": "Set sail"
+      "stage": "vessel"
     },
     {
       "id": "port_brownsville",
@@ -205,7 +209,9 @@
         "port of brownsville",
         "brownsville port"
       ],
-      "tracker": "At the port"
+      "tracker": "At the port",
+      "the": true,
+      "stage": "port"
     },
     {
       "id": "port_canaveral",
@@ -215,7 +221,8 @@
       "aliases": [
         "port canaveral"
       ],
-      "tracker": "Arrived in Florida"
+      "tracker": "Arrived in Florida",
+      "stage": "port"
     },
     {
       "id": "ksc",
@@ -366,5 +373,6 @@
         "cryo"
       ]
     }
-  }
+  },
+  "_siteName": "siteName: the name used on a move between sites (journeys) and in the AI's place list; name is used everywhere else (14 Dec, Bernardo: name which Gigabay only when the move is between sites). the: the place takes 'the' in journey sentences. stage: port / vessel, a real stage of a journey; other transit places (roads) are notifications only."
 }

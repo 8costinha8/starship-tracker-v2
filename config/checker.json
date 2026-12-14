@@ -63,6 +63,13 @@
     "_about": "Rebuild of the record (backfill workflow): v1's public file (read-only GET) + data/posts.json + X recent search from state.liveSince (when live checking began), at most xMaxDays back and xMaxPages pages of 100.",
     "url": "https://raw.githubusercontent.com/8costinha8/starship-tracker/main/data/review-sources.json",
     "xMaxDays": 7,
-    "xMaxPages": 10
+    "xMaxPages": 10,
+    "v1Files": {
+      "vehicles": "https://raw.githubusercontent.com/8costinha8/starship-tracker/main/data/vehicles.json",
+      "road": "https://raw.githubusercontent.com/8costinha8/starship-tracker/main/road.json"
+    },
+    "_v1Files": "14 Dec: v1's vehicle records and Road feed also bring in posts the review list lacks (url, time, text, photo), read by the same rules as live posts.",
+    "mediaLookupMax": 300,
+    "_mediaLookupMax": "Posts from photo accounts with no images on record get them from X (one call per 100 posts), at most this many per backfill; found images are cached in state.mediaCache so a re-run never pays twice."
   }
 }

@@ -172,7 +172,6 @@
       },
       "wording": {
         "done": "Completed a cryo test",
-        "doneRepeat": "Completed a {ordinal} round of cryo tests",
         "doneBy": "Cryo tested by {date}",
         "next": "Cryo test next",
         "nextWhen": "Cryo test {when}",
@@ -180,7 +179,8 @@
         "planned": "{vehicle} cryo test {when}",
         "aborted": "Cryo test stopped early",
         "card": "Cryo tests",
-        "nextLine": "Cryo test"
+        "nextLine": "Cryo test",
+        "doneNth": "Completed its {nth} cryo test"
       },
       "purpose": "cryo test"
     },
@@ -234,7 +234,6 @@
       },
       "wording": {
         "done": "Raptors installed",
-        "doneRepeat": "Raptors installed again",
         "doneBy": "Raptors installed by {date}",
         "next": "Raptors next",
         "nextWhen": "Raptors {when}",
@@ -282,7 +281,6 @@
       },
       "wording": {
         "done": "Completed a spin prime",
-        "doneRepeat": "Completed a {ordinal} spin prime",
         "doneBy": "Spin primed by {date}",
         "next": "Spin prime next",
         "nextWhen": "Spin prime {when}",
@@ -290,7 +288,8 @@
         "planned": "{vehicle} spin prime {when}",
         "aborted": "Spin prime attempt stopped",
         "card": "Spin prime",
-        "nextLine": "Spin prime"
+        "nextLine": "Spin prime",
+        "doneNth": "Completed its {nth} spin prime"
       },
       "purpose": "spin prime"
     },
@@ -341,7 +340,6 @@
         "doneAll": "Fired all {engineCount} engines in a static fire",
         "doneAllFull": "Fired all {engineCount} engines in a full-duration static fire",
         "doneCount": "Fired {engines} engines in a static fire",
-        "doneRepeat": "Completed a {ordinal} round of static fires",
         "doneBy": "Static fired by {date}",
         "next": "Static fire next",
         "nextWhen": "Static fire {when}",
@@ -349,9 +347,12 @@
         "planned": "{vehicle} static fire {when}",
         "aborted": "Static fire attempt stopped",
         "card": "Static fires",
-        "repeatRound": "{sentence} ({ordinal} round)",
-        "_repeatRound": "A real repeat (a second firing after the first one finished) keeps its own sentence and adds the round, e.g. 'Fired all six engines in a full-duration static fire (2nd round)'.",
-        "nextLine": "Static fire"
+        "nextLine": "Static fire",
+        "doneNth": "Completed its {nth} static fire",
+        "doneSingleNth": "Completed its {nth} static fire on a single engine",
+        "doneAllNth": "Fired all {engineCount} engines in its {nth} static fire",
+        "doneAllFullNth": "Fired all {engineCount} engines in its {nth} full-duration static fire",
+        "doneCountNth": "Fired {engines} engines in its {nth} static fire"
       },
       "purpose": "static fire"
     },
@@ -406,7 +407,6 @@
       },
       "wording": {
         "done": "Rolled out to {place}",
-        "doneRepeat": "Rolled out to {place} again",
         "doneBy": "At {place} by {date}",
         "next": "Roll to the pad next",
         "nextWhen": "Roll to the pad {when}",
@@ -468,7 +468,6 @@
       },
       "wording": {
         "done": "Stacked on {place}",
-        "doneRepeat": "Stacked again on {place}",
         "doneBy": "Stacked by {date}",
         "next": "Stacking next",
         "nextWhen": "Stacking {when}",
@@ -518,7 +517,6 @@
       },
       "wording": {
         "done": "Completed a wet dress rehearsal",
-        "doneRepeat": "Completed a {ordinal} wet dress rehearsal",
         "doneBy": "Wet dress rehearsal by {date}",
         "next": "Wet dress rehearsal next",
         "nextWhen": "Wet dress rehearsal {when}",
@@ -526,7 +524,8 @@
         "planned": "Wet dress rehearsal {when}",
         "aborted": "Wet dress rehearsal stopped early",
         "card": "Wet dress rehearsal",
-        "nextLine": "Wet dress rehearsal"
+        "nextLine": "Wet dress rehearsal",
+        "doneNth": "Completed its {nth} wet dress rehearsal"
       },
       "purpose": "wet dress rehearsal"
     },
@@ -565,7 +564,6 @@
       },
       "wording": {
         "done": "Completed a propellant loading test",
-        "doneRepeat": "Completed a {ordinal} propellant loading test",
         "doneBy": "Loading tested by {date}",
         "next": "Propellant loading test next",
         "nextWhen": "Propellant loading test {when}",
@@ -573,7 +571,8 @@
         "planned": "{vehicle} propellant loading test {when}",
         "aborted": "Loading test stopped early",
         "card": "Loading test",
-        "nextLine": "Propellant loading test"
+        "nextLine": "Propellant loading test",
+        "doneNth": "Completed its {nth} propellant loading test"
       },
       "purpose": "loading test"
     },
@@ -609,7 +608,6 @@
       },
       "wording": {
         "done": "Payload loaded",
-        "doneRepeat": "Payload loaded again",
         "doneBy": "Payload loaded by {date}",
         "next": "Payload loading next",
         "nextWhen": "Payload loading {when}",
@@ -663,7 +661,6 @@
       },
       "wording": {
         "done": "Launched on Flight {flight}",
-        "doneRepeat": "Launched again on Flight {flight}",
         "doneBy": "Launched by {date}",
         "next": "Launch next",
         "nextWhen": "Launch {when}",
@@ -707,7 +704,6 @@
         "doneSplashdown": "Splashed down in the {place}",
         "doneLost": "Lost during Flight {flight}",
         "done": "Flight {flight} complete",
-        "doneRepeat": "Flight {flight} complete",
         "doneBy": "Back by {date}",
         "next": "Landing next",
         "nextWhen": "Landing {when}",
@@ -1222,7 +1218,8 @@
       {
         "milestone": "pad",
         "from": "steps:to_pad",
-        "onlyWhileAt": "pad"
+        "onlyWhileAt": "pad",
+        "padWorkHalf": true
       },
       {
         "milestone": "licence",
@@ -1263,19 +1260,14 @@
         "pad": {
           "half": "{who} rolled to {place} on {date}.",
           "progress": "{list} rolling to the pad.",
-          "now": {
-            "_about": "The pad row says where the vehicles are now (Bernardo, 14 Dec): grouped by place, booster first. A vehicle counts as done for the pad dot only while it is at a pad.",
-            "atPad": "{list} at {place}.",
-            "byKind": {
-              "production": "{list} in production."
-            },
-            "other": "{list} at {place}.",
-            "both": "Both vehicles",
-            "nowhere": "No vehicle at the pad yet."
+          "work": {
+            "_about": "14 Dec (Bernardo): the Pad activity row describes the pad work, grouped by vehicle; site-wide work at the flight's own pad last. In progress (half dot) once there is any pad work.",
+            "vehicle": "{who}: {text}.",
+            "site": "{place}: {text}.",
+            "none": "No pad work posted yet."
           }
         }
       },
-      "roundLabel": "Round {n} · {date}",
       "dateLabelOnly": "{date}",
       "subText": "{sentence}.",
       "_sub": "An open category lists each vehicle (ship first) with its milestones newest first, v1 style: a small label ('Round 2 · 5 Dec' when the step has more than one round, else the date) and the Road card's sentence."
@@ -1326,7 +1318,7 @@
     "enabled": true,
     "steps": {
       "to_pad": "Rolled out to {place} for its {purpose}",
-      "cryo": "Completed a cryo test at {place}",
+      "cryo": "{sentence} at {place}",
       "static_fire": "{sentence} at {place}",
       "tanking_test": "Completed a propellant loading test at {place}",
       "stacked": "Stacked on {place}"
@@ -1377,12 +1369,14 @@
   },
   "historyLine": "{text} · {date}",
   "journey": {
-    "_about": "A transport leg between sites (e.g. Starbase to Florida) is one Pad activity card: the departure, transit stops and arrivals, condensed to maxItems (intermediate arrivals in the destination region dropped). Shown once the vehicle arrives.",
+    "_about": "A transport leg between sites is one Pad activity card with its real stages only (14 Dec): the departure, loading at a port (with the barge's name when a post gives it), departing the port, the first arrival in the destination region and the final arrival. Roads and other stops are notifications only. {the} = 'the ' for places marked the:true; {place} = the place's siteName.",
     "maxItems": 5,
-    "title": "Journey to {place}",
-    "left": "Left {place}",
-    "at": "At {place}",
-    "arrived": "Arrived at {place}"
+    "title": "Journey to {the}{place}",
+    "left": "Left {the}{place}",
+    "loaded": "Loaded onto the barge {vessel} at {the}{place}",
+    "loadedNoVessel": "Loaded onto a barge at {the}{place}",
+    "departed": "Departed {the}{place}",
+    "arrived": "Arrived at {the}{place}"
   },
   "flightSite": {
     "_about": "Each flight's site comes from Launch Library's pad (matched to places.json aliases), never assumed.",
@@ -1391,6 +1385,20 @@
     "siteNames": {
       "starbase_pads": "Starbase, Texas",
       "florida_pads": "Kennedy Space Center, Florida"
-    }
-  }
+    },
+    "raw": "{pad}, {location}"
+  },
+  "ordinalWords": [
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth"
+  ],
+  "_repeatWording": "14 Dec (Bernardo): repeat wording renumbers itself. One done test -> wording.done; two or more -> every card uses wording.doneNth with {nth} (first, second ...). No round labels."
 }

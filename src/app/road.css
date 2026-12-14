@@ -167,7 +167,10 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 /* Raptor: black dot colour cannot tint a dark card; use its accent and v1's Raptor badge look (as on the overview row) */
 .post[data-ms="engines"] { --c: var(--m-engines-accent, #C9D2E6); }
 .post[data-ms="engines"] .chip { color: #E8EAEE; background: rgba(14,15,17,.35); border: 1.5px solid #0E0F11; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
-.post-photo { margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0B0F18; }
+.post-photo { position: relative; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0B0F18; }
+.post-photo .src-badge { position: absolute; right: 8px; bottom: 8px; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85), 0 2px 6px rgba(0,0,0,.45); background: #2A3550; display: grid; place-items: center; }
+.post-photo .src-badge img { width: 100%; height: 100%; object-fit: cover; }
+.post-photo .src-init { color: #fff; font-size: 12px; font-weight: 800; }
 .post-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .all-upd { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: var(--tap); margin: 4px 0 18px; text-align: center; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); font-size: 13.5px; font-weight: 700; color: #A9BDF0; cursor: pointer; }
 .all-upd:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 2px; }

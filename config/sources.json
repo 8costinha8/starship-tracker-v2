@@ -19,6 +19,13 @@
       "_about": "Reposts, quotes and replies (14 Dec). A repost is read as the original post (its full text and photos) and credited and linked to the original poster. A quote and a reply carry the original's words after their own (join). A reply to someone else is read when the original is known (repliesToOthers: withContext), credited to our account (its own words).",
       "join": "{text}\n\n@{handle}: {original}",
       "repliesToOthers": "withContext"
+    },
+    "lookupEndpoint": "https://api.x.com/2/tweets",
+    "lookupFields": {
+      "tweet.fields": "created_at,author_id,attachments,note_tweet,referenced_tweets,entities,in_reply_to_user_id,conversation_id",
+      "expansions": "attachments.media_keys,author_id,referenced_tweets.id,referenced_tweets.id.author_id,referenced_tweets.id.attachments.media_keys",
+      "media.fields": "type,url,preview_image_url,width,height,alt_text,variants",
+      "user.fields": "username,name,profile_image_url"
     }
   },
   "accounts": [
@@ -165,9 +172,10 @@
   },
   "apis": {
     "launchLibrary": {
-      "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?search=Starship&limit=10&mode=list",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?search=Starship&limit=10&mode=normal",
       "use": "Official NET, net_precision, status, pad, window. The only source that can make a date 'official' besides SpaceX/FAA.",
-      "rateLimit": "Free tier is rate limited: call at most once every 15 minutes, cache the last good answer in data/state.json."
+      "rateLimit": "Free tier is rate limited: call at most once every 15 minutes, cache the last good answer in data/state.json.",
+      "_mode": "mode=normal (14 Dec): list mode carries no pad, so the flight's site could not be read."
     },
     "spaceflightNews": {
       "url": "https://api.spaceflightnewsapi.net/v4/articles/?search=starship&ordering=-published_at&limit=20",
@@ -217,13 +225,15 @@
       "Same rank: the NEWEST post wins (later posts are often better shots).",
       "Skip media under minWidth or taller than wide.",
       "A photo Bernardo picked by hand (event.photoLock, with pickedAt) stays forever, EXCEPT when SpaceX posts a photo of the same milestone after the pick: the newest such SpaceX photo replaces it and the lock is released. A hand-picked SpaceX photo never changes. A SpaceX photo posted BEFORE the pick never overrides Bernardo's choice.",
-      "Record cards still without a photo reviewAfterHours after the event are listed in data/review.json > photoReview with their rank 3-4 candidates. The menu shows a small dot while that list is not empty. The item disappears by itself when a rank 1-2 photo arrives."
+      "Record cards still without a photo reviewAfterHours after the event are listed in data/review.json > photoReview with their rank 3-4 candidates. The menu shows a small dot while that list is not empty. The item disappears by itself when a rank 1-2 photo arrives.",
+      "14 Dec: a card photo always fills its 16:9 frame (cover, never flat bars). A chosen photo narrower than needsFillBelowRatio (width / height) is listed in data/review.json > needsFill so a filled version can be made. The photo carries a small logo badge of its credited source (icons/avatars), never the source's name."
     ],
     "autoShowRanks": [
       1,
       2
     ],
-    "reviewAfterHours": 24
+    "reviewAfterHours": 24,
+    "needsFillBelowRatio": 1.5
   },
   "candidates": {
     "handles": [

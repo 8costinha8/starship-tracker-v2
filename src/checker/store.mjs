@@ -8,7 +8,7 @@ const FILES = {
   review: ["review.json", {}], usage: ["usage.json", { runs: [], days: {} }], aiLog: ["ai-log.json", { calls: [] }],
   flightsAuto: ["flights-auto.json", { flights: [] }], seen: ["posts.json", { posts: [] }],
 };
-const REVIEW_KEYS = ["newType", "unnamed", "rejected", "photoReview", "filterSuggestions", "conflicts"];
+const REVIEW_KEYS = ["newType", "unnamed", "rejected", "photoReview", "needsFill", "filterSuggestions", "conflicts"];
 
 const readJson = (p, dflt) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : structuredClone(dflt));
 

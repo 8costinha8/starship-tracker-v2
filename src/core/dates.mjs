@@ -59,12 +59,20 @@ export function dateConfirmed(ll2, cfg) {
   return Boolean(ll2 && ll2.net && (row.confirmedStatuses || []).includes(st) && row.confirmedPrecisions.includes(String(ll2.precision).toLowerCase()));
 }
 
-/** A flight's site from Launch Library's pad name (places.json aliases), else steps.json flightSite.none. Never assumed. */
-export function flightSite(ll2, cfg) {
-  const F = cfg.raw.steps.flightSite, name = String((ll2 && ll2.pad) || "").toLowerCase();
+/** The flight's pad (a places.json id) from Launch Library's pad name, matched on pad aliases; null when unknown. */
+export function flightPad(ll2, cfg) {
+  const name = String((ll2 && ll2.pad) || "").toLowerCase();
   let best = null, len = 0;
   if (name) for (const p of Object.values(cfg.places)) for (const a of p.aliases || []) {
     if (p.kind === "pad" && a.length > len && new RegExp("(^|[^a-z0-9])" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(name)) { best = p; len = a.length; }
   }
-  return best ? fill(F.pattern, { pad: best.name, site: F.siteNames[best.site] || "" }) : F.none;
+  return best ? best.id : null;
+}
+
+/** A flight's site: our pad name (places aliases), else Launch Library's own pad and location, else steps.json flightSite.none. Never assumed. */
+export function flightSite(ll2, cfg) {
+  const F = cfg.raw.steps.flightSite, id = flightPad(ll2, cfg), best = id && cfg.places[id];
+  if (best) return fill(F.pattern, { pad: best.name, site: F.siteNames[best.site] || "" });
+  if (ll2 && ll2.pad) return ll2.location ? fill(F.raw, { pad: ll2.pad, location: ll2.location }) : ll2.pad;
+  return F.none;
 }

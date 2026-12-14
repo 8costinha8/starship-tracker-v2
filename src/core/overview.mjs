@@ -1,11 +1,10 @@
 // The upcoming card's quick overview and the past card's archived Road (Phase 4). Both read the SAME record as the Road page
 // (vehicleCards, stepStates, progressChip, generalCards), so the pill, its rows and the Road page cannot disagree.
 import { vehicleName, vehicleKind, shortDate, fill, byTimeDesc, byTimeAsc } from "./util.mjs";
-import { stepStates, vehicleCards } from "./steps.mjs";
+import { stepStates, vehicleCards, padWorkText } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
-import { launchDateLine, launchDateRow } from "./dates.mjs";
-import { generalCards, progressChip } from "./views.mjs";
-import { currentPlace } from "./moves.mjs";
+import { launchDateLine, launchDateRow, flightPad } from "./dates.mjs";
+import { generalCards, progressChip, sitePadWork } from "./views.mjs";
 import { launchDateHistory } from "./history.mjs";
 
 const STATE = { full: "done", half: "progress", empty: "none" };
@@ -29,7 +28,7 @@ export function overviewRows(events, flight, cfg, now, ll2) {
   const ov = cfg.raw.steps.progressChip.overview;
   const trackers = trackerDatesOf(events, flight);
   const dateLine = launchDateLine(ll2, trackers, cfg);
-  const chip = progressChip(events, flight, cfg, dateLine);
+  const chip = progressChip(events, flight, cfg, dateLine, ll2);
   const active = vehiclesForFlight(events, flight).filter((v) => !v.removed).map((v) => v.id);
   const list = (ids) => ids.map(vehicleName).join(ov.and);
   const line = (who, text, date) => (date ? fill(ov.line, { who, text, date }) : fill(ov.lineNoDate, { who, text }));
@@ -41,14 +40,14 @@ export function overviewRows(events, flight, cfg, now, ll2) {
       const p = { ...ov, ...((ov.byMilestone || {})[m] || {}) };
       const s0 = done.length ? states[done[0]] : null, at0 = s0 && (s0.events.filter((e) => e.status === "done").pop() || s0.impliedBy);
       const vals = { done: list(done), todo: list(todo), who: list(done), place: at0 && cfg.places[at0.place] ? cfg.places[at0.place].name : "", date: s0 && s0.at ? shortDate(s0.at) : "" };
-      if (p.now) return { milestone: m, ...placesNow(events, active, p.now, cfg, list), groups: subCards(events, active, m, flight, cfg) };
+      if (p.work) return { milestone: m, state, text: padWorkSummary(events, active, p.work, cfg, ll2), lines: [], groups: subCards(events, active, m, flight, cfg, ll2) };
       const inProg = todo.filter((v) => states[v] && states[v].state === "inProgress");
       const text = !done.length ? (inProg.length ? fill(p.progress, { list: list(inProg) }) : p.empty)
         : !todo.length ? (active.length === 2 ? p.fullTwo : fill(p.full, { list: list(done) }))
         : fill(p.half, vals);
       const lines = active.flatMap((v) => vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m && !c.aborted)
         .map((c) => ({ text: line(vehicleName(v), c.text, c.date), link: roadLink(flight, v, c.type, c.event && c.event.id), vehicle: v, step: c.type, eventId: c.event ? c.event.id : null })));
-      return { milestone: m, state, text, lines, groups: subCards(events, active, m, flight, cfg) };
+      return { milestone: m, state, text, lines, groups: subCards(events, active, m, flight, cfg, ll2) };
     }
     if (what === "licence") {
       const g = generalCards(events, flight, cfg, now, ll2, trackers).find((c) => c.milestone === "licence");
@@ -65,43 +64,43 @@ export function overviewRows(events, flight, cfg, now, ll2) {
   });
 }
 
-/** A row that says where the vehicles are now (byMilestone.<m>.now): grouped by place, booster first; done = at that place kind. */
-function placesNow(events, active, N, cfg, list) {
-  const at = active.map((v) => ({ v, p: cfg.places[currentPlace(events, v)] || null }));
-  const phrase = (p) => !p ? null : p.kind === "pad" ? ["atPad", p.name] : (N.byKind || {})[p.kind] ? ["kind:" + p.kind, ""] : ["other", p.name];
-  const groups = [];
-  for (const x of at) {
-    const k = phrase(x.p);
-    if (!k) continue;
-    const g = groups.find((y) => y.k[0] === k[0] && y.k[1] === k[1]);
-    if (g) g.vs.push(x.v); else groups.push({ k, vs: [x.v] });
-  }
-  const pat = (k) => k[0] === "atPad" ? N.atPad : k[0] === "other" ? N.other : N.byKind[k[0].slice(5)];
-  const text = !groups.length ? N.nowhere : groups.map((g) => fill(pat(g.k), { list: g.vs.length === 2 && active.length === 2 ? N.both : list(g.vs), place: g.k[1] })).join(" ");
-  const n = at.filter((x) => x.p && x.p.kind === "pad").length;
-  return { state: n && n === active.length ? "done" : n ? "progress" : "none", text, lines: [] };
+/** 14 Dec (Bernardo): the Pad activity row describes the pad work: each vehicle's latest, then the flight's own pad. */
+function padWorkSummary(events, active, W, cfg, ll2) {
+  const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const mine = (v) => events.filter((e) => e.type === "pad_work" && e.status !== "cancelled" && ((e.detail && e.detail.forVehicle) || e.vehicle) === v).sort(byTimeDesc)[0];
+  const parts = active.map((v) => { const e = mine(v); return e ? fill(W.vehicle, { who: vehicleName(v), text: lc(padWorkText(e, cfg)) }) : null; });
+  const pad = flightPad(ll2, cfg), site = sitePadWork(events, pad)[0], P = cfg.eventTypes.pad_work;
+  if (site) parts.push(fill(W.site, { place: cfg.places[pad].name, text: lc(P.tasks[(site.detail && site.detail.task) || "other"] || P.tasks.other) }));
+  return parts.filter(Boolean).join(" ") || W.none;
 }
 
+const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || null;
+
 /**
- * v1's open-category look: one group per vehicle (ship first), its milestones newest first:
- * { vehicle, items: [{ label: 'Round 2 · 5 Dec' | '5 Dec' | '', text, link }] }.
+ * v1's open-category look, newest first (14 Dec): one group per vehicle, its updates (earlier updates included) latest on top;
+ * the group with the most recent update goes on top. The Pad activity row adds the flight's own pad as a group.
+ * { vehicle, items: [{ label: '5 Dec' | '', text, link, url }] }.
  */
-function subCards(events, active, m, flight, cfg) {
+function subCards(events, active, m, flight, cfg, ll2 = null) {
   const ov = cfg.raw.steps.progressChip.overview;
-  const vs = [...active].sort((a, b) => (vehicleKind(a) === "ship" ? 0 : 1) - (vehicleKind(b) === "ship" ? 0 : 1));
-  return vs.map((v) => {
+  const item = (text, at, link, url) => ({ label: at && !String(at).endsWith(".999Z") ? fill(ov.dateLabelOnly, { date: shortDate(at) }) : "", text: fill(ov.subText, { sentence: text }), link, url, at });
+  const groups = active.map((v) => {
     const cards = vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m);
     const items = cards.flatMap((c) => {
-      const same = cards.filter((x) => x.kind === "step" && x.type === c.type).reverse(); // oldest first
-      const n = c.kind === "step" ? same.indexOf(c) + 1 : 0;
-      const label = !c.date ? "" : n && same.length > 1 ? fill(ov.roundLabel, { n, date: c.date }) : fill(ov.dateLabelOnly, { date: c.date });
       const link = roadLink(flight, v, c.type, c.event && c.event.id);
-      // The whole story (like v1): each card's earlier updates follow it, newest first.
-      const hist = (c.history || []).filter((h) => h.text).map((h) => ({ label: h.at ? fill(ov.dateLabelOnly, { date: shortDate(h.at) }) : "", text: fill(ov.subText, { sentence: h.text }), link }));
-      return [{ label, text: fill(ov.subText, { sentence: c.text }), link }, ...hist];
+      const head = { ...item(c.text, c.at, link, urlOf(c.event)), label: c.date ? fill(ov.dateLabelOnly, { date: c.date }) : "" };
+      return [head, ...(c.history || []).filter((h) => h.text).map((h) => item(h.text, h.at, link, h.url || null))];
     });
     return { vehicle: vehicleName(v), items };
-  }).filter((g) => g.items.length);
+  });
+  if (m === cfg.eventTypes.pad_work.milestone) {
+    const pad = flightPad(ll2, cfg);
+    const site = sitePadWork(events, pad);
+    if (site.length) groups.push({ vehicle: cfg.places[pad].name, items: site.map((e) => item(padWorkText(e, cfg), e.at, roadLink(flight, "general", "pad_work", e.id), urlOf(e))) });
+  }
+  const t = (i) => Date.parse(i.at) || 0;
+  for (const g of groups) g.items.sort((x, y) => t(y) - t(x));
+  return groups.filter((g) => g.items.length).sort((x, y) => t(y.items[0]) - t(x.items[0])).map((g) => ({ vehicle: g.vehicle, items: g.items.map(({ at, ...i }) => i) }));
 }
 
 /**

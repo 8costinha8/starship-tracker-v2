@@ -501,3 +501,13 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - Site (steps.flightSite): from Launch Library's pad name via places aliases; "Site to come" with no source. Never hand-written.
 - Open pill category: each card's earlier updates follow it (the whole story, newest first).
 
+
+### b40 (14 Dec, night)
+- Never blank known information: Launch Library (now mode=normal, which carries the pad) keeps the last known pad when an answer has none; a backfill keeps a vehicle's last sourced arrival when the rebuild finds none (keepKnownPlaces). Unknown pad names show Launch Library's own pad and location.
+- Backfill also reads v1's vehicles.json and road.json posts (url, time, text, photo) that review-sources lacks, through the same rules. Posts from photo accounts with no images get them from X post lookup (backfill.mediaLookupMax, cached in state.mediaCache).
+- Photos: cover the 16:9 frame (never bars), logo badge of the credited source (public/icons/avatars), too-square photos listed in review.needsFill.
+- Repeat wording renumbers itself (wording.doneNth, ordinalWords). No round labels.
+- Open pill: vehicle groups, newest group on top, newest first inside; every earlier update carries its post link.
+- Pad activity: a vehicle's pad work is its own card; the pill row is in progress once there is pad work and describes it by vehicle; the General row shows only no-vehicle work at the flight's own pad (flightPad).
+- atPrecision 'by': a post reporting a done test without a date joins the one on record, or reads 'by {date}'.
+- Places: siteName ('Gigabay, Starbase' / 'Gigabay, Florida') only on moves between sites. Journeys show real stages only (journey patterns, vessel from the post).
