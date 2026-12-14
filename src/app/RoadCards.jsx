@@ -45,8 +45,7 @@ export function RoadPost({ c, hl }) {
 }
 
 /** One vehicle (or the General card) in v1's Road section look: header pill, then its cards under a divider. */
-export function Section({ id, title, pill, dots, open, onToggle, children }) {
-  const count = dots ? fill(T.count, { done: dots.done, total: dots.total }) : null;
+export function Section({ id, title, pill, count, open, onToggle, children }) {
   return (
     <div className={"feed-section rfs road-sec" + (open ? " is-open" : "")} data-vehicle={id}>
       <button type="button" className={"feed-pill" + (open ? " open" : "")} onClick={onToggle} aria-expanded={open}>

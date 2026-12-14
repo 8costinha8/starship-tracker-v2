@@ -89,7 +89,9 @@
         "starfactory",
         "the factory"
       ],
-      "tracker": "In production"
+      "tracker": "In production",
+      "vague": true,
+      "_vague": "Says no building. Where-now shows the building (Mega Bay 1, Mega Bay 2, Gigabay) a post named for the same stay (since the vehicle came to this site); 'Production site' only when none did."
     },
     {
       "id": "ringyard",
@@ -332,6 +334,10 @@
         "phrase": "place.trackerWhileTesting (falls back to place.tracker)"
       },
       {
+        "when": "launchPrep (Gigabay, or past production steps at a launch site)",
+        "phrase": "Preparing for launch"
+      },
+      {
         "when": "place.kind == production and the vehicle has been to a test site or pad before",
         "phrase": "Back in production"
       },
@@ -340,6 +346,20 @@
         "phrase": "place.tracker"
       }
     ],
-    "unknownPlace": "Location to come"
+    "unknownPlace": "Location to come",
+    "launchPrep": {
+      "_about": "14 Dec: the Gigabay, or a vehicle past its production steps (pastSteps done) at a launch site, is being prepared for launch. Not at a pad (the pad's own phrase stays).",
+      "phrase": "Preparing for launch",
+      "places": [
+        "gigabay",
+        "gigabay_florida"
+      ],
+      "sites": [
+        "florida"
+      ],
+      "pastSteps": [
+        "cryo"
+      ]
+    }
   }
 }

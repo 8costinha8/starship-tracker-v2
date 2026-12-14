@@ -35,15 +35,35 @@ export function trackerTile(events, vehicle, cfg, now) {
   }
   if (!lastPlaced) return { ...base, phrase: cfg.raw.places.trackerStates.unknownPlace, place: null, since: null };
 
-  const place = cfg.places[lastPlaced.place];
+  const place = buildingOf(mine, lastPlaced, cfg);
   const states = stepStates(events, vehicle, cfg);
   const stackedHere = states.stacked && states.stacked.state === "done" && states.stacked.events.some((e) => e.status === "done" && e.place === place.id);
   const testingHere = mine.some((e) => e.place === place.id && e.status === "happening" && cfg.stepById[e.type]);
   let phrase = place.tracker;
   if (stackedHere && place.trackerStacked) phrase = place.trackerStacked;
   else if (testingHere && place.trackerWhileTesting) phrase = place.trackerWhileTesting;
+  else if (launchPrep(place, states, cfg)) phrase = cfg.raw.places.trackerStates.launchPrep.phrase;
   else if (place.kind === "production" && mine.some((e) => e.place && cfg.places[e.place] && ["test", "pad"].includes(cfg.places[e.place].kind) && Date.parse(e.at) < Date.parse(lastPlaced.at))) phrase = "Back in production";
   return { ...base, phrase, place: place.name, since: arrivalAt(mine, place.id, lastPlaced) };
+}
+
+/** A vague place (places.json 'vague': Production site) becomes the building a post named for the same stay: the newest event
+ * at a place of the same site since the vehicle came to that site. */
+function buildingOf(mine, lastPlaced, cfg) {
+  const place = cfg.places[lastPlaced.place];
+  if (!place.vague) return place;
+  const sameSite = (e) => e.place && cfg.places[e.place] && cfg.places[e.place].site === place.site;
+  const left = mine.find((e) => isAt(e) && cfg.places[e.place] && !sameSite(e) && Date.parse(e.at) < Date.parse(lastPlaced.at)); // mine is newest first
+  const named = mine.find((e) => sameSite(e) && !cfg.places[e.place].vague && e.type !== "assignment" && (!left || Date.parse(e.at) > Date.parse(left.at)));
+  return named ? cfg.places[named.place] : place;
+}
+
+/** trackerStates.launchPrep: the Gigabay, or past its production steps at a launch site (never at a pad). */
+function launchPrep(place, states, cfg) {
+  const L = cfg.raw.places.trackerStates.launchPrep;
+  if (!L || place.kind === "pad") return false;
+  if (L.places.includes(place.id)) return true;
+  return L.sites.includes(place.site) && L.pastSteps.every((s) => states[s] && ["done", "doneBy"].includes(states[s].state));
 }
 
 /** Does this event put the vehicle AT its place? A move only does once it is done (arrived). */

@@ -26,3 +26,11 @@ export function rejectReason(d, ctx) {
   if (need && d.place && cfg.places[d.place] && cfg.places[d.place].kind !== need && d.status !== "planned") return "step away from the place it needs";
   return null;
 }
+
+/** A step reported done away from the place kind it needs, whose step says awayFromPlace: 'move' (ship sections stacked in a
+ * Mega Bay), is not that step: it becomes a finished move there, so it still says where the vehicle is. */
+export function reshapeAway(d, cfg) {
+  const step = cfg.stepById[d.type], p = d.place && cfg.places[d.place];
+  if (!step || step.awayFromPlace !== "move" || !p || p.kind === step.needsPlaceKind || d.status !== "done") return d;
+  return { ...d, type: "move", detail: { ...(d.detail || {}), awayFrom: d.type } };
+}

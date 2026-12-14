@@ -51,11 +51,12 @@ function impliedEvent(mine, step, kind, cfg) {
 /** Card sentence for one done/aborted step event. `round` is 1-based among that step's done events. */
 export function stepSentence(e, round, cfg) {
   const base = plainSentence(e, round, cfg);
-  const R = cfg.raw.steps.richWording, pat = R && R.enabled && R.steps && R.steps[e.type];
+  const R = cfg.raw.steps.richWording, pat = R && R.enabled && R.steps && (round >= 2 && R.repeat ? R.repeat : R.steps[e.type]);
   if (!pat || e.status !== "done") return base;
   const place = cfg.places[e.place], fs = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep];
   const vars = { sentence: base, place: place ? place.name : "", purpose: fs ? fs.purpose || fs.id : "" };
-  return /{place}/.test(pat) && !vars.place || /{purpose}/.test(pat) && !vars.purpose ? base : fill(pat, vars);
+  if (/{place}/.test(pat) && !vars.place || /{purpose}/.test(pat) && !vars.purpose) return base;
+  return fill(pat, vars).replace(/^(.*?)( \([^)]*\))( at .+)$/, "$1$3$2"); // the place goes before a trailing '(2nd round)'
 }
 
 function plainSentence(e, round, cfg) {
@@ -97,6 +98,7 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
       cards.push({ kind: "implied", type: s.step.id, milestone: s.step.milestone, text: fill(w.doneBy, { date: shortDate(s.at), place: s.impliedBy && cfg.places[s.impliedBy.place] ? cfg.places[s.impliedBy.place].name : "" }), date: "", at: new Date(Date.parse(s.at) - 1).toISOString(), event: null });
     }
   }
+  for (const c of endedTestCards(events, vehicle, states, cfg)) cards.push(c);
   cards.sort(byTimeDesc);
   // `next` = a step id, or { step, text } from vehicleNext() so the card says 'Static fire tomorrow' like the tile.
   const nextStep = next && typeof next === "object" ? next.step : next;
@@ -105,6 +107,29 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
     cards.unshift({ kind: "next", type: nextStep, milestone: states[nextStep].step.milestone, text, date: "", at: null, event: null });
   }
   return cards;
+}
+
+/** steps.json endedTests: a test that started and ended when the vehicle left that place (no 'completed' post) is its own round. */
+function endedTestCards(events, vehicle, states, cfg) {
+  const E = cfg.raw.steps.endedTests;
+  if (!E) return [];
+  const mine = events.filter((e) => e.vehicle === vehicle);
+  const out = [];
+  for (const type of E.types) {
+    const s = states[type];
+    if (!s) continue;
+    const done = s.events.filter((e) => e.status === "done");
+    for (const e of s.events.filter((x) => x.status === "happening")) {
+      if (done.some((d) => d.place === e.place && Math.abs(Date.parse(d.at) - Date.parse(e.at)) <= 72 * 36e5 && Date.parse(d.at) >= Date.parse(e.at))) continue; // its 'completed' post exists
+      if (!done.some((d) => Date.parse(d.at) < Date.parse(e.at))) continue; // only a repeat: a first test with no 'completed' post stays in progress
+      const left = mine.some((m) => m.type === "move" && m.status === "done" && m.place && m.place !== e.place && Date.parse(m.at) > Date.parse(e.at));
+      if (!left) continue;
+      const round = s.events.filter((x) => x.status === "done" && Date.parse(x.at) < Date.parse(e.at)).length + out.filter((c) => c.type === type).length + 1;
+      const place = cfg.places[e.place];
+      out.push({ kind: "step", type, milestone: s.step.milestone, text: fill(E.wording, { Ordinal: E.ordinals[round - 1] || ordinal(round), purpose: s.step.purpose || type, place: place ? place.name : "" }), date: shortDate(e.at), at: e.at, event: e });
+    }
+  }
+  return out;
 }
 
 /** Dots for a vehicle section: pre-launch core steps + optional steps that happened. */

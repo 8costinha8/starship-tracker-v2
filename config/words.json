@@ -375,6 +375,11 @@
         }
       ],
       "placeChars": 60
+    },
+    "sections": {
+      "_about": "A section post ('Ship 44's A2:4 section rolled into MB2') says where that vehicle is being built: a finished move there, used only while the vehicle has no known place (roundups).",
+      "pattern": "\\b(Ship|Booster)\\s+(\\d+)(?:['’]s)?\\s+[A-Z0-9:\\-]+\\s+sections?\\s+(?:was\\s+|were\\s+)?(?:rolled|moved|stacked|lifted)\\s+(?:in|into|to|inside)\\b",
+      "placeChars": 30
     }
   }
 }

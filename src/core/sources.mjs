@@ -19,7 +19,8 @@ function rx(cfg) {
 export function passesFilter(post, cfg) {
   const acc = account(cfg, post.handle);
   if (!acc) return { pass: false, why: "not a listed account" };
-  if (post.inReplyToUserId && post.inReplyToUserId !== post.authorId) return { pass: false, why: "reply to someone else" };
+  const withContext = post.replyContext && ((cfg.raw.sources.x.references || {}).repliesToOthers === "withContext"); // a reply carrying the original's words is read
+  if (post.inReplyToUserId && post.inReplyToUserId !== post.authorId && !withContext) return { pass: false, why: "reply to someone else" };
   const r = rx(cfg);
   if (acc.starshipOnly) return r.elon.test(post.text || "") ? { pass: true, why: "Starship post" } : { pass: false, why: "not about Starship" };
   if (acc.alwaysPass) return { pass: true, why: "official" };

@@ -2,8 +2,8 @@
 import { passesFilter } from "../core/sources.mjs";
 import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
-import { addLaunchDates, addNotices, addArrivals } from "../core/readers.mjs";
-import { rejectReason } from "../core/guards.mjs";
+import { addLaunchDates, addNotices, addArrivals, addSections } from "../core/readers.mjs";
+import { rejectReason, reshapeAway } from "../core/guards.mjs";
 import { pushDecision } from "../core/push.mjs";
 import { photoReviewItem } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
@@ -35,12 +35,12 @@ export async function processPosts(d, posts, ctx) {
     const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
     const raw = await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights);
     // launch days are read by rule as well (the AI can miss a day named in a long post)
-    const drafts = applyPostMediaRule(batch.flatMap((p) => addArrivals(p, addNotices(p, addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0]), cfg, ctx.nextFlights[0]), cfg)));
+    const drafts = applyPostMediaRule(batch.flatMap((p) => addSections(p, addArrivals(p, addNotices(p, addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0]), cfg, ctx.nextFlights[0]), cfg), cfg)));
     s.drafts += drafts.length;
     for (const a of drafts) {
       const post = byId[a.post];
       if (!post) continue;
-      const m = toMergeDraft(a, post, cfg);
+      const m = reshapeAway(toMergeDraft(a, post, cfg), cfg);
       if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
       m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
       const launchHappened = d.events.some((e) => e.type === "launch" && e.status === "done" && e.flight === ctx.lastFlownFlight + 1);

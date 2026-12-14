@@ -197,13 +197,17 @@
       "canRepeat": false,
       "impliedBy": {
         "booster": [
+          "to_pad",
           "static_fire",
           "spin_prime",
+          "wdr",
           "launch"
         ],
         "ship": [
+          "to_pad",
           "static_fire",
           "spin_prime",
+          "wdr",
           "launch"
         ]
       },
@@ -238,7 +242,8 @@
         "aborted": "Raptor work paused",
         "card": "Raptor engines"
       },
-      "purpose": "Raptor install"
+      "purpose": "Raptor install",
+      "_impliedBy": "The steps that need engines (14 Dec). 'Raptors installed by' is the earliest of these that is done (a booster's roll to the pad)."
     },
     {
       "id": "spin_prime",
@@ -465,7 +470,8 @@
       },
       "purpose": "stacking",
       "needsPlaceKind": "pad",
-      "_needsPlaceKind": "Stacking happens at a pad. A stacked report away from a pad is rejected (guards), and while the vehicle is not at a pad the next step is getting there (nextMove.goTo)."
+      "_needsPlaceKind": "Stacking on the launch mount happens at a pad. 'Stacked' away from a pad (ship sections stacked in a Mega Bay) is not this step: it becomes a finished move there, so it says where the vehicle is (guards reshapeAway).",
+      "awayFromPlace": "move"
     },
     {
       "id": "wdr",
@@ -1132,7 +1138,31 @@
     "arrivalJoinsTrip": true,
     "_arrivalJoinsTrip": "An update or arrival (happening or done move) joins the open move (planned or under way) of the same vehicle to the same place. For a trip to Florida (a barge trip, the tiles' long-trip rule) the window is eventTypes.move.longTripExpiresAfterHours; otherwise matchHours.move, so one voyage is one entry.",
     "closurePurposeNeedsOpenStep": true,
-    "_closurePurposeNeedsOpenStep": "A road closure whose window starts after its vehicle already finished the step (with no newer plan for that step) is not for that step: its vehicle and step are dropped."
+    "_closurePurposeNeedsOpenStep": "A road closure whose window starts after its vehicle already finished the step (with no newer plan for that step) is not for that step: its vehicle and step are dropped.",
+    "keepVersions": {
+      "_about": "Earlier versions (14 Dec): each change to an event's status, time or window is stored on the event (versions) with when it changed, so Earlier updates can follow it. Data branch only.",
+      "types": [
+        "road_closure",
+        "airspace_notice",
+        "move",
+        "cryo",
+        "static_fire",
+        "spin_prime",
+        "tanking_test",
+        "to_pad",
+        "stacked",
+        "wdr",
+        "licence",
+        "launch_status"
+      ],
+      "keys": [
+        "status",
+        "at",
+        "detail.windowStart",
+        "detail.windowEnd"
+      ],
+      "max": 20
+    }
   },
   "progressChip": {
     "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
@@ -1253,7 +1283,7 @@
   },
   "richWording": {
     "_about": "Richer FIXED patterns filled from structured fields already read from the posts (place, forStep, engines, windowStart). Off in the pushed build until Bernardo approves the wording (14 Dec). Missing fields -> today's sentence.",
-    "enabled": false,
+    "enabled": true,
     "steps": {
       "to_pad": "Rolled out to {place} for its {purpose}",
       "cryo": "Completed a cryo test at {place}",
@@ -1270,6 +1300,30 @@
     "move": {
       "happening": "On the move to {place} since {time}",
       "done": "Arrived at {place} on {date}"
-    }
+    },
+    "repeat": "{sentence} at {place}"
+  },
+  "endedTests": {
+    "_about": "A repeat test (the step already has a done round) that started (happening) and ended when the vehicle left that place, with no 'completed' post, is its own round, dated when it started. A first test with no 'completed' post stays in progress.",
+    "types": [
+      "cryo",
+      "static_fire",
+      "spin_prime",
+      "tanking_test"
+    ],
+    "wording": "{Ordinal} {purpose} at {place}",
+    "ordinals": [
+      "First",
+      "Second",
+      "Third",
+      "Fourth",
+      "Fifth",
+      "Sixth"
+    ]
+  },
+  "roadCount": {
+    "_about": "Vehicle card count on the Road page (14 Dec): the update cards shown, repeats included, never the dashed next step.",
+    "one": "{n} update",
+    "many": "{n} updates"
   }
 }

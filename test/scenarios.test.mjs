@@ -204,6 +204,11 @@ const RUN = {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
     assert.equal(row.text, sc.expect.text); assert.equal(row.state, sc.expect.state);
   },
+  updateCount: (sc) => assert.deepEqual(sc.input.cases.map((k) => core.updateCount(k.map((kind) => ({ kind })), cfg)), sc.expect.texts),
+  awayCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => { const d = core.reshapeAway({ ...c, detail: {} }, cfg); return { type: d.type, status: d.status, place: d.place }; }), sc.expect.got),
+  sectionCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.addSections(c.post, c.drafts, cfg).map((d) => ({ vehicle: d.vehicle, place: d.place, status: d.status }))), sc.expect.got),
+  locationRecap: (sc, ev) => assert.deepEqual(sc.input.drafts.map((d) => core.mergeDraft(ev, d, cfg, sc.now).created === true), sc.expect.created),
+  versionCases: (sc, ev) => { let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; assert.deepEqual((events[0].versions || []).map((v) => v.status), sc.expect.versions); },
   launchHistory: (sc, ev) => assert.deepEqual(core.launchDateHistory(ev, sc.input.flight, cfg).map((h) => h.line), sc.expect.lines),
   arrivalCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.addArrivals(c.post, c.drafts, cfg).filter((d) => d.type === "move").map((d) => ({ vehicle: d.vehicle, vehicleKind: d.vehicleKind ?? null, place: d.place, status: d.status }))), sc.expect.got),
   progressChip: (sc, ev) => {

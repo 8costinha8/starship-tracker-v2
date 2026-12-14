@@ -3,18 +3,23 @@
   "version": 1,
   "x": {
     "endpoint": "https://api.x.com/2/tweets/search/recent",
-    "queryTemplate": "({fromList}) -is:retweet",
-    "_queryNote": "No '-is:reply': trackers often continue a story in a reply to their own post. Fetch replies, then keep only replies where in_reply_to_user_id == author_id (self-threads). Keep the query under 512 characters.",
+    "queryTemplate": "({fromList})",
+    "_queryNote": "No '-is:retweet' (Bernardo, 14 Dec: a repost, quote or reply by one of our accounts is news, credited to the original poster). No '-is:reply': self-threads and replies are read too. Keep the query under 512 characters.",
     "fields": {
       "tweet.fields": "created_at,author_id,attachments,note_tweet,referenced_tweets,entities,in_reply_to_user_id,conversation_id",
-      "expansions": "attachments.media_keys,author_id,referenced_tweets.id,referenced_tweets.id.author_id",
+      "expansions": "attachments.media_keys,author_id,referenced_tweets.id,referenced_tweets.id.author_id,referenced_tweets.id.attachments.media_keys",
       "media.fields": "type,url,preview_image_url,width,height,alt_text,variants",
       "user.fields": "username,name,profile_image_url"
     },
     "pageSize": 100,
     "maxPagesPerRun": 5,
     "useSinceId": true,
-    "backfillOnFirstRun": "Use data/backfill (v1 review-sources.json) instead of learning only the newest id."
+    "backfillOnFirstRun": "Use data/backfill (v1 review-sources.json) instead of learning only the newest id.",
+    "references": {
+      "_about": "Reposts, quotes and replies (14 Dec). A repost is read as the original post (its full text and photos) and credited and linked to the original poster. A quote and a reply carry the original's words after their own (join). A reply to someone else is read when the original is known (repliesToOthers: withContext), credited to our account (its own words).",
+      "join": "{text}\n\n@{handle}: {original}",
+      "repliesToOthers": "withContext"
+    }
   },
   "accounts": [
     {

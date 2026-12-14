@@ -222,3 +222,4 @@ Next: Phase N+1 (<name>). Reply "go" to start.
 - 14 Dec 2026: one-home-per-fact pass (Bernardo's five points + decide answers A no, B yes, C v1 name, D yes, E 'Closures for a launch on {date}'). Phase 5 waits for Bernardo's confirmation.
 
 - 14 Dec b38: date row/chip, launch-date history, Road label/count tidy, Raptors glow, S45 merge, pad row now, arrival reader. richWording held (off).
+- 14 Dec b38b: reposts/quotes/replies, N updates, building names, launch prep, engines by roll-out, bay stacking = location, ended test rounds, stored versions, rich wording on.

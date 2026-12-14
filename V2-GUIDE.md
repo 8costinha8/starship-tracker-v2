@@ -481,3 +481,13 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - Pad row/dot say where vehicles are now (progressChip.overview.byMilestone.pad.now, dot onlyWhileAt "pad").
 - readers.arrival: "has arrived at X" gives a finished move when the AI read nothing; unnamed vehicle resolved by its open trip to the same site. KSC is a transit place, not a pad.
 - richWording (config/steps.json) is OFF until Bernardo approves the wording.
+
+### b38b (14 Dec, evening)
+- Reposts, quotes, replies: sources.x.references. Reposts are fetched (no -is:retweet), read as the original and credited/linked to the original poster; quotes and replies carry the original's words (join). Replies to someone else are read when the original is known.
+- Vehicle card count: steps.json roadCount ("N updates"), core.updateCount.
+- Where now: places.json production_site 'vague' -> the building a post named for the same stay; trackerStates.launchPrep ("Preparing for launch").
+- Engines: steps.engines.impliedBy is the list of steps that need engines (to_pad first).
+- Stacked away from a pad (stacked.awayFromPlace 'move'): becomes a finished move there (guards.reshapeAway). readers.sections: "Ship 44's A2:4 section rolled into MB2" -> location fact, kept from a roundup only while the vehicle has no known place.
+- endedTests: a repeat test that started and ended when the vehicle left is its own round, dated when it started.
+- merge.keepVersions: events store versions (status, at, window, when changed). Not shown yet.
+- richWording is ON (approved 14 Dec 19:12).

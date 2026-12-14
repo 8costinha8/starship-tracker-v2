@@ -129,3 +129,21 @@ export function addArrivals(post, drafts, cfg) {
   if (!vehicle && !vehicleKind) return drafts;
   return [...drafts, { post: post.id, photoOfThis: false, vehicle, vehicleKind, type: "move", status: "done", place, from: null, at: post.createdAt, atPrecision: "minute", flight: null, recap: null }];
 }
+
+/** readers.sections: 'Ship 44's A2:4 section rolled into MB2' -> a finished move there for Ship 44 (a location fact only). */
+export function addSections(post, drafts, cfg) {
+  const R = cfg.words.readers.sections, t = String(post.text || "");
+  const out = [...drafts], rx = new RegExp(R.pattern, "gi");
+  let m;
+  while ((m = rx.exec(t))) {
+    const vehicle = (m[1].toLowerCase() === "ship" ? "S" : "B") + m[2];
+    const after = t.slice(m.index + m[0].length, m.index + m[0].length + R.placeChars).toLowerCase();
+    let place = null, len = 0;
+    for (const p of Object.values(cfg.places)) for (const a of p.aliases || []) {
+      if (a.length > len && new RegExp("^\\W*" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(after)) { place = p.id; len = a.length; }
+    }
+    if (!place || out.some((d) => d.vehicle === vehicle && d.type === "move")) continue;
+    out.push({ post: post.id, photoOfThis: false, vehicle, vehicleKind: vehicle[0] === "B" ? "booster" : "ship", type: "move", status: "done", place, from: null, at: post.createdAt, atPrecision: "day", flight: null, recap: null, locationOnly: true });
+  }
+  return out;
+}

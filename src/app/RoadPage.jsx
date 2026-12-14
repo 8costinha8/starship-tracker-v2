@@ -88,7 +88,7 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
             </div>
             {fm.lastPost && <p className="last-upd">{fill(T.lastUpdate, { ago: agoText(fm.lastPost, now) })}</p>}
             {fm.vehicles.map((v) => (
-              <Section key={fm.flight + v.id} id={v.id} title={v.name} pill={v.removed ? v.tile.phrase : null} dots={v.dots} open={isOpen(v.id, v.removed)} onToggle={() => toggle(v.id, v.removed)}>
+              <Section key={fm.flight + v.id} id={v.id} title={v.name} pill={v.removed ? v.tile.phrase : null} count={v.count} open={isOpen(v.id, v.removed)} onToggle={() => toggle(v.id, v.removed)}>
                 {v.cards.length ? v.cards.map((c, i) => <RoadPost key={(c.event ? c.event.id : c.kind + c.type) + i} c={c} />) : <p className="rtf-soon">{T.nothingYet}</p>}
               </Section>
             ))}

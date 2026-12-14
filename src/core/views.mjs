@@ -39,6 +39,12 @@ function airspaceText(e, purpose, date, iso, cfg) {
   return fill(cfg.eventTypes.airspace_notice.wording.latest, { purpose, date });
 }
 
+/** Road vehicle card count (steps.json roadCount): the update cards shown, repeats included, never the next step. */
+export function updateCount(cards, cfg) {
+  const n = cards.filter((c) => c.kind !== "next").length, W = cfg.raw.steps.roadCount;
+  return fill(n === 1 ? W.one : W.many, { n });
+}
+
 /** Record entries for the given flights, newest first, grouped by Europe/London day: [{ day: '9 Dec', items: [...] }]. */
 export function updatesFeed(events, flights, cfg) {
   const items = [];

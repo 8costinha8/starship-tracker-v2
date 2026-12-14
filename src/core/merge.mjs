@@ -60,6 +60,8 @@ function mergeDraft0(events, draft0, cfg, now) {
   let draft = withMediaRule(draft0);
   const asStep = stepIdxForMove(events, draft, cfg);
   if (asStep !== -1) draft = { ...draft, type: events[asStep].type, detail: { ...(draft.detail || {}) } };
+  // a roundup's location fact (readers.sections) is kept only while the vehicle has no known place
+  if (draft.recap && draft.detail && draft.detail.locationOnly && draft.type === "move" && draft.vehicle && !currentPlace(events, draft.vehicle)) draft = { ...draft, recap: false };
   if (draft.recap) return mergeRecap(events, draft, now, cfg);
   const again = repeatArrivalIdx(events, draft);
   if (again !== -1) return addSource(events, again, draft, now, cfg);
@@ -80,6 +82,7 @@ function mergeDraft0(events, draft0, cfg, now) {
     if (cfg.stepById[ev.type] && ev.status === "done" && ev.vehicle) ev.round = events.filter((e) => e.vehicle === ev.vehicle && e.type === ev.type && e.status === "done").length + 1;
     tidyMove(ev);
     ev.photo = choosePhoto(ev, cfg, now);
+    keepVersion(ev, null, draft, now, cfg);
     return { events: [...events, ev], event: ev, prev: null, created: true };
   }
   const prev = events[idx];
@@ -97,8 +100,20 @@ function mergeDraft0(events, draft0, cfg, now) {
   ev.photo = choosePhoto(ev, cfg, now);
   if (ev.photoLock && ev.photo && ev.photo.url !== before) ev.photoLock = false; // SpaceX replaced a hand pick: unlock
   ev.updatedAt = now;
+  keepVersion(ev, prev, draft, now, cfg);
   const next = [...events]; next[idx] = ev;
   return { events: next, event: ev, prev, created: false };
+}
+
+/** merge.keepVersions: each change to the listed keys is stored on the event with when it changed (the post's time). */
+function keepVersion(ev, prev, draft, now, cfg) {
+  const K = cfg.merge && cfg.merge.keepVersions;
+  if (!K || !K.types.includes(ev.type)) return;
+  const get = (o, k) => k.split(".").reduce((x, p) => (x == null ? x : x[p]), o);
+  if (prev && prev.versions && K.keys.every((k) => get(prev, k) === get(ev, k))) return;
+  const snap = { changedAt: (draft.source && draft.source.postedAt) || now, post: (draft.source && draft.source.url) || null };
+  for (const k of K.keys) snap[k.split(".").pop()] = get(ev, k) ?? null;
+  ev.versions = [...((prev && prev.versions) || []), snap].slice(-K.max);
 }
 
 /**

@@ -378,11 +378,11 @@
       "expect": {
         "texts": [
           "Roll to the pad next",
-          "Fired all six engines in a full-duration static fire (2nd round)",
-          "Completed a single-engine static fire",
+          "Fired all six engines in a full-duration static fire at Massey's (2nd round)",
+          "Completed a single-engine static fire at Massey's",
           "Raptors installed by 5 Dec",
-          "Completed a 2nd round of cryo tests",
-          "Completed a cryo test"
+          "Completed a 2nd round of cryo tests at Massey's",
+          "Completed a cryo test at Massey's"
         ]
       }
     },
@@ -424,7 +424,7 @@
       },
       "expect": {
         "first": {
-          "text": "Completed a 3rd round of cryo tests",
+          "text": "Completed a 3rd round of cryo tests at Massey's",
           "date": "27 Nov"
         }
       }
@@ -1701,7 +1701,7 @@
       },
       "expect": {
         "title": "💥 Static fires · Flight 16",
-        "body": "Ship 43: Fired all six engines in a full-duration static fire"
+        "body": "Ship 43: Fired all six engines in a full-duration static fire at Massey's"
       }
     },
     {
@@ -2025,7 +2025,7 @@
         "texts": [
           "NET 16 Dec",
           "No Flight 16 licence yet",
-          "Closures for a static fire on 10 Dec"
+          "Closures for a static fire on 10 Dec, from 08:00 UK"
         ]
       }
     },
@@ -2055,8 +2055,8 @@
         ],
         "first": "Booster 23: Rolled out to Pad 2",
         "day2": [
-          "Ship 43: Fired all six engines in a full-duration static fire (2nd round)",
-          "Ship 43: Completed a single-engine static fire"
+          "Ship 43: Fired all six engines in a full-duration static fire at Massey's (2nd round)",
+          "Ship 43: Completed a single-engine static fire at Massey's"
         ]
       }
     },
@@ -2078,13 +2078,13 @@
       "expect": {
         "fills": [
           "full",
-          "half",
+          "full",
           "half",
           "half",
           "empty",
           "half"
         ],
-        "done": 1,
+        "done": 2,
         "total": 6
       }
     },
@@ -3430,9 +3430,9 @@
         ],
         "datePill": "NET 20 Dec",
         "lines": [
-          "Booster 23 · Fired all 33 engines in a full-duration static fire · 11 Dec",
-          "Ship 43 · Fired all six engines in a full-duration static fire (2nd round) · 5 Dec",
-          "Ship 43 · Completed a single-engine static fire · 5 Dec"
+          "Booster 23 · Fired all 33 engines in a full-duration static fire at Pad 2 · 11 Dec",
+          "Ship 43 · Fired all six engines in a full-duration static fire at Massey's (2nd round) · 5 Dec",
+          "Ship 43 · Completed a single-engine static fire at Massey's · 5 Dec"
         ],
         "firstLink": "#/road/16/B23?m=static_fire&e=sf-b23",
         "dateLines": [
@@ -3588,7 +3588,7 @@
             "vehicle": "Booster 23",
             "lines": [
               "Raptors installed",
-              "By 11 Dec"
+              "By 9 Dec"
             ]
           },
           {
@@ -3808,7 +3808,7 @@
         ],
         "states": [
           "done",
-          "progress",
+          "done",
           "progress",
           "progress",
           "none",
@@ -3816,7 +3816,7 @@
         ],
         "texts": [
           "Both vehicles done.",
-          "Engine installation under way.",
+          "Both vehicles' engines are installed.",
           "Ship 43 fired. Booster 23 next.",
           "Booster 23 at Pad 2. Ship 43 in production.",
           "No Flight 16 licence yet.",
@@ -4907,7 +4907,7 @@
       },
       "expect": {
         "texts": [
-          "Completed a cryo test"
+          "Completed a cryo test at Massey's"
         ]
       }
     },
@@ -4979,7 +4979,7 @@
         "texts": [
           "NET 20 Dec",
           "No Flight 16 licence yet",
-          "Closures for a launch on 21 Dec"
+          "Closures for a launch on 21 Dec, from 06:27 UK"
         ]
       }
     },
@@ -5057,7 +5057,7 @@
       },
       "expect": {
         "texts": [
-          "Booster 23: Fired all 33 engines in a full-duration static fire"
+          "Booster 23: Fired all 33 engines in a full-duration static fire at Pad 2"
         ]
       }
     },
@@ -5715,6 +5715,682 @@
       },
       "expect": {
         "vehicle": "B24"
+      }
+    },
+    {
+      "name": "vehicle cards: the count is how many update cards show (repeats included), never the dashed next step",
+      "fn": "updateCount",
+      "input": {
+        "cases": [
+          [
+            "next",
+            "step",
+            "step",
+            "implied",
+            "step",
+            "step"
+          ],
+          [
+            "step"
+          ],
+          [
+            "next"
+          ]
+        ]
+      },
+      "expect": {
+        "texts": [
+          "5 updates",
+          "1 update",
+          "0 updates"
+        ]
+      }
+    },
+    {
+      "name": "where now: a vague 'Production site' becomes the building a post named for the same stay (Mega Bay 1)",
+      "fn": "trackerTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "at": "2026-12-09T11:33:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-09T11:33:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "planned",
+          "at": "2026-12-12T03:00:00Z",
+          "place": "mega_bay_1",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-12T03:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T17:34:00Z",
+          "place": "production_site",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-12-12T17:34:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "phrase": "Back in production",
+        "place": "Mega Bay 1"
+      }
+    },
+    {
+      "name": "where now: 'Production site' only when no post said which building",
+      "fn": "trackerTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-03T11:33:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-03T11:33:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "S43",
+          "type": "move",
+          "status": "planned",
+          "at": "2026-11-02T03:00:00Z",
+          "place": "mega_bay_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-11-02T03:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "vehicle": "S43",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-07T06:27:00Z",
+          "place": "production_site",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-12-07T06:27:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "place": "Production site"
+      }
+    },
+    {
+      "name": "engines: 'Raptors installed by' is the earliest later step that needs engines (a booster's roll to the pad)",
+      "fn": "stepStates",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "at": "2026-12-09T11:33:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-09T11:33:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-11T21:26:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-11T21:26:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "engines": 33
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "engines": {
+          "state": "doneBy",
+          "at": "2026-12-09T11:33:00Z"
+        }
+      }
+    },
+    {
+      "name": "stacking in a bay is ship sections being stacked: it says where the vehicle is (a finished move there), never the Stacked milestone",
+      "fn": "awayCases",
+      "input": {
+        "cases": [
+          {
+            "vehicle": "S44",
+            "type": "stacked",
+            "status": "done",
+            "place": "mega_bay_2",
+            "at": "2026-12-08T10:00:00Z"
+          },
+          {
+            "vehicle": "S43",
+            "type": "stacked",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-08T10:00:00Z"
+          },
+          {
+            "vehicle": "S46",
+            "type": "stacked",
+            "status": "planned",
+            "place": "mega_bay_2",
+            "at": "2026-12-08T10:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "got": [
+          {
+            "type": "move",
+            "status": "done",
+            "place": "mega_bay_2"
+          },
+          {
+            "type": "stacked",
+            "status": "done",
+            "place": "pad_2"
+          },
+          {
+            "type": "stacked",
+            "status": "planned",
+            "place": "mega_bay_2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "readers: 'Ship 44's A2:4 section rolled into MB2' says where Ship 44 is being built",
+      "fn": "sectionCases",
+      "input": {
+        "cases": [
+          {
+            "post": {
+              "id": "1",
+              "text": "Moving over to the ships. Ship 44’s A2:4 section rolled into MB2 on Monday as well.",
+              "createdAt": "2026-12-06T21:00:00Z"
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "2",
+              "text": "Booster 24's AX:2 section rolled into Megabay 1.",
+              "createdAt": "2026-12-06T21:00:00Z"
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "3",
+              "text": "Ship 44 looks great today",
+              "createdAt": "2026-12-06T21:00:00Z"
+            },
+            "drafts": []
+          }
+        ]
+      },
+      "expect": {
+        "got": [
+          [
+            {
+              "vehicle": "S44",
+              "place": "mega_bay_2",
+              "status": "done"
+            }
+          ],
+          [
+            {
+              "vehicle": "B24",
+              "place": "mega_bay_1",
+              "status": "done"
+            }
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "name": "roundup: a location fact for a vehicle with no known place is kept; once a place is known, a roundup never moves it",
+      "fn": "locationRecap",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "gigabay_florida",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S44",
+            "type": "move",
+            "status": "done",
+            "place": "mega_bay_2",
+            "at": "2026-12-06T21:00:00Z",
+            "recap": true,
+            "detail": {
+              "locationOnly": true
+            },
+            "source": {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/9",
+              "postedAt": "2026-12-06T21:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "done",
+            "place": "mega_bay_1",
+            "at": "2026-12-06T21:00:00Z",
+            "recap": true,
+            "detail": {
+              "locationOnly": true
+            },
+            "source": {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/9",
+              "postedAt": "2026-12-06T21:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "created": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "where now: a booster in the Gigabay is being prepared for launch, not 'In production'",
+      "fn": "trackerTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-12-01T07:11:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-01T07:11:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "gigabay_florida",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "phrase": "Preparing for launch",
+        "place": "Gigabay, Florida"
+      }
+    },
+    {
+      "name": "where now: a vehicle past its production steps at a launch site is being prepared for launch",
+      "fn": "trackerTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-12-01T07:11:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-01T07:11:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "ksc",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "phrase": "Preparing for launch"
+      }
+    },
+    {
+      "name": "where now: a booster in a Mega Bay is still in production",
+      "fn": "trackerTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "b",
+          "vehicle": "B25",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "mega_bay_1",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B25"
+      },
+      "expect": {
+        "phrase": "In production"
+      }
+    },
+    {
+      "name": "cards: a test that started and ended when the vehicle left (no 'completed' post) is its own round, dated when it started",
+      "fn": "vehicleCards",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "happening",
+          "at": "2026-10-15T21:02:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-10-15T21:02:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-16T10:32:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-10-16T10:32:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "happening",
+          "at": "2026-10-28T02:45:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-10-28T02:45:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "at": "2026-10-30T06:38:00Z",
+          "place": "production_site",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/d",
+              "postedAt": "2026-10-30T06:38:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "texts": [
+          "Second cryo test at Massey's",
+          "Completed a cryo test at Massey's"
+        ]
+      }
+    },
+    {
+      "name": "versions: every change to an event's status, time or window is stored with when it changed",
+      "fn": "versionCases",
+      "now": "2026-12-14T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "road_closure",
+            "status": "planned",
+            "at": "2026-12-15T08:00:00Z",
+            "detail": {
+              "windowStart": "2026-12-15T08:00:00Z",
+              "windowEnd": "2026-12-15T14:00:00Z",
+              "forStep": "to_pad"
+            },
+            "source": {
+              "handle": "CSI_Starbase",
+              "url": "https://x.com/CSI_Starbase/status/1",
+              "postedAt": "2026-12-13T10:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "type": "road_closure",
+            "status": "planned",
+            "at": "2026-12-15T08:00:00Z",
+            "detail": {
+              "windowStart": "2026-12-15T08:00:00Z",
+              "windowEnd": "2026-12-15T14:00:00Z",
+              "forStep": "to_pad"
+            },
+            "source": {
+              "handle": "CSI_Starbase",
+              "url": "https://x.com/CSI_Starbase/status/2",
+              "postedAt": "2026-12-13T11:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "type": "road_closure",
+            "status": "cancelled",
+            "at": "2026-12-15T08:00:00Z",
+            "detail": {
+              "windowStart": "2026-12-15T08:00:00Z",
+              "windowEnd": "2026-12-15T14:00:00Z",
+              "forStep": "to_pad"
+            },
+            "source": {
+              "handle": "CSI_Starbase",
+              "url": "https://x.com/CSI_Starbase/status/3",
+              "postedAt": "2026-12-14T09:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "versions": [
+          "planned",
+          "cancelled"
+        ]
       }
     }
   ]

@@ -49,7 +49,7 @@ function setup() {
 
 test("x: query lists every account and stays under 512 characters", () => {
   const q = buildQuery(cfg);
-  assert.ok(q.length < 512); assert.match(q, /from:SpaceX/); assert.match(q, /-is:retweet/);
+  assert.ok(q.length < 512); assert.match(q, /from:SpaceX/); assert.doesNotMatch(q, /-is:retweet/); // reposts are news (14 Dec)
 });
 
 test("x: normalise keeps self-replies, long text, media and quoted credit", () => {
@@ -57,6 +57,24 @@ test("x: normalise keeps self-replies, long text, media and quoted credit", () =
   assert.equal(posts[0].text, "the long text"); assert.equal(posts[0].handle, "NASASpaceflight");
   assert.equal(posts[0].url, "https://x.com/NASASpaceflight/status/9"); assert.equal(posts[0].media[0].url, "https://pbs.twimg.com/m1.jpg");
   assert.deepEqual(posts[0].quoted, { handle: "RGVaerialphotos", url: "https://x.com/RGVaerialphotos/status/8" });
+});
+
+test("x: a repost by a listed account is news: the original's full text and photos, credited and linked to the original poster", () => {
+  const posts = normalise({ data: [{ id: "20", author_id: "1", text: "RT @_MaxQ_: At long last...", created_at: "2026-12-13T10:00:00Z", referenced_tweets: [{ type: "retweeted", id: "19" }] }], includes: { users: [{ id: "1", username: "NASASpaceflight" }, { id: "3", username: "_MaxQ_" }], media: [{ media_key: "m2", type: "photo", url: "https://pbs.twimg.com/m2.jpg", width: 10, height: 5 }], tweets: [{ id: "19", author_id: "3", text: "At long last...", note_tweet: { text: "At long last... Super Heavy Booster 24 is en route to KSC's Gigabay." }, attachments: { media_keys: ["m2"] } }] } });
+  assert.equal(posts[0].handle, "NASASpaceflight");
+  assert.equal(posts[0].text, "At long last... Super Heavy Booster 24 is en route to KSC's Gigabay.");
+  assert.equal(posts[0].media[0].url, "https://pbs.twimg.com/m2.jpg");
+  assert.deepEqual(posts[0].quoted, { handle: "_MaxQ_", url: "https://x.com/_MaxQ_/status/19" });
+});
+
+test("x: a quote or a reply to someone else carries the original's words with it", () => {
+  const posts = normalise({ data: [
+    { id: "30", author_id: "1", text: "Now hidden away in the Gigabay", created_at: "2026-12-13T20:00:00Z", referenced_tweets: [{ type: "quoted", id: "29" }] },
+    { id: "31", author_id: "1", text: "Yes, it went in this afternoon", created_at: "2026-12-13T21:00:00Z", in_reply_to_user_id: "4", referenced_tweets: [{ type: "replied_to", id: "28" }] },
+  ], includes: { users: [{ id: "1", username: "NASASpaceflight" }, { id: "2", username: "SpaceX" }, { id: "4", username: "fan" }], tweets: [{ id: "29", author_id: "2", text: "Super Heavy has arrived at Kennedy Space Center" }, { id: "28", author_id: "4", text: "Is Booster 24 in the Gigabay yet?" }] } });
+  assert.match(posts[0].text, /Now hidden away in the Gigabay/); assert.match(posts[0].text, /Super Heavy has arrived at Kennedy Space Center/);
+  assert.match(posts[1].text, /Yes, it went in this afternoon/); assert.match(posts[1].text, /Is Booster 24 in the Gigabay yet\?/);
+  assert.equal(posts[1].replyContext, true);
 });
 
 test("checker: first run seeds Flights 16/17, merges posts, records no pushes, logs usage, commits once", async () => {

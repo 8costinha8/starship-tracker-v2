@@ -9,24 +9,34 @@ export function buildQuery(cfg) {
   return q;
 }
 
-/** X response -> normalised posts, oldest first. */
-export function normalise(json) {
+/**
+ * X response -> normalised posts, oldest first. References (14 Dec, sources.x.references): a repost is read as the original
+ * (full text, photos) credited to the original poster (quoted); a quote and a reply carry the original's words after their own.
+ */
+export function normalise(json, xcfg = {}) {
+  const R = xcfg.references || {}, join = R.join || "{text}\n\n@{handle}: {original}";
   const inc = json.includes || {};
   const users = Object.fromEntries((inc.users || []).map((u) => [u.id, u.username]));
   const media = Object.fromEntries((inc.media || []).map((m) => [m.media_key, m]));
   const tweets = Object.fromEntries((inc.tweets || []).map((t) => [t.id, t]));
   const url = (handle, id) => "https://x.com/" + handle + "/status/" + id;
+  const textOf = (t) => (t.note_tweet && t.note_tweet.text) || t.text || "";
+  const mediaOf = (t) => ((t.attachments && t.attachments.media_keys) || []).map((k) => media[k]).filter(Boolean)
+    .map((m) => ({ url: m.type === "photo" ? m.url : m.preview_image_url, width: m.width, height: m.height, type: m.type })).filter((m) => m.url);
+  const ref = (t, type) => { const r = (t.referenced_tweets || []).find((x) => x.type === type), o = r && tweets[r.id]; return o ? { id: r.id, t: o, handle: users[o.author_id] || null } : null; };
   return (json.data || []).map((t) => {
     const handle = users[t.author_id] || "unknown";
-    const q = (t.referenced_tweets || []).find((r) => r.type === "quoted");
-    const qt = q && tweets[q.id], qh = qt && users[qt.author_id];
+    const rt = ref(t, "retweeted"), q = ref(t, "quoted"), rp = t.in_reply_to_user_id && t.in_reply_to_user_id !== t.author_id ? ref(t, "replied_to") : null;
+    const orig = rt || q;
+    let text = rt ? textOf(rt.t) : textOf(t);
+    if (!rt && q && textOf(q.t)) text = fill(join, { text, handle: q.handle || "", original: textOf(q.t) });
+    if (rp && textOf(rp.t)) text = fill(join, { text, handle: rp.handle || "", original: textOf(rp.t) });
     return {
-      id: t.id, url: url(handle, t.id), handle, authorId: t.author_id,
-      text: (t.note_tweet && t.note_tweet.text) || t.text || "",
+      id: t.id, url: url(handle, t.id), handle, authorId: t.author_id, text,
       createdAt: t.created_at, inReplyToUserId: t.in_reply_to_user_id || null,
-      media: ((t.attachments && t.attachments.media_keys) || []).map((k) => media[k]).filter(Boolean)
-        .map((m) => ({ url: m.type === "photo" ? m.url : m.preview_image_url, width: m.width, height: m.height, type: m.type })).filter((m) => m.url),
-      quoted: qh ? { handle: qh, url: url(qh, q.id) } : null,
+      media: rt ? mediaOf(rt.t) : mediaOf(t),
+      quoted: orig && orig.handle ? { handle: orig.handle, url: url(orig.handle, orig.id) } : null,
+      ...(rt ? { reposted: true } : {}), ...(rp ? { replyContext: true } : {}),
     };
   }).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
 }
@@ -48,7 +58,7 @@ export async function fetchPosts({ cfg, token, sinceId, fetch, startTime = null,
     if (!res.ok) throw Object.assign(new Error("X API error (HTTP " + res.status + "): " + body.slice(0, 300)), { status: res.status, provider: "X" });
     const json = JSON.parse(body);
     if (page === 0 && json.meta && json.meta.newest_id) newestId = json.meta.newest_id;
-    posts.push(...normalise(json));
+    posts.push(...normalise(json, x));
     next = json.meta && json.meta.next_token;
     if (!next) break;
   }
