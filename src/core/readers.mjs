@@ -59,6 +59,20 @@ export function addLaunchDates(post, drafts, cfg, nextFlight = null) {
   return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "launch_date", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "day", flight, net: found.net, official: false, recap: null }];
 }
 
+/**
+ * A structured 'New NOTAM' notice (readers.notam) that got no airspace_notice draft gets one: the next flight, its window start,
+ * forStep launch when it names a downrange area. Anything else is left to the AI.
+ */
+export function addNotices(post, drafts, cfg, nextFlight = null) {
+  const R = cfg.words.readers.notam, t = String(post.text || "");
+  if (!new RegExp(R.pattern, "i").test(t) || drafts.some((d) => d.type === "airspace_notice") || nextFlight == null) return drafts;
+  const m = t.match(/([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*(CT|CST|CDT|UTC)\b/);
+  const mo = m ? monthOf(m[1]) : -1;
+  const windowStart = m && mo >= 0 ? toUtc(yearFor(mo, post.createdAt), mo, +m[2], +m[3], +m[4], m[5], cfg.words.readers.closure) : null;
+  const launch = R.launchAreas.some((a) => t.toLowerCase().includes(a.toLowerCase()));
+  return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "airspace_notice", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "minute", flight: nextFlight, forStep: launch ? "launch" : null, windowStart, recap: null }];
+}
+
 /** UTC ISO for a wall time in a named zone ('CT' = Central time, summer months from config). */
 function toUtc(y, month, day, h, mi, zone, R) {
   const z = zone === "CT" ? (R.centralSummerMonths.includes(month + 1) ? "CDT" : "CST") : zone;

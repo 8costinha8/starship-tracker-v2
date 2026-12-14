@@ -4215,12 +4215,12 @@
       }
     },
     {
-      "name": "launch date: the two real posts that named 20 Dec give NET 20 Dec, even when the AI read nothing from one (posts that named 16 Dec count for 16 Dec only)",
+      "name": "launch date: the two real posts that named 20 Dec give NET 20 Dec, even when the AI read nothing from one; NOTAM dates that are not a start date never count",
       "fn": "launchDateFromPosts",
       "use": [
         "fleet"
       ],
-      "now": "2026-12-12T00:00:00Z",
+      "now": "2026-12-14T17:00:00Z",
       "input": {
         "flight": 16,
         "ll2": {
@@ -4366,6 +4366,28 @@
                 "at": "2026-12-11T19:05:55Z"
               }
             ]
+          },
+          {
+            "post": {
+              "id": "2132492968732791176",
+              "url": "https://x.com/LabPadre/status/2132492968732791176",
+              "handle": "LabPadre",
+              "createdAt": "2026-12-14T15:08:00Z",
+              "text": "🚨 New NOTAM R0254/26 — Easter Island FIR Dec 21, 00:27 CST – Dec 27, 03:52 CST SFC – UNL https://t.co/ut8h0MBvHV",
+              "media": []
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "2132516867768021050",
+              "url": "https://x.com/VickiCocks15/status/2132516867768021050",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-14T16:43:00Z",
+              "text": "A revised Notam has been issued, with December 23, 24, 25 and 26 having been replaced with 04, 05, 06 and 07 January. FAA obvs have family commitments over Christmas and don't want to be disturbed...just in case! 😂 https://t.co/kt",
+              "media": []
+            },
+            "drafts": []
           }
         ]
       },
@@ -4478,6 +4500,50 @@
         "rejected": [
           true,
           false
+        ]
+      }
+    },
+    {
+      "name": "airspace notices: a 'New NOTAM' notice the AI skipped is still read, with its window, as an airspace notice for the next flight (LabPadre, 21 Dec)",
+      "fn": "noticeCases",
+      "input": {
+        "nextFlight": 16,
+        "cases": [
+          {
+            "post": {
+              "id": "2132492968732791176",
+              "url": "https://x.com/LabPadre/status/2132492968732791176",
+              "handle": "LabPadre",
+              "createdAt": "2026-12-14T15:08:00Z",
+              "text": "🚨 New NOTAM R0254/26 — Easter Island FIR Dec 21, 00:27 CST – Dec 27, 03:52 CST SFC – UNL https://t.co/ut8h0MBvHV",
+              "media": []
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "2132516867768021050",
+              "url": "https://x.com/VickiCocks15/status/2132516867768021050",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-14T16:43:00Z",
+              "text": "A revised Notam has been issued, with December 23, 24, 25 and 26 having been replaced with 04, 05, 06 and 07 January. FAA obvs have family commitments over Christmas and don't want to be disturbed...just in case! 😂 https://t.co/kt",
+              "media": []
+            },
+            "drafts": []
+          }
+        ]
+      },
+      "expect": {
+        "got": [
+          [
+            {
+              "type": "airspace_notice",
+              "flight": 16,
+              "forStep": "launch",
+              "windowStart": "2026-12-21T06:27:00.000Z"
+            }
+          ],
+          []
         ]
       }
     }

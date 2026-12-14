@@ -85,7 +85,7 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
   ].join("\n");
 }
 
-const DETAIL_KEYS = ["from", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "task", "what", "notable", "net", "official", "state", "phase"];
+const DETAIL_KEYS = ["from", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "task", "what", "notable", "net", "official", "state", "phase", "windowStart"];
 
 /**
  * One AI draft + its post -> the draft mergeDraft() takes: flat AI fields go into detail, vehicle ids are normalised,

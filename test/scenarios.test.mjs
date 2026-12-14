@@ -217,6 +217,10 @@ const RUN = {
     const got = sc.input.cases.map((c) => { const d = core.toMergeDraft({ post: "1", type: "road_closure", status: c.aiStatus, at: c.at }, { handle: c.handle || "StarbaseInfos", url: "https://x.com/a/status/1", createdAt: c.at, text: c.text, media: [] }, cfg); return [d.status, d.detail.windowStart || null]; });
     assert.deepEqual(got, sc.expect.got);
   },
+  noticeCases: (sc) => {
+    const got = sc.input.cases.map((c) => core.addNotices(c.post, c.drafts, cfg, sc.input.nextFlight).filter((a) => a.type === "airspace_notice").map((a) => ({ type: a.type, flight: a.flight, forStep: a.forStep, windowStart: a.windowStart })));
+    assert.deepEqual(got, sc.expect.got);
+  },
   launchDateFromPosts: (sc, ev) => {
     let events = ev;
     for (const p of sc.input.posts) {
