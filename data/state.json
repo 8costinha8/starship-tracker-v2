@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-14T23:15:12.263Z",
+ "lastRunAt": "2026-12-14T23:30:08.972Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132613232447914133",
+ "sinceId": "2132618568198201713",
  "health": {
-  "lastRun": "2026-12-14T23:15:12.263Z",
-  "lastRunMs": 10478,
-  "lastSuccess": "2026-12-14T23:15:12.263Z",
+  "lastRun": "2026-12-14T23:30:08.972Z",
+  "lastRunMs": 3673,
+  "lastSuccess": "2026-12-14T23:30:08.972Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-14T22:45:13.507Z",
+  "fetchedAt": "2026-12-14T23:30:08.972Z",
   "articles": [
    {
     "id": 41425,
@@ -278,6 +278,92 @@
    "inReplyToUserId": "28035990",
    "media": [],
    "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132615448730509378",
+   "url": "https://x.com/elonmusk/status/2132615448730509378",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Almost no one has done the very basic calculations that clearly show a massive power efficiency win for electric vehicles, EVEN IF the whole grid is powered by hydrocarbons!\n\nThis is because large, stationary electricity generators have far higher thermal efficiency than combustion engine cars.\n\n@JessePeltan: 1 joule of electricity replaces ~8 joules of gas\n\nYou could power every Cybercab entirely on diesel gens and *still* crater oil demand.\n\nObviously we won't, because solar is so much cheaper than diesel. https://t.co/JyMQMQPcuJ",
+   "createdAt": "2026-12-14T23:15:19.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2132540971069985038"
+   }
+  },
+  {
+   "id": "2132615496201638383",
+   "url": "https://x.com/elonmusk/status/2132615496201638383",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "The best agent interface, @bot, now supported by the best deployment infrastructure, @vercel. \n\nA team of @bot⁠s can now build and operate an end-to-end online business of *any kind*, at *any scale*. From one visitor to billions. https://t.co/JoCRFSY7Q9",
+   "createdAt": "2026-12-14T23:15:31.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "rauchg",
+    "url": "https://x.com/rauchg/status/2132615010811851148"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132615952642777309",
+   "url": "https://x.com/elonmusk/status/2132615952642777309",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Robotaxis need a daily charge with dependable, low capex, low opex infrastructure to deliver the lowest cost per mile.\n\nWe're building Robotaxi-only hubs that operate like a charging factory line with back-to-back sessions, while also maxing out charging at our cleaning and servicing facilities. Dedicated sites are key as we improve Robotaxi orchestration across our entire network.\n\nVertical integration from grid to charger to Robotaxi. Same talent, trusted tech, and utility & jurisdictional relationships that built the world's best EV charging network are building the backbone for Robotaxi.",
+   "createdAt": "2026-12-14T23:17:19.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "MdeZegher",
+    "url": "https://x.com/MdeZegher/status/2132412419083231645"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132617939639546102",
+   "url": "https://x.com/elonmusk/status/2132617939639546102",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Exactly! \n\nAutomotive engines have extremely constrained mass & volume compared to giant power plants. \n\nMoreover, cars cannot do secondary extraction of work by using the heat of the exhaust gas to drive a steam turbine, making it impossible to get anywhere near the Carnot limit.\n\n@JessePeltan: @elonmusk It’s quite difficult to fit a combined cycle natural gas plant inside a car.",
+   "createdAt": "2026-12-14T23:25:13.000Z",
+   "inReplyToUserId": "1123808797556920325",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132618050448863713",
+   "url": "https://x.com/elonmusk/status/2132618050448863713",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Exactly! \n\nAutomotive engines have extremely constrained mass & volume compared to giant power plants. \n\nMoreover, cars cannot do secondary extraction of work by using the heat of the exhaust gas to drive a steam turbine, making it impossible to get anywhere near the Carnot limit.",
+   "createdAt": "2026-12-14T23:25:40.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2132617939639546102"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132618568198201713",
+   "url": "https://x.com/elonmusk/status/2132618568198201713",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@pathofexile Would be helpful to guide users more clearly to the right choice. “Standard” sounds like the obvious choice, but is incorrect. https://t.co/zTog3OUnJ1\n\n@dublerix: Path of Exile 2'de standart başladığımı farkettim (41 seviye kasmıştım) https://t.co/tlyw1LZUJ0\n\n@pathofexile: At 6AM our morning (14 December) here in New Zealand, we woke up to an incredible milestone - 958,000 players playing Path of Exile 2 concurrently across all platforms!\n\nThank you all for making this an unforgettable launch weekend!\n\n#PathofExile2 #PoE2 #PoE2FreeToPlay https://t.co/I68gmws9eb",
+   "createdAt": "2026-12-14T23:27:43.000Z",
+   "inReplyToUserId": "177366676",
+   "media": [],
+   "quoted": {
+    "handle": "dublerix",
+    "url": "https://x.com/dublerix/status/2132415499506188351"
+   },
    "replyContext": true
   }
  ],
