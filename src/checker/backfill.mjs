@@ -4,6 +4,7 @@
 import { account } from "../core/config.mjs";
 import { processPosts } from "./pipeline.mjs";
 import { fetchPosts } from "./x.mjs";
+import { countReposts } from "./usage.mjs";
 import { keepSeen, liveSinceOf } from "./store.mjs";
 
 export function backfillPostsFrom(json, cfg) {
@@ -22,7 +23,7 @@ async function livePostsFromX(d, ctx) {
   const floor = Date.parse(ctx.now) - (b.xMaxDays * 24 - 1) * 3600000;
   const start = new Date(Math.max(Date.parse(since) - 3600000, floor)).toISOString();
   const x = await fetchPosts({ cfg: ctx.cfg, token: ctx.xToken, sinceId: null, fetch: ctx.fetch, startTime: start, maxPages: b.xMaxPages });
-  ctx.stats.xCalls += x.calls; ctx.stats.xPosts += x.read;
+  ctx.stats.xCalls += x.calls; ctx.stats.xPosts += x.read; countReposts(ctx.stats, x.posts);
   return x.posts;
 }
 

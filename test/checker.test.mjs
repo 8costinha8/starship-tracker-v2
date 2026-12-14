@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { loadConfig } from "../src/core/load-config.node.mjs";
 import { runChecker } from "../src/checker/run.mjs";
 import { normalise, buildQuery } from "../src/checker/x.mjs";
+import { noteRepost, newCounters, countReposts } from "../src/checker/usage.mjs";
 
 const cfg = loadConfig();
 const ALLOWED = ["https://api.x.com/", "https://api.x.ai/", "https://ll.thespacedevs.com/", "https://api.spaceflightnewsapi.net/"];
@@ -75,6 +76,20 @@ test("x: a quote or a reply to someone else carries the original's words with it
   assert.match(posts[0].text, /Now hidden away in the Gigabay/); assert.match(posts[0].text, /Super Heavy has arrived at Kennedy Space Center/);
   assert.match(posts[1].text, /Yes, it went in this afternoon/); assert.match(posts[1].text, /Is Booster 24 in the Gigabay yet\?/);
   assert.equal(posts[1].replyContext, true);
+});
+
+test("usage: reposts read are counted, and each repost records whether it brought the news first (Thursday review)", () => {
+  const u = {}, now = "2026-12-14T20:00:00Z";
+  const rp = { id: "20", url: "https://x.com/efraser77/status/20", createdAt: "2026-12-13T10:00:00Z", reposted: true, quoted: { handle: "_MaxQ_", url: "https://x.com/_MaxQ_/status/19" } };
+  noteRepost(u, rp, { id: "ev1", sources: [{ url: rp.url, postedAt: rp.createdAt }, { url: "https://x.com/NASASpaceflight/status/30", postedAt: "2026-12-13T11:00:00Z" }] }, now, cfg);
+  const rp2 = { ...rp, id: "21", url: "https://x.com/Blobifie/status/21", createdAt: "2026-12-13T12:00:00Z" };
+  noteRepost(u, rp2, { id: "ev1", sources: [{ url: "https://x.com/NASASpaceflight/status/30", postedAt: "2026-12-13T11:00:00Z" }, { url: rp2.url, postedAt: rp2.createdAt }] }, now, cfg);
+  noteRepost(u, { ...rp, id: "22", url: "https://x.com/Blobifie/status/22" }, null, now, cfg);
+  noteRepost(u, rp, { id: "ev1", sources: [{ url: rp.url, postedAt: rp.createdAt }] }, now, cfg); // the same repost again (backfill): one row
+  assert.deepEqual(u.reposts.items.map((i) => [i.post.split("/").pop(), i.event, i.first]), [["20", "ev1", true], ["21", "ev1", false], ["22", null, false]]);
+  const c = newCounters("run", now);
+  countReposts(c, [{ reposted: true }, {}, { reposted: true }]);
+  assert.equal(c.xRepostReads, 2);
 });
 
 test("checker: first run seeds Flights 16/17, merges posts, records no pushes, logs usage, commits once", async () => {

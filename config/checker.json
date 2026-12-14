@@ -30,7 +30,9 @@
   "usage": {
     "_about": "data/usage.json: one row per real run (X calls, posts read, Grok calls, tokens). Quiet runs are carried in the Actions cache and written at most once an hour, so quiet runs make no commit of their own.",
     "flushMinutes": 60,
-    "keepRuns": 3000
+    "keepRuns": 3000,
+    "keepReposts": 1000,
+    "_keepReposts": "usage.reposts.items kept (Thursday 17 Dec review: extra X reads and how often a repost brought news first)."
   },
   "reviewKeep": 200,
   "pushesKeep": 500,

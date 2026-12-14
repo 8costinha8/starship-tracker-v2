@@ -15,7 +15,7 @@ import { processPosts } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
 import { adminAlert } from "./alert.mjs";
-import { newCounters, flushUsage } from "./usage.mjs";
+import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -64,7 +64,7 @@ export async function runChecker(o) {
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, fetch });
-      usage.xCalls += x.calls; usage.xPosts += x.read;
+      usage.xCalls += x.calls; usage.xPosts += x.read; countReposts(usage, x.posts);
       keepSeen(d, x.posts, cfg);
       if (!st.liveSince) st.liveSince = liveSinceOf(d) || now; // when live checking began
       await processPosts(d, x.posts, ctx);

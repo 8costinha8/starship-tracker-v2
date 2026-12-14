@@ -9,6 +9,7 @@ import { photoReviewItem } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
 import { activeVehicles } from "../core/fleet.mjs";
 import { draftsFor } from "./ai.mjs";
+import { noteRepost } from "./usage.mjs";
 
 const WORDS_DROP = new Set(["no Starship words", "not about Starship"]);
 const cap = (arr, n) => { if (arr.length > n) arr.splice(0, arr.length - n); return arr; };
@@ -28,7 +29,7 @@ export async function processPosts(d, posts, ctx) {
     if (WORDS_DROP.has(f.why) && !ctx.noDroppedList && !known) d.state.dropped = cap([...(d.state.dropped || []), { ...p }], cfg.checker.droppedCheck.keep);
   }
   s.passed += passed.length;
-  const firstPrev = new Map(), touched = new Map();
+  const firstPrev = new Map(), touched = new Map(), fed = new Set();
   const size = cfg.checker.ai.batchSize;
   for (let i = 0; i < passed.length; i += size) {
     const batch = passed.slice(i, i + size), byId = Object.fromEntries(batch.map((p) => [p.id, p]));
@@ -58,10 +59,12 @@ export async function processPosts(d, posts, ctx) {
         continue;
       }
       d.events = r.events; s.merged++;
+      if (post.reposted) { fed.add(post.id); noteRepost(d.usage, post, r.event, now, cfg); }
       if (!firstPrev.has(r.event.id)) firstPrev.set(r.event.id, r.prev);
       touched.set(r.event.id, r.event);
     }
   }
+  for (const p of passed) if (p.reposted && !fed.has(p.id)) noteRepost(d.usage, p, null, now, cfg); // read, but no news from it
   for (const [id, ev] of touched) {
     const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding });
     if (p) { d.pushes.pushes.push({ eventId: id, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "Phase 3: recorded, not sent" }); s.pushesRecorded++; }
