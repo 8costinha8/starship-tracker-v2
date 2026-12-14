@@ -75,7 +75,7 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
                 </button>
               ))}
             </div>
-            <p className="road-site"><span>{T.siteLabel}</span>{fm.site}</p>
+            {fm.flight !== model.flights[0].flight && <p className="road-site"><span>{T.siteLabel}</span>{fm.site}</p>}
             <h3 className="tiles-title">{T.tilesTitle}</h3>
             <div className="tiles">
               {fm.vehicles.filter((v) => !v.removed).map((v) => (

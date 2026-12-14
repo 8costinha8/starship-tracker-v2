@@ -1028,7 +1028,30 @@
         "fit_check": "Fit check"
       },
       "_vehicles": "Pad work for a vehicle (forVehicle) with a milestone (forStep) is that milestone card's earlier update; with no milestone it is a Pad activity card. Site-wide pad work (no vehicle) is the General card's Pad row, with its own history.",
-      "none": "No pad work posted yet"
+      "none": "No pad work posted yet",
+      "taskPatterns": {
+        "_about": "14 Dec: when the AI leaves task 'other', the post's own words pick the task by these patterns (first match wins). No AI wording on screen.",
+        "chopstick_test": "\\bchopsticks?\\b",
+        "deluge_test": "\\bdeluge\\b",
+        "lifted_onto_mount": "\\blifted (?:on)?to the (?:launch )?mount\\b",
+        "removed_from_mount": "\\b(?:removed|lifted off) (?:from )?the (?:launch )?mount\\b",
+        "tower_work": "\\btower\\b",
+        "mount_work": "\\b(?:launch mount|LM-\\d|service structure|mobile service platform)\\b",
+        "tank_farm": "\\btank farm\\b"
+      },
+      "summary": {
+        "_about": "The pill's Pad activity summary: site pad work only, one part per pad, tasks joined naturally.",
+        "part": "{tasks} at {place}",
+        "and": " and ",
+        ",": ", ",
+        "plural": {
+          "deluge_test": "deluge tests",
+          "chopstick_test": "chopstick tests"
+        },
+        "comma": ", "
+      },
+      "otherReplacedByNamed": true,
+      "_about_otherReplacedByNamed": "14 Dec: a later post on the same pad work that names the task replaces 'other', so the card keeps the post's detail."
     },
     "mission_plan": {
       "layer": "record",
@@ -1115,7 +1138,8 @@
       ],
       "pillNet": "NET",
       "pillConfirmed": "Confirmed",
-      "_pill": "The Launch date category's status pill: NET until SpaceX confirms the date and time (status Go, minute precision), then Confirmed. The headline is the date only."
+      "_pill": "The Launch date status, the same everywhere (14 Dec): Not yet (empty dot) with no date, NET (half dot) until SpaceX confirms the date and time (status Go, minute precision), then Confirmed (full dot). The status chip is outlined unless confirmed.",
+      "pillNone": "Not yet"
     },
     "chip": {
       "_about": "The upcoming card's top-left chip. 'net' while the date is provisional; countdown when Launch Library gives an hour or better; a Launch Library status can set another state. The Date row hides while the chip shows a state in hideDateRowWhen, so the date appears once (Bernardo, 14 Dec).",
@@ -1345,7 +1369,7 @@
       "spin_prime",
       "tanking_test"
     ],
-    "wording": "{Ordinal} {purpose} at {place}",
+    "wording": "Completed its {nth} {purpose} at {place}",
     "ordinals": [
       "First",
       "Second",
@@ -1353,7 +1377,8 @@
       "Fourth",
       "Fifth",
       "Sixth"
-    ]
+    ],
+    "_nth": "14 Dec: the same self-renumbering wording as other repeats ({nth} = first, second ...)."
   },
   "roadCount": {
     "_about": "Vehicle card count on the Road page (14 Dec): the update cards shown, repeats included, never the dashed next step.",
@@ -1400,5 +1425,8 @@
     "ninth",
     "tenth"
   ],
-  "_repeatWording": "14 Dec (Bernardo): repeat wording renumbers itself. One done test -> wording.done; two or more -> every card uses wording.doneNth with {nth} (first, second ...). No round labels."
+  "_repeatWording": "14 Dec (Bernardo): repeat wording renumbers itself. One done test -> wording.done; two or more -> every card uses wording.doneNth with {nth} (first, second ...). No round labels.",
+  "oneCardPerCategory": {
+    "_about": "14 Dec (Bernardo): each vehicle has one Road card per category. The latest update heads it (its sentence, photo and link); older updates of that category are its earlier updates, newest first, each with its own View on X."
+  }
 }

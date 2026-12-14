@@ -100,6 +100,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status && Math.abs(hoursBetween(ev.at, draft.at)) <= (PERIOD_HOURS[ev.atPrecision] ?? 0)) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
   for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
+  if (ev.type === "pad_work" && cfg.eventTypes.pad_work.otherReplacedByNamed && ev.detail.task === "other" && draft.detail && draft.detail.task && draft.detail.task !== "other") ev.detail.task = draft.detail.task;
   applyNewerValues(ev, prev, draft, cfg);
   if (!ev.place && draft.place && ev.type !== "assignment") ev.place = draft.place; // an assignment has no place
   tidyMove(ev);

@@ -24,7 +24,7 @@ function Overview({ rows, main, onOpenLink }) {
             <Head {...head}>
               <span className="callout-icon">{m.iconImage ? <img className="cat-img" src={asset(m.iconImage)} alt="" aria-hidden="true" decoding="async" /> : m.icon}</span>
               <span className="callout-body"><span className="callout-name">{m.name}</span><span className="callout-latest">{row.text}</span></span>
-              <span className={"badge badge-" + row.state}><span className="badge-txt">{row.pill || roadStatusLabel(row.milestone, row.state)}</span></span>
+              <span className={"badge badge-" + row.state + (row.milestone === "date" && row.pill !== "Confirmed" ? " badge-outline" : "")}><span className="badge-txt">{row.pill || roadStatusLabel(row.milestone, row.state)}</span></span>
             </Head>
             {canOpen && <div className="callout-hist"><div className="callout-hist-inner">
               <div className="rev-pills">{groups.map((g) => (
@@ -56,7 +56,7 @@ export default function UpcomingCard({ info, live, onOpenLink }) {
   const names = live ? live.vehicles.filter((v) => !v.removed).map((v) => v.name).join(", ") : "";
   return (
     <section className="next" aria-label={"Next flight: Flight " + n}>
-      <div className="next-top"><div className="cd"><span className="cd-val cd-tbc">{live ? date : "NET"}</span></div></div>
+      <div className="next-top"><div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span></div></div>
       <div className="next-title"><span className="t-word">Starship Flight</span><span className="t-num">{n}</span></div>
       <dl className="facts">
         {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}</dd></>}

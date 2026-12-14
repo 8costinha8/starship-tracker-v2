@@ -469,7 +469,7 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 
 "Every piece of information has one home and appears once."
 - Upcoming card (v1 layout): Date, Site, Vehicle, description, then the 'Road to Flight N' pill (dots + 'X of 6 done'). Open: six categories (icon, title, status chip, one-line summary). Tapping one opens only that one: v1's vertical rule with each vehicle's sub-cards (ship first, newest first, 'Round N · date' + sentence). Tapping a sub-card opens that Road card. No next line, no 'as of' line on the card.
-- Road page vehicle cards: the next step (dashed), then one card per done milestone, newest first (date, sentence, photo, View on X). No Earlier updates drawers. A real repeat is its own card (static_fire.wording.repeatRound).
+- Road page vehicle cards: the next step (dashed), then one card per done milestone, newest first (date, sentence, photo, View on X). No Earlier updates drawers. A real repeat is its own card (static_fire.wording.repeatRound). Since b41 (14 Dec): one card per category per vehicle (steps.oneCardPerCategory); the latest update heads the card, older updates of that category are its earlier updates, each with its own View on X; an earlier update identical to the headline is dropped.
 - Next fits where the vehicle is now: steps.<id>.needsPlaceKind + nextMove.goTo (stacking needs a pad; back in a Mega Bay -> roll to the pad next).
 - General card: exactly three rows: launch date, FAA licence, airspace (newest posted notice only: 'Closures for a launch on 21 Dec').
 - Updates page: completed milestones only (steps.json > updates), vehicles on the shown flights only.
@@ -511,3 +511,14 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - Pad activity: a vehicle's pad work is its own card; the pill row is in progress once there is pad work and describes it by vehicle; the General row shows only no-vehicle work at the flight's own pad (flightPad).
 - atPrecision 'by': a post reporting a done test without a date joins the one on record, or reads 'by {date}'.
 - Places: siteName ('Gigabay, Starbase' / 'Gigabay, Florida') only on moves between sites. Journeys show real stages only (journey patterns, vessel from the post).
+
+
+## b41 (14 Dec 2026)
+- Next step: a done repeatable step is next again only when a post announcing it was posted after the last done round (next.mjs uses the latest source postedAt).
+- Launch date status everywhere: Not yet = empty dot, NET = half dot, Confirmed = full dot; the status chip is outlined unless confirmed. No date at all reads 'Not yet'.
+- Launch date history: a launch_date draft whose day the post does not name is dropped (readers.keepNamedDays), e.g. 'mid-December' never becomes NET 15 Dec.
+- Pad work: task 'other' is read from the post's words by steps.pad_work.taskPatterns; a later post naming the task replaces 'other' on the same event (merge, otherReplacedByNamed).
+- Pill Pad activity: site pad work only, tasks joined naturally (pad_work.summary).
+- Road page: the site line is hidden for the flight on the upcoming card (model.flights[0]).
+- Tiles: places.<id>.tileName when set ('Gigabay, Florida').
+- Calmer launch date style (approved 14 Dec) in styles.css.

@@ -80,7 +80,8 @@
       "tracker": "In production",
       "hint": "Florida (Roberts Road, near KSC). Use for a vehicle that is in Florida, e.g. Booster 24 after Port Canaveral.",
       "siteName": "Gigabay, Florida",
-      "the": true
+      "the": true,
+      "tileName": "Gigabay, Florida"
     },
     {
       "id": "production_site",
@@ -374,5 +375,6 @@
       ]
     }
   },
-  "_siteName": "siteName: the name used on a move between sites (journeys) and in the AI's place list; name is used everywhere else (14 Dec, Bernardo: name which Gigabay only when the move is between sites). the: the place takes 'the' in journey sentences. stage: port / vessel, a real stage of a journey; other transit places (roads) are notifications only."
+  "_siteName": "siteName: the name used on a move between sites (journeys) and in the AI's place list; name is used everywhere else (14 Dec, Bernardo: name which Gigabay only when the move is between sites). the: the place takes 'the' in journey sentences. stage: port / vessel, a real stage of a journey; other transit places (roads) are notifications only.",
+  "_tileName": "tileName (14 Dec): the tile's place name when a vehicle is away from Starbase."
 }

@@ -2,7 +2,7 @@
 import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen, londonParts } from "./util.mjs";
 import { stepStates, stepSentence, padWorkText, histLine } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
-import { launchDateLine, flightPad } from "./dates.mjs";
+import { launchDateLine, flightPad, dateConfirmed } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
 import { currentPlace } from "./moves.mjs";
 import { launchDateHistory } from "./history.mjs";
@@ -40,7 +40,9 @@ export function sitePadWork(events, pad) {
 function padRow(events, cfg, pad) {
   const P = cfg.eventTypes.pad_work;
   const site = sitePadWork(events, pad); // 14 Dec: only work at the flight's own launch site (from the flight's data)
-  const history = site.map((e) => histLine(padWorkText(e, cfg), e.at, cfg, (e.sources && e.sources[0] && e.sources[0].url) || null));
+  // an earlier update that repeats the headline says nothing new (14 Dec)
+  const head = site.length ? padWorkText(site[0], cfg) : "";
+  const history = site.slice(1).filter((e) => padWorkText(e, cfg).trim().toLowerCase() !== head.trim().toLowerCase()).map((e) => histLine(padWorkText(e, cfg), e.at, cfg, (e.sources && e.sources[0] && e.sources[0].url) || null));
   return site.length ? { kind: "pad", milestone: P.milestone, text: padWorkText(site[0], cfg), date: shortDate(site[0].at), at: site[0].at, event: site[0], history }
     : { kind: "pad", milestone: P.milestone, text: P.none, at: null, history: [] };
 }
@@ -105,12 +107,13 @@ export function progressChip(events, flight, cfg, dateLine, ll2 = null) {
       const here = (v) => !d.onlyWhileAt || (cfg.places[currentPlace(events, v)] || {}).kind === d.onlyWhileAt; // the pad dot: only while there
       const ok = active.map((v) => states[v][what] && ["done", "doneBy"].includes(states[v][what].state) && here(v));
       const prog = active.some((v) => states[v][what] && states[v][what].state === "inProgress");
-      const work = d.padWorkHalf && (events.some((e) => e.type === "pad_work" && e.status !== "cancelled" && active.includes((e.detail && e.detail.forVehicle) || e.vehicle)) || sitePadWork(events, flightPad(ll2, cfg)).length > 0);
+      const work = d.padWorkHalf && sitePadWork(events, flightPad(ll2, cfg)).length > 0;
       fillState = active.length && ok.every(Boolean) ? "full" : ok.some(Boolean) || prog || work ? "half" : "empty";
     } else if (what === "licence") {
       fillState = events.some((e) => e.type === "licence" && e.flight === flight && e.status === "done") ? "full" : "empty";
     } else if (what.startsWith("launch_date")) {
-      fillState = dateLine && dateLine.official ? "full" : dateLine && dateLine.day ? "half" : "empty";
+      // Not yet = empty, NET = half, Confirmed = full (14 Dec)
+      fillState = dateConfirmed(ll2, cfg) ? "full" : (ll2 && ll2.net) || (dateLine && (dateLine.day || (dateLine.text && !/^no date/i.test(dateLine.text)))) ? "half" : "empty";
     }
     return { milestone: d.milestone, fill: fillState };
   });

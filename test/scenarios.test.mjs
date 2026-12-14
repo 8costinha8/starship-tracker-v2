@@ -214,7 +214,7 @@ const RUN = {
   datePill: (sc) => { assert.deepEqual(sc.input.cases.map((l) => core.launchDateRow(l, [], cfg).text), sc.expect.pill, "pill"); assert.deepEqual(sc.input.cases.map((l) => core.launchDateLine(l, [], cfg).text), sc.expect.text, "headline"); },
   launchDateFromPostsAt: (sc) => assert.equal(core.addLaunchDates(sc.input.post, [], cfg, 16).find((d) => d.type === "launch_date").netAt, sc.expect.netAt),
   vehicleCardsHist: (sc, ev) => assert.deepEqual(core.vehicleCards(ev, sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.text, (c.history || []).map((h) => h.line)]), sc.expect.cards),
-  generalPad: (sc, ev) => { const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, null, []); assert.deepEqual(g.map((c) => c.kind), sc.expect.kinds); const p = g.find((c) => c.kind === "pad"); assert.equal(p.text, sc.expect.text); assert.deepEqual(p.history.map((h) => h.line), sc.expect.history); },
+  generalPad: (sc, ev) => { const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2 || null, []); assert.deepEqual(g.map((c) => c.kind), sc.expect.kinds); const p = g.find((c) => c.kind === "pad"); assert.equal(p.text, sc.expect.text); assert.deepEqual(p.history.map((h) => h.line), sc.expect.history); },
   nextLineCases: (sc, ev) => { assert.deepEqual(sc.input.vehicles.map((v) => core.nextLine(ev, v, cfg, sc.now)), sc.expect.lines, "tiles"); assert.deepEqual(core.flightNextLines(ev, sc.input.flight, cfg, sc.now), sc.expect.flight, "card"); },
   flightSiteCases: (sc) => assert.deepEqual(sc.input.cases.map((l) => core.flightSite(l, cfg)), sc.expect.texts),
   launchHistory: (sc, ev) => assert.deepEqual(core.launchDateHistory(ev, sc.input.flight, cfg).map((h) => h.line), sc.expect.lines),
@@ -269,6 +269,7 @@ const RUN = {
     assert.deepEqual(events.filter((e) => e.type === "cryo").map((e) => [e.vehicle, e.at, e.sources.length]), sc.expect.cryo);
     for (const [v, txt] of Object.entries(sc.expect.texts)) assert.equal(core.vehicleCards(events, v, cfg).find((c) => c.type === "cryo").text, txt);
   },
+  padTaskMerge: (sc) => assert.deepEqual(sc.input.cases.map((ds) => { let events = []; for (const x of ds) events = core.mergeDraft(events, x, cfg, sc.now).events; const e = events.find((y) => y.type === "pad_work"); return e && e.detail.task; }), sc.expect.tasks),
   tilePlaces: (sc, ev) => assert.deepEqual(sc.input.vehicles.map((v) => core.trackerTile(ev, v, cfg, sc.now).place), sc.expect.places),
   lookupMediaCase: async (sc) => {
     const { lookupMedia } = await import("../src/checker/backfill.mjs");
@@ -294,6 +295,15 @@ const RUN = {
     await lookupMedia({ state: {} }, sc.input.posts.map((p) => ({ ...p })), { cfg: c2, xToken: "t", stats: { xCalls: 0, xPosts: 0 }, fetch: async (u) => { urls.push(u); return { ok: true, json: async () => ({ data: [] }) }; } });
     assert.equal(new URL(urls[0]).searchParams.get("ids"), sc.expect.ids);
   },
+  nextStepOf: (sc, ev) => assert.equal((core.vehicleNext(ev, sc.input.vehicle, cfg, sc.now) || {}).step, sc.expect.step),
+  categoryCards: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.vehicleCards(ev, c.vehicle, cfg).filter((x) => x.kind !== "next" && x.milestone === c.milestone)
+    .map((x) => [x.text, (x.history || []).map((h) => h.line), (x.event && x.event.photo && x.event.photo.url) || null])), sc.expect.cards),
+  dateDot: (sc, ev) => {
+    const got = sc.input.cases.map((l) => { const dl = core.launchDateLine(l, [], cfg); return [core.progressChip(ev, sc.input.flight, cfg, dl, l).dots.find((d) => d.milestone === "date").fill, core.overviewRows(ev, sc.input.flight, cfg, sc.now, l).find((r) => r.milestone === "date").pill]; });
+    assert.deepEqual(got.map((g) => g[0]), sc.expect.dots); assert.deepEqual(got.map((g) => g[1]), sc.expect.pills);
+  },
+  padTaskCase: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.padTaskOf(c.text, c.task, cfg)), sc.expect.tasks),
+  namedDayCase: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.namesDay(c.text, c.net, c.at, cfg)), sc.expect.kept),
   overviewStory: (sc, ev) => {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
     assert.deepEqual((row.groups || []).flatMap((g) => g.items.map((i) => i.text.replace(/\.$/, ""))), sc.expect.texts);

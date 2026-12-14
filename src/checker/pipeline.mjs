@@ -2,7 +2,7 @@
 import { passesFilter } from "../core/sources.mjs";
 import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
-import { addLaunchDates, addNotices, addArrivals, addSections } from "../core/readers.mjs";
+import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays } from "../core/readers.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
 import { pushDecision } from "../core/push.mjs";
 import { photoReviewItem, needsFill } from "../core/photos.mjs";
@@ -36,7 +36,12 @@ export async function processPosts(d, posts, ctx) {
     const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
     const raw = await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights);
     // launch days are read by rule as well (the AI can miss a day named in a long post)
-    const drafts = applyPostMediaRule(batch.flatMap((p) => addSections(p, addArrivals(p, addNotices(p, addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0]), cfg, ctx.nextFlights[0]), cfg), cfg)));
+    const drafts = applyPostMediaRule(batch.flatMap((p) => {
+      let ds = addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0]);
+      ds = addArrivals(p, addNotices(p, ds, cfg, ctx.nextFlights[0]), cfg);
+      ds = addPadTasks(p, keepNamedDays(p, ds, cfg), cfg); // pad work named from the post's words; launch days only when the post names them
+      return addSections(p, ds, cfg);
+    }));
     s.drafts += drafts.length;
     for (const a of drafts) {
       const post = byId[a.post];

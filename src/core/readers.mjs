@@ -160,3 +160,33 @@ export function addSections(post, drafts, cfg) {
   }
   return out;
 }
+
+/** pad_work task 'other' -> the task the post's own words name (pad_work.taskPatterns, first match wins). */
+export function padTaskOf(text, task, cfg) {
+  const P = cfg.eventTypes.pad_work.taskPatterns || {};
+  if (task && task !== "other") return task;
+  for (const [id, re] of Object.entries(P)) if (id !== "_about" && new RegExp(re, "i").test(String(text || ""))) return id;
+  return task || "other";
+}
+/** A post's pad_work drafts take the task its words name when the AI left 'other'. */
+export function addPadTasks(post, drafts, cfg) {
+  return drafts.map((d) => (d.type === "pad_work" ? { ...d, task: padTaskOf(post.text, d.task, cfg) } : d));
+}
+
+const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+/** words.json readers.launchDate.namedDay: the post names that calendar day (day next to its month, ordinal day, or numeric date). */
+export function namesDay(text, net, postedAt, cfg) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(net || ""))) return false;
+  const t = String(text || "").toLowerCase(), mo = Number(net.slice(5, 7)), day = Number(net.slice(8, 10));
+  const name = MONTH_NAMES[mo - 1], mon = "(?:" + name.slice(0, 3) + "(?:" + name.slice(3) + ")?\\.?)";
+  const ord = "(?:st|nd|rd|th)?";
+  const pats = [mon + "\\s+" + day + ord + "\\b", "\\b" + day + ord + "\\s+(?:of\\s+)?" + mon, "\\b" + mo + "[/.]" + day + "\\b", "\\b" + day + "[/.]" + mo + "\\b"];
+  if (pats.some((p) => new RegExp(p, "i").test(t))) return true;
+  // an ordinal day alone ('the 16th') names the day when its month is the post's month or the next
+  const pm = new Date(postedAt || Date.now()).getUTCMonth() + 1;
+  return new RegExp("\\b" + day + "(?:st|nd|rd|th)\\b", "i").test(t) && (mo === pm || mo === pm % 12 + 1);
+}
+/** Drops launch_date drafts whose day the post never names (e.g. 'mid-December' read as the 15th). */
+export function keepNamedDays(post, drafts, cfg) {
+  return drafts.filter((d) => d.type !== "launch_date" || !d.net || namesDay(post.text, d.net, post.createdAt, cfg));
+}

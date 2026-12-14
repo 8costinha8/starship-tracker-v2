@@ -225,3 +225,4 @@ Next: Phase N+1 (<name>). Reply "go" to start.
 - 14 Dec b38b: reposts/quotes/replies, N updates, building names, launch prep, engines by roll-out, bay stacking = location, ended test rounds, stored versions, rich wording on.
 - 14 Dec b39: NET/Confirmed pill, date-only headline, final roll-out rule, Pad activity + General Pad row, journeys, yellow next lines, site from Launch Library, whole story in open pills.
 - 14 Dec b40: keep known values, v1 records + photo lookup in the backfill, photo badge/needs fill, renumbering repeats, newest-first pill groups, pad activity rules, by-dates, siteName, journey stages.
+- 14 Dec b41: next step by post time, one card per category, date dot status, site-only pill pad activity, pad task patterns, named-day launch dates, Road site line, tile site names, calmer launch date style; plus b40b (newest-first photo lookup, barge name, ended tests count, earlier-update link under its text).

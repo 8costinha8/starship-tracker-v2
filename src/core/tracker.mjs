@@ -44,7 +44,7 @@ export function trackerTile(events, vehicle, cfg, now) {
   else if (testingHere && place.trackerWhileTesting) phrase = place.trackerWhileTesting;
   else if (launchPrep(place, states, cfg)) phrase = cfg.raw.places.trackerStates.launchPrep.phrase;
   else if (place.kind === "production" && mine.some((e) => e.place && cfg.places[e.place] && ["test", "pad"].includes(cfg.places[e.place].kind) && e !== lastPlaced && Date.parse(e.at) <= Date.parse(lastPlaced.at))) phrase = "Back in production";
-  return { ...base, phrase, place: place.name, since: arrivalAt(mine, place.id, lastPlaced) };
+  return { ...base, phrase, place: place.tileName || place.name, since: arrivalAt(mine, place.id, lastPlaced) };
 }
 
 /** A vague place (places.json 'vague': Production site) becomes the building a post named for the same stay: the newest event

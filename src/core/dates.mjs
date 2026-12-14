@@ -39,7 +39,9 @@ export function launchDateRow(ll2, trackerDates, cfg) {
   const row = cfg.dates.overviewRow;
   const p = ll2 && String(ll2.precision).toLowerCase();
   void p; void londonParts;
-  return dateConfirmed(ll2, cfg) ? { text: row.pillConfirmed, confirmed: true } : { text: row.pillNet, confirmed: false };
+  if (dateConfirmed(ll2, cfg)) return { text: row.pillConfirmed, confirmed: true };
+  const known = (ll2 && ll2.net) || (trackerDates || []).length;
+  return { text: known ? row.pillNet : row.pillNone || row.pillNet, confirmed: false };
 }
 
 /** The upcoming card's chip state (steps.json > dates.chip): a Launch Library status state, else countdown at hour precision or better, else net. */

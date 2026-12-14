@@ -66,12 +66,16 @@ export function overviewRows(events, flight, cfg, now, ll2) {
 
 /** 14 Dec (Bernardo): the Pad activity row describes the pad work: each vehicle's latest, then the flight's own pad. */
 function padWorkSummary(events, active, W, cfg, ll2) {
-  const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-  const mine = (v) => events.filter((e) => e.type === "pad_work" && e.status !== "cancelled" && ((e.detail && e.detail.forVehicle) || e.vehicle) === v).sort(byTimeDesc)[0];
-  const parts = active.map((v) => { const e = mine(v); return e ? fill(W.vehicle, { who: vehicleName(v), text: lc(padWorkText(e, cfg)) }) : null; });
-  const pad = flightPad(ll2, cfg), site = sitePadWork(events, pad)[0], P = cfg.eventTypes.pad_work;
-  if (site) parts.push(fill(W.site, { place: cfg.places[pad].name, text: lc(P.tasks[(site.detail && site.detail.task) || "other"] || P.tasks.other) }));
-  return parts.filter(Boolean).join(" ") || W.none;
+  // 14 Dec (Bernardo): the pill's Pad activity is site pad work only (a vehicle's pad work lives on its Road card).
+  const P = cfg.eventTypes.pad_work, S = P.summary, pad = flightPad(ll2, cfg);
+  const site = sitePadWork(events, pad);
+  if (!site.length) return W.none;
+  const tasks = [];
+  for (const e of site) { const t = (e.detail && e.detail.task) || "other"; if (!tasks.includes(t)) tasks.push(t); }
+  const count = (t) => site.filter((e) => ((e.detail && e.detail.task) || "other") === t).length;
+  const names = tasks.map((t) => { const base = P.tasks[t] || P.tasks.other; return (count(t) > 1 && S.plural[t] ? S.plural[t] : base).toLowerCase(); });
+  const list = names.length > 1 ? names.slice(0, -1).join(S.comma) + S.and + names[names.length - 1] : names[0];
+  return fill(S.part, { tasks: list.charAt(0).toUpperCase() + list.slice(1), place: cfg.places[pad].name }) + ".";
 }
 
 const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || null;
@@ -84,7 +88,7 @@ const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || nul
 function subCards(events, active, m, flight, cfg, ll2 = null) {
   const ov = cfg.raw.steps.progressChip.overview;
   const item = (text, at, link, url) => ({ label: at && !String(at).endsWith(".999Z") ? fill(ov.dateLabelOnly, { date: shortDate(at) }) : "", text: fill(ov.subText, { sentence: text }), link, url, at });
-  const groups = active.map((v) => {
+  const groups = (m === cfg.eventTypes.pad_work.milestone ? [] : active).map((v) => {
     const cards = vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m);
     const items = cards.flatMap((c) => {
       const link = roadLink(flight, v, c.type, c.event && c.event.id);

@@ -307,7 +307,10 @@
       "context": "\\b(?:NET|no earlier than|launch(?:es|ing)?|lift-?off|target(?:s|ed|ing)?|set for|slip(?:s|ped)?|moved to)\\b",
       "noticeContext": "\\bNOTAMs?\\b[^.]{0,40}\\bstart(?:s|ing)?(?:\\s+on)?\\s*$",
       "contextChars": 80,
-      "notIn": "\\b(?:road|beach|closures?|delays?|TFRs?)\\b"
+      "notIn": "\\b(?:road|beach|closures?|delays?|TFRs?)\\b",
+      "namedDay": {
+        "_about": "14 Dec: a launch_date draft stands only when the post names that day: the day number next to its month, an ordinal day, or a numeric date. 'mid-December' names no day."
+      }
     },
     "closure": {
       "status": [

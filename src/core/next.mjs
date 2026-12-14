@@ -22,7 +22,9 @@ export function candidates(events, vehicle, cfg, now) {
     if (s === firstOpen) continue;
     // Announced = a planned/happening event newer than the last completed round (so a planned 2nd static fire counts).
     const lastDone = s.events.filter((e) => e.status === "done").map((e) => Date.parse(e.at)).sort((a, b) => b - a)[0] || 0;
-    const announced = s.events.some((e) => live(e, now, cfg) && Date.parse(e.at) > lastDone);
+    // Announced AFTER the last completed round: by when it was posted, not by a planned date a post gave (14 Dec).
+    const postedAt = (e) => Math.max(...(e.sources || []).map((x) => Date.parse(x.postedAt) || 0), 0) || Date.parse(e.at);
+    const announced = s.events.some((e) => live(e, now, cfg) && postedAt(e) > lastDone);
     if (!announced) continue;
     if (!OPEN.has(s.state) && !(s.step.canRepeat && s.state === "done")) continue;
     if (s.step.canBeNext === "onlyIfAnnounced" || s.step.canBeNext === true) out.push(s);

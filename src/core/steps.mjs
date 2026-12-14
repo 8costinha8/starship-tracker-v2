@@ -120,8 +120,28 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
     const text = next && typeof next === "object" && next.text ? next.text : wordingOf(cfg, nextStep).next;
     cards.unshift({ kind: "next", type: nextStep, milestone: states[nextStep].step.milestone, text, date: "", at: null, event: null });
   }
-  return cards;
+  return oneCardPerCategory(cards, cfg);
 }
+
+/** steps.json oneCardPerCategory (14 Dec): one card per category; the latest update heads it, older ones are its earlier updates. */
+export function oneCardPerCategory(cards, cfg) {
+  if (!cfg.raw.steps.oneCardPerCategory) return cards;
+  const out = [], heads = new Map();
+  for (const c of cards) {
+    if (c.kind === "next" || !c.milestone) { out.push(c); continue; }
+    const head = heads.get(c.milestone);
+    const own = (c.history || []);
+    if (!head) { const h = { ...c, history: [...own] }; heads.set(c.milestone, h); out.push(h); continue; }
+    head.history.push(histLine(c.text, c.at, cfg, urlOf(c.event)));
+    head.history.push(...own);
+  }
+  for (const h of heads.values()) {
+    h.history = h.history.filter((x) => x.line && !sameText(x.text, h.text)).sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
+    if (!h.history.length) delete h.history;
+  }
+  return out;
+}
+const sameText = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
 /** steps.json endedTests: a test that started and ended when the vehicle left that place (no 'completed' post) is its own round. */
 function endedTestCards(events, vehicle, states, cfg) {
@@ -140,7 +160,7 @@ function endedTestCards(events, vehicle, states, cfg) {
       if (!left) continue;
       const round = s.events.filter((x) => x.status === "done" && Date.parse(x.at) < Date.parse(e.at)).length + out.filter((c) => c.type === type).length + 1;
       const place = cfg.places[e.place];
-      out.push({ kind: "step", type, milestone: s.step.milestone, text: fill(E.wording, { Ordinal: E.ordinals[round - 1] || ordinal(round), purpose: s.step.purpose || type, place: place ? place.name : "" }), date: shortDate(e.at), at: e.at, event: e });
+      out.push({ kind: "step", type, milestone: s.step.milestone, text: fill(E.wording, { Ordinal: E.ordinals[round - 1] || ordinal(round), nth: (cfg.raw.steps.ordinalWords || [])[round - 1] || ordinal(round), purpose: s.step.purpose || type, place: place ? place.name : "" }), date: shortDate(e.at), at: e.at, event: e });
     }
   }
   return out;
