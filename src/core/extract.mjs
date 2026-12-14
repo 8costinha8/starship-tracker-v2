@@ -11,7 +11,7 @@ export function draftSchema(cfg) {
   const nullable = (schema) => ({ ...schema, type: [schema.type, "null"], ...(schema.enum ? { enum: [...schema.enum, null] } : {}) });
   const draft = {
     type: "object", additionalProperties: false,
-    required: ["post", "photoOfThis", "vehicle", "vehicleKind", "type", "status", "place", "from", "at", "atPrecision", "flight", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "what", "notable", "net", "official", "state", "phase"],
+    required: ["post", "photoOfThis", "vehicle", "vehicleKind", "type", "status", "place", "from", "at", "atPrecision", "flight", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "what", "notable", "net", "official", "state", "phase", "recap"],
     properties: {
       post: { type: "string", description: "id of the post this draft comes from" },
       photoOfThis: { type: "boolean", description: "true ONLY if the post's photo/video shows THIS event itself (e.g. the ship frosted during the cryo test). false if it shows something else (a later move, a rollback, the vehicle parked) or the post has no media." },
@@ -36,6 +36,7 @@ export function draftSchema(cfg) {
       net: nullable({ type: "string", description: "launch_date only: YYYY-MM-DD" }),
       official: nullable({ type: "boolean" }),
       state: nullable({ type: "string", enum: ["go", "hold", "recycle", "scrub", "open", "closed"] }),
+      recap: nullable({ type: "boolean", description: "true if the post is a roundup or recap (a weekly summary, 'this week at Starbase', 'week in review') that restates things that already happened on earlier days. false for a post reporting something as it happens or that was just done." }),
       phase: nullable({ type: "string", enum: ["hot_staging", "booster_boostback", "ship_orbit", "payload_deploy", "reentry"] }),
     },
   };
@@ -46,7 +47,7 @@ export function draftSchema(cfg) {
 export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
   const steps = cfg.steps.map((s) => `${s.id} (${s.kind}, ${s.appliesTo.join("/")})`).join(", ");
   const evTypes = Object.keys(cfg.eventTypes).filter((k) => k !== "_about").join(", ");
-  const places = Object.values(cfg.places).map((p) => `${p.id} = ${p.name} [${p.aliases.slice(0, 4).join(", ")}]`).join("\n");
+  const places = Object.values(cfg.places).map((p) => `${p.id} = ${p.name} [${p.aliases.slice(0, 4).join(", ")}]${p.hint ? " - " + p.hint : ""}`).join("\n");
   return [
     "You read posts about SpaceX Starship and turn them into structured drafts for a tracker app.",
     "Return JSON only, matching the schema. Use ONLY the ids listed. Never invent facts that are not in the post.",
@@ -62,6 +63,7 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
     "- Static fires: set engines (1, 6, 33 ...) and fullDuration only if the post says so.",
     "- A launch date named by a tracker -> launch_date with net and official=false. Only SpaceX/FAA/Launch Library make official=true.",
     "- Test tanks, test articles, '43.1' style sections -> test_article (notable=true only for Moon/HLS/depot/first-of-its-kind).",
+    "- Roundups and recaps (weekly summaries, 'this week at Starbase', 'week in review'): set recap=true. They restate earlier events; give each event the day it happened if the post says so, otherwise the post time.",
     "- Anything that does not fit any type -> type 'unknown' (it goes to a human).",
     "- photoOfThis: true only if the attached photo/video shows THIS event itself. Example: 'Ship 43 rolled back to Mega Bay 2 after completing its cryo test' + a photo of the rollback -> the move draft gets photoOfThis=true, the cryo draft gets photoOfThis=false.",
     "- No outcome (landing, flight_event) for a flight that has not launched.",
@@ -91,11 +93,17 @@ export function toMergeDraft(a, post, cfg) {
   if (detail.official && c.factTier !== "confirmed") detail.official = false;
   const vehicle = normaliseVehicle(a.vehicle);
   return {
-    post: a.post, photoOfThis: a.photoOfThis,
+    post: a.post, photoOfThis: a.photoOfThis, recap: a.recap === true || (a.recap == null && isRecapPost(post.text, cfg)),
     vehicle, vehicleKind: vehicle ? vehicleKind(vehicle) : a.vehicleKind || null,
     type: a.type, status: a.status, place: a.place || null,
     at: a.at || post.createdAt, atPrecision: a.atPrecision || "minute",
     flight: a.flight ?? null, detail,
     source: { handle: post.handle, url: post.url, postedAt: post.createdAt, credit: c.credit, creditUrl: c.creditUrl, media: post.media || [], factTier: c.factTier, photoRank: c.photoRank },
   };
+}
+
+/** A roundup / recap post: the title patterns in config/words.json > recapPosts (the AI's own recap flag is checked first). */
+export function isRecapPost(text, cfg) {
+  const pats = (cfg.words.recapPosts && cfg.words.recapPosts.patterns) || [];
+  return pats.some((p) => new RegExp(p, "i").test(String(text || "")));
 }

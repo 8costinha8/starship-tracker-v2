@@ -160,6 +160,19 @@ const RUN = {
     for (const [k, v] of Object.entries(x.detail)) assert.equal(d.detail[k], v, "detail." + k + " " + i);
     assert.equal(d.source.factTier, x.factTier, "factTier " + i); assert.equal(d.source.media.length, x.media, "media " + i);
   }),
+  placeVariantCases: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.localisePlace({ vehicle: c.vehicle, place: c.place, detail: c.detail }, ev, cfg)), sc.expect.places),
+  roundupCases: (sc, ev) => {
+    let events = ev; const got = { created: [], skipped: [], at: [], sources: [] };
+    for (const c of sc.input.cases) {
+      const before = events.length, r = core.mergeDraft(events, c.draft, cfg, sc.now);
+      events = r.events;
+      got.created.push(events.length > before); got.skipped.push(Boolean(r.skipped));
+      const e = r.event && !r.created ? r.event : null;
+      got.at.push(e ? e.at : null); got.sources.push(r.event ? r.event.sources.length : null);
+    }
+    assert.deepEqual(got, sc.expect);
+  },
+  recapDetectCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.toMergeDraft({ post: "1", type: "static_fire", status: "done", at: "2026-12-06T21:00:00Z", recap: c.recap }, { handle: "TrackingTheSB", url: "https://x.com/a/status/1", createdAt: "2026-12-06T21:00:00Z", text: c.text, media: [] }, cfg).recap), sc.expect.recap),
   guardCases: (sc) => {
     const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg }) !== null);
     assert.deepEqual(got, sc.expect.rejected);

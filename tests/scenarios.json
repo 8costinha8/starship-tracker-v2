@@ -2612,6 +2612,306 @@
           "media": 0
         }
       ]
+    },
+    {
+      "name": "places: a vehicle already in Florida maps 'Gigabay' to Gigabay, Florida, never the Starbase one",
+      "fn": "placeVariantCases",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "m1",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "place": "port_canaveral",
+          "at": "2026-12-12T15:28:00Z",
+          "detail": {
+            "from": "barge"
+          }
+        },
+        {
+          "id": "m2",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_1",
+          "at": "2026-12-12T22:29:00Z",
+          "detail": {
+            "from": "pad_2"
+          }
+        }
+      ],
+      "input": {
+        "cases": [
+          {
+            "label": "B24 after Port Canaveral",
+            "vehicle": "B24",
+            "place": "gigabay",
+            "detail": {}
+          },
+          {
+            "label": "B23 at Starbase",
+            "vehicle": "B23",
+            "place": "gigabay",
+            "detail": {}
+          },
+          {
+            "label": "unknown vehicle, from a Florida place",
+            "vehicle": null,
+            "place": "gigabay",
+            "detail": {
+              "from": "port_canaveral"
+            }
+          },
+          {
+            "label": "unknown vehicle, nothing known",
+            "vehicle": null,
+            "place": "gigabay",
+            "detail": {}
+          },
+          {
+            "label": "B24 to a place with no Florida variant",
+            "vehicle": "B24",
+            "place": "mega_bay_1",
+            "detail": {}
+          },
+          {
+            "label": "no place",
+            "vehicle": "B24",
+            "place": null,
+            "detail": {}
+          }
+        ]
+      },
+      "expect": {
+        "places": [
+          "gigabay_florida",
+          "gigabay",
+          "gigabay_florida",
+          "gigabay",
+          "mega_bay_1",
+          null
+        ]
+      }
+    },
+    {
+      "name": "roundup posts: a weekly roundup restating recorded events adds a source but never a new event or a new date",
+      "fn": "roundupCases",
+      "now": "2026-12-07T06:00:00Z",
+      "events": [
+        {
+          "id": "e1",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T00:12:00Z",
+          "atPrecision": "hour",
+          "detail": {
+            "engines": 1
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/e1",
+              "postedAt": "2026-12-05T00:12:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": null,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "flight": 16,
+          "at": "2026-12-05T16:15:00Z",
+          "atPrecision": "hour",
+          "detail": {
+            "engines": 6
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/e2",
+              "postedAt": "2026-12-05T16:15:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": null,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "cases": [
+          {
+            "label": "roundup restates the single-engine fire",
+            "draft": {
+              "type": "static_fire",
+              "status": "done",
+              "vehicle": "S43",
+              "place": "masseys",
+              "flight": 16,
+              "at": "2026-12-06T21:00:00Z",
+              "atPrecision": "minute",
+              "detail": {
+                "engines": 1
+              },
+              "source": {
+                "handle": "TrackingTheSB",
+                "url": "https://x.com/TrackingTheSB/status/901",
+                "postedAt": "2026-12-06T21:00:00Z",
+                "credit": "TrackingTheSB",
+                "factTier": "reported",
+                "photoRank": null,
+                "media": []
+              },
+              "recap": true
+            }
+          },
+          {
+            "label": "roundup restates the six-engine fire",
+            "draft": {
+              "type": "static_fire",
+              "status": "done",
+              "vehicle": "S43",
+              "place": "masseys",
+              "flight": 16,
+              "at": "2026-12-06T21:00:00Z",
+              "atPrecision": "minute",
+              "detail": {
+                "engines": 6
+              },
+              "source": {
+                "handle": "TrackingTheSB",
+                "url": "https://x.com/TrackingTheSB/status/902",
+                "postedAt": "2026-12-06T21:00:00Z",
+                "credit": "TrackingTheSB",
+                "factTier": "reported",
+                "photoRank": null,
+                "media": []
+              },
+              "recap": true
+            }
+          },
+          {
+            "label": "roundup mentions an event nothing else recorded",
+            "draft": {
+              "type": "cryo",
+              "status": "done",
+              "vehicle": "B23",
+              "place": "pad_2",
+              "flight": 16,
+              "at": "2026-12-06T21:00:00Z",
+              "atPrecision": "minute",
+              "detail": {},
+              "source": {
+                "handle": "TrackingTheSB",
+                "url": "https://x.com/TrackingTheSB/status/903",
+                "postedAt": "2026-12-06T21:00:00Z",
+                "credit": "TrackingTheSB",
+                "factTier": "reported",
+                "photoRank": null,
+                "media": []
+              },
+              "recap": true
+            }
+          },
+          {
+            "label": "live post: a genuine second six-engine fire is news",
+            "draft": {
+              "type": "static_fire",
+              "status": "done",
+              "vehicle": "S43",
+              "place": "masseys",
+              "flight": 16,
+              "at": "2026-12-06T21:00:00Z",
+              "atPrecision": "minute",
+              "detail": {
+                "engines": 6
+              },
+              "source": {
+                "handle": "TrackingTheSB",
+                "url": "https://x.com/TrackingTheSB/status/904",
+                "postedAt": "2026-12-06T21:00:00Z",
+                "credit": "TrackingTheSB",
+                "factTier": "reported",
+                "photoRank": null,
+                "media": []
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "created": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "skipped": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "at": [
+          "2026-12-05T00:12:00Z",
+          "2026-12-05T16:15:00Z",
+          null,
+          null
+        ],
+        "sources": [
+          2,
+          2,
+          null,
+          1
+        ]
+      }
+    },
+    {
+      "name": "roundup posts: flagged by the AI or by a roundup title from config/words.json",
+      "fn": "recapDetectCases",
+      "input": {
+        "cases": [
+          {
+            "text": "Starbase This Week (2026-12-06) | Written by @Bastiaan_2 It has been a few weeks at Starbase.",
+            "recap": null
+          },
+          {
+            "text": "Weekly roundup: S43 fired, B23 rolled",
+            "recap": null
+          },
+          {
+            "text": "Ship 43 will static fire this week at Massey's",
+            "recap": false
+          },
+          {
+            "text": "Ship 43 will static fire this week at Massey's",
+            "recap": true
+          },
+          {
+            "text": "Booster 23 rolled out to Pad 2",
+            "recap": null
+          }
+        ]
+      },
+      "expect": {
+        "recap": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
     }
   ]
 }

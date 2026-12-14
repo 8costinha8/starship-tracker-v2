@@ -175,3 +175,49 @@ test("safety: the checker has no push sender in Phase 3 (no FCM, no Firebase)", 
   const dir = join(import.meta.dirname, "..", "src", "checker");
   for (const f of readdirSync(dir)) assert.doesNotMatch(readFileSync(join(dir, f), "utf8"), /fcm|firebase|messaging/i, f);
 });
+
+test("backfill: roundup post adds no event, Gigabay in Florida is mapped, and a re-run rebuilds instead of doubling", async () => {
+  const w = world(), s = setup();
+  const post = (h, id, text, at) => ({ kind: "x_post", handle_or_outlet: h, url: "https://x.com/" + h + "/status/" + id, text, published_utc: at });
+  const src = { sources: [
+    post("NASASpaceflight", "11", "Ship 43 completes a six-engine static fire at Massey's", "2026-12-05T16:15:00Z"),
+    post("TrackingTheSB", "12", "Starbase This Week (2026-12-06) | Ship 43 completed a six-engine static fire.", "2026-12-06T21:00:00Z"),
+    post("NASASpaceflight", "13", "Welcome to Florida, Booster 24.", "2026-12-12T15:28:00Z"),
+    post("NASASpaceflight", "14", "Booster 24 is rolling to Gigabay", "2026-12-13T10:09:00Z"),
+  ] };
+  const f0 = w.fetch;
+  const fetch = async (url, o) => (String(url).startsWith("https://raw.githubusercontent.com/") ? { ok: true, status: 200, json: async () => src } : f0(url, o));
+  const answer = () => [
+    { ...D, post: "11", vehicle: "S43", vehicleKind: "ship", type: "static_fire", status: "done", place: "masseys", at: "2026-12-05T16:15:00Z", engines: 6 },
+    { ...D, post: "12", vehicle: "S43", vehicleKind: "ship", type: "static_fire", status: "done", place: "masseys", at: "2026-12-06T21:00:00Z", engines: 6 },
+    { ...D, post: "13", vehicle: "B24", vehicleKind: "booster", type: "move", status: "done", place: "port_canaveral", at: "2026-12-12T15:28:00Z" },
+    { ...D, post: "14", vehicle: "B24", vehicleKind: "booster", type: "move", status: "happening", place: "gigabay", at: "2026-12-13T10:09:00Z" },
+  ];
+  w.ai.push(answer());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  let ev = s.read("events.json").events;
+  assert.equal(ev.filter((e) => e.type === "static_fire").length, 1, "the roundup adds no second static fire");
+  const sf = ev.find((e) => e.type === "static_fire");
+  assert.equal(sf.at, "2026-12-05T16:15:00Z"); assert.equal(sf.sources.length, 2);
+  assert.equal(ev.find((e) => e.type === "move" && e.status === "happening").place, "gigabay_florida");
+  // a stray event from an older run is gone after the re-run; seeds stay
+  const dirty = { events: [...ev, { id: "junk", vehicle: "S43", type: "static_fire", status: "done", place: "masseys", at: "2026-12-06T21:00:00Z", detail: { engines: 6 }, sources: [], certainty: "reported" }] };
+  writeFileSync(join(s.opts.dataDir, "data", "events.json"), JSON.stringify(dirty));
+  w.ai.push(answer());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T11:00:00Z" });
+  ev = s.read("events.json").events;
+  assert.equal(ev.some((e) => e.id === "junk"), false);
+  assert.equal(ev.filter((e) => e.type === "static_fire").length, 1);
+  assert.equal(ev.filter((e) => e.type === "assignment").length, 4);
+});
+
+test("backfill: a roundup about an event nothing else recorded is listed for review, not created", async () => {
+  const w = world(), s = setup();
+  const src = { sources: [{ kind: "x_post", handle_or_outlet: "TrackingTheSB", url: "https://x.com/TrackingTheSB/status/21", text: "Weekly roundup: Booster 23 completed its cryo test.", published_utc: "2026-12-06T21:00:00Z" }] };
+  const f0 = w.fetch;
+  const fetch = async (url, o) => (String(url).startsWith("https://raw.githubusercontent.com/") ? { ok: true, status: 200, json: async () => src } : f0(url, o));
+  w.ai.push([{ ...D, post: "21", vehicle: "B23", vehicleKind: "booster", type: "cryo", status: "done", at: "2026-12-06T21:00:00Z" }]);
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  assert.equal(s.read("events.json").events.filter((e) => e.type === "cryo").length, 0);
+  assert.match(s.read("review.json").rejected[0].reason, /roundup/);
+});

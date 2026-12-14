@@ -1,6 +1,6 @@
 // Posts -> events: filter -> AI (batches) -> post media rule -> resolve -> guards -> merge -> push decision (recorded only).
 import { passesFilter } from "../core/sources.mjs";
-import { applyPostMediaRule, mergeDraft, resolveVehicle } from "../core/merge.mjs";
+import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
 import { rejectReason } from "../core/guards.mjs";
 import { pushDecision } from "../core/push.mjs";
@@ -39,6 +39,7 @@ export async function processPosts(d, posts, ctx) {
       if (!post) continue;
       const m = toMergeDraft(a, post, cfg);
       if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
+      m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
       const launchHappened = d.events.some((e) => e.type === "launch" && e.status === "done" && e.flight === ctx.lastFlownFlight + 1);
       const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened });
       if (why) {
@@ -48,6 +49,11 @@ export async function processPosts(d, posts, ctx) {
         continue;
       }
       const r = mergeDraft(d.events, m, cfg, now);
+      if (r.skipped) { // a roundup post about an event nothing else recorded: never creates one, goes to review
+        s.rejected++;
+        cap(d.review.rejected, cfg.checker.reviewKeep).push({ at: now, post: post.url, type: m.type, vehicle: m.vehicle, status: m.status, reason: "roundup post: event not recorded yet (review)" });
+        continue;
+      }
       d.events = r.events; s.merged++;
       if (!firstPrev.has(r.event.id)) firstPrev.set(r.event.id, r.prev);
       touched.set(r.event.id, r.event);

@@ -16,9 +16,12 @@ export async function backfill(d, ctx) {
   if (!res.ok) throw new Error("backfill source HTTP " + res.status);
   const posts = backfillPostsFrom(await res.json(), ctx.cfg);
   ctx.stats.backfillPosts = posts.length;
+  // A re-run rebuilds the history from scratch (never doubles it): keep the seeded assignments, drop the rest.
+  d.events = d.events.filter((e) => e.type === "assignment" && e.detail && e.detail.seeded);
+  for (const k of ["newType", "unnamed", "rejected", "photoReview"]) d.review[k] = [];
   await processPosts(d, posts, { ...ctx, seeding: true, noDroppedList: true });
   d.state.backfill = { at: ctx.now, posts: posts.length, source: "v1 data/review-sources.json" };
   // Guide 9.2: the first live run starts after the newest backfilled post, not from 'now'.
   const newest = posts.reduce((m, p) => (!m || BigInt(p.id) > BigInt(m) ? p.id : m), null);
-  if (!d.state.sinceId && newest) d.state.sinceId = newest;
+  if (newest && (!d.state.sinceId || BigInt(newest) > BigInt(d.state.sinceId))) d.state.sinceId = newest;
 }

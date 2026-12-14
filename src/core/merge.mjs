@@ -36,6 +36,7 @@ const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, can
  */
 export function mergeDraft(events, draft0, cfg, now) {
   const draft = withMediaRule(draft0);
+  if (draft.recap) return mergeRecap(events, draft, now);
   const idx = events.findIndex((e) => sameEvent(e, draft));
   if (idx === -1) {
     const ev = {
@@ -72,6 +73,25 @@ export function mergeDraft(events, draft0, cfg, now) {
   return { events: next, event: ev, prev, created: false };
 }
 
+/**
+ * A roundup / recap post restates events from earlier days (its time is the post time, not the event time). It may only add
+ * its source to an event that is already recorded (the closest one of the same vehicle, type, place and engines, any time).
+ * It never creates an event and never changes a date, status or photo. No match -> skipped (the checker lists it for review).
+ */
+function mergeRecap(events, draft, now) {
+  let idx = -1, best = Infinity;
+  events.forEach((e, i) => {
+    if (!sameEvent(e, { ...draft, at: e.at })) return;
+    const gap = Math.abs(hoursBetween(e.at, draft.at));
+    if (gap < best) { best = gap; idx = i; }
+  });
+  if (idx === -1) return { events, event: null, prev: null, created: false, skipped: "recap" };
+  const prev = events[idx], ev = structuredClone(prev);
+  if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) { ev.sources.push({ ...draft.source, media: [] }); ev.updatedAt = now; }
+  const next = [...events]; next[idx] = ev;
+  return { events: next, event: ev, prev, created: false };
+}
+
 const TIER = { reported: 1, confirmed: 2 };
 /** Keys in the type's newerValueWins (e.g. a launch date's net): a newer post from an equal or better source replaces them and raises ev.rev. */
 function applyNewerValues(ev, prev, draft, cfg) {
@@ -90,6 +110,20 @@ function makeId(d) {
   const base = `${d.type}|${d.vehicle || d.vehicleKind || "x"}|${d.flight ?? ""}|${String(d.at).slice(0, 13)}|${(d.detail && d.detail.engines) || ""}`;
   let h = 0; for (const c of base) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return `ev_${h.toString(36)}`;
+}
+
+/**
+ * Place variants (config/places.json > variants): 'Gigabay' for a vehicle that is already in Florida is Gigabay, Florida.
+ * The vehicle's site comes from where it was last placed, or from the draft's own 'from' place.
+ */
+export function localisePlace(draft, events, cfg) {
+  const place = draft.place || null, def = place && cfg.places[place];
+  if (!def || !def.variants) return place;
+  const at = draft.vehicle ? currentPlace(events, draft.vehicle) : null;
+  const from = draft.detail && draft.detail.from;
+  const sites = [at, from].filter((p) => p && cfg.places[p]).map((p) => cfg.places[p].site);
+  const v = def.variants.find((x) => sites.some((s) => x.whenVehicleAtSite.includes(s)));
+  return v ? v.use : place;
 }
 
 /**

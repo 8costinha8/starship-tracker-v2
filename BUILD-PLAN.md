@@ -100,8 +100,8 @@ Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo ca
 6. Health in `state.json`; admin alert hook (no-op until Phase 5).
 
 **Done when**
-- `data/events.json` on the `data` branch shows Flight 16/17 history. Spot check with Bernardo: B23 rolled to Pad 2 on 8 Dec; S43 had a single-engine and a six-engine static fire on 5 Dec (TWO events); B24 is shipping to Florida.
-- Running `trackerTile` on the data gives: B23 "On the pad", S43 "Back in production", B24 "Shipping to Florida".
+- `data/events.json` on the `data` branch shows Flight 16/17 history. Spot check with Bernardo (current state, 14 Dec): B23 rolled to Pad 2 on 9 Dec and was back in Mega Bay 1 on 12 Dec; S43 had a single-engine and a six-engine static fire on 5 Dec (TWO events, and a weekly roundup never adds a third); B24 arrived in Florida on 12 Dec and is rolling to Gigabay, Florida (a separate place from the Starbase Gigabay).
+- Running `trackerTile` on the data gives: B23 "Back in production" (Mega Bay 1), S43 "Back in production", B24 "On the move → Gigabay, Florida".
 - The `data` branch gets a commit only when something changed (no commit on quiet runs).
 - `review.json` is readable; report what landed in it.
 - Report: X calls per run, AI calls per run, average posts per run, and the cost of the backfill.

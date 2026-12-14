@@ -1,5 +1,5 @@
 {
-  "_about": "Every place the app recognises. 'site' groups places: a move between two places of the SAME site is a shuffle (silent, tracker only). 'kind' drives logic (pad = completes to_pad; transit = 'On the move'). 'tracker' is the phrase shown in the 'Where they are now' tile. Aliases are matched case-insensitively as whole words by the filter and given to the AI as the only allowed place ids. Add a place here before writing any code for it.",
+  "_about": "Every place the app recognises. 'site' groups places: a move between two places of the SAME site is a shuffle (silent, tracker only). 'kind' drives logic (pad = completes to_pad; transit = 'On the move'). 'tracker' is the phrase shown in the 'Where they are now' tile. Aliases are matched case-insensitively as whole words by the filter and given to the AI as the only allowed place ids. Add a place here before writing any code for it. A place with 'variants' is replaced by the variant when the vehicle is already at one of the listed sites (core localisePlace): 'Gigabay' for a vehicle in Florida means Gigabay, Florida.",
   "version": 1,
   "places": [
     {
@@ -51,7 +51,32 @@
         "giga bay",
         "starbase gigabay"
       ],
-      "tracker": "In production"
+      "tracker": "In production",
+      "hint": "Starbase, Texas (Gigabay). If the vehicle is already in Florida, use gigabay_florida instead.",
+      "variants": [
+        {
+          "whenVehicleAtSite": [
+            "florida",
+            "florida_pads"
+          ],
+          "use": "gigabay_florida"
+        }
+      ]
+    },
+    {
+      "id": "gigabay_florida",
+      "name": "Gigabay, Florida",
+      "site": "florida",
+      "kind": "production",
+      "aliases": [
+        "florida gigabay",
+        "roberts road gigabay",
+        "robert's road gigabay",
+        "roberts road",
+        "robert's road"
+      ],
+      "tracker": "In production",
+      "hint": "Florida (Roberts Road, near KSC). Use for a vehicle that is in Florida, e.g. Booster 24 after Port Canaveral."
     },
     {
       "id": "production_site",
