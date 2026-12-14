@@ -829,20 +829,41 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 3790
+  },
+  {
+   "at": "2026-12-14T23:00:09.520Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 3,
+   "xRepostReads": 3,
+   "aiCalls": 1,
+   "inputTokens": 2966,
+   "outputTokens": 1313,
+   "reasoningTokens": 1093,
+   "ll2Calls": 0,
+   "newsCalls": 0,
+   "posts": 3,
+   "passed": 2,
+   "drafts": 1,
+   "merged": 1,
+   "rejected": 0,
+   "pushesRecorded": 1,
+   "ok": true,
+   "ms": 20685
   }
  ],
  "days": {
   "2026-12-14": {
-   "runs": 40,
-   "xCalls": 40,
-   "xPosts": 680,
-   "aiCalls": 184,
-   "inputTokens": 890614,
-   "outputTokens": 538830,
-   "reasoningTokens": 186018,
+   "runs": 41,
+   "xCalls": 41,
+   "xPosts": 683,
+   "aiCalls": 185,
+   "inputTokens": 893580,
+   "outputTokens": 540143,
+   "reasoningTokens": 187111,
    "ll2Calls": 19,
    "newsCalls": 13,
-   "xRepostReads": 74
+   "xRepostReads": 77
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -927,6 +948,22 @@
     "original": "https://x.com/cb_doge/status/2132552713984512434",
     "postedAt": "2026-12-14T21:36:16.000Z",
     "event": "ev_1cmvdfv",
+    "first": false
+   },
+   {
+    "at": "2026-12-14T23:00:09.520Z",
+    "post": "https://x.com/efraser77/status/2132611527568175238",
+    "original": "https://x.com/colleenadastra/status/2132601338508853262",
+    "postedAt": "2026-12-14T22:59:44.000Z",
+    "event": "ev_9st93w",
+    "first": true
+   },
+   {
+    "at": "2026-12-14T23:00:09.520Z",
+    "post": "https://x.com/efraser77/status/2132608201082466544",
+    "original": "https://x.com/NASASpaceflight/status/2132551774242529734",
+    "postedAt": "2026-12-14T22:46:31.000Z",
+    "event": null,
     "first": false
    }
   ]

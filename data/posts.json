@@ -931,6 +931,65 @@
     "handle": "JessePeltan",
     "url": "https://x.com/JessePeltan/status/2132596163870109800"
    }
+  },
+  {
+   "id": "2132608201082466544",
+   "url": "https://x.com/efraser77/status/2132608201082466544",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Flight 16 overview with the double catch attempt. FAA approval is the current launch date consideration if they are going to be able to launch it before the new year. https://t.co/k7uSd6snmY",
+   "createdAt": "2026-12-14T22:46:31.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2132551774242529734"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132608947328573682",
+   "url": "https://x.com/elonmusk/status/2132608947328573682",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "The Hunt begins here. The Lord of the Rings: The Hunt for Gollum - only in theaters December 17, 2027. https://t.co/5oMwULigKx",
+   "createdAt": "2026-12-14T22:49:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132547862819176449/img/E1we9cacVvskMRz4.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "davidellison",
+    "url": "https://x.com/davidellison/status/2132547934088786104"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132611527568175238",
+   "url": "https://x.com/efraser77/status/2132611527568175238",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "S45 is currently undergoing cryogenic testing at Masseys!\n\n@NASASpaceflight | https://t.co/tPjkWXg4a4 https://t.co/qNT0RWOFX4",
+   "createdAt": "2026-12-14T22:59:44.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZiFjWUXYAAZMhr.jpg",
+     "width": 2305,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "colleenadastra",
+    "url": "https://x.com/colleenadastra/status/2132601338508853262"
+   },
+   "reposted": true
   }
  ]
 }

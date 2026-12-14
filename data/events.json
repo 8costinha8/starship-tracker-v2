@@ -5168,6 +5168,52 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_9st93w",
+   "vehicle": "S45",
+   "vehicleKind": "ship",
+   "type": "cryo",
+   "status": "happening",
+   "place": "masseys",
+   "at": "2026-12-14T22:59:44.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2132611527568175238",
+     "postedAt": "2026-12-14T22:59:44.000Z",
+     "credit": "colleenadastra",
+     "creditUrl": "https://x.com/colleenadastra/status/2132601338508853262",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZiFjWUXYAAZMhr.jpg",
+       "width": 2305,
+       "height": 4096,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T23:00:09.520Z",
+   "updatedAt": "2026-12-14T23:00:09.520Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-14T22:59:44.000Z",
+     "post": "https://x.com/efraser77/status/2132611527568175238",
+     "status": "happening",
+     "at": "2026-12-14T22:59:44.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

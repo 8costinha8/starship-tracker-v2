@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-14T22:45:13.507Z",
+ "lastRunAt": "2026-12-14T23:00:09.520Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132607433767895185",
+ "sinceId": "2132611527568175238",
  "health": {
-  "lastRun": "2026-12-14T22:45:13.507Z",
-  "lastRunMs": 3790,
-  "lastSuccess": "2026-12-14T22:45:13.507Z",
+  "lastRun": "2026-12-14T23:00:09.520Z",
+  "lastRunMs": 20685,
+  "lastSuccess": "2026-12-14T23:00:09.520Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -245,6 +245,28 @@
     "handle": "JessePeltan",
     "url": "https://x.com/JessePeltan/status/2132596163870109800"
    }
+  },
+  {
+   "id": "2132608947328573682",
+   "url": "https://x.com/elonmusk/status/2132608947328573682",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "The Hunt begins here. The Lord of the Rings: The Hunt for Gollum - only in theaters December 17, 2027. https://t.co/5oMwULigKx",
+   "createdAt": "2026-12-14T22:49:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132547862819176449/img/E1we9cacVvskMRz4.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "davidellison",
+    "url": "https://x.com/davidellison/status/2132547934088786104"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-14",
