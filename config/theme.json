@@ -96,5 +96,42 @@
     "notYet": "hollow 1.5px ring",
     "enginesDot": "black fill (#0E0F11) with a 1.5px #A7B0C8 ring so it shows on dark backgrounds"
   },
-  "icons": "Milestone emojis from steps.json are used in push titles and card labels, as v1 did."
+  "icons": "Milestone emojis from steps.json are used in push titles and card labels, as v1 did.",
+  "roadStatus": {
+    "done": "Complete",
+    "progress": "In progress",
+    "none": "Not yet",
+    "_about": "Pill on each overview row. A finished row uses the milestone's doneLabel in config/steps.json."
+  },
+  "pills": {
+    "_about": "Collapsed Road pill. Two looks; which card uses which is set by upcomingCard and pastCard (swapped 14 Dec 2026: the upcoming card wears the old past-card look, past cards wear the old upcoming look). Expanded parts are not touched.",
+    "upcomingCard": "outlined",
+    "pastCard": "soft",
+    "styles": {
+      "outlined": {
+        "minHeight": "44px",
+        "padding": "8px 12px 8px 14px",
+        "border": "1px solid rgba(255,106,61,.3)",
+        "background": "rgba(255,255,255,.04)",
+        "titleSize": "13px",
+        "titleWeight": "700",
+        "dotSize": "10px",
+        "countWeight": "500",
+        "chevColour": "#F3F5FA",
+        "hitPad": "0px"
+      },
+      "soft": {
+        "minHeight": "34px",
+        "padding": "4px 12px 4px 13px",
+        "border": "0 solid transparent",
+        "background": "rgba(255,255,255,.05)",
+        "titleSize": "12px",
+        "titleWeight": "600",
+        "dotSize": "8px",
+        "countWeight": "400",
+        "chevColour": "#8A93AE",
+        "hitPad": "5px"
+      }
+    }
+  }
 }

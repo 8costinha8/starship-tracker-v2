@@ -87,7 +87,7 @@ export function initMotion() {
     setTimeout(done, 700);
   };
   document.addEventListener("click", (e) => {
-    const el = e.target.closest && e.target.closest(".past-toggle");
+    const el = e.target.closest && e.target.closest(".past-toggle, .road-head");
     if (el && el.getAttribute("aria-expanded") === "true") playClose(el);
   }, true);
 }

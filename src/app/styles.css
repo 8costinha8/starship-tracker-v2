@@ -790,3 +790,95 @@ body { margin: 0; background-color: #0D111D; }
 .road-soon { padding: 22px 20px; }
 .road-soon h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
 .road-soon p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* ===== v1 Road overview rows on the upcoming card (ported as-is from v1 css + VARIANT_CSS) ===== */
+/* Same size everywhere: every box head is the same height (summary clamped to 2 lines), every vehicle sub-card
+   is full width with the same padding and minimum height. */
+/* Road box head: icon + title + pill on one centred top row; the summary sits under that row at full width
+   (no fixed height, no empty bottom space). */
+section.road .callout-head { grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 3px; align-items: center; padding: 10px 12px 11px 16px; }
+section.road .callout-body { display: contents; }
+section.road .callout-icon { grid-row: 1; grid-column: 1; font-size: 18px; line-height: 1; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+section.road .callout-icon .cat-img { height: 25px; } /* 3 Nov: Raptor icon slightly bigger */
+section.road .callout-name { grid-row: 1; grid-column: 2; min-width: 0; line-height: 1.2; overflow-wrap: normal; } /* 15 Nov: box names wrap, never cut with an ellipsis */
+section.road .callout-head > .badge, section.road .callout-head > .badge-wrap { grid-row: 1; grid-column: 3; justify-self: end; }
+section.road .callout-head .badge { padding: 3px 8px; font-size: 10.5px; }
+section.road .callout-head .badge-wrap { flex-direction: row-reverse; gap: 6px; }
+section.road .callout-latest { grid-row: 2; grid-column: 2 / -1; margin-top: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* 24 Nov (Bernardo): one line per Road row so all six rows are the same height on every flight; scripts/summary-guard.js keeps summaries to SUMMARY_MAX (38) chars, the ellipsis is only the visual backstop */
+@media (max-width: 340px) { section.road .callout-latest { font-size: 12px; } section.road .callout-name { min-height: 2.4em; display: flex; align-items: center; } } /* 320px phones: a 31-char line still fits; every box name reserves its two-line slot (names wrap there, never ellipsize), so all six rows stay the same height */
+.callout-name { display: block; font-weight: 700; font-size: 15px; color: var(--t, var(--c)); }
+.callout-latest { display: block; font-size: 13px; color: var(--text); margin-top: 3px; line-height: 1.35; }
+.badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; letter-spacing: .02em; }
+.badge-done, .badge-complete { background: var(--c); color: var(--on, #141B2D); border: 1px solid var(--c); } /* filled = done / confirmed */
+.badge-progress, .badge-pending { background: transparent; color: var(--t, var(--c)); border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); } /* outline */
+.badge-none { background: transparent; color: var(--t, var(--c)); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); } /* ○ not yet: faint outline */
+.callout[data-id="engines"] { border-color: rgba(255,255,255,.22) !important; box-shadow: inset 4px 0 0 #0E0F11, inset 5px 0 0 rgba(255,255,255,.4), 0 0 22px 1px rgba(200,210,230,.32) !important; }
+.callout[data-id="engines"] .callout-name { color: #F2F4F8; }
+.callout[data-id="engines"] .badge { color: #E8EAEE; background: rgba(14,15,17,.35); border: 1.5px solid #0E0F11; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+/* Road milestone glow: ~45% of the previous intensity, inset + a soft radial so nothing is clipped
+   into a hard line by .next or .road-list-inner overflow. Multi-stop, faded to transparent well inside the card. */
+.next .callout {
+  box-shadow:
+    inset 4px 0 0 var(--c),
+    inset 0 0 36px -8px color-mix(in srgb, var(--c) 22%, transparent),
+    inset 0 0 72px 0 color-mix(in srgb, var(--c) 8%, transparent);
+}
+.next .callout.open {
+  box-shadow:
+    inset 4px 0 0 var(--c),
+    inset 0 0 40px -6px color-mix(in srgb, var(--c) 26%, transparent),
+    inset 0 0 80px 0 color-mix(in srgb, var(--c) 10%, transparent);
+}
+.next .callout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(90% 80% at 8% 45%,
+    color-mix(in srgb, var(--c) 14%, transparent) 0%,
+    color-mix(in srgb, var(--c) 8%, transparent) 26%,
+    color-mix(in srgb, var(--c) 3.5%, transparent) 48%,
+    color-mix(in srgb, var(--c) 1.2%, transparent) 68%,
+    transparent 86%);
+}
+.next .callout > * { position: relative; z-index: 1; }
+
+.next .callout[data-id="engines"] {
+  box-shadow:
+    inset 4px 0 0 #0E0F11,
+    inset 5px 0 0 rgba(255,255,255,.28),
+    inset 0 0 36px -8px rgba(200,210,230,.14),
+    inset 0 0 72px 0 rgba(200,210,230,.06) !important;
+}
+.next .callout[data-id="engines"]::after {
+  background: radial-gradient(90% 80% at 8% 45%,
+    rgba(200,210,230,.11) 0%,
+    rgba(200,210,230,.06) 26%,
+    rgba(200,210,230,.025) 48%,
+    rgba(200,210,230,.008) 68%,
+    transparent 86%);
+}
+
+.callout-head.callout-static { cursor: default; }
+.road-list-inner .callout { margin-bottom: 8px; }
+.road-list-inner .callout:last-child { margin-bottom: 0; }
+
+/* ===== Collapsed Road pill: two looks, set per card in config/theme.json > pills (swapped 14 Dec 2026) ===== */
+.next .road-head, .card .past-toggle {
+  position: relative; box-sizing: border-box; flex-wrap: wrap; row-gap: 4px; margin-bottom: 0;
+}
+.card .past-toggle { margin-bottom: 12px; }
+.next .road-head { min-height: var(--pill-up-min-height); padding: var(--pill-up-padding); border: var(--pill-up-border); background: var(--pill-up-background); }
+.next .road-head .road-title h2 { font-size: var(--pill-up-title-size); font-weight: var(--pill-up-title-weight); }
+.next .road-head .dot { width: var(--pill-up-dot-size); height: var(--pill-up-dot-size); }
+.next .road-head .road-count { font-weight: var(--pill-up-count-weight); }
+.next .road-head .road-chev { color: var(--pill-up-chev-colour); }
+.next .road-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--pill-up-hit-pad)); bottom: calc(-1 * var(--pill-up-hit-pad)); }
+.card .past-toggle { min-height: var(--pill-past-min-height); padding: var(--pill-past-padding); border: var(--pill-past-border); background: var(--pill-past-background); }
+.card .past-toggle .past-toggle-title { font-size: var(--pill-past-title-size); font-weight: var(--pill-past-title-weight); }
+.card .past-toggle .dot { width: var(--pill-past-dot-size); height: var(--pill-past-dot-size); }
+.card .past-toggle .road-count { font-weight: var(--pill-past-count-weight); }
+.card .past-toggle .past-chev { color: var(--pill-past-chev-colour); }
+.card .past-toggle::after { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--pill-past-hit-pad)); bottom: calc(-1 * var(--pill-past-hit-pad)); }

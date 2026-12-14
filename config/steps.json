@@ -31,12 +31,13 @@
     "implied": "Worked out from a later step (see impliedBy)."
   },
   "milestones": {
-    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card. shortLabel is the pill on archived Road boxes; dotVars are extra CSS variables for that milestone's dots and boxes (v1's black Raptor look).",
+    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card. shortLabel is the pill on archived Road boxes; dotVars are extra CSS variables for that milestone's dots and boxes (v1's black Raptor look). doneLabel is the pill on a finished Road row; rowName overrides the label on the upcoming card's overview; iconImage replaces the emoji on that overview.",
     "cryo": {
       "label": "Cryo tests",
       "colour": "#BFE6FF",
       "icon": "❄️",
-      "shortLabel": "Cryo"
+      "shortLabel": "Cryo",
+      "doneLabel": "Complete"
     },
     "engines": {
       "label": "Raptor engines",
@@ -48,19 +49,24 @@
         "bg": "#0E0F11",
         "on": "#E8EAEE",
         "t": "#0E0F11"
-      }
+      },
+      "doneLabel": "Installed",
+      "iconImage": "icons/raptor-icon.png"
     },
     "static": {
       "label": "Static fires",
       "colour": "#FF9A3D",
       "icon": "💥",
-      "shortLabel": "Static fire"
+      "shortLabel": "Static fire",
+      "doneLabel": "Complete"
     },
     "pad": {
       "label": "Pad",
       "colour": "#A88BFF",
       "icon": "🏗️",
-      "shortLabel": "Pad"
+      "shortLabel": "Pad",
+      "doneLabel": "Complete",
+      "rowName": "Pad activity"
     },
     "stack": {
       "label": "Stacking",
@@ -71,13 +77,15 @@
       "label": "FAA licence",
       "colour": "#2FD3B0",
       "icon": "📜",
-      "shortLabel": "FAA licence"
+      "shortLabel": "FAA licence",
+      "doneLabel": "Confirmed"
     },
     "date": {
       "label": "Launch date",
       "colour": "#FFC93D",
       "icon": "🗓️",
-      "shortLabel": "Launch date"
+      "shortLabel": "Launch date",
+      "doneLabel": "Confirmed"
     },
     "flight": {
       "label": "Flight",

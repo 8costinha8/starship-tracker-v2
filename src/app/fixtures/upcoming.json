@@ -1,5 +1,5 @@
 {
-  "_about": "Phase 2 fixture for the upcoming card. Real data replaces it in Phase 4.",
+  "_about": "Phase 2 stand-in for the upcoming card and its Road overview. Phase 4 fills both from the same data as the Road page.",
   "flight": 16,
   "net": "16 Dec",
   "site": "Pad 2, Starbase, Texas",
@@ -36,5 +36,31 @@
     ],
     "done": 2,
     "total": 6
-  }
+  },
+  "overview": [
+    {
+      "milestone": "cryo",
+      "text": "Both vehicles done."
+    },
+    {
+      "milestone": "engines",
+      "text": "Both vehicles' engines are installed."
+    },
+    {
+      "milestone": "static",
+      "text": "Ship 43 fired. Booster 23 next."
+    },
+    {
+      "milestone": "pad",
+      "text": "Booster 23 rolled to Pad 2 on 8 Dec."
+    },
+    {
+      "milestone": "licence",
+      "text": "No Flight 16 licence yet."
+    },
+    {
+      "milestone": "date",
+      "text": "NET 16 Dec."
+    }
+  ]
 }

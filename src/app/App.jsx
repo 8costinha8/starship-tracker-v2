@@ -203,7 +203,7 @@ export default function App() {
             </div>
             <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + upcoming.flight}>{FEED_ICON}</button>
           </header>
-          <UpcomingCard u={upcoming} onRoad={openRoad} />
+          <UpcomingCard u={upcoming} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
           {flights.map((f, i) => (
             <div key={f.n}>

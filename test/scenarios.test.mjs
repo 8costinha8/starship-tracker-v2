@@ -231,3 +231,23 @@ test("content: archived Road boxes use known milestones, have text and no hedge 
     }
   }
 });
+
+test("app text: the About drawer keeps the Next flight line and the upcoming overview has no hedge words", () => {
+  const about = readFileSync(join(repo, "src", "app", "About.jsx"), "utf8");
+  assert.match(about, /<dt>Next flight<\/dt>/);
+  assert.deepEqual(allWording({ a: about.replace(/<[^>]+>/g, " ") }).filter(([, t]) => BANNED.test(t)), []);
+  const up = JSON.parse(readFileSync(join(repo, "src", "app", "fixtures", "upcoming.json"), "utf8"));
+  assert.equal(up.overview.length, up.chip.dots.length, "one overview row per chip dot");
+  for (const row of up.overview) {
+    assert.ok(cfg.milestones[row.milestone], "overview " + row.milestone);
+    assert.deepEqual(allWording({ t: row.text }).filter(([, t]) => BANNED.test(t)), [], row.milestone);
+  }
+});
+test("theme: both Road pill styles exist and every milestone has a done label and an overview name", () => {
+  const theme = JSON.parse(readFileSync(join(repo, "config", "theme.json"), "utf8"));
+  for (const where of ["upcomingCard", "pastCard"]) assert.ok(theme.pills.styles[theme.pills[where]], "pill style for " + where);
+  assert.notEqual(theme.pills.upcomingCard, theme.pills.pastCard);
+  for (const st of ["done", "progress", "none"]) assert.ok(theme.roadStatus[st], "roadStatus." + st);
+  for (const id of ["cryo", "engines", "static", "pad", "licence", "date"]) assert.ok(cfg.milestones[id].doneLabel, id + ".doneLabel");
+  assert.deepEqual(Object.values(theme.roadStatus).filter((t) => BANNED.test(t)), []);
+});
