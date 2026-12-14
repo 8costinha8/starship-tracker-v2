@@ -193,3 +193,8 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer; appearance: none; -webkit-tap-highlight-color: transparent; }
 .rev-pill-label { display: block; font-weight: 500; font-size: 10.5px; line-height: 1.3; color: #9aa0a8; margin-bottom: 2px; }
 .rev-pill-text { display: block; font-weight: 400; font-size: 13.5px; line-height: 1.35; }
+
+/* earlier updates: text first, its own link under it (14 Dec) */
+.buildup.feed-bu li.bu-pill { display: flex; flex-direction: column; }
+.buildup.feed-bu li.bu-pill .bu-text { order: 1; }
+.buildup.feed-bu li.bu-pill .src-link { order: 2; margin-top: 6px; float: none; position: static; text-align: right; }
