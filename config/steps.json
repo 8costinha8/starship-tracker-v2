@@ -1162,7 +1162,11 @@
         "detail.windowEnd"
       ],
       "max": 20
-    }
+    },
+    "arrivalJoinsTripFrom": [
+      "transit"
+    ],
+    "_arrivalJoinsTripFrom": "An arrival at a broader place of these kinds (Kennedy Space Center) on the same site as the open trip's destination completes that trip (Booster 24: 'arrived at Kennedy Space Center' = in the Gigabay). An arrival posted after the vehicle set off again is never a repeat of its earlier arrival."
   },
   "progressChip": {
     "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",

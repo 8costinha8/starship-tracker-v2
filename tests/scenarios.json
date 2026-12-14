@@ -6392,6 +6392,156 @@
           "cancelled"
         ]
       }
+    },
+    {
+      "name": "merge: an arrival posted after the vehicle set off again is not a repeat of its earlier arrival (KSC, then the Gigabay)",
+      "fn": "mergeThenTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-12-01T07:11:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-01T07:11:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T21:59:00Z",
+          "place": "ksc",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-12T21:59:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "from": "port_canaveral"
+          }
+        },
+        {
+          "id": "c",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "happening",
+          "at": "2026-12-13T10:09:00Z",
+          "place": "gigabay_florida",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c",
+              "postedAt": "2026-12-13T10:09:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "from": "ksc"
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "B24",
+        "drafts": [
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "done",
+            "place": "ksc",
+            "at": "2026-12-13T19:31:00Z",
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/5",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "credit": "SpaceX",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "phrase": "Preparing for launch",
+        "place": "Gigabay, Florida"
+      }
+    },
+    {
+      "name": "where now: a finished move and a test at the same minute: the move is where the vehicle went next",
+      "fn": "trackerTile",
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "a",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "at": "2026-12-07T06:27:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/a",
+              "postedAt": "2026-12-07T06:27:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "S43",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-07T06:27:00Z",
+          "place": "production_site",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b",
+              "postedAt": "2026-12-07T06:27:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ],
+          "detail": {
+            "from": "masseys"
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "phrase": "Back in production",
+        "place": "Production site"
+      }
     }
   ]
 }

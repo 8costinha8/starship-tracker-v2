@@ -7,7 +7,7 @@ import { byTimeDesc, hoursBetween, shortDate, vehicleName } from "./util.mjs";
 const PLACE_TYPES = new Set(["move", "cryo", "static_fire", "spin_prime", "tanking_test", "to_pad", "stacked", "wdr", "payload_loading", "launch", "landing", "return_for_work", "lost_on_ground"]);
 
 export function trackerTile(events, vehicle, cfg, now) {
-  const mine = events.filter((e) => e.vehicle === vehicle).sort(byTimeDesc);
+  const mine = events.filter((e) => e.vehicle === vehicle).sort((a, b) => byTimeDesc(a, b) || (b.type === "move") - (a.type === "move")); // same minute: the move is where it went next
   const f = fleet(events)[vehicle] || {};
   const lastUpdate = mine[0] ? mine[0].at : null;
   const base = { vehicle, name: vehicleName(vehicle), lastUpdate };
@@ -43,7 +43,7 @@ export function trackerTile(events, vehicle, cfg, now) {
   if (stackedHere && place.trackerStacked) phrase = place.trackerStacked;
   else if (testingHere && place.trackerWhileTesting) phrase = place.trackerWhileTesting;
   else if (launchPrep(place, states, cfg)) phrase = cfg.raw.places.trackerStates.launchPrep.phrase;
-  else if (place.kind === "production" && mine.some((e) => e.place && cfg.places[e.place] && ["test", "pad"].includes(cfg.places[e.place].kind) && Date.parse(e.at) < Date.parse(lastPlaced.at))) phrase = "Back in production";
+  else if (place.kind === "production" && mine.some((e) => e.place && cfg.places[e.place] && ["test", "pad"].includes(cfg.places[e.place].kind) && e !== lastPlaced && Date.parse(e.at) <= Date.parse(lastPlaced.at))) phrase = "Back in production";
   return { ...base, phrase, place: place.name, since: arrivalAt(mine, place.id, lastPlaced) };
 }
 

@@ -27,7 +27,7 @@ export function sameEvent(ex, d, cfg) {
   // closures: a known window decides (a cancelled or lifted closure and a new one for another window are two closures)
   if (d.type === "road_closure" && a.windowStart && b.windowStart) return Math.abs(hoursBetween(a.windowStart, b.windowStart)) <= ((cfg && cfg.merge && cfg.merge.closureWindowHours) || 1);
   // merge.arrivalJoinsTrip: an update or arrival joins the open move to the same place (a barge trip takes days)
-  if (d.type === "move" && ["happening", "done"].includes(d.status) && ["planned", "happening"].includes(ex.status) && ex.place && ex.place === d.place && cfg && cfg.merge && cfg.merge.arrivalJoinsTrip) {
+  if (d.type === "move" && ["happening", "done"].includes(d.status) && ["planned", "happening"].includes(ex.status) && ex.place && tripPlaceOk(ex.place, d.place, cfg) && cfg && cfg.merge && cfg.merge.arrivalJoinsTrip) {
     const to = cfg.places[d.place];
     const long = to && String(to.site).startsWith("florida"); // the same long-trip rule as the tiles (tracker.mjs)
     // a date-only arrival is dated by its day; the post itself (sent after the 'on its way' post) dates it too
@@ -133,6 +133,13 @@ function mergeRecap(events, draft, now, cfg) {
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) { ev.sources.push({ ...draft.source, media: [] }); ev.updatedAt = now; }
   const next = [...events]; next[idx] = ev;
   return { events: next, event: ev, prev, created: false };
+}
+
+/** The open trip's place, or (merge.arrivalJoinsTripFrom) a broader place of the same site: Kennedy Space Center for the Gigabay. */
+function tripPlaceOk(tripPlace, place, cfg) {
+  if (tripPlace === place) return true;
+  const a = cfg.places[tripPlace], b = cfg.places[place], kinds = (cfg.merge && cfg.merge.arrivalJoinsTripFrom) || [];
+  return Boolean(a && b && kinds.includes(b.kind) && a.site === b.site);
 }
 
 /** eventTypes.<type>.latestNoticeWins: the newest notice read from the post itself sets the status (a closure re-listed after a cancel, then lifted). */

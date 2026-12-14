@@ -2,7 +2,7 @@
 
 /** Latest known place id of a vehicle (done/happening events with a place; a move counts once done). */
 export function currentPlace(events, vehicle, asOf = null) {
-  const e = events.filter((x) => x.vehicle === vehicle && x.place && x.type !== "assignment" && (!asOf || Date.parse(x.at) <= Date.parse(asOf)) && (x.type === "move" ? x.status === "done" : x.status === "done" || x.status === "happening")).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  const e = events.filter((x) => x.vehicle === vehicle && x.place && x.type !== "assignment" && (!asOf || Date.parse(x.at) <= Date.parse(asOf)) && (x.type === "move" ? x.status === "done" : x.status === "done" || x.status === "happening")).sort((a, b) => Date.parse(b.at) - Date.parse(a.at) || (b.type === "move") - (a.type === "move"))[0]; // same minute: the move is where it went next
   return e ? e.place : null;
 }
 
@@ -19,6 +19,8 @@ export function repeatArrivalIdx(events, d) {
     if (Date.parse(e.at) > Date.parse(d.at)) return; // only an arrival before this post
     if (idx === -1 || Date.parse(e.at) > Date.parse(events[idx].at)) idx = i;
   });
+  // set off again since that arrival (an open trip elsewhere): this is a new arrival, not a repeat
+  if (idx !== -1 && events.some((e) => e.vehicle === d.vehicle && e.type === "move" && ["planned", "happening"].includes(e.status) && e.place !== d.place && Date.parse(e.at) > Date.parse(events[idx].at) && Date.parse(e.at) <= Date.parse(d.at))) return -1;
   return idx;
 }
 
