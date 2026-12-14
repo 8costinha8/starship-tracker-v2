@@ -522,3 +522,9 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - Road page: the site line is hidden for the flight on the upcoming card (model.flights[0]).
 - Tiles: places.<id>.tileName when set ('Gigabay, Florida').
 - Calmer launch date style (approved 14 Dec) in styles.css.
+
+## b42 (14 Dec 2026): stored AI answers
+- data/ai-answers.json keeps each post's AI drafts (post id + reading-rules version). Every refresh and backfill reuses them; only posts never read go to the AI.
+- An empty store is seeded from the AI log: the b40 backfill's calls (checker.readingRules.seedFromLogAt), then later calls for posts it did not read.
+- Old posts are re-read only when checker.readingRules.version is bumped. The run writes data/reading-changes.json (before/after of what the app shows). A visible change is not applied (status "waiting for yes") unless APPLY_READING=1; invisible differences are applied. DRY_RUN=1 writes the list and changes nothing.
+- A backfill rebuild that lands on the same event keeps its first-seen stamps, so a re-run writes the same bytes.

@@ -102,6 +102,11 @@ export async function backfill(d, ctx) {
   for (const k of ["newType", "unnamed", "rejected", "photoReview", "needsFill"]) d.review[k] = [];
   await processPosts(d, posts, { ...ctx, seeding: true, noDroppedList: true });
   d.events = keepKnownPlaces(oldEvents, d.events, ctx.cfg);
+  // b42: a rebuild that lands on the same event keeps its first-seen stamps, so a re-run writes the same bytes.
+  const strip = (e) => { const c = structuredClone(e); for (const k of ["createdAt", "updatedAt"]) delete c[k]; if (String(c.id).startsWith("seed-")) delete c.at; return JSON.stringify(c); };
+  const oldById = new Map(oldEvents.map((e) => [e.id, e]));
+  d.events = d.events.map((e) => { const o = oldById.get(e.id); if (!o || strip(o) !== strip(e)) return e; const c = { ...e, createdAt: o.createdAt, updatedAt: o.updatedAt }; if (String(e.id).startsWith("seed-")) c.at = o.at; return c; });
+
   d.state.backfill = { at: ctx.now, posts: posts.length, source: "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json" };
   // Guide 9.2: the next live run starts after the newest post read here, not from 'now'.
   const newest = posts.reduce((m, p) => (!m || BigInt(p.id) > BigInt(m) ? p.id : m), null);

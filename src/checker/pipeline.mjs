@@ -9,6 +9,7 @@ import { photoReviewItem, needsFill } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
 import { activeVehicles } from "../core/fleet.mjs";
 import { draftsFor } from "./ai.mjs";
+import { storedDraftsFor } from "./answers.mjs";
 import { noteRepost } from "./usage.mjs";
 
 const WORDS_DROP = new Set(["no Starship words", "not about Starship"]);
@@ -34,7 +35,7 @@ export async function processPosts(d, posts, ctx) {
   for (let i = 0; i < passed.length; i += size) {
     const batch = passed.slice(i, i + size), byId = Object.fromEntries(batch.map((p) => [p.id, p]));
     const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
-    const raw = await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights);
+    const raw = ctx.store ? await storedDraftsFor(d, batch, tracker, ctx.nextFlights, ctx, draftsFor) : await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights);
     // launch days are read by rule as well (the AI can miss a day named in a long post)
     const drafts = applyPostMediaRule(batch.flatMap((p) => {
       let ds = addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0]);

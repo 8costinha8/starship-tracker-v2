@@ -316,3 +316,94 @@ test("archive: a launched Flight 16 gets its past-card Road built from the recor
   assert.ok(d.events.every((e) => e.flight !== 16), "Flight 16's events moved to the archive");
   assert.deepEqual(archiveFlown(d, cfg, "2026-12-20T17:00:00Z"), [], "written once");
 });
+
+// b42: stored AI answers. Once a post is read, its answer is kept and reused; history never shifts on its own.
+function stableWorld(answers) {
+  const w = world(), src = { sources: [
+    { kind: "x_post", handle_or_outlet: "NASASpaceflight", url: "https://x.com/NASASpaceflight/status/11", text: "Ship 43 completes a six-engine static fire at Massey's", published_utc: "2026-12-05T16:15:00Z" },
+    { kind: "x_post", handle_or_outlet: "NASASpaceflight", url: "https://x.com/NASASpaceflight/status/14", text: "Booster 24 is rolling to Gigabay", published_utc: "2026-12-13T10:09:00Z" },
+  ] };
+  const f0 = w.fetch;
+  const fetch = async (url, o) => (String(url).startsWith("https://raw.githubusercontent.com/") ? { ok: true, status: 200, json: async () => src } : f0(url, o));
+  w.answers = answers;
+  return { w, fetch };
+}
+const A1 = () => [
+  { ...D, post: "11", vehicle: "S43", vehicleKind: "ship", type: "static_fire", status: "done", place: "masseys", at: "2026-12-05T16:15:00Z", engines: 6 },
+  { ...D, post: "14", vehicle: "B24", vehicleKind: "booster", type: "move", status: "done", place: "gigabay", at: "2026-12-13T10:09:00Z" },
+];
+const A2 = () => [ // a different reading of the same posts
+  { ...D, post: "11", vehicle: "S43", vehicleKind: "ship", type: "static_fire", status: "done", place: "masseys", at: "2026-12-05T16:15:00Z", engines: 3 },
+  { ...D, post: "14", vehicle: "B23", vehicleKind: "booster", type: "move", status: "done", place: "ksc", at: "2026-12-13T10:09:00Z" },
+];
+const aiCalls = (w) => w.calls.filter((u) => u.startsWith("https://api.x.ai/")).length;
+
+test("b42 refresh twice: a backfill run twice gives byte-identical data", async () => {
+  const { w, fetch } = stableWorld(), s = setup();
+  w.ai.push(A1());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  const snap = () => ["events.json", "review.json", "pushes.json", "ai-answers.json"].map((f) => { try { return readFileSync(join(s.opts.dataDir, "data", f), "utf8"); } catch { return "missing " + f; } }).join("\n");
+  const first = snap();
+  w.ai.push(A2());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T13:00:00Z" });
+  assert.equal(snap(), first);
+});
+
+test("b42 reuse: a post already read keeps its stored answer, even when the AI would answer differently", async () => {
+  const { w, fetch } = stableWorld(), s = setup();
+  w.ai.push(A1());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  const calls = aiCalls(w);
+  w.ai.push(A2());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T13:00:00Z" });
+  assert.equal(aiCalls(w), calls, "no new AI call for posts already read");
+  const ev = s.read("events.json").events;
+  assert.ok(ev.some((e) => e.vehicle === "B24" && e.type === "move"), "B24's move stays");
+  assert.equal(ev.some((e) => e.vehicle === "B23" && e.type === "move" && e.place === "ksc"), false, "the new reading is not used");
+  const store = s.read("ai-answers.json");
+  assert.equal(store.rulesVersion, cfg.checker.readingRules.version);
+  assert.ok(store.answers["11"] && store.answers["14"]);
+});
+
+test("b42 rules-version gate: old posts are re-read only when the rules version is bumped; a visible change waits, with a before/after list", async () => {
+  const { w, fetch } = stableWorld(), s = setup();
+  w.ai.push(A1());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  const before = readFileSync(join(s.opts.dataDir, "data", "events.json"), "utf8");
+  const bumped = structuredClone(cfg); bumped.checker.readingRules.version = cfg.checker.readingRules.version + 1;
+  const calls = aiCalls(w);
+  w.ai.push(A2());
+  await runChecker({ ...s.opts, cfg: bumped, fetch, mode: "backfill", now: "2026-12-14T14:00:00Z" });
+  assert.ok(aiCalls(w) > calls, "bumped version re-reads");
+  assert.equal(readFileSync(join(s.opts.dataDir, "data", "events.json"), "utf8"), before, "visible change not applied");
+  const ch = s.read("reading-changes.json");
+  assert.equal(ch.status, "waiting for yes");
+  assert.ok(ch.visible.length > 0 && ch.visible[0].before !== undefined && ch.visible[0].after !== undefined);
+  assert.equal(s.read("ai-answers.json").rulesVersion, cfg.checker.readingRules.version, "store keeps the old version until approved");
+});
+
+test("b42 rules-version gate: a dry run writes the before/after list and changes nothing", async () => {
+  const { w, fetch } = stableWorld(), s = setup();
+  w.ai.push(A1());
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  const before = readFileSync(join(s.opts.dataDir, "data", "events.json"), "utf8");
+  const bumped = structuredClone(cfg); bumped.checker.readingRules.version = cfg.checker.readingRules.version + 1;
+  w.ai.push(A2());
+  await runChecker({ ...s.opts, cfg: bumped, env: { ...s.opts.env, DRY_RUN: "1" }, fetch, mode: "backfill", now: "2026-12-14T14:00:00Z" });
+  assert.equal(readFileSync(join(s.opts.dataDir, "data", "events.json"), "utf8"), before);
+  assert.equal(s.read("reading-changes.json").dryRun, true);
+});
+
+test("b42 seed: an empty store is seeded from the stored AI log of the configured backfill", async () => {
+  const { w, fetch } = stableWorld(), s = setup();
+  const c = structuredClone(cfg); c.checker.readingRules.seedFromLogAt = "2026-12-14T20:4";
+  writeFileSync(join(s.opts.dataDir, "data", "ai-log.json"), JSON.stringify({ calls: [
+    { at: "2026-12-14T19:45:08.157Z", purpose: "drafts", posts: ["11", "14"], answer: JSON.stringify({ drafts: A2() }) },
+    { at: "2026-12-14T20:49:46.163Z", purpose: "drafts", posts: ["11", "14"], answer: JSON.stringify({ drafts: A1() }) },
+  ] }));
+  w.ai.push(A2());
+  await runChecker({ ...s.opts, cfg: c, fetch, mode: "backfill", now: "2026-12-14T10:00:00Z" });
+  assert.equal(aiCalls(w), 0, "seeded answers are reused");
+  const ev = s.read("events.json").events;
+  assert.ok(ev.some((e) => e.vehicle === "B24" && e.type === "move"));
+});

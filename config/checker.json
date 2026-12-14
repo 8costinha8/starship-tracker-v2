@@ -71,5 +71,10 @@
     "_v1Files": "14 Dec: v1's vehicle records and Road feed also bring in posts the review list lacks (url, time, text, photo), read by the same rules as live posts.",
     "mediaLookupMax": 300,
     "_mediaLookupMax": "Posts from photo accounts with no images on record get them from X (one call per 100 posts), at most this many per backfill; found images are cached in state.mediaCache so a re-run never pays twice."
+  },
+  "readingRules": {
+    "_about": "b42 (14 Dec): stored AI answers per post. Old posts are re-read only when version is bumped on purpose; a visible change then waits for approval and is listed in data/reading-changes.json. seedFromLogAt: an empty store is seeded from the AI log calls of that backfill, plus later calls for posts it did not read.",
+    "version": 1,
+    "seedFromLogAt": "2026-12-14T20:4"
   }
 }

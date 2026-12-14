@@ -17,6 +17,7 @@ import { archiveFlown } from "./archive.mjs";
 import { adminAlert } from "./alert.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
+import { seedAnswers, visibleLines, diffVisible } from "./answers.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const later = (a, b) => (!a ? b || null : !b ? a : Date.parse(a) >= Date.parse(b) ? a : b);
@@ -53,7 +54,12 @@ export async function runChecker(o) {
   const usage = newCounters(mode, now), notes = [];
   const seeding = env.SEEDING === "1" || mode === "backfill" || !st.sinceId;
   const ai = { cfg, key: env.XAI_API_KEY, model: env.AI_MODEL || cfg.checker.ai.model, fetch, usage, aiLog: d.aiLog.calls, now };
-  const ctx = { cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
+  seedAnswers(d, cfg);
+  const RR = cfg.checker.readingRules || { version: 1 };
+  const dryRun = env.DRY_RUN === "1" || mode === "dry-run";
+  const bump = d.aiAnswers.rulesVersion != null && d.aiAnswers.rulesVersion !== RR.version;
+  const snap = structuredClone(d), visBefore = bump || dryRun ? visibleLines(d, cfg, now) : null;
+  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
   let ok = true, error = null;
   try {
     if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
@@ -80,6 +86,24 @@ export async function runChecker(o) {
     const fails = (st.health.failuresInRow || 0) + 1;
     if (e instanceof ProviderFault || fails >= 3) adminAlert(st, error, now);
   }
+  if (ok && (bump || dryRun)) {
+    // rules-version gate: re-read answers are compared; a visible change waits for approval
+    const visAfter = visibleLines(d, cfg, now);
+    const visible = diffVisible(visBefore, visAfter);
+    const apply = bump && !dryRun && (!visible.length || env.APPLY_READING === "1");
+    const changes = { at: now, dryRun, fromVersion: snap.aiAnswers.rulesVersion, toVersion: RR.version, status: !bump ? "dry run" : apply ? "applied" : "waiting for yes", visible };
+    if (!apply) {
+      const keepChanges = changes;
+      for (const k of Object.keys(d)) delete d[k];
+      Object.assign(d, snap);
+      d.readingChanges = keepChanges;
+    } else {
+      for (const [id, drafts] of Object.entries(ctx.rereadNew || {})) d.aiAnswers.answers[id] = { v: RR.version, at: now, drafts };
+      d.aiAnswers.rulesVersion = RR.version;
+      d.readingChanges = changes;
+    }
+    notes.push("reading rules: " + changes.status + ", " + visible.length + " visible differences");
+  } else if (ok && d.aiAnswers.rulesVersion == null) d.aiAnswers.rulesVersion = RR.version;
   const h = (st.health = st.health || {});
   h.lastRun = now; h.lastRunMs = Date.now() - started;
   if (ok) { h.lastSuccess = now; h.failuresInRow = 0; } else { h.failuresInRow = (h.failuresInRow || 0) + 1; h.lastError = error; h.lastErrorAt = now; }
