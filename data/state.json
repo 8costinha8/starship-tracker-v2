@@ -1,1 +1,15 @@
-{}
+{
+ "lastRunAt": "2026-12-14T14:09:58.365Z",
+ "backfill": {
+  "at": "2026-12-14T14:09:58.365Z",
+  "posts": 331,
+  "source": "v1 data/review-sources.json"
+ },
+ "sinceId": "2132472493109588240",
+ "health": {
+  "lastRun": "2026-12-14T14:09:58.365Z",
+  "lastRunMs": 350907,
+  "lastSuccess": "2026-12-14T14:09:58.365Z",
+  "failuresInRow": 0
+ }
+}
