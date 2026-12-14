@@ -1,0 +1,64 @@
+{
+  "_about": "v1's current look ('energy design'), written down so v2 matches it. Use these as CSS custom properties (--bg, --card ...). Change the look here, not in components.",
+  "version": 1,
+  "colours": {
+    "bg": "#0D111D",
+    "header": "#0F1424",
+    "card": "#161C2C",
+    "cardOpen": "#1A2134",
+    "line": "#2A3350",
+    "text": "#F3F5FA",
+    "muted": "#A7B0C8",
+    "faint": "#8A93AE",
+    "hot": "#FF6A3D",
+    "hot2": "#FFB02E",
+    "red": "#FF4D4F",
+    "link": "#A9BDF0",
+    "focus": "#A9BDF0",
+    "netBadgeText": "#FFC93D",
+    "success": "#6EE7A0",
+    "partial": "#EBD38C",
+    "failure": "#F2A2A2",
+    "manifest": "#1A2236"
+  },
+  "gradients": {
+    "headerPill": "linear-gradient(135deg, #FF6A3D 0%, #F04E6A 100%)",
+    "whiteTextSafe": "linear-gradient(135deg, #D93A12 0%, #CC2F45 100%)",
+    "pageGlow": "radial-gradient(90% 40% at 50% -6%, rgba(255,106,61,.22) 0%, rgba(255,106,61,0) 70%), radial-gradient(130% 60% at 50% -10%, #1B2238 0%, #0D111D 65%), #0D111D"
+  },
+  "fonts": {
+    "body": "Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "bodyWeights": [400, 500, 600, 700],
+    "display": "'Space Grotesk', Manrope, system-ui, sans-serif",
+    "displayWeights": [500, 700],
+    "displayUse": "Flight numbers, countdown digits, 'N days' gap labels.",
+    "loading": "Load both with ONE <link> in index.html (an @import inside CSS blocked v1's whole stylesheet)."
+  },
+  "radius": { "card": "18px", "inner": "12px", "pill": "999px", "headerPill": "16px" },
+  "layout": {
+    "mobileColumnMax": "440px",
+    "desktopFrom": "900px",
+    "desktop": "Two columns: Flight Log left, Road right (v1 already does this).",
+    "tapTarget": "44px",
+    "minFontSize": "11px",
+    "safeArea": "viewport-fit=cover + env(safe-area-inset-*) for the iPhone Home Screen app."
+  },
+  "motion": {
+    "slide": ".38s cubic-bezier(.2,1,.3,1)",
+    "press": "transform .38s cubic-bezier(.3,1.65,.5,1)",
+    "reduceMotion": "Respect prefers-reduced-motion: no slides, no springs."
+  },
+  "cards": {
+    "doneStep": "1px solid {milestoneColour} at ~60% opacity + background {milestoneColour} at ~8% + optional INSET glow. Never an outer glow (v1 lesson 29 Nov: outer glows spill and get clipped into hard boxes).",
+    "nextStep": "1px dashed {milestoneColour}, no fill, label '{Step} · next'.",
+    "notYet": "1px solid var(--line), muted text.",
+    "dateSlot": "Date in small muted text, top right of the card (e.g. '5 Dec'). Repeat rounds keep the date top right and put the round in the sentence ('Completed a 3rd round of cryo tests')."
+  },
+  "dots": {
+    "done": "filled circle in milestone colour",
+    "inProgress": "half-filled (left half) with a 1.5px ring",
+    "notYet": "hollow 1.5px ring",
+    "enginesDot": "black fill (#0E0F11) with a 1.5px #A7B0C8 ring so it shows on dark backgrounds"
+  },
+  "icons": "Milestone emojis from steps.json are used in push titles and card labels, as v1 did."
+}

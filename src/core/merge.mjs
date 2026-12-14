@@ -1,0 +1,136 @@
+// Turning drafts (what the AI read from ONE post) into events. Earliest first, best later:
+// the first trusted post creates the event; later posts about the same thing add a source, can raise
+// the status, sharpen the time, raise certainty and offer a better photo. Wording never changes.
+import { statusRank } from "./config.mjs";
+import { hoursBetween, vehicleKind } from "./util.mjs";
+import { stepStates } from "./steps.mjs";
+import { activeVehicles, fleet } from "./fleet.mjs";
+import { choosePhoto } from "./photos.mjs";
+
+const MATCH_HOURS = { move: 12, road_closure: 12, airspace_notice: 24, launch_status: 6, flight_event: 3, pad_work: 24, default: 12 };
+const BY_FLIGHT = new Set(["launch_date", "licence", "mishap_investigation", "launch", "landing"]);
+const PRECISION = { month: 0, day: 1, hour: 2, minute: 3 };
+
+/** Are draft and existing event the same real-world thing? */
+export function sameEvent(ex, d) {
+  if (ex.type !== d.type) return false;
+  if (BY_FLIGHT.has(d.type)) return ex.flight === d.flight && (ex.vehicle || null) === (d.vehicle || null);
+  if (d.type === "assignment") return ex.vehicle === d.vehicle && ex.detail.flight === d.detail.flight;
+  const vehicleOk = ex.vehicle && d.vehicle ? ex.vehicle === d.vehicle
+    : !ex.vehicle && d.vehicle ? (ex.vehicleKind === vehicleKind(d.vehicle)) // an unnamed event can be claimed by a named post
+    : !ex.vehicle && !d.vehicle ? ex.vehicleKind === d.vehicleKind
+    : false;
+  if (!vehicleOk) return false;
+  if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
+  const a = ex.detail || {}, b = d.detail || {};
+  if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
+  if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
+  const win = MATCH_HOURS[d.type] || MATCH_HOURS.default;
+  return Math.abs(hoursBetween(ex.at, d.at)) <= win;
+}
+const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, cancelled: 3 }[s] || 0);
+
+/**
+ * Merge one draft into the event list. Returns { events, event, prev, created }.
+ * `draft.source` = { handle, url, postedAt, credit, creditUrl, media:[{url,width,height,type}], factTier, photoRank }.
+ */
+export function mergeDraft(events, draft0, cfg, now) {
+  const draft = withMediaRule(draft0);
+  const idx = events.findIndex((e) => sameEvent(e, draft));
+  if (idx === -1) {
+    const ev = {
+      id: draft.id || makeId(draft),
+      vehicle: draft.vehicle || null,
+      vehicleKind: draft.vehicle ? vehicleKind(draft.vehicle) : draft.vehicleKind || null,
+      type: draft.type, status: draft.status, place: draft.place || null,
+      at: draft.at, atPrecision: draft.atPrecision || "minute",
+      flight: draft.flight ?? (draft.vehicle && fleet(events)[draft.vehicle] ? fleet(events)[draft.vehicle].flight : null) ?? (draft.detail && draft.detail.forFlight) ?? null,
+      detail: { ...(draft.detail || {}) },
+      certainty: draft.source && draft.source.factTier === "confirmed" ? "confirmed" : "reported",
+      sources: draft.source ? [draft.source] : [], photo: null, photoLock: false,
+      createdAt: now, updatedAt: now,
+    };
+    if (cfg.stepById[ev.type] && ev.status === "done" && ev.vehicle) ev.round = events.filter((e) => e.vehicle === ev.vehicle && e.type === ev.type && e.status === "done").length + 1;
+    ev.photo = choosePhoto(ev, cfg, now);
+    return { events: [...events, ev], event: ev, prev: null, created: true };
+  }
+  const prev = events[idx];
+  const ev = structuredClone(prev);
+  if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push(draft.source);
+  if (!ev.vehicle && draft.vehicle) { ev.vehicle = draft.vehicle; ev.vehicleKind = vehicleKind(draft.vehicle); }
+  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
+  if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
+  if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
+  for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
+  if (!ev.place && draft.place) ev.place = draft.place;
+  const before = ev.photo && ev.photo.url;
+  ev.photo = choosePhoto(ev, cfg, now);
+  if (ev.photoLock && ev.photo && ev.photo.url !== before) ev.photoLock = false; // SpaceX replaced a hand pick: unlock
+  ev.updatedAt = now;
+  const next = [...events]; next[idx] = ev;
+  return { events: next, event: ev, prev, created: false };
+}
+
+function makeId(d) {
+  const base = `${d.type}|${d.vehicle || d.vehicleKind || "x"}|${d.flight ?? ""}|${String(d.at).slice(0, 13)}|${(d.detail && d.detail.engines) || ""}`;
+  let h = 0; for (const c of base) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return `ev_${h.toString(36)}`;
+}
+
+/**
+ * Unnamed vehicle ('Super Heavy rolled out...'): pick the only plausible vehicle using what the app already knows.
+ * Returns the vehicle id, or null (the event then waits as unnamed until a named post claims it).
+ */
+export function resolveVehicle(draft, events, flights, cfg) {
+  if (draft.vehicle) return draft.vehicle;
+  const kind = draft.vehicleKind || null;
+  let cands = activeVehicles(events, flights, kind);
+  const where = (v) => currentPlace(events, v);
+  const from = draft.detail && draft.detail.from;
+  if (from) cands = cands.filter((v) => where(v) === from);
+  if (draft.type === "move" && draft.place) cands = cands.filter((v) => where(v) !== draft.place);
+  const step = cfg.stepById[draft.type];
+  if (step) {
+    cands = cands.filter((v) => {
+      const st = stepStates(events, v, cfg)[step.id];
+      if (!st) return false;
+      if (!step.canRepeat && (st.state === "done" || st.state === "doneBy")) return false;
+      if (draft.place && ["happening", "done"].includes(draft.status) && step.id !== "to_pad") return where(v) === draft.place || !where(v);
+      if (step.id === "to_pad") return cfg.places[where(v)] ? cfg.places[where(v)].kind !== "pad" : true;
+      return true;
+    });
+  }
+  return cands.length === 1 ? cands[0] : null;
+}
+
+/** Latest known place id of a vehicle (done/happening events with a place). */
+export function currentPlace(events, vehicle) {
+  const e = events.filter((x) => x.vehicle === vehicle && x.place && (x.type === "move" ? x.status === "done" : x.status === "done" || x.status === "happening")).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  return e ? e.place : null;
+}
+
+/**
+ * A post's photo belongs ONLY to the event it shows (agreed 13 Dec). Example: 'Ship 43 rolled back after its cryo test'
+ * + a rollback photo confirms the cryo test (the source is added) but must never change the cryo card's photo.
+ * photoOfThis === false -> the source keeps its link and credit but loses its media.
+ */
+function withMediaRule(d) {
+  if (!d.source || d.photoOfThis !== false) return d;
+  return { ...d, source: { ...d.source, media: [] } };
+}
+
+/**
+ * Safety net for one post that produced several drafts (run before merging a post's drafts).
+ * One draft: its photoOfThis stays as the AI set it (missing = true).
+ * Several drafts: only drafts the AI explicitly marked photoOfThis=true keep the media. If the AI marked none,
+ * no draft gets the media (a missing photo is better than a wrong one).
+ */
+export function applyPostMediaRule(drafts) {
+  const byPost = {};
+  for (const d of drafts) (byPost[d.post] = byPost[d.post] || []).push(d);
+  return drafts.map((d) => {
+    const siblings = byPost[d.post] || [d];
+    if (siblings.length === 1) return d.photoOfThis === undefined ? { ...d, photoOfThis: true } : d;
+    return { ...d, photoOfThis: d.photoOfThis === true };
+  });
+}

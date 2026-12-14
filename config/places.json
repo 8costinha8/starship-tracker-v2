@@ -1,0 +1,310 @@
+{
+  "_about": "Every place the app recognises. 'site' groups places: a move between two places of the SAME site is a shuffle (silent, tracker only). 'kind' drives logic (pad = completes to_pad; transit = 'On the move'). 'tracker' is the phrase shown in the 'Where they are now' tile. Aliases are matched case-insensitively as whole words by the filter and given to the AI as the only allowed place ids. Add a place here before writing any code for it.",
+  "version": 1,
+  "places": [
+    {
+      "id": "mega_bay_1",
+      "name": "Mega Bay 1",
+      "site": "starbase_build",
+      "kind": "production",
+      "aliases": [
+        "mega bay 1",
+        "megabay 1",
+        "megabay one",
+        "mb1",
+        "high bay"
+      ],
+      "tracker": "In production"
+    },
+    {
+      "id": "mega_bay_2",
+      "name": "Mega Bay 2",
+      "site": "starbase_build",
+      "kind": "production",
+      "aliases": [
+        "mega bay 2",
+        "megabay 2",
+        "megabay two",
+        "mb2"
+      ],
+      "tracker": "In production"
+    },
+    {
+      "id": "mega_bay",
+      "name": "Mega Bay",
+      "site": "starbase_build",
+      "kind": "production",
+      "aliases": [
+        "mega bay",
+        "megabay"
+      ],
+      "tracker": "In production",
+      "_note": "Used when a post says 'the Mega Bay' without a number."
+    },
+    {
+      "id": "gigabay",
+      "name": "Gigabay",
+      "site": "starbase_build",
+      "kind": "production",
+      "aliases": [
+        "gigabay",
+        "giga bay",
+        "starbase gigabay"
+      ],
+      "tracker": "In production"
+    },
+    {
+      "id": "production_site",
+      "name": "Production site",
+      "site": "starbase_build",
+      "kind": "production",
+      "aliases": [
+        "production site",
+        "build site",
+        "starfactory",
+        "the factory"
+      ],
+      "tracker": "In production"
+    },
+    {
+      "id": "ringyard",
+      "name": "Ringyard",
+      "site": "starbase_build",
+      "kind": "production",
+      "aliases": [
+        "ringyard",
+        "ring yard"
+      ],
+      "tracker": "In production"
+    },
+    {
+      "id": "rocket_garden",
+      "name": "Rocket Garden",
+      "site": "starbase_build",
+      "kind": "display",
+      "aliases": [
+        "rocket garden"
+      ],
+      "tracker": "On display"
+    },
+    {
+      "id": "masseys",
+      "name": "Massey's",
+      "site": "masseys",
+      "kind": "test",
+      "aliases": [
+        "massey's",
+        "masseys",
+        "massey",
+        "massey's test site",
+        "masseys test site",
+        "massey outpost",
+        "the massey outpost",
+        "cryo stand",
+        "static fire stand"
+      ],
+      "tracker": "At Massey's",
+      "trackerWhileTesting": "Testing at Massey's"
+    },
+    {
+      "id": "pad_1",
+      "name": "Pad 1",
+      "site": "starbase_pads",
+      "kind": "pad",
+      "aliases": [
+        "pad 1",
+        "pad one",
+        "olp-1",
+        "olp 1",
+        "orbital launch pad 1",
+        "pad a"
+      ],
+      "tracker": "On the pad",
+      "trackerStacked": "Stacked on Pad 1"
+    },
+    {
+      "id": "pad_2",
+      "name": "Pad 2",
+      "site": "starbase_pads",
+      "kind": "pad",
+      "aliases": [
+        "pad 2",
+        "pad two",
+        "olp-2",
+        "olp 2",
+        "orbital launch pad 2",
+        "pad b"
+      ],
+      "tracker": "On the pad",
+      "trackerStacked": "Stacked on Pad 2"
+    },
+    {
+      "id": "highway_4",
+      "name": "Highway 4",
+      "site": "transit",
+      "kind": "transit",
+      "aliases": [
+        "highway 4",
+        "hwy 4",
+        "state highway 4"
+      ],
+      "tracker": "On the move"
+    },
+    {
+      "id": "barge",
+      "name": "Transport barge",
+      "site": "transit",
+      "kind": "transit",
+      "aliases": [
+        "barge",
+        "transport barge",
+        "on the barge",
+        "starship barge"
+      ],
+      "tracker": "On the barge",
+      "trackerToFlorida": "Shipping to Florida"
+    },
+    {
+      "id": "port_brownsville",
+      "name": "Port of Brownsville",
+      "site": "transit",
+      "kind": "transit",
+      "aliases": [
+        "port of brownsville",
+        "brownsville port"
+      ],
+      "tracker": "At the port"
+    },
+    {
+      "id": "port_canaveral",
+      "name": "Port Canaveral",
+      "site": "florida",
+      "kind": "transit",
+      "aliases": [
+        "port canaveral"
+      ],
+      "tracker": "Arrived in Florida"
+    },
+    {
+      "id": "lc39a",
+      "name": "LC-39A",
+      "site": "florida_pads",
+      "kind": "pad",
+      "aliases": [
+        "lc-39a",
+        "lc 39a",
+        "39a",
+        "pad 39a",
+        "launch complex 39a",
+        "kennedy space center",
+        "ksc"
+      ],
+      "tracker": "At LC-39A",
+      "trackerStacked": "Stacked on LC-39A"
+    },
+    {
+      "id": "slc37",
+      "name": "SLC-37",
+      "site": "florida_pads",
+      "kind": "pad",
+      "aliases": [
+        "slc-37",
+        "slc 37",
+        "space launch complex 37"
+      ],
+      "tracker": "At SLC-37",
+      "trackerStacked": "Stacked on SLC-37"
+    },
+    {
+      "id": "gulf",
+      "name": "Gulf",
+      "site": "flight",
+      "kind": "sea",
+      "aliases": [
+        "gulf",
+        "gulf of mexico",
+        "gulf of america"
+      ],
+      "tracker": "Splashed down"
+    },
+    {
+      "id": "indian_ocean",
+      "name": "Indian Ocean",
+      "site": "flight",
+      "kind": "sea",
+      "aliases": [
+        "indian ocean"
+      ],
+      "tracker": "Splashed down"
+    },
+    {
+      "id": "pacific",
+      "name": "Pacific",
+      "site": "flight",
+      "kind": "sea",
+      "aliases": [
+        "pacific",
+        "pacific ocean"
+      ],
+      "tracker": "Splashed down"
+    }
+  ],
+  "trackerStates": {
+    "_about": "Tracker phrases that come from a vehicle's state rather than a place. Checked in this order; first match wins.",
+    "order": [
+      {
+        "when": "vehicle.removed == 'scrapped'",
+        "phrase": "Scrapped"
+      },
+      {
+        "when": "vehicle.removed == 'lost'",
+        "phrase": "Lost"
+      },
+      {
+        "when": "vehicle.removed == 'retired'",
+        "phrase": "Retired"
+      },
+      {
+        "when": "landing done result caught",
+        "phrase": "Caught by the tower"
+      },
+      {
+        "when": "landing done result splashdown",
+        "phrase": "Splashed down"
+      },
+      {
+        "when": "landing done result lost",
+        "phrase": "Lost"
+      },
+      {
+        "when": "launch happening (liftoff, no landing yet)",
+        "phrase": "In flight"
+      },
+      {
+        "when": "live move happening to a florida site",
+        "phrase": "Shipping to Florida"
+      },
+      {
+        "when": "live move happening (not expired)",
+        "phrase": "On the move → {destination}"
+      },
+      {
+        "when": "stacked done and still at that pad",
+        "phrase": "place.trackerStacked"
+      },
+      {
+        "when": "a test step is happening at the place",
+        "phrase": "place.trackerWhileTesting (falls back to place.tracker)"
+      },
+      {
+        "when": "place.kind == production and the vehicle has been to a test site or pad before",
+        "phrase": "Back in production"
+      },
+      {
+        "when": "otherwise",
+        "phrase": "place.tracker"
+      }
+    ],
+    "unknownPlace": "Location to come"
+  }
+}

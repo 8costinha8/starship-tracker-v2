@@ -1,0 +1,1031 @@
+{
+  "_about": "The step list. This file IS the rulebook for how Starship Tracker v2 understands progress. Code reads it; code never hard-codes a step, an importance, a push level or a sentence. To change behaviour, change this file and add a scenario in tests/scenarios.json. Wording tokens: {vehicle} {place} {when} {date} {ordinal} {engineCount} {engines} {flight} {result}. British spelling. Banned words anywhere in wording: estimated, unconfirmed, unofficial, implied, likely, reportedly, rumour, possibly, apparently, expected, TBD.",
+  "version": 1,
+  "statuses": {
+    "_about": "Every event has exactly one status. rank decides which status change is 'news' (a push can only follow a move up the rank, never down). aborted and cancelled are final.",
+    "planned": {
+      "rank": 1,
+      "layer": "live"
+    },
+    "happening": {
+      "rank": 2,
+      "layer": "live"
+    },
+    "done": {
+      "rank": 3,
+      "layer": "record"
+    },
+    "aborted": {
+      "rank": 3,
+      "layer": "record"
+    },
+    "cancelled": {
+      "rank": 3,
+      "layer": "live"
+    }
+  },
+  "certainty": {
+    "_about": "Internal only. NEVER printed on screen or in pushes. It changes the wording form (done vs doneBy) and push rules (implied never pushes).",
+    "confirmed": "SpaceX, the FAA or Launch Library said it happened.",
+    "reported": "A trusted tracker, photographer or outlet reported it.",
+    "implied": "Worked out from a later step (see impliedBy)."
+  },
+  "milestones": {
+    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card.",
+    "cryo": {
+      "label": "Cryo tests",
+      "colour": "#BFE6FF",
+      "icon": "❄️"
+    },
+    "engines": {
+      "label": "Raptor engines",
+      "colour": "#0E0F11",
+      "accentColour": "#C9D2E6",
+      "icon": "🔥"
+    },
+    "static": {
+      "label": "Static fires",
+      "colour": "#FF6A3D",
+      "icon": "💥"
+    },
+    "pad": {
+      "label": "Pad",
+      "colour": "#A88BFF",
+      "icon": "🏗️"
+    },
+    "stack": {
+      "label": "Stacking",
+      "colour": "#A88BFF",
+      "icon": "🗼"
+    },
+    "licence": {
+      "label": "FAA licence",
+      "colour": "#2FD3B0",
+      "icon": "📜"
+    },
+    "date": {
+      "label": "Launch date",
+      "colour": "#FFC93D",
+      "icon": "🗓️"
+    },
+    "flight": {
+      "label": "Flight",
+      "colour": "#FFB02E",
+      "icon": "🚀"
+    },
+    "other": {
+      "label": "Update",
+      "colour": "#AAB6D6",
+      "icon": "🛰️"
+    },
+    "move": {
+      "label": "On the move",
+      "colour": "#AAB6D6",
+      "icon": "🚚"
+    },
+    "road": {
+      "label": "Road closure",
+      "colour": "#AAB6D6",
+      "icon": "🚧"
+    }
+  },
+  "vehicleTypes": {
+    "booster": {
+      "label": "Booster",
+      "engineCount": 33,
+      "idPattern": "^B\\d{1,3}(-\\d)?$",
+      "namePattern": "Booster {n}"
+    },
+    "ship": {
+      "label": "Ship",
+      "engineCount": 6,
+      "idPattern": "^S\\d{1,3}(-\\d)?$",
+      "namePattern": "Ship {n}"
+    }
+  },
+  "steps": [
+    {
+      "id": "cryo",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 10,
+      "milestone": "cryo",
+      "importance": 30,
+      "canBeNext": true,
+      "canRepeat": true,
+      "impliedBy": {
+        "booster": [
+          "static_fire",
+          "stacked",
+          "launch"
+        ],
+        "ship": [
+          "static_fire",
+          "stacked",
+          "launch"
+        ]
+      },
+      "usuallyConfirmedBy": "observed",
+      "typicalPlaces": {
+        "booster": [
+          "masseys"
+        ],
+        "ship": [
+          "masseys"
+        ]
+      },
+      "push": {
+        "planned": "silent",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "silent"
+      },
+      "wording": {
+        "done": "Completed a cryo test",
+        "doneRepeat": "Completed a {ordinal} round of cryo tests",
+        "doneBy": "Cryo tested by {date}",
+        "next": "Cryo test next",
+        "nextWhen": "Cryo test {when}",
+        "happening": "{vehicle} is in a cryo test at {place}",
+        "planned": "{vehicle} cryo test {when}",
+        "aborted": "Cryo test stopped early",
+        "card": "Cryo tests"
+      },
+      "purpose": "cryo test"
+    },
+    {
+      "id": "engines",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 20,
+      "milestone": "engines",
+      "importance": 10,
+      "canBeNext": false,
+      "canRepeat": false,
+      "impliedBy": {
+        "booster": [
+          "static_fire",
+          "spin_prime",
+          "launch"
+        ],
+        "ship": [
+          "static_fire",
+          "spin_prime",
+          "launch"
+        ]
+      },
+      "usuallyConfirmedBy": "rarely announced",
+      "typicalPlaces": {
+        "booster": [
+          "mega_bay_1",
+          "mega_bay_2",
+          "gigabay"
+        ],
+        "ship": [
+          "mega_bay_1",
+          "mega_bay_2",
+          "gigabay"
+        ]
+      },
+      "push": {
+        "planned": "silent",
+        "happening": "silent",
+        "done": "normal",
+        "aborted": "silent",
+        "cancelled": "silent"
+      },
+      "wording": {
+        "done": "Raptors installed",
+        "doneRepeat": "Raptors installed again",
+        "doneBy": "Raptors installed by {date}",
+        "next": "Raptors next",
+        "nextWhen": "Raptors {when}",
+        "happening": "{vehicle} is getting its Raptors",
+        "planned": "{vehicle} Raptor install {when}",
+        "aborted": "Raptor work paused",
+        "card": "Raptor engines"
+      },
+      "purpose": "Raptor install"
+    },
+    {
+      "id": "spin_prime",
+      "kind": "optional",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": {
+        "booster": 35,
+        "ship": 25
+      },
+      "milestone": "static",
+      "importance": 60,
+      "canBeNext": "onlyIfAnnounced",
+      "canRepeat": true,
+      "impliedBy": {},
+      "usuallyConfirmedBy": "observed",
+      "typicalPlaces": {
+        "booster": [
+          "pad_1",
+          "pad_2"
+        ],
+        "ship": [
+          "masseys"
+        ]
+      },
+      "push": {
+        "planned": "silent",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "silent"
+      },
+      "wording": {
+        "done": "Completed a spin prime",
+        "doneRepeat": "Completed a {ordinal} spin prime",
+        "doneBy": "Spin primed by {date}",
+        "next": "Spin prime next",
+        "nextWhen": "Spin prime {when}",
+        "happening": "{vehicle} spin prime under way at {place}",
+        "planned": "{vehicle} spin prime {when}",
+        "aborted": "Spin prime attempt stopped",
+        "card": "Spin prime"
+      },
+      "purpose": "spin prime"
+    },
+    {
+      "id": "static_fire",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": {
+        "booster": 40,
+        "ship": 30
+      },
+      "milestone": "static",
+      "importance": 80,
+      "canBeNext": true,
+      "canRepeat": true,
+      "impliedBy": {
+        "booster": [
+          "launch"
+        ],
+        "ship": [
+          "launch"
+        ]
+      },
+      "usuallyConfirmedBy": "observed or SpaceX",
+      "typicalPlaces": {
+        "booster": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ],
+        "ship": [
+          "masseys"
+        ]
+      },
+      "push": {
+        "planned": "normal",
+        "happening": "normal",
+        "done": "big",
+        "aborted": "normal",
+        "cancelled": "normal"
+      },
+      "wording": {
+        "done": "Completed a static fire",
+        "doneSingle": "Completed a single-engine static fire",
+        "doneAll": "Fired all {engineCount} engines in a static fire",
+        "doneAllFull": "Fired all {engineCount} engines in a full-duration static fire",
+        "doneCount": "Fired {engines} engines in a static fire",
+        "doneRepeat": "Completed a {ordinal} round of static fires",
+        "doneBy": "Static fired by {date}",
+        "next": "Static fire next",
+        "nextWhen": "Static fire {when}",
+        "happening": "{vehicle} static fire under way at {place}",
+        "planned": "{vehicle} static fire {when}",
+        "aborted": "Static fire attempt stopped",
+        "card": "Static fires"
+      },
+      "purpose": "static fire"
+    },
+    {
+      "id": "to_pad",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": {
+        "booster": 30,
+        "ship": 40
+      },
+      "milestone": "pad",
+      "importance": 50,
+      "canBeNext": true,
+      "canRepeat": true,
+      "impliedBy": {
+        "booster": [
+          "static_fire",
+          "stacked",
+          "wdr",
+          "launch"
+        ],
+        "ship": [
+          "stacked",
+          "wdr",
+          "launch"
+        ]
+      },
+      "usuallyConfirmedBy": "observed, road closures",
+      "typicalPlaces": {
+        "booster": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ],
+        "ship": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ]
+      },
+      "completesAt": "pad",
+      "_note": "to_pad for a booster is implied by a booster static fire only when that static fire happened at a pad (boosters fire at the pad, ships at Massey's). The rule engine checks the implying event's place.kind == pad.",
+      "push": {
+        "planned": "normal",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "normal"
+      },
+      "wording": {
+        "done": "Rolled out to {place}",
+        "doneRepeat": "Rolled out to {place} again",
+        "doneBy": "At {place} by {date}",
+        "next": "Roll to the pad next",
+        "nextWhen": "Roll to the pad {when}",
+        "happening": "{vehicle} is on the move to {place}",
+        "planned": "{vehicle} roll to {place} {when}",
+        "aborted": "Rollout called off",
+        "card": "To the pad"
+      },
+      "_orderNote": "Boosters roll to the pad BEFORE their static fire (they fire at the pad). Ships static fire at Massey's, then roll to the pad.",
+      "purpose": "rollout"
+    },
+    {
+      "id": "stacked",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 50,
+      "milestone": "stack",
+      "importance": 70,
+      "canBeNext": true,
+      "canRepeat": true,
+      "impliedBy": {
+        "booster": [
+          "wdr",
+          "launch"
+        ],
+        "ship": [
+          "wdr",
+          "launch"
+        ]
+      },
+      "usuallyConfirmedBy": "observed",
+      "typicalPlaces": {
+        "booster": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ],
+        "ship": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ]
+      },
+      "push": {
+        "planned": "normal",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "normal"
+      },
+      "wording": {
+        "done": "Stacked on {place}",
+        "doneRepeat": "Stacked again on {place}",
+        "doneBy": "Stacked by {date}",
+        "next": "Stacking next",
+        "nextWhen": "Stacking {when}",
+        "happening": "Stacking under way at {place}",
+        "planned": "Stacking {when}",
+        "aborted": "Stacking paused",
+        "card": "Stacking"
+      },
+      "purpose": "stacking"
+    },
+    {
+      "id": "wdr",
+      "kind": "optional",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 55,
+      "milestone": "stack",
+      "importance": 70,
+      "canBeNext": "onlyIfAnnounced",
+      "canRepeat": true,
+      "impliedBy": {},
+      "usuallyConfirmedBy": "observed or SpaceX",
+      "typicalPlaces": {
+        "booster": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ],
+        "ship": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ]
+      },
+      "push": {
+        "planned": "normal",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "normal"
+      },
+      "wording": {
+        "done": "Completed a wet dress rehearsal",
+        "doneRepeat": "Completed a {ordinal} wet dress rehearsal",
+        "doneBy": "Wet dress rehearsal by {date}",
+        "next": "Wet dress rehearsal next",
+        "nextWhen": "Wet dress rehearsal {when}",
+        "happening": "Wet dress rehearsal under way at {place}",
+        "planned": "Wet dress rehearsal {when}",
+        "aborted": "Wet dress rehearsal stopped early",
+        "card": "Wet dress rehearsal"
+      },
+      "purpose": "wet dress rehearsal"
+    },
+    {
+      "id": "tanking_test",
+      "kind": "optional",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 35,
+      "milestone": "cryo",
+      "importance": 30,
+      "canBeNext": "onlyIfAnnounced",
+      "canRepeat": true,
+      "impliedBy": {},
+      "usuallyConfirmedBy": "observed",
+      "typicalPlaces": {
+        "booster": [
+          "lc39a",
+          "pad_1",
+          "pad_2"
+        ],
+        "ship": [
+          "lc39a",
+          "pad_1",
+          "pad_2"
+        ]
+      },
+      "push": {
+        "planned": "silent",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "silent"
+      },
+      "wording": {
+        "done": "Completed a propellant loading test",
+        "doneRepeat": "Completed a {ordinal} propellant loading test",
+        "doneBy": "Loading tested by {date}",
+        "next": "Propellant loading test next",
+        "nextWhen": "Propellant loading test {when}",
+        "happening": "{vehicle} propellant loading test at {place}",
+        "planned": "{vehicle} propellant loading test {when}",
+        "aborted": "Loading test stopped early",
+        "card": "Loading test"
+      },
+      "purpose": "loading test"
+    },
+    {
+      "id": "payload_loading",
+      "kind": "optional",
+      "appliesTo": [
+        "ship"
+      ],
+      "order": 45,
+      "milestone": "other",
+      "importance": 45,
+      "canBeNext": "onlyIfAnnounced",
+      "canRepeat": false,
+      "impliedBy": {},
+      "usuallyConfirmedBy": "observed or SpaceX",
+      "typicalPlaces": {
+        "ship": [
+          "mega_bay_1",
+          "mega_bay_2",
+          "gigabay",
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ]
+      },
+      "push": {
+        "planned": "silent",
+        "happening": "normal",
+        "done": "normal",
+        "aborted": "normal",
+        "cancelled": "silent"
+      },
+      "wording": {
+        "done": "Payload loaded",
+        "doneRepeat": "Payload loaded again",
+        "doneBy": "Payload loaded by {date}",
+        "next": "Payload loading next",
+        "nextWhen": "Payload loading {when}",
+        "happening": "{vehicle} payload loading at {place}",
+        "planned": "{vehicle} payload loading {when}",
+        "aborted": "Payload loading paused",
+        "card": "Payload"
+      },
+      "purpose": "payload loading"
+    },
+    {
+      "id": "launch",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 60,
+      "milestone": "flight",
+      "importance": 100,
+      "canBeNext": true,
+      "canRepeat": false,
+      "impliedBy": {
+        "booster": [
+          "landing"
+        ],
+        "ship": [
+          "landing"
+        ]
+      },
+      "usuallyConfirmedBy": "SpaceX",
+      "typicalPlaces": {
+        "booster": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ],
+        "ship": [
+          "pad_1",
+          "pad_2",
+          "lc39a"
+        ]
+      },
+      "push": {
+        "planned": "silent",
+        "happening": "big",
+        "done": "big",
+        "aborted": "big",
+        "cancelled": "big"
+      },
+      "wording": {
+        "done": "Launched on Flight {flight}",
+        "doneRepeat": "Launched again on Flight {flight}",
+        "doneBy": "Launched by {date}",
+        "next": "Launch next",
+        "nextWhen": "Launch {when}",
+        "happening": "Liftoff! Flight {flight} is on its way",
+        "planned": "Flight {flight} launch {when}",
+        "aborted": "Launch attempt scrubbed",
+        "card": "Launch"
+      },
+      "purpose": "launch"
+    },
+    {
+      "id": "landing",
+      "kind": "core",
+      "appliesTo": [
+        "booster",
+        "ship"
+      ],
+      "order": 70,
+      "milestone": "flight",
+      "importance": 100,
+      "canBeNext": false,
+      "canRepeat": false,
+      "impliedBy": {},
+      "results": [
+        "caught",
+        "splashdown",
+        "lost"
+      ],
+      "usuallyConfirmedBy": "SpaceX",
+      "typicalPlaces": {},
+      "push": {
+        "planned": "silent",
+        "happening": "silent",
+        "done": "big",
+        "aborted": "big",
+        "cancelled": "silent"
+      },
+      "wording": {
+        "doneCaught": "Caught by the tower",
+        "doneSplashdown": "Splashed down in the {place}",
+        "doneLost": "Lost during Flight {flight}",
+        "done": "Flight {flight} complete",
+        "doneRepeat": "Flight {flight} complete",
+        "doneBy": "Back by {date}",
+        "next": "Landing next",
+        "nextWhen": "Landing {when}",
+        "happening": "{vehicle} is coming home",
+        "planned": "{vehicle} landing {when}",
+        "aborted": "{vehicle} did not complete its landing",
+        "card": "Landing"
+      },
+      "purpose": "landing"
+    }
+  ],
+  "eventTypes": {
+    "_about": "Events that are NOT steps. layer: live (signal, can push, expires), record (kept as a card), both (record + live). section: where a record card lives (vehicle = that vehicle's section, general = the flight's General section, none = no card).",
+    "move": {
+      "layer": "live",
+      "section": "none",
+      "milestone": "move",
+      "expiresAfterHours": 36,
+      "push": {
+        "planned": "normal",
+        "happening": "normal",
+        "done": "normal",
+        "cancelled": "normal"
+      },
+      "pushRules": [
+        "Moves within one site (same places.json 'site') are silent.",
+        "An arrival (done) is silent if the 'on the move' push for the same move went out less than 2 hours earlier.",
+        "A move that ends at a pad also completes the to_pad step: the step decides the push, not the move."
+      ],
+      "wording": {
+        "planned": "{vehicle} move to {place} {when}",
+        "happening": "{vehicle} is on the move to {place}",
+        "done": "{vehicle} arrived at {place}",
+        "cancelled": "{vehicle} move to {place} called off"
+      },
+      "longTripExpiresAfterHours": 336,
+      "_expiryNote": "A move whose destination is in another site group region (e.g. Starbase -> Florida by barge) uses longTripExpiresAfterHours, because the trip takes days."
+    },
+    "road_closure": {
+      "layer": "live",
+      "section": "none",
+      "milestone": "road",
+      "expiresAfterHours": 30,
+      "fields": [
+        "forStep",
+        "forVehicle",
+        "windowStart",
+        "windowEnd"
+      ],
+      "push": {
+        "planned": "normal",
+        "happening": "silent",
+        "done": "silent",
+        "cancelled": "normal"
+      },
+      "pushRules": [
+        "Silent when the purpose (forStep or forVehicle) is unknown."
+      ],
+      "wording": {
+        "planned": "Road closure {when} for a {purpose}",
+        "cancelled": "Road closure {when} cancelled"
+      }
+    },
+    "airspace_notice": {
+      "layer": "live",
+      "section": "general",
+      "milestone": "date",
+      "expiresAfterHours": 48,
+      "fields": [
+        "forStep",
+        "forFlight",
+        "windowStart",
+        "windowEnd"
+      ],
+      "push": {
+        "planned": "normal",
+        "happening": "silent",
+        "done": "silent",
+        "cancelled": "normal"
+      },
+      "wording": {
+        "planned": "Airspace closures posted {when} for a {purpose}",
+        "cancelled": "Airspace closures {when} lifted"
+      }
+    },
+    "assignment": {
+      "layer": "record",
+      "section": "none",
+      "milestone": "other",
+      "fields": [
+        "flight"
+      ],
+      "push": {
+        "done": "normal"
+      },
+      "pushRules": [
+        "Silent for the first assignment of a vehicle seeded at setup. Normal when a vehicle is newly lined up, Big when it replaces another vehicle on the next flight."
+      ],
+      "wording": {
+        "done": "{vehicle} is lined up for Flight {flight}",
+        "swap": "{vehicle} replaces {replaces} on Flight {flight}"
+      }
+    },
+    "return_for_work": {
+      "layer": "record",
+      "section": "vehicle",
+      "milestone": "other",
+      "fields": [
+        "reason",
+        "reopens"
+      ],
+      "recordOnlyIfReasonKnown": true,
+      "push": {
+        "done": "normal"
+      },
+      "wording": {
+        "done": "Back at {place} for {reason}"
+      }
+    },
+    "scrapped": {
+      "layer": "record",
+      "section": "vehicle",
+      "milestone": "other",
+      "push": {
+        "done": "big"
+      },
+      "wording": {
+        "done": "{vehicle} has been scrapped",
+        "pill": "Scrapped"
+      }
+    },
+    "retired": {
+      "layer": "record",
+      "section": "vehicle",
+      "milestone": "other",
+      "push": {
+        "done": "normal"
+      },
+      "wording": {
+        "done": "{vehicle} has been retired",
+        "pill": "Retired"
+      }
+    },
+    "lost_on_ground": {
+      "layer": "record",
+      "section": "vehicle",
+      "milestone": "other",
+      "push": {
+        "done": "big"
+      },
+      "wording": {
+        "done": "{vehicle} was lost at {place}",
+        "pill": "Lost"
+      }
+    },
+    "mishap_investigation": {
+      "layer": "record",
+      "section": "general",
+      "milestone": "licence",
+      "fields": [
+        "state"
+      ],
+      "blocksFlight": true,
+      "push": {
+        "happening": "big",
+        "done": "big"
+      },
+      "wording": {
+        "happening": "FAA mishap investigation opened for Flight {flight}",
+        "done": "FAA mishap investigation closed"
+      }
+    },
+    "licence": {
+      "layer": "record",
+      "section": "general",
+      "milestone": "licence",
+      "push": {
+        "done": "big"
+      },
+      "wording": {
+        "done": "FAA licence granted for Flight {flight}",
+        "modified": "FAA licence updated for Flight {flight}",
+        "none": "No Flight {flight} licence yet"
+      }
+    },
+    "launch_date": {
+      "layer": "both",
+      "section": "general",
+      "milestone": "date",
+      "fields": [
+        "net",
+        "precision",
+        "official"
+      ],
+      "push": {
+        "done": "big"
+      },
+      "pushRules": [
+        "Big when an official date appears or an official date moves. A date from trackers only (official=false) is shown but never pushed."
+      ],
+      "wording": {
+        "done": "NET {date}",
+        "month": "NET {month}",
+        "none": "No date yet",
+        "moved": "Flight {flight} moved to NET {date}"
+      }
+    },
+    "launch_status": {
+      "layer": "live",
+      "section": "general",
+      "milestone": "flight",
+      "fields": [
+        "state"
+      ],
+      "states": [
+        "go",
+        "hold",
+        "recycle",
+        "scrub"
+      ],
+      "push": {
+        "happening": "normal",
+        "done": "big"
+      },
+      "pushRules": [
+        "scrub is Big. hold and recycle are Normal. go is Silent unless it is the final poll."
+      ],
+      "wording": {
+        "scrub": "Flight {flight} scrubbed for today",
+        "hold": "Flight {flight} is holding",
+        "recycle": "Flight {flight} recycling the count",
+        "go": "Flight {flight} is go"
+      }
+    },
+    "flight_event": {
+      "layer": "record",
+      "section": "flight",
+      "milestone": "flight",
+      "fields": [
+        "phase"
+      ],
+      "phases": [
+        "hot_staging",
+        "booster_boostback",
+        "ship_orbit",
+        "payload_deploy",
+        "reentry"
+      ],
+      "push": {
+        "done": "normal"
+      },
+      "pushRules": [
+        "All phases are Normal. Liftoff is the launch step (happening), and booster/ship results are the landing step (done with result), so they are never duplicated here."
+      ],
+      "wording": {
+        "hot_staging": "Hot staging complete",
+        "booster_boostback": "Booster boostback burn complete",
+        "ship_orbit": "Ship is in space",
+        "payload_deploy": "Payload deployed",
+        "reentry": "Re-entry under way"
+      }
+    },
+    "pad_work": {
+      "layer": "record",
+      "section": "general",
+      "milestone": "pad",
+      "fields": [
+        "pad",
+        "what"
+      ],
+      "push": {
+        "happening": "silent",
+        "done": "normal"
+      },
+      "wording": {
+        "done": "{what} at {place}"
+      }
+    },
+    "mission_plan": {
+      "layer": "record",
+      "section": "general",
+      "milestone": "other",
+      "fields": [
+        "what"
+      ],
+      "push": {
+        "done": "normal"
+      },
+      "pushRules": [
+        "Only official sources (SpaceX, Elon Musk Starship statements) create mission_plan events."
+      ],
+      "wording": {
+        "done": "{what}"
+      }
+    },
+    "test_article": {
+      "layer": "record",
+      "section": "hidden",
+      "milestone": "other",
+      "fields": [
+        "notable"
+      ],
+      "push": {
+        "done": "silent"
+      },
+      "pushRules": [
+        "Normal only when notable=true (Moon / HLS / depot / first of its kind)."
+      ],
+      "wording": {
+        "done": "{what}"
+      }
+    },
+    "unknown": {
+      "layer": "none",
+      "section": "none",
+      "milestone": "other",
+      "push": {},
+      "rule": "Never shown, never pushed. Goes to data/review.json > newType for Bernardo."
+    }
+  },
+  "nextMove": {
+    "_about": "How the single 'next' line on the upcoming card is chosen. Pure function of events + this block.",
+    "imminentWithinHours": 48,
+    "liveSignalCountsForHours": 24,
+    "order": [
+      "1. Candidates: for each vehicle on the flight, its first core step (by 'order') that is not done/doneBy and has canBeNext=true; plus any optional step with a planned/happening event (announced).",
+      "2. A candidate is imminent if it has a planned/happening event within imminentWithinHours, or a live signal (road_closure / airspace_notice / move) for that vehicle+step in the last liveSignalCountsForHours.",
+      "3. Imminent candidates win, earliest time first.",
+      "4. Otherwise highest importance wins.",
+      "5. Tie: the candidate with the earlier planned time wins; still tied: booster before ship."
+    ],
+    "format": "{vehicle} {stepNext}",
+    "formatWhen": "{vehicle} {stepNextWhen}"
+  },
+  "dates": {
+    "_about": "Say it plainly or say less. Never add hedge words.",
+    "showDay": "Show 'NET 16 Dec' when Launch Library gives day precision or better, or when at least minTrustedSourcesForDay trusted sources name the same day.",
+    "minTrustedSourcesForDay": 2,
+    "otherwise": "Show the month only: 'NET December'. If nothing at all: 'No date yet'.",
+    "countdown": "Show a live countdown only when Launch Library precision is hour or better AND status is Go / TBC within 7 days."
+  },
+  "progressChip": {
+    "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
+    "dots": [
+      {
+        "milestone": "cryo",
+        "from": "steps:cryo"
+      },
+      {
+        "milestone": "engines",
+        "from": "steps:engines"
+      },
+      {
+        "milestone": "static",
+        "from": "steps:static_fire"
+      },
+      {
+        "milestone": "pad",
+        "from": "steps:to_pad"
+      },
+      {
+        "milestone": "licence",
+        "from": "general:licence"
+      },
+      {
+        "milestone": "date",
+        "from": "general:launch_date(official)"
+      }
+    ]
+  }
+}

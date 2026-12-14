@@ -1,0 +1,238 @@
+{
+  "_about": "Every source v2 reads, and how much each one counts. Chosen from v1's real data (updates, card photos and pushes per account, Oct-Dec 2026). factTier: confirmed = can confirm anything and move a step backwards; reported = can complete a step. photoRank: 1 is best; lower number always beats higher. Accounts not listed are never read directly, but can be CREDITED when a listed account relays their post or photo.",
+  "version": 1,
+  "x": {
+    "endpoint": "https://api.x.com/2/tweets/search/recent",
+    "queryTemplate": "({fromList}) -is:retweet",
+    "_queryNote": "No '-is:reply': trackers often continue a story in a reply to their own post. Fetch replies, then keep only replies where in_reply_to_user_id == author_id (self-threads). Keep the query under 512 characters.",
+    "fields": {
+      "tweet.fields": "created_at,author_id,attachments,note_tweet,referenced_tweets,entities,in_reply_to_user_id,conversation_id",
+      "expansions": "attachments.media_keys,author_id,referenced_tweets.id,referenced_tweets.id.author_id",
+      "media.fields": "type,url,preview_image_url,width,height,alt_text,variants",
+      "user.fields": "username,name,profile_image_url"
+    },
+    "pageSize": 100,
+    "maxPagesPerRun": 5,
+    "useSinceId": true,
+    "backfillOnFirstRun": "Use data/backfill (v1 review-sources.json) instead of learning only the newest id."
+  },
+  "accounts": [
+    {
+      "handle": "SpaceX",
+      "role": "official",
+      "factTier": "confirmed",
+      "photoRank": 1,
+      "photos": true,
+      "alwaysPass": true,
+      "note": "Most important source. Drone shots and official photos replace any other photo at any time."
+    },
+    {
+      "handle": "FAANews",
+      "role": "official",
+      "factTier": "confirmed",
+      "photoRank": null,
+      "photos": false,
+      "alwaysPass": true,
+      "note": "Licences and mishap investigations. Rare but decisive."
+    },
+    {
+      "handle": "elonmusk",
+      "role": "official",
+      "factTier": "confirmed",
+      "photoRank": null,
+      "photos": false,
+      "alwaysPass": false,
+      "starshipOnly": true,
+      "note": "Starship statements only (mission plans, dates he names). Never photos. Never his non-Starship posts."
+    },
+    {
+      "handle": "RGVaerialphotos",
+      "role": "core",
+      "factTier": "reported",
+      "photoRank": 2,
+      "photos": true,
+      "passWithMedia": true,
+      "note": "Aerial photographer. v1's top photo source (24 card photos)."
+    },
+    {
+      "handle": "StarshipGazer",
+      "role": "core",
+      "factTier": "reported",
+      "photoRank": 2,
+      "photos": true,
+      "passWithMedia": true,
+      "note": "Photographer."
+    },
+    {
+      "handle": "NASASpaceflight",
+      "role": "core",
+      "factTier": "reported",
+      "photoRank": 2,
+      "photos": true,
+      "passWithMedia": true,
+      "note": "Outlet + photo team. Most pushes in v1 (20). Often credits its own photographers (e.g. colleenadastra)."
+    },
+    {
+      "handle": "LabPadre",
+      "role": "core",
+      "factTier": "reported",
+      "photoRank": 3,
+      "photos": true,
+      "passWithMedia": true,
+      "note": "24/7 Starbase livestreams. Photos are stream stills: fast, rarely the best shot."
+    },
+    {
+      "handle": "TrackingTheSB",
+      "role": "core",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "passWithMedia": true,
+      "note": "Road closures, vehicle moves, schedules. Main source for the live layer."
+    },
+    {
+      "handle": "Blobifie",
+      "role": "second",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "creditOriginal": true,
+      "note": "Biggest single contributor in v1 (69 updates) but often relays others. Credit and link the original."
+    },
+    {
+      "handle": "Flight2Starship",
+      "role": "second",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "creditOriginal": true
+    },
+    {
+      "handle": "efraser77",
+      "role": "second",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "creditOriginal": true
+    },
+    {
+      "handle": "StarbaseInfos",
+      "role": "second",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "creditOriginal": true
+    },
+    {
+      "handle": "CSI_Starbase",
+      "role": "second",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "creditOriginal": true
+    },
+    {
+      "handle": "VickiCocks15",
+      "role": "second",
+      "factTier": "reported",
+      "photoRank": 4,
+      "photos": true,
+      "creditOriginal": true
+    }
+  ],
+  "floridaPhotographers": {
+    "accounts": [],
+    "note": "Empty on purpose. When Booster 24 arrives in Florida, add the 1-2 photographers who actually post it (photoRank 2, role core). Decided with Bernardo: pick from real posts, not guesses."
+  },
+  "notUsed": {
+    "handles": [
+      "thesheetztweetz",
+      "BocaChicaGal",
+      "StarbaseWatcher",
+      "StarbaseSurfer",
+      "nicans",
+      "ZackGolden_",
+      "Starship_Spring",
+      "SpaceflightNow",
+      "SpaceNews_Inc"
+    ],
+    "why": "On v1's list but contributed little or nothing in v1's data. SpaceflightNow and SpaceNews are still read as websites through the Spaceflight News API."
+  },
+  "apis": {
+    "launchLibrary": {
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?search=Starship&limit=10&mode=list",
+      "use": "Official NET, net_precision, status, pad, window. The only source that can make a date 'official' besides SpaceX/FAA.",
+      "rateLimit": "Free tier is rate limited: call at most once every 15 minutes, cache the last good answer in data/state.json."
+    },
+    "spaceflightNews": {
+      "url": "https://api.spaceflightnewsapi.net/v4/articles/?search=starship&ordering=-published_at&limit=20",
+      "trustedSites": [
+        "NASASpaceflight",
+        "Spaceflight Now",
+        "SpaceNews",
+        "Ars Technica",
+        "Reuters",
+        "SpaceX",
+        "NASA"
+      ],
+      "use": "Confirmation and context only. Articles can upgrade an event's certainty and add a link. Articles never create Road cards on their own and are never a photo source."
+    }
+  },
+  "credit": {
+    "_about": "Who gets the credit and the link. First rule that finds a handle wins.",
+    "order": [
+      "1. referenced_tweets type 'quoted' -> the quoted post's author and URL.",
+      "2. Credit text in the post: patterns below -> that handle (link stays the poster's post unless rule 1 applied).",
+      "3. Otherwise the poster."
+    ],
+    "patterns": [
+      "📸[:\\s]*@(\\w{1,15})",
+      "📷[:\\s]*@(\\w{1,15})",
+      "\\bvia @(\\w{1,15})",
+      "\\bcredit[s]?:?\\s*@(\\w{1,15})",
+      "\\bphoto(?:s)?(?: by)?:?\\s*@(\\w{1,15})",
+      "\\(@(\\w{1,15})\\)\\s*$"
+    ],
+    "rankRule": "photoRank = the better (lower) of: rank of the credited original (if listed), rank of the poster."
+  },
+  "photos": {
+    "_about": "No AI looks at images. Only the top sources (rank 1 SpaceX, rank 2 photographers) can put a photo on a card automatically: a card with no photo is better than a dark, confusing or mid-move one (agreed 13 Dec). Rank 3-4 photos are kept as candidates Bernardo can pick.",
+    "minWidth": 1000,
+    "landscapeOnly": true,
+    "videoPreviewAllowed": true,
+    "upgradeWindowHours": {
+      "1": null,
+      "2": 48
+    },
+    "rules": [
+      "A post's photo belongs ONLY to the event it shows (draft.photoOfThis). A later post that merely mentions an earlier step ('rolled back after its cryo test') adds its link to that step but never its photo.",
+      "Only ranks in autoShowRanks (1 and 2) are shown automatically. Rank 3-4 photos (stream stills, trackers, relays) are stored as candidates and never shown unless Bernardo picks one.",
+      "Lower photoRank wins. SpaceX (rank 1) can replace a photo at any time; rank 2 only within upgradeWindowHours of the event time.",
+      "A card with no photo takes the first rank 1-2 photo whenever it arrives (no window).",
+      "Same rank: the NEWEST post wins (later posts are often better shots).",
+      "Skip media under minWidth or taller than wide.",
+      "A photo Bernardo picked by hand (event.photoLock, with pickedAt) stays forever, EXCEPT when SpaceX posts a photo of the same milestone after the pick: the newest such SpaceX photo replaces it and the lock is released. A hand-picked SpaceX photo never changes. A SpaceX photo posted BEFORE the pick never overrides Bernardo's choice.",
+      "Record cards still without a photo reviewAfterHours after the event are listed in data/review.json > photoReview with their rank 3-4 candidates. The menu shows a small dot while that list is not empty. The item disappears by itself when a rank 1-2 photo arrives."
+    ],
+    "autoShowRanks": [
+      1,
+      2
+    ],
+    "reviewAfterHours": 24
+  },
+  "candidates": {
+    "handles": [
+      {
+        "handle": "ENNEPS",
+        "seenInV1": 9,
+        "why": "Clear Starbase summaries (moves, cryo campaigns) in v1's Flight 16 data."
+      },
+      {
+        "handle": "_Testflight_",
+        "seenInV1": 8,
+        "why": "Short, accurate step updates (cryo proofs, returns to the production site)."
+      }
+    ],
+    "note": "NOT read yet. Bernardo decides. If added: role second, factTier reported, photoRank 4, creditOriginal true."
+  }
+}

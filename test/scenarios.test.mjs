@@ -1,0 +1,198 @@
+// Runs every scenario in tests/scenarios.json against src/core. `npm test` (node --test).
+// To add a test: add a scenario to the JSON. Only add a new `fn` case here when a new kind of check is needed.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import * as core from "../src/core/index.mjs";
+import { loadConfig } from "../src/core/load-config.node.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = join(here, "..");
+const cfg = loadConfig(join(repo, "config"));
+const file = JSON.parse(readFileSync(join(repo, "tests", "scenarios.json"), "utf8"));
+
+/** Fill defaults so scenarios can stay short. */
+const norm = (e) => ({ vehicle: null, place: null, flight: null, detail: {}, sources: [], certainty: "reported", photo: null, photoLock: false, ...e, detail: { ...(e.detail || {}) } });
+const eventsOf = (sc) => [...(sc.use || []).flatMap((k) => file.fixtures[k]), ...(sc.events || [])].map(norm);
+
+const RUN = {
+  trackerTile: (sc, ev) => {
+    const t = core.trackerTile(ev, sc.input.vehicle, cfg, sc.now);
+    for (const [k, v] of Object.entries(sc.expect)) assert.equal(t[k], v, `tracker.${k}`);
+  },
+  stepStates: (sc, ev) => {
+    const s = core.stepStates(ev, sc.input.vehicle, cfg);
+    if (sc.input.alsoVehicle) {
+      const s2 = core.stepStates(ev, sc.input.alsoVehicle, cfg);
+      for (const [k, v] of Object.entries(sc.expect)) { const [veh, step] = k.split("."); assert.equal((veh === sc.input.vehicle ? s : s2)[step].state, v, k); }
+      return;
+    }
+    for (const [step, exp] of Object.entries(sc.expect)) for (const [k, v] of Object.entries(exp)) assert.equal(s[step][k], v, `${step}.${k}`);
+  },
+  vehicleCards: (sc, ev) => {
+    const next = sc.input.useVehicleNext ? core.vehicleNext(ev, sc.input.vehicle, cfg, sc.now) : sc.input.nextStep || null;
+    const cards = core.vehicleCards(ev, sc.input.vehicle, cfg, next);
+    if (sc.expect.texts) assert.deepEqual(cards.map((c) => c.text), sc.expect.texts);
+    if (sc.expect.first) { assert.equal(cards[0].text, sc.expect.first.text); assert.equal(cards[0].date, sc.expect.first.date); }
+  },
+  vehicleDots: (sc, ev) => {
+    const d = core.vehicleDots(ev, sc.input.vehicle, cfg);
+    if (sc.expect.order) assert.deepEqual(d.dots.map((x) => x.step), sc.expect.order);
+    if (sc.expect.done !== undefined) assert.equal(d.done, sc.expect.done);
+    if (sc.expect.total !== undefined) assert.equal(d.total, sc.expect.total);
+  },
+  nextMove: (sc, ev) => {
+    const n = core.nextMove(ev, sc.input.flight, cfg, sc.now);
+    if (sc.expect.before !== undefined) {
+      assert.equal(n.text, sc.expect.before, "before");
+      const n2 = core.nextMove([...ev, norm(sc.input.thenAdd)], sc.input.flight, cfg, sc.now);
+      assert.equal(n2.text, sc.expect.after, "after");
+      return;
+    }
+    assert.equal(n.text, sc.expect.text);
+    if (sc.expect.imminent !== undefined) assert.equal(n.imminent, sc.expect.imminent);
+  },
+  vehicleNextCase: (sc, ev) => assert.deepEqual(sc.input.vehicles.map((v) => core.vehicleNext(ev, v, cfg, sc.now).text), sc.expect.texts),
+  mergeSequence: (sc, ev) => {
+    let events = ev, last = null;
+    const start = events.length;
+    const drafts = sc.input.postMediaRule ? core.applyPostMediaRule(sc.input.drafts) : sc.input.drafts;
+    drafts.forEach((d0, i) => {
+      const d = { ...d0 };
+      if (sc.input.resolve && !d.vehicle) d.vehicle = core.resolveVehicle(d, events, [16, 17], cfg);
+      if (i === 0 && "afterFirstVehicle" in sc.expect) assert.equal(d.vehicle, sc.expect.afterFirstVehicle, "first draft vehicle");
+      last = core.mergeDraft(events, d, cfg, sc.now);
+      events = last.events;
+    });
+    assert.equal(events.length - start, sc.expect.newEvents, "new events");
+    if (sc.expect.last) {
+      const e = last.event, x = sc.expect.last;
+      if (x.certainty) assert.equal(e.certainty, x.certainty);
+      if (x.sources) assert.equal(e.sources.length, x.sources);
+      if (x.photoUrl) assert.equal(e.photo && e.photo.url, x.photoUrl);
+      if (x.vehicle) assert.equal(e.vehicle, x.vehicle);
+    }
+    if (sc.expect.photoOf) for (const [type, url] of Object.entries(sc.expect.photoOf)) assert.equal(events.find((e) => e.type === type && e.vehicle).photo.url, url, `photo of ${type}`);
+    if (sc.expect.sourcesOf) for (const [type, n] of Object.entries(sc.expect.sourcesOf)) assert.equal(events.find((e) => e.type === type && e.vehicle).sources.length, n, `sources of ${type}`);
+    if (sc.expect.lastPush) {
+      const p = core.pushDecision(last.prev, last.event, cfg, { now: sc.now, pushLog: [] });
+      assert.equal(p && p.level, sc.expect.lastPush);
+    }
+  },
+  resolveVehicle: (sc, ev) => assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.vehicle),
+  photoSequence: (sc) => {
+    let e = norm({ id: "p", type: "static_fire", status: "done", at: sc.input.eventAt });
+    const got = [];
+    sc.input.sources.forEach((s, i) => {
+      e = { ...e, sources: [...e.sources, s] };
+      if (i === 0 && sc.input.lockFirst) { e.photo = { url: s.media[0].url, rank: s.photoRank, postedAt: s.postedAt, pickedAt: sc.input.pickedAt || s.postedAt }; e.photoLock = true; } // Bernardo picks it
+      e.photo = core.choosePhoto(e, cfg, sc.now);
+      got.push(e.photo && e.photo.url);
+    });
+    assert.deepEqual(got, sc.expect.after);
+  },
+  photoReviewCase: (sc) => {
+    let e = norm(sc.input.event);
+    e.photo = core.choosePhoto(e, cfg, sc.now);
+    assert.equal(e.photo, sc.expect.photoBefore, "photo before");
+    const item = core.photoReviewItem(e, cfg, sc.now);
+    assert.equal(Boolean(item), sc.expect.flagged, "flagged");
+    assert.deepEqual(item.candidates.map((c) => c.url), sc.expect.candidates);
+    e = { ...e, sources: [...e.sources, sc.input.later] };
+    e.photo = core.choosePhoto(e, cfg, sc.input.later.postedAt);
+    assert.equal(e.photo && e.photo.url, sc.expect.photoAfter, "photo after");
+    assert.equal(Boolean(core.photoReviewItem(e, cfg, sc.input.later.postedAt)), sc.expect.flaggedAfter, "flagged after");
+  },
+  postMediaRule: (sc) => assert.deepEqual(core.applyPostMediaRule(sc.input.drafts).map((d) => d.photoOfThis), sc.expect.photoOfThis),
+  creditOf: (sc) => {
+    const c = core.creditOf(sc.input.post, cfg);
+    for (const [k, v] of Object.entries(sc.expect)) assert.equal(c[k], v, k);
+  },
+  passesFilter: (sc) => assert.deepEqual(sc.input.posts.map((p) => core.passesFilter(p, cfg).pass), sc.expect.pass),
+  pushCases: (sc) => {
+    const got = sc.input.cases.map((c) => { const p = core.pushDecision(c.prev && norm(c.prev), norm(c.ev), cfg, { now: sc.now, pushLog: c.pushLog || [] }); return p ? p.level : null; });
+    assert.deepEqual(got, sc.expect.levels);
+  },
+  pushText: (sc) => {
+    const t = core.pushText(norm(sc.input.ev), cfg, sc.now);
+    assert.equal(t.title, sc.expect.title); assert.equal(t.body, sc.expect.body);
+  },
+  recap: (sc) => {
+    const r = core.recap(sc.input.pushLog, sc.now, sc.input.lastRecapDay);
+    assert.equal(r.day, sc.expect.day); assert.equal(r.push.body, sc.expect.body);
+  },
+  recapCases: (sc) => {
+    const got = sc.input.cases.map((c) => { const r = core.recap(c.pushLog, c.now, c.lastRecapDay); return !r ? "none" : r.push ? "push" : "quiet"; });
+    assert.deepEqual(got, sc.expect.results);
+  },
+  launchDateCases: (sc) => {
+    const got = sc.input.cases.map((c) => core.launchDateLine(c.ll2, c.trackers, cfg));
+    assert.deepEqual(got.map((g) => g.text), sc.expect.texts);
+    assert.deepEqual(got.map((g) => g.official), sc.expect.official);
+  },
+  guardCases: (sc) => {
+    const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg }) !== null);
+    assert.deepEqual(got, sc.expect.rejected);
+  },
+  generalCards: (sc, ev) => {
+    const cards = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2, sc.input.trackers);
+    assert.deepEqual(cards.map((c) => c.text), sc.expect.texts);
+  },
+  updatesFeed: (sc, ev) => {
+    const g = core.updatesFeed(ev, sc.input.flights, cfg);
+    assert.deepEqual(g.map((x) => x.day), sc.expect.days);
+    assert.equal(g[0].items[0].text, sc.expect.first);
+    assert.deepEqual(g[1].items.map((i) => i.text), sc.expect.day2);
+  },
+  progressChip: (sc, ev) => {
+    const c = core.progressChip(ev, sc.input.flight, cfg, sc.input.dateLine);
+    assert.deepEqual(c.dots.map((d) => d.fill), sc.expect.fills);
+    assert.equal(c.done, sc.expect.done); assert.equal(c.total, sc.expect.total);
+  },
+  fleetCases: (sc, ev) => {
+    const v = core.vehiclesForFlight(ev, sc.input.flight);
+    assert.deepEqual(v.map((x) => x.id), sc.expect.order);
+    assert.equal(v.find((x) => x.id === "S43").removed, sc.expect.S43removed);
+    assert.equal(core.trackerTile(ev, "S43", cfg, sc.now).phrase, sc.expect.S43phrase);
+  },
+};
+
+for (const sc of file.scenarios) {
+  test(sc.name, () => {
+    const fn = RUN[sc.fn];
+    assert.ok(fn, `no runner for fn '${sc.fn}'`);
+    fn(sc, eventsOf(sc));
+  });
+}
+
+// ---- Rules that protect the wording (agreed 9 Dec: no hedge words anywhere on screen or in pushes) ----
+const BANNED = /\b(estimated|unconfirmed|unofficial|implied|likely|reportedly|rumou?r|possibly|apparently|expected|tbd|released|test flight mission)\b/i;
+function allWording(obj, path = "", out = []) {
+  if (typeof obj === "string") out.push([path, obj]);
+  else if (obj && typeof obj === "object") for (const [k, v] of Object.entries(obj)) if (!k.startsWith("_")) allWording(v, `${path}.${k}`, out);
+  return out;
+}
+test("wording: no hedge words in any wording pattern or tracker phrase", () => {
+  const strings = [
+    ...cfg.steps.flatMap((s) => allWording(s.wording, s.id)),
+    ...Object.entries(cfg.eventTypes).filter(([k]) => k !== "_about").flatMap(([k, t]) => allWording(t.wording || {}, k)),
+    ...Object.values(cfg.places).flatMap((p) => allWording({ a: p.tracker, b: p.trackerStacked, c: p.trackerWhileTesting, d: p.trackerToFlorida }, p.id)),
+  ];
+  const bad = strings.filter(([, s]) => BANNED.test(s));
+  assert.deepEqual(bad, []);
+});
+test("config: every step has every wording key the code uses", () => {
+  const keys = ["done", "doneRepeat", "doneBy", "next", "nextWhen", "happening", "planned", "aborted", "card"];
+  for (const s of cfg.steps) for (const k of keys) assert.ok(s.wording[k] !== undefined, `${s.id}.wording.${k}`);
+});
+test("config: every typicalPlace exists in places.json", () => {
+  for (const s of cfg.steps) for (const list of Object.values(s.typicalPlaces || {})) for (const p of list) assert.ok(cfg.places[p], `${s.id} -> ${p}`);
+});
+test("config: the AI schema only offers ids that exist", () => {
+  const schema = core.draftSchema(cfg);
+  const item = schema.properties.drafts.items.properties;
+  for (const t of item.type.enum) assert.ok(cfg.stepById[t] || cfg.eventTypes[t], t);
+  for (const p of item.place.enum.filter(Boolean)) assert.ok(cfg.places[p], p);
+});

@@ -1,0 +1,89 @@
+// The single 'next' line. Rule (agreed 9 Dec): imminent beats important; otherwise importance; tie -> earlier time, then booster first.
+import { stepStates } from "./steps.mjs";
+import { vehiclesForFlight, fleet } from "./fleet.mjs";
+import { wordingOf } from "./config.mjs";
+import { hoursBetween, vehicleKind, vehicleName, relativeWhen, fill } from "./util.mjs";
+
+const OPEN = new Set(["notYet", "planned", "inProgress"]);
+
+/** Candidate next steps for one vehicle (unsorted). */
+export function candidates(events, vehicle, cfg, now) {
+  const states = stepStates(events, vehicle, cfg);
+  const out = [];
+  const core = Object.values(states).filter((s) => s.step.kind === "core").sort((a, b) => a.order - b.order);
+  // Never point backwards: only steps after the furthest done/doneBy core step can be 'next'.
+  const furthest = Math.max(0, ...core.filter((s) => s.state === "done" || s.state === "doneBy").map((s) => s.order));
+  const firstOpen = core.find((s) => s.order > furthest && s.step.canBeNext === true && OPEN.has(s.state));
+  if (firstOpen) out.push(firstOpen);
+  for (const s of Object.values(states)) {
+    if (s === firstOpen) continue;
+    // Announced = a planned/happening event newer than the last completed round (so a planned 2nd static fire counts).
+    const lastDone = s.events.filter((e) => e.status === "done").map((e) => Date.parse(e.at)).sort((a, b) => b - a)[0] || 0;
+    const announced = s.events.some((e) => (e.status === "planned" || e.status === "happening") && Date.parse(e.at) > lastDone);
+    if (!announced) continue;
+    if (!OPEN.has(s.state) && !(s.step.canRepeat && s.state === "done")) continue;
+    if (s.step.canBeNext === "onlyIfAnnounced" || s.step.canBeNext === true) out.push(s);
+  }
+  return out.map((s) => describe(events, vehicle, s, cfg, now));
+}
+
+function describe(events, vehicle, s, cfg, now) {
+  const nm = cfg.nextMove;
+  const plannedEv = s.events.filter((e) => (e.status === "planned" || e.status === "happening") && e.at).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0] || null;
+  const plannedSoon = plannedEv && (plannedEv.status === "happening" || (hoursBetween(now, plannedEv.at) <= nm.imminentWithinHours && hoursBetween(now, plannedEv.at) >= -6));
+  const myFlight = (fleet(events)[vehicle] || {}).flight;
+  const signal = events.find((e) => isSignalFor(e, vehicle, s.step.id, cfg, myFlight) && hoursBetween(e.at, now) <= nm.liveSignalCountsForHours && hoursBetween(e.at, now) >= -nm.imminentWithinHours);
+  const imminent = Boolean(plannedSoon || signal);
+  const time = (plannedEv && plannedEv.at) || (signal && ((signal.detail && signal.detail.windowStart) || signal.at)) || null;
+  return { vehicle, step: s.step.id, importance: s.step.importance, imminent, time };
+}
+
+function isSignalFor(e, vehicle, stepId, cfg, myFlight) {
+  if (e.status === "cancelled") return false;
+  if (e.type === "road_closure" || e.type === "airspace_notice") {
+    const d = e.detail || {};
+    const forFlight = d.forFlight != null ? d.forFlight : e.flight;
+    if (forFlight != null && myFlight != null && forFlight !== myFlight) return false; // a Flight 16 notice says nothing about Flight 17
+    return d.forStep === stepId && (!d.forVehicle || d.forVehicle === vehicle);
+  }
+  if (e.type === "move" && e.vehicle === vehicle && (e.status === "planned" || e.status === "happening")) {
+    const dest = cfg.places[e.place];
+    return stepId === "to_pad" && dest && dest.kind === "pad";
+  }
+  return false;
+}
+
+const sortCandidates = (a, b) => {
+  if (a.imminent !== b.imminent) return a.imminent ? -1 : 1;
+  if (a.imminent && b.imminent && a.time && b.time) return Date.parse(a.time) - Date.parse(b.time);
+  if (a.importance !== b.importance) return b.importance - a.importance;
+  if (a.time && b.time && a.time !== b.time) return Date.parse(a.time) - Date.parse(b.time);
+  if (a.time && !b.time) return -1;
+  if (b.time && !a.time) return 1;
+  return (vehicleKind(a.vehicle) === "booster" ? 0 : 1) - (vehicleKind(b.vehicle) === "booster" ? 0 : 1);
+};
+
+/** Text for one candidate, e.g. 'Booster 23 · Static fire next' or 'Ship 43 · Roll to the pad tomorrow'. */
+export function nextText(c, cfg, now) {
+  const w = wordingOf(cfg, c.step);
+  const stepText = c.imminent && c.time ? fill(w.nextWhen, { when: relativeWhen(c.time, now) }) : w.next;
+  if (c.step === "launch") return stepText; // flight-level: no vehicle prefix
+  return `${vehicleName(c.vehicle)} · ${stepText}`;
+}
+
+/** The one line for the upcoming card. Returns { text, vehicle, step, imminent } or null. */
+export function nextMove(events, flight, cfg, now) {
+  const all = vehiclesForFlight(events, flight).filter((v) => !v.removed).flatMap((v) => candidates(events, v.id, cfg, now));
+  if (!all.length) return null;
+  all.sort(sortCandidates);
+  const top = all[0];
+  return { text: nextText(top, cfg, now), vehicle: top.vehicle, step: top.step, imminent: top.imminent };
+}
+
+/** Per-vehicle next (used in tracker tiles for flights without an upcoming card). */
+export function vehicleNext(events, vehicle, cfg, now) {
+  const c = candidates(events, vehicle, cfg, now).sort(sortCandidates)[0];
+  if (!c) return null;
+  const w = wordingOf(cfg, c.step);
+  return { step: c.step, text: c.imminent && c.time ? fill(w.nextWhen, { when: relativeWhen(c.time, now) }) : w.next };
+}

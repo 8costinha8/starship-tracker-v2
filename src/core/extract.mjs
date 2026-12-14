@@ -1,0 +1,76 @@
+// The ONE AI job in v2: read a batch of posts and fill in event drafts using ONLY ids from the config.
+// No sentences are written by the AI. This file builds the JSON schema (xAI Responses API, text.format json_schema,
+// strict) and the prompt. The network call lives in the checker (scripts/), not here.
+
+export function draftSchema(cfg) {
+  const types = [...cfg.steps.map((s) => s.id), ...Object.keys(cfg.eventTypes).filter((k) => k !== "_about")];
+  const places = Object.keys(cfg.places);
+  // v1 proved xAI strict json_schema accepts type arrays (["string","null"]); keep that form.
+  const nullable = (schema) => ({ ...schema, type: [schema.type, "null"], ...(schema.enum ? { enum: [...schema.enum, null] } : {}) });
+  const draft = {
+    type: "object", additionalProperties: false,
+    required: ["post", "photoOfThis", "vehicle", "vehicleKind", "type", "status", "place", "from", "at", "atPrecision", "flight", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "what", "notable", "net", "official", "state", "phase"],
+    properties: {
+      post: { type: "string", description: "id of the post this draft comes from" },
+      photoOfThis: { type: "boolean", description: "true ONLY if the post's photo/video shows THIS event itself (e.g. the ship frosted during the cryo test). false if it shows something else (a later move, a rollback, the vehicle parked) or the post has no media." },
+      vehicle: nullable({ type: "string", description: "B23, S43, B14-2, S43.1 ... null if the post does not name it" }),
+      vehicleKind: nullable({ type: "string", enum: ["booster", "ship"] }),
+      type: { type: "string", enum: types },
+      status: { type: "string", enum: ["planned", "happening", "done", "aborted", "cancelled"] },
+      place: nullable({ type: "string", enum: places }),
+      from: nullable({ type: "string", enum: places }),
+      at: { type: "string", description: "ISO 8601 UTC. For planned events the planned time; otherwise when it happened (default: the post time)." },
+      atPrecision: { type: "string", enum: ["month", "day", "hour", "minute"] },
+      flight: nullable({ type: "integer" }),
+      engines: nullable({ type: "integer" }),
+      allEngines: nullable({ type: "boolean" }),
+      fullDuration: nullable({ type: "boolean" }),
+      result: nullable({ type: "string", enum: ["caught", "splashdown", "lost"] }),
+      forStep: nullable({ type: "string", enum: cfg.steps.map((s) => s.id) }),
+      forVehicle: nullable({ type: "string" }),
+      reason: nullable({ type: "string", description: "only for return_for_work, max 6 words, only if the post states it" }),
+      what: nullable({ type: "string", description: "only for pad_work / mission_plan / test_article, max 10 words, plain facts" }),
+      notable: nullable({ type: "boolean" }),
+      net: nullable({ type: "string", description: "launch_date only: YYYY-MM-DD" }),
+      official: nullable({ type: "boolean" }),
+      state: nullable({ type: "string", enum: ["go", "hold", "recycle", "scrub", "open", "closed"] }),
+      phase: nullable({ type: "string", enum: ["hot_staging", "booster_boostback", "ship_orbit", "payload_deploy", "reentry"] }),
+    },
+  };
+  return { type: "object", additionalProperties: false, required: ["drafts"], properties: { drafts: { type: "array", items: draft } } };
+}
+
+/** Prompt for one batch. `tracker` = current tile per active vehicle, so the AI reasons like the app does. */
+export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
+  const steps = cfg.steps.map((s) => `${s.id} (${s.kind}, ${s.appliesTo.join("/")})`).join(", ");
+  const evTypes = Object.keys(cfg.eventTypes).filter((k) => k !== "_about").join(", ");
+  const places = Object.values(cfg.places).map((p) => `${p.id} = ${p.name} [${p.aliases.slice(0, 4).join(", ")}]`).join("\n");
+  return [
+    "You read posts about SpaceX Starship and turn them into structured drafts for a tracker app.",
+    "Return JSON only, matching the schema. Use ONLY the ids listed. Never invent facts that are not in the post.",
+    "One post can give 0, 1 or several drafts. A post with no Starship progress gives 0 drafts.",
+    "",
+    "RULES",
+    "- vehicle: the id the post names (Booster 23 -> B23, Ship 43 -> S43). If the post only says 'Super Heavy', 'the booster', 'the ship': vehicle = null and set vehicleKind.",
+    "- status: planned = scheduled/announced for later; happening = under way now (rolling, testing, on the move); done = finished; aborted = attempt stopped; cancelled = called off.",
+    "- Words like 'preparing to', 'scheduled to', 'set to', 'will' mean planned, NOT done.",
+    "- A vehicle movement is type 'move' with place = destination and from = origin. If it ends at a pad, ALSO add a 'to_pad' draft.",
+    "- Road closures / beach closures -> road_closure with forStep/forVehicle only if the post says what they are for.",
+    "- Airspace closures, TFRs, hazard notices -> airspace_notice with forStep (static_fire or launch).",
+    "- Static fires: set engines (1, 6, 33 ...) and fullDuration only if the post says so.",
+    "- A launch date named by a tracker -> launch_date with net and official=false. Only SpaceX/FAA/Launch Library make official=true.",
+    "- Test tanks, test articles, '43.1' style sections -> test_article (notable=true only for Moon/HLS/depot/first-of-its-kind).",
+    "- Anything that does not fit any type -> type 'unknown' (it goes to a human).",
+    "- photoOfThis: true only if the attached photo/video shows THIS event itself. Example: 'Ship 43 rolled back to Mega Bay 2 after completing its cryo test' + a photo of the rollback -> the move draft gets photoOfThis=true, the cryo draft gets photoOfThis=false.",
+    "- No outcome (landing, flight_event) for a flight that has not launched.",
+    "",
+    `STEPS: ${steps}`,
+    `OTHER TYPES: ${evTypes}`,
+    `PLACES:\n${places}`,
+    `NEXT FLIGHTS: ${nextFlights.join(", ")}`,
+    `WHERE VEHICLES ARE NOW (use this to reason, do not copy it): ${JSON.stringify(tracker)}`,
+    "",
+    "POSTS:",
+    ...posts.map((p) => JSON.stringify({ id: p.id, by: p.handle, at: p.createdAt, text: p.text, hasMedia: Boolean(p.media && p.media.length) })),
+  ].join("\n");
+}

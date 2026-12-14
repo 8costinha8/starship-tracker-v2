@@ -1,0 +1,21 @@
+// Sanity guards: a draft that fails one is NOT merged; it goes to data/review.json > rejected with the reason.
+// Each guard exists because v1 got it wrong once.
+import { hoursBetween, isTestArticle } from "./util.mjs";
+
+/**
+ * @param ctx { now, lastFlownFlight, cfg }
+ * @returns null if OK, or a short reason string
+ */
+export function rejectReason(d, ctx) {
+  const { now, lastFlownFlight, cfg } = ctx;
+  if (!cfg.stepById[d.type] && !cfg.eventTypes[d.type]) return "unknown type (review as newType)";
+  if (d.type === "unknown") return "unknown type (review as newType)";
+  if (!cfg.statuses[d.status]) return "unknown status";
+  if (d.place && !cfg.places[d.place]) return "unknown place (add it to places.json first)";
+  // v1: 'Booster 23 caught after Flight 16' was written before Flight 16 flew.
+  if (["landing", "flight_event"].includes(d.type) && d.flight && d.flight > lastFlownFlight + 1) return "outcome for a flight that has not launched";
+  if (d.type === "landing" && d.flight === lastFlownFlight + 1 && !ctx.launchHappened) return "outcome for a flight that has not launched";
+  if ((d.status === "done" || d.status === "aborted") && d.at && hoursBetween(now, d.at) > 1) return "finished event dated in the future";
+  if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
+  return null;
+}

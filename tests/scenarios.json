@@ -1,0 +1,2091 @@
+{
+  "_about": "Saved scenarios = the tests for v2's rules. Each one is a real situation (mostly Flight 16, Dec 2026) and what the app must show or do. Named by BEHAVIOUR, never by date. Every bug fix starts by adding a scenario here that fails, then the fix makes it pass. Run: npm test.",
+  "version": 1,
+  "fixtures": {
+    "fleet": [
+      {
+        "id": "a-b23",
+        "vehicle": "B23",
+        "type": "assignment",
+        "status": "done",
+        "at": "2026-10-01T00:00:00Z",
+        "detail": {
+          "flight": 16,
+          "seeded": true
+        }
+      },
+      {
+        "id": "a-s43",
+        "vehicle": "S43",
+        "type": "assignment",
+        "status": "done",
+        "at": "2026-10-01T00:00:00Z",
+        "detail": {
+          "flight": 16,
+          "seeded": true
+        }
+      },
+      {
+        "id": "a-b24",
+        "vehicle": "B24",
+        "type": "assignment",
+        "status": "done",
+        "at": "2026-10-01T00:00:00Z",
+        "detail": {
+          "flight": 17,
+          "seeded": true
+        }
+      },
+      {
+        "id": "a-s44",
+        "vehicle": "S44",
+        "type": "assignment",
+        "status": "done",
+        "at": "2026-10-01T00:00:00Z",
+        "detail": {
+          "flight": 17,
+          "seeded": true
+        }
+      }
+    ],
+    "f16": [
+      {
+        "id": "b23-cryo",
+        "vehicle": "B23",
+        "type": "cryo",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-10-15T21:02:00Z",
+        "flight": 16
+      },
+      {
+        "id": "b23-mv1",
+        "vehicle": "B23",
+        "type": "move",
+        "status": "done",
+        "place": "mega_bay_2",
+        "at": "2026-10-30T10:00:00Z",
+        "detail": {
+          "from": "masseys"
+        }
+      },
+      {
+        "id": "b23-mv2",
+        "vehicle": "B23",
+        "type": "move",
+        "status": "done",
+        "place": "pad_2",
+        "at": "2026-12-08T12:04:00Z",
+        "detail": {
+          "from": "mega_bay_2"
+        }
+      },
+      {
+        "id": "b23-pad",
+        "vehicle": "B23",
+        "type": "to_pad",
+        "status": "done",
+        "place": "pad_2",
+        "at": "2026-12-08T12:04:00Z",
+        "flight": 16
+      },
+      {
+        "id": "s43-cryo1",
+        "vehicle": "S43",
+        "type": "cryo",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-10-22T10:00:00Z",
+        "flight": 16
+      },
+      {
+        "id": "s43-cryo2",
+        "vehicle": "S43",
+        "type": "cryo",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-10-26T10:00:00Z",
+        "flight": 16
+      },
+      {
+        "id": "s43-mv1",
+        "vehicle": "S43",
+        "type": "move",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-12-04T12:14:00Z",
+        "detail": {
+          "from": "mega_bay_2"
+        }
+      },
+      {
+        "id": "s43-sf1",
+        "vehicle": "S43",
+        "type": "static_fire",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-12-05T00:12:00Z",
+        "flight": 16,
+        "detail": {
+          "engines": 1
+        }
+      },
+      {
+        "id": "s43-sf2",
+        "vehicle": "S43",
+        "type": "static_fire",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-12-05T16:15:00Z",
+        "flight": 16,
+        "detail": {
+          "engines": 6,
+          "fullDuration": true
+        }
+      },
+      {
+        "id": "s43-mv2",
+        "vehicle": "S43",
+        "type": "move",
+        "status": "done",
+        "place": "mega_bay_2",
+        "at": "2026-12-07T01:06:00Z",
+        "detail": {
+          "from": "masseys"
+        }
+      },
+      {
+        "id": "b24-cryo",
+        "vehicle": "B24",
+        "type": "cryo",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-11-23T07:22:00Z",
+        "flight": 17
+      },
+      {
+        "id": "b24-mv1",
+        "vehicle": "B24",
+        "type": "move",
+        "status": "done",
+        "place": "gigabay",
+        "at": "2026-12-01T10:00:00Z",
+        "detail": {
+          "from": "masseys"
+        }
+      },
+      {
+        "id": "b24-mv2",
+        "vehicle": "B24",
+        "type": "move",
+        "status": "happening",
+        "place": "lc39a",
+        "at": "2026-12-06T22:23:00Z",
+        "detail": {
+          "from": "gigabay",
+          "via": "barge"
+        }
+      },
+      {
+        "id": "s44-cryo",
+        "vehicle": "S44",
+        "type": "cryo",
+        "status": "done",
+        "place": "masseys",
+        "at": "2026-11-21T10:00:00Z",
+        "flight": 17
+      },
+      {
+        "id": "s44-mv1",
+        "vehicle": "S44",
+        "type": "move",
+        "status": "done",
+        "place": "mega_bay_1",
+        "at": "2026-11-22T10:00:00Z",
+        "detail": {
+          "from": "masseys"
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "tracker: booster that rolled out shows On the pad since the rollout",
+      "fn": "trackerTile",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "phrase": "On the pad",
+        "place": "Pad 2",
+        "since": "2026-12-08T12:04:00Z"
+      }
+    },
+    {
+      "name": "tracker: ship back from its static fires shows Back in production",
+      "fn": "trackerTile",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "phrase": "Back in production",
+        "place": "Mega Bay 2",
+        "since": "2026-12-07T01:06:00Z"
+      }
+    },
+    {
+      "name": "tracker: booster on the barge to Florida shows Shipping to Florida for days",
+      "fn": "trackerTile",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "phrase": "Shipping to Florida",
+        "since": "2026-12-06T22:23:00Z"
+      }
+    },
+    {
+      "name": "tracker: a short move older than 36h stops showing On the move",
+      "fn": "trackerTile",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "x1",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "at": "2026-12-01T10:00:00Z"
+        },
+        {
+          "id": "x2",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "happening",
+          "place": "pad_2",
+          "at": "2026-12-07T10:00:00Z",
+          "detail": {
+            "from": "mega_bay_2"
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "phrase": "In production",
+        "place": "Mega Bay 2"
+      }
+    },
+    {
+      "name": "steps: a static fire implies Raptors (doneBy), never shown as a separate claim",
+      "fn": "stepStates",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "cryo": {
+          "state": "done",
+          "rounds": 2
+        },
+        "engines": {
+          "state": "doneBy",
+          "at": "2026-12-05T00:12:00Z"
+        },
+        "static_fire": {
+          "state": "done",
+          "rounds": 2
+        },
+        "to_pad": {
+          "state": "notYet"
+        },
+        "wdr": {
+          "state": "hidden"
+        }
+      }
+    },
+    {
+      "name": "steps: a booster static fire at the pad implies it rolled to the pad; a ship static fire at Massey's does not",
+      "fn": "stepStates",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-12T12:00:00Z",
+      "events": [
+        {
+          "id": "y1",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-11T20:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "y2",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-12-05T16:15:00Z",
+          "flight": 16
+        }
+      ],
+      "input": {
+        "vehicle": "B23",
+        "alsoVehicle": "S43"
+      },
+      "expect": {
+        "B23.to_pad": "doneBy",
+        "S43.to_pad": "notYet"
+      }
+    },
+    {
+      "name": "cards: newest first, next on top, implied card sits below the event that implies it, rounds in the sentence",
+      "fn": "vehicleCards",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43",
+        "nextStep": "to_pad"
+      },
+      "expect": {
+        "texts": [
+          "Roll to the pad next",
+          "Fired all six engines in a full-duration static fire",
+          "Completed a single-engine static fire",
+          "Raptors installed by 5 Dec",
+          "Completed a 2nd round of cryo tests",
+          "Completed a cryo test"
+        ]
+      }
+    },
+    {
+      "name": "cards: third cryo round reads 'Completed a 3rd round of cryo tests' with the date top right",
+      "fn": "vehicleCards",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "c1",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-11-20T07:00:00Z"
+        },
+        {
+          "id": "c2",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-11-23T07:22:00Z"
+        },
+        {
+          "id": "c3",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-11-27T07:00:00Z"
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "first": {
+          "text": "Completed a 3rd round of cryo tests",
+          "date": "27 Nov"
+        }
+      }
+    },
+    {
+      "name": "dots: S43 shows 3 of 5 (cryo, Raptors by static fire, static fire)",
+      "fn": "vehicleDots",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "done": 3,
+        "total": 5,
+        "order": [
+          "cryo",
+          "engines",
+          "static_fire",
+          "to_pad",
+          "stacked"
+        ]
+      }
+    },
+    {
+      "name": "dots: booster order puts the pad before the static fire",
+      "fn": "vehicleDots",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "order": [
+          "cryo",
+          "engines",
+          "to_pad",
+          "static_fire",
+          "stacked"
+        ]
+      }
+    },
+    {
+      "name": "next: the booster static fire beats the ship roll to the pad (importance)",
+      "fn": "nextMove",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "text": "Booster 23 · Static fire next",
+        "imminent": false
+      }
+    },
+    {
+      "name": "next: a road closure for the ship's rollout makes it imminent, and imminent beats important",
+      "fn": "nextMove",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "rc1",
+          "vehicle": null,
+          "type": "road_closure",
+          "status": "planned",
+          "at": "2026-12-10T05:00:00Z",
+          "detail": {
+            "forStep": "to_pad",
+            "forVehicle": "S43",
+            "windowStart": "2026-12-10T05:00:00Z"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "text": "Ship 43 · Roll to the pad tomorrow",
+        "imminent": true
+      }
+    },
+    {
+      "name": "next: once the booster static fire is done, stacking (70) beats the ship rollout (50)",
+      "fn": "nextMove",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-11T09:00:00Z",
+      "events": [
+        {
+          "id": "b23-sf",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-10T20:00:00Z",
+          "flight": 16,
+          "detail": {
+            "engines": 33,
+            "allEngines": true
+          }
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "text": "Booster 23 · Stacking next"
+      }
+    },
+    {
+      "name": "next: an aborted static fire that never completed keeps the static fire as next",
+      "fn": "nextMove",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-11T09:00:00Z",
+      "events": [
+        {
+          "id": "b23-ab",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "aborted",
+          "place": "pad_2",
+          "at": "2026-12-10T20:00:00Z",
+          "flight": 16
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "text": "Booster 23 · Static fire next"
+      }
+    },
+    {
+      "name": "next: an optional wet dress rehearsal only becomes next when announced, and then wins if imminent",
+      "fn": "nextMove",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T09:00:00Z",
+      "events": [
+        {
+          "id": "w1",
+          "vehicle": "B23",
+          "type": "stacked",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-13T10:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w2",
+          "vehicle": "S43",
+          "type": "stacked",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-13T12:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w3",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-11T20:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w4",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-12-05T16:15:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w5",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-10-15T21:02:00Z"
+        },
+        {
+          "id": "w6",
+          "vehicle": "S43",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-10-22T10:00:00Z"
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "thenAdd": {
+          "id": "w7",
+          "vehicle": "B23",
+          "type": "wdr",
+          "status": "planned",
+          "place": "pad_2",
+          "at": "2026-12-15T02:00:00Z",
+          "flight": 16
+        }
+      },
+      "expect": {
+        "before": "Launch next",
+        "after": "Booster 23 · Wet dress rehearsal tomorrow"
+      }
+    },
+    {
+      "name": "next: an airspace notice for Flight 16 never makes a Flight 17 vehicle's static fire imminent",
+      "fn": "vehicleNextCase",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "an",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-10T08:00:00Z",
+          "detail": {
+            "forStep": "static_fire",
+            "forFlight": 16,
+            "windowStart": "2026-12-10T08:00:00Z"
+          }
+        }
+      ],
+      "input": {
+        "vehicles": [
+          "B23",
+          "S44"
+        ]
+      },
+      "expect": {
+        "texts": [
+          "Static fire tomorrow",
+          "Static fire next"
+        ]
+      }
+    },
+    {
+      "name": "cards: the next card uses the same words as the tile when it is imminent",
+      "fn": "vehicleCards",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "an",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-10T08:00:00Z",
+          "detail": {
+            "forStep": "static_fire",
+            "forFlight": 16,
+            "windowStart": "2026-12-10T08:00:00Z"
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "B23",
+        "useVehicleNext": true
+      },
+      "expect": {
+        "first": {
+          "text": "Static fire tomorrow",
+          "date": ""
+        }
+      }
+    },
+    {
+      "name": "steps: an abort after a completed round never downgrades the step",
+      "fn": "stepStates",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "s43-ab",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "aborted",
+          "place": "masseys",
+          "at": "2026-12-06T10:00:00Z",
+          "flight": 16
+        }
+      ],
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "static_fire": {
+          "state": "done",
+          "rounds": 2
+        }
+      }
+    },
+    {
+      "name": "merge: tracker first, SpaceX later -> one event, confirmed, SpaceX photo (earliest first, best later)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-10T23:30:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "type": "static_fire",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-10T20:00:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 33
+            },
+            "source": {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/1",
+              "postedAt": "2026-12-10T20:05:00Z",
+              "credit": "TrackingTheSB",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": [
+                {
+                  "url": "t.jpg",
+                  "width": 1600,
+                  "height": 900,
+                  "type": "photo"
+                }
+              ]
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "static_fire",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-10T20:00:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 33
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-10T23:00:00Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": [
+                {
+                  "url": "spacex.jpg",
+                  "width": 3000,
+                  "height": 2000,
+                  "type": "photo"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "certainty": "confirmed",
+          "sources": 2,
+          "photoUrl": "spacex.jpg"
+        }
+      }
+    },
+    {
+      "name": "merge: a single-engine and a six-engine static fire on the same day are two events",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-05T17:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-05T00:12:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 1
+            },
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "u1",
+              "postedAt": "2026-12-05T00:20:00Z",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "type": "static_fire",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-05T16:15:00Z",
+            "flight": 16,
+            "detail": {
+              "engines": 6,
+              "fullDuration": true
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "u2",
+              "postedAt": "2026-12-05T16:30:00Z",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 2,
+        "lastPush": "big"
+      }
+    },
+    {
+      "name": "merge: an unnamed 'Super Heavy' move is claimed later by a named post",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "p1",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "at": "2026-12-01T10:00:00Z"
+        },
+        {
+          "id": "p2",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "at": "2026-12-01T11:00:00Z"
+        }
+      ],
+      "input": {
+        "resolve": true,
+        "drafts": [
+          {
+            "vehicle": null,
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-09T10:00:00Z",
+            "source": {
+              "handle": "LabPadre",
+              "url": "u3",
+              "postedAt": "2026-12-09T10:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-09T11:00:00Z",
+            "source": {
+              "handle": "RGVaerialphotos",
+              "url": "u4",
+              "postedAt": "2026-12-09T11:00:00Z",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "afterFirstVehicle": null,
+        "newEvents": 1,
+        "last": {
+          "vehicle": "B24",
+          "sources": 2
+        }
+      }
+    },
+    {
+      "name": "resolve: 'Super Heavy left the Gigabay' can only be Booster 24",
+      "fn": "resolveVehicle",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-06T23:00:00Z",
+      "events": [
+        {
+          "id": "q1",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "at": "2026-12-01T10:00:00Z"
+        },
+        {
+          "id": "q2",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "place": "gigabay",
+          "at": "2026-12-01T10:00:00Z"
+        }
+      ],
+      "input": {
+        "flights": [
+          16,
+          17
+        ],
+        "draft": {
+          "vehicle": null,
+          "vehicleKind": "booster",
+          "type": "move",
+          "status": "happening",
+          "place": "lc39a",
+          "at": "2026-12-06T22:23:00Z",
+          "detail": {
+            "from": "gigabay"
+          }
+        }
+      },
+      "expect": {
+        "vehicle": "B24"
+      }
+    },
+    {
+      "name": "photos: a tracker photo is never shown; an empty card takes a top photographer's shot even when late; SpaceX replaces any time",
+      "fn": "photoSequence",
+      "now": "2026-12-20T00:00:00Z",
+      "input": {
+        "eventAt": "2026-12-10T20:00:00Z",
+        "sources": [
+          {
+            "handle": "TrackingTheSB",
+            "postedAt": "2026-12-10T21:00:00Z",
+            "photoRank": 4,
+            "media": [
+              {
+                "url": "r4.jpg",
+                "width": 1600,
+                "height": 900
+              }
+            ]
+          },
+          {
+            "handle": "RGVaerialphotos",
+            "postedAt": "2026-12-13T21:00:00Z",
+            "photoRank": 2,
+            "media": [
+              {
+                "url": "r2late.jpg",
+                "width": 2000,
+                "height": 1200
+              }
+            ]
+          },
+          {
+            "handle": "SpaceX",
+            "postedAt": "2026-12-15T00:00:00Z",
+            "photoRank": 1,
+            "media": [
+              {
+                "url": "r1.jpg",
+                "width": 3000,
+                "height": 2000
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "after": [
+          null,
+          "r2late.jpg",
+          "r1.jpg"
+        ]
+      }
+    },
+    {
+      "name": "photos: same source, newer shot wins inside the window; portrait and small images are skipped",
+      "fn": "photoSequence",
+      "now": "2026-12-11T00:00:00Z",
+      "input": {
+        "eventAt": "2026-12-10T20:00:00Z",
+        "sources": [
+          {
+            "handle": "RGVaerialphotos",
+            "postedAt": "2026-12-10T21:00:00Z",
+            "photoRank": 2,
+            "media": [
+              {
+                "url": "a.jpg",
+                "width": 1600,
+                "height": 900
+              }
+            ]
+          },
+          {
+            "handle": "RGVaerialphotos",
+            "postedAt": "2026-12-10T23:00:00Z",
+            "photoRank": 2,
+            "media": [
+              {
+                "url": "portrait.jpg",
+                "width": 900,
+                "height": 1600
+              },
+              {
+                "url": "small.jpg",
+                "width": 600,
+                "height": 400
+              }
+            ]
+          },
+          {
+            "handle": "RGVaerialphotos",
+            "postedAt": "2026-12-11T09:00:00Z",
+            "photoRank": 2,
+            "media": [
+              {
+                "url": "b.jpg",
+                "width": 2400,
+                "height": 1350
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "after": [
+          "a.jpg",
+          "a.jpg",
+          "b.jpg"
+        ]
+      }
+    },
+    {
+      "name": "photos: a hand pick survives every source except a SpaceX photo posted after the pick",
+      "fn": "photoSequence",
+      "now": "2026-12-12T00:00:00Z",
+      "input": {
+        "eventAt": "2026-12-10T20:00:00Z",
+        "lockFirst": true,
+        "pickedAt": "2026-12-11T09:00:00Z",
+        "sources": [
+          {
+            "handle": "LabPadre",
+            "postedAt": "2026-12-10T21:00:00Z",
+            "photoRank": 3,
+            "media": [
+              {
+                "url": "pick.jpg",
+                "width": 1600,
+                "height": 900
+              }
+            ]
+          },
+          {
+            "handle": "SpaceX",
+            "postedAt": "2026-12-10T22:00:00Z",
+            "photoRank": 1,
+            "media": [
+              {
+                "url": "sx-before-pick.jpg",
+                "width": 3000,
+                "height": 2000
+              }
+            ]
+          },
+          {
+            "handle": "RGVaerialphotos",
+            "postedAt": "2026-12-11T10:00:00Z",
+            "photoRank": 2,
+            "media": [
+              {
+                "url": "rgv-after.jpg",
+                "width": 2400,
+                "height": 1350
+              }
+            ]
+          },
+          {
+            "handle": "SpaceX",
+            "postedAt": "2026-12-11T18:00:00Z",
+            "photoRank": 1,
+            "media": [
+              {
+                "url": "sx-after-pick.jpg",
+                "width": 3000,
+                "height": 2000
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "after": [
+          "pick.jpg",
+          "pick.jpg",
+          "pick.jpg",
+          "sx-after-pick.jpg"
+        ]
+      }
+    },
+    {
+      "name": "photos: only a livestream still so far -> no photo, flagged for Bernardo after 24h with the still as a candidate; clears when RGV posts",
+      "fn": "photoReviewCase",
+      "now": "2026-12-11T21:00:00Z",
+      "input": {
+        "event": {
+          "id": "pr",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-10T20:00:00Z",
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "lp",
+              "postedAt": "2026-12-10T20:02:00Z",
+              "photoRank": 3,
+              "media": [
+                {
+                  "url": "still.jpg",
+                  "width": 1920,
+                  "height": 1080
+                }
+              ]
+            }
+          ]
+        },
+        "later": {
+          "handle": "RGVaerialphotos",
+          "url": "rgv",
+          "postedAt": "2026-12-11T22:00:00Z",
+          "photoRank": 2,
+          "media": [
+            {
+              "url": "rgv.jpg",
+              "width": 2400,
+              "height": 1350
+            }
+          ]
+        }
+      },
+      "expect": {
+        "photoBefore": null,
+        "flagged": true,
+        "candidates": [
+          "still.jpg"
+        ],
+        "photoAfter": "rgv.jpg",
+        "flaggedAfter": false
+      }
+    },
+    {
+      "name": "photos: a later post that only mentions the cryo test (photo of the rollback) adds its link but never changes the cryo photo",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-10-22T18:05:00Z",
+      "input": {
+        "postMediaRule": true,
+        "drafts": [
+          {
+            "post": "p1",
+            "vehicle": "S43",
+            "type": "cryo",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-10-22T10:00:00Z",
+            "source": {
+              "handle": "RGVaerialphotos",
+              "url": "u1",
+              "postedAt": "2026-10-22T10:05:00Z",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": [
+                {
+                  "url": "frosted-cryo.jpg",
+                  "width": 2000,
+                  "height": 1200
+                }
+              ]
+            }
+          },
+          {
+            "post": "p2",
+            "photoOfThis": false,
+            "vehicle": "S43",
+            "type": "cryo",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-10-22T10:00:00Z",
+            "source": {
+              "handle": "RGVaerialphotos",
+              "url": "u2",
+              "postedAt": "2026-10-22T18:00:00Z",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": [
+                {
+                  "url": "rollback.jpg",
+                  "width": 2000,
+                  "height": 1200
+                }
+              ]
+            }
+          },
+          {
+            "post": "p2",
+            "photoOfThis": true,
+            "vehicle": "S43",
+            "type": "move",
+            "status": "done",
+            "place": "mega_bay_2",
+            "at": "2026-10-22T17:30:00Z",
+            "detail": {
+              "from": "masseys"
+            },
+            "source": {
+              "handle": "RGVaerialphotos",
+              "url": "u2",
+              "postedAt": "2026-10-22T18:00:00Z",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": [
+                {
+                  "url": "rollback.jpg",
+                  "width": 2000,
+                  "height": 1200
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 2,
+        "photoOf": {
+          "cryo": "frosted-cryo.jpg",
+          "move": "rollback.jpg"
+        },
+        "sourcesOf": {
+          "cryo": 2
+        }
+      }
+    },
+    {
+      "name": "photos: when one post gives several drafts and the AI marks none as shown in the photo, no card gets that photo",
+      "fn": "postMediaRule",
+      "input": {
+        "drafts": [
+          {
+            "post": "p9",
+            "type": "cryo",
+            "vehicle": "S43"
+          },
+          {
+            "post": "p9",
+            "type": "move",
+            "vehicle": "S43"
+          },
+          {
+            "post": "p10",
+            "type": "static_fire",
+            "vehicle": "B23"
+          },
+          {
+            "post": "p11",
+            "type": "cryo",
+            "vehicle": "B24",
+            "photoOfThis": true
+          },
+          {
+            "post": "p11",
+            "type": "move",
+            "vehicle": "B24",
+            "photoOfThis": false
+          }
+        ]
+      },
+      "expect": {
+        "photoOfThis": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "credit: a second-line relay credits and ranks the original photographer",
+      "fn": "creditOf",
+      "input": {
+        "post": {
+          "handle": "Blobifie",
+          "url": "https://x.com/Blobifie/status/9",
+          "text": "Ship 43 back at Massey's 📸 @RGVaerialphotos",
+          "quoted": null
+        }
+      },
+      "expect": {
+        "credit": "RGVaerialphotos",
+        "photoRank": 2,
+        "factTier": "reported"
+      }
+    },
+    {
+      "name": "credit: a quoted SpaceX post gives SpaceX the credit, link and rank",
+      "fn": "creditOf",
+      "input": {
+        "post": {
+          "handle": "Flight2Starship",
+          "url": "https://x.com/Flight2Starship/status/8",
+          "text": "Look at this!",
+          "quoted": {
+            "handle": "SpaceX",
+            "url": "https://x.com/SpaceX/status/7"
+          }
+        }
+      },
+      "expect": {
+        "credit": "SpaceX",
+        "creditUrl": "https://x.com/SpaceX/status/7",
+        "photoRank": 1,
+        "factTier": "confirmed"
+      }
+    },
+    {
+      "name": "filter: generous but not blind",
+      "fn": "passesFilter",
+      "input": {
+        "posts": [
+          {
+            "handle": "elonmusk",
+            "text": "Great quarter for Tesla",
+            "authorId": "1"
+          },
+          {
+            "handle": "elonmusk",
+            "text": "Starship Flight 16 will try to catch both stages",
+            "authorId": "1"
+          },
+          {
+            "handle": "LabPadre",
+            "text": "Good morning from the coast",
+            "media": [
+              {
+                "url": "m.jpg"
+              }
+            ],
+            "authorId": "2"
+          },
+          {
+            "handle": "TrackingTheSB",
+            "text": "Highway 4 closure tonight 23:00-04:00",
+            "authorId": "3"
+          },
+          {
+            "handle": "TrackingTheSB",
+            "text": "Thanks!",
+            "inReplyToUserId": "99",
+            "authorId": "3"
+          },
+          {
+            "handle": "TrackingTheSB",
+            "text": "Update: rollout delayed to tomorrow",
+            "inReplyToUserId": "3",
+            "authorId": "3"
+          },
+          {
+            "handle": "Blobifie",
+            "text": "New merch drop this weekend",
+            "authorId": "4"
+          },
+          {
+            "handle": "SomeoneElse",
+            "text": "Ship 43 static fire!",
+            "authorId": "5"
+          },
+          {
+            "handle": "Blobifie",
+            "text": "The stack is back at Massey's",
+            "authorId": "4"
+          }
+        ]
+      },
+      "expect": {
+        "pass": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "name": "push: levels and the one-push-per-status rule",
+      "fn": "pushCases",
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "cases": [
+          {
+            "label": "shuffle inside one site",
+            "prev": null,
+            "ev": {
+              "id": "m1",
+              "vehicle": "B23",
+              "type": "move",
+              "status": "happening",
+              "place": "gigabay",
+              "at": "2026-12-09T11:50:00Z",
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            }
+          },
+          {
+            "label": "move between sites",
+            "prev": null,
+            "ev": {
+              "id": "m2",
+              "vehicle": "S43",
+              "type": "move",
+              "status": "happening",
+              "place": "masseys",
+              "at": "2026-12-09T11:50:00Z",
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            }
+          },
+          {
+            "label": "arrival 1h after the on-the-move push",
+            "prev": {
+              "id": "m3",
+              "vehicle": "S43",
+              "type": "move",
+              "status": "happening",
+              "place": "masseys",
+              "at": "2026-12-09T11:00:00Z",
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            },
+            "ev": {
+              "id": "m3",
+              "vehicle": "S43",
+              "type": "move",
+              "status": "done",
+              "place": "masseys",
+              "at": "2026-12-09T11:50:00Z",
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            },
+            "pushLog": [
+              {
+                "eventId": "m3",
+                "status": "happening",
+                "level": "normal",
+                "at": "2026-12-09T11:00:00Z"
+              }
+            ]
+          },
+          {
+            "label": "static fire complete",
+            "prev": null,
+            "ev": {
+              "id": "sf",
+              "vehicle": "B23",
+              "type": "static_fire",
+              "status": "done",
+              "place": "pad_2",
+              "at": "2026-12-09T11:30:00Z",
+              "flight": 16,
+              "detail": {
+                "engines": 33,
+                "allEngines": true
+              }
+            }
+          },
+          {
+            "label": "same status again (new source only)",
+            "prev": {
+              "id": "sf2",
+              "vehicle": "B23",
+              "type": "static_fire",
+              "status": "done",
+              "at": "2026-12-09T11:30:00Z"
+            },
+            "ev": {
+              "id": "sf2",
+              "vehicle": "B23",
+              "type": "static_fire",
+              "status": "done",
+              "at": "2026-12-09T11:30:00Z"
+            },
+            "pushLog": [
+              {
+                "eventId": "sf2",
+                "status": "done",
+                "level": "big",
+                "at": "2026-12-09T11:35:00Z"
+              }
+            ]
+          },
+          {
+            "label": "implied step",
+            "prev": null,
+            "ev": {
+              "id": "imp",
+              "vehicle": "B23",
+              "type": "engines",
+              "status": "done",
+              "certainty": "implied",
+              "at": "2026-12-09T11:30:00Z"
+            }
+          },
+          {
+            "label": "tracker-only launch date",
+            "prev": null,
+            "ev": {
+              "id": "ld",
+              "type": "launch_date",
+              "status": "done",
+              "flight": 16,
+              "at": "2026-12-09T11:30:00Z",
+              "detail": {
+                "net": "2026-12-16",
+                "official": false
+              }
+            }
+          },
+          {
+            "label": "road closure with no known purpose",
+            "prev": null,
+            "ev": {
+              "id": "rc",
+              "type": "road_closure",
+              "status": "planned",
+              "at": "2026-12-09T23:00:00Z",
+              "detail": {}
+            }
+          },
+          {
+            "label": "road closure for a rollout",
+            "prev": null,
+            "ev": {
+              "id": "rc2",
+              "type": "road_closure",
+              "status": "planned",
+              "at": "2026-12-09T23:00:00Z",
+              "detail": {
+                "forStep": "to_pad",
+                "forVehicle": "S43"
+              }
+            }
+          },
+          {
+            "label": "scrub",
+            "prev": null,
+            "ev": {
+              "id": "sc",
+              "type": "launch_status",
+              "status": "done",
+              "flight": 16,
+              "at": "2026-12-09T11:55:00Z",
+              "detail": {
+                "state": "scrub"
+              }
+            }
+          },
+          {
+            "label": "backfilled old event",
+            "prev": null,
+            "ev": {
+              "id": "old",
+              "vehicle": "S43",
+              "type": "cryo",
+              "status": "done",
+              "at": "2026-10-22T10:00:00Z"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          null,
+          "normal",
+          null,
+          "big",
+          null,
+          null,
+          null,
+          null,
+          "normal",
+          "big",
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: static fire text uses the card sentence",
+      "fn": "pushText",
+      "now": "2026-12-05T16:30:00Z",
+      "input": {
+        "ev": {
+          "id": "s",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-12-05T16:15:00Z",
+          "flight": 16,
+          "detail": {
+            "engines": 6,
+            "fullDuration": true
+          }
+        }
+      },
+      "expect": {
+        "title": "💥 Static fires · Flight 16",
+        "body": "Ship 43: Fired all six engines in a full-duration static fire"
+      }
+    },
+    {
+      "name": "recap: 08:45 UK sums up the night, once",
+      "fn": "recap",
+      "now": "2026-12-10T08:50:00Z",
+      "input": {
+        "lastRecapDay": null,
+        "pushLog": [
+          {
+            "eventId": "e0",
+            "level": "normal",
+            "at": "2026-12-09T22:30:00Z",
+            "body": "Too early"
+          },
+          {
+            "eventId": "e1",
+            "level": "normal",
+            "at": "2026-12-10T01:00:00Z",
+            "body": "Ship 43 is on the move to Pad 2"
+          },
+          {
+            "eventId": "e2",
+            "level": "big",
+            "at": "2026-12-10T03:00:00Z",
+            "body": "Booster 23: Fired all 33 engines in a static fire"
+          }
+        ]
+      },
+      "expect": {
+        "day": "2026-12-10",
+        "body": "Ship 43 is on the move to Pad 2 · Booster 23: Fired all 33 engines in a static fire"
+      }
+    },
+    {
+      "name": "recap: nothing before 08:45, nothing twice, no recap when the night was quiet",
+      "fn": "recapCases",
+      "input": {
+        "cases": [
+          {
+            "now": "2026-12-10T08:30:00Z",
+            "lastRecapDay": null,
+            "pushLog": [
+              {
+                "eventId": "e1",
+                "level": "normal",
+                "at": "2026-12-10T01:00:00Z",
+                "body": "x"
+              }
+            ]
+          },
+          {
+            "now": "2026-12-10T09:05:00Z",
+            "lastRecapDay": "2026-12-10",
+            "pushLog": [
+              {
+                "eventId": "e1",
+                "level": "normal",
+                "at": "2026-12-10T01:00:00Z",
+                "body": "x"
+              }
+            ]
+          },
+          {
+            "now": "2026-12-10T08:50:00Z",
+            "lastRecapDay": null,
+            "pushLog": []
+          },
+          {
+            "now": "2027-06-10T07:50:00Z",
+            "lastRecapDay": null,
+            "pushLog": [
+              {
+                "eventId": "e1",
+                "level": "normal",
+                "at": "2027-06-10T01:00:00Z",
+                "body": "summer"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          "none",
+          "none",
+          "quiet",
+          "push"
+        ]
+      }
+    },
+    {
+      "name": "dates: say it plainly or say less",
+      "fn": "launchDateCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "net": "2026-12-31T00:00:00Z",
+              "precision": "month"
+            },
+            "trackers": [
+              {
+                "net": "2026-12-16",
+                "handle": "TrackingTheSB"
+              },
+              {
+                "net": "2026-12-16",
+                "handle": "NASASpaceflight"
+              }
+            ]
+          },
+          {
+            "ll2": {
+              "net": "2026-12-31T00:00:00Z",
+              "precision": "month"
+            },
+            "trackers": [
+              {
+                "net": "2026-12-16",
+                "handle": "TrackingTheSB"
+              }
+            ]
+          },
+          {
+            "ll2": {
+              "net": "2026-12-18T23:30:00Z",
+              "precision": "hour"
+            },
+            "trackers": []
+          },
+          {
+            "ll2": null,
+            "trackers": []
+          }
+        ]
+      },
+      "expect": {
+        "texts": [
+          "NET 16 Dec",
+          "NET December",
+          "NET 18 Dec",
+          "No date yet"
+        ],
+        "official": [
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "guards: v1 mistakes are rejected before they reach the app",
+      "fn": "guardCases",
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "vehicle": "B23",
+            "type": "landing",
+            "status": "done",
+            "flight": 16,
+            "at": "2026-11-15T10:00:00Z",
+            "detail": {
+              "result": "caught"
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "static_fire",
+            "status": "done",
+            "flight": 16,
+            "at": "2026-12-12T10:00:00Z"
+          },
+          {
+            "vehicle": "S43.1",
+            "type": "cryo",
+            "status": "done",
+            "at": "2026-12-01T10:00:00Z"
+          },
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "happening",
+            "place": "secret_base",
+            "at": "2026-12-09T10:00:00Z"
+          },
+          {
+            "vehicle": "B23",
+            "type": "static_fire",
+            "status": "planned",
+            "flight": 16,
+            "at": "2026-12-12T10:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "fleet: a scrapped ship stays in its section with a pill, at the bottom, and the replacement joins",
+      "fn": "fleetCases",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-20T12:00:00Z",
+      "events": [
+        {
+          "id": "z1",
+          "vehicle": "S43",
+          "type": "scrapped",
+          "status": "done",
+          "at": "2026-12-15T10:00:00Z"
+        },
+        {
+          "id": "z2",
+          "vehicle": "S45",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-12-16T10:00:00Z",
+          "detail": {
+            "flight": 16,
+            "replaces": "S43"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "order": [
+          "B23",
+          "S45",
+          "S43"
+        ],
+        "S43removed": "scrapped",
+        "S43phrase": "Scrapped"
+      }
+    },
+    {
+      "name": "general: date line, licence line, live notices (until they expire), pad work, newest first",
+      "fn": "generalCards",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "events": [
+        {
+          "id": "g1",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-10T08:00:00Z",
+          "detail": {
+            "forStep": "static_fire",
+            "forFlight": 16,
+            "windowStart": "2026-12-10T08:00:00Z"
+          }
+        },
+        {
+          "id": "g2",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-01T08:00:00Z",
+          "detail": {
+            "forStep": "static_fire",
+            "forFlight": 16
+          }
+        },
+        {
+          "id": "g3",
+          "type": "pad_work",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-05T01:14:00Z",
+          "detail": {
+            "what": "Deluge system part-tested"
+          }
+        },
+        {
+          "id": "g4",
+          "type": "pad_work",
+          "status": "done",
+          "place": "pad_1",
+          "flight": 17,
+          "at": "2026-12-06T01:14:00Z",
+          "detail": {
+            "what": "Chopsticks lifted"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "ll2": {
+          "net": "2026-12-31T00:00:00Z",
+          "precision": "month"
+        },
+        "trackers": [
+          {
+            "net": "2026-12-16",
+            "handle": "TrackingTheSB"
+          },
+          {
+            "net": "2026-12-16",
+            "handle": "NASASpaceflight"
+          }
+        ]
+      },
+      "expect": {
+        "texts": [
+          "NET 16 Dec",
+          "No Flight 16 licence yet",
+          "Airspace closures posted tomorrow for a static fire",
+          "Deluge system part-tested at Pad 2"
+        ]
+      }
+    },
+    {
+      "name": "updates: record entries only (no moves), newest first, grouped by UK day",
+      "fn": "updatesFeed",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "flights": [
+          16,
+          17
+        ]
+      },
+      "expect": {
+        "days": [
+          "8 Dec",
+          "5 Dec",
+          "23 Nov",
+          "21 Nov",
+          "26 Oct",
+          "22 Oct",
+          "15 Oct"
+        ],
+        "first": "Booster 23: Rolled out to Pad 2",
+        "day2": [
+          "Ship 43: Fired all six engines in a full-duration static fire",
+          "Ship 43: Completed a single-engine static fire"
+        ]
+      }
+    },
+    {
+      "name": "chip: six dots for the upcoming card (full only when both vehicles have it)",
+      "fn": "progressChip",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "flight": 16,
+        "dateLine": {
+          "official": false,
+          "day": "2026-12-16"
+        }
+      },
+      "expect": {
+        "fills": [
+          "full",
+          "half",
+          "half",
+          "half",
+          "empty",
+          "half"
+        ],
+        "done": 1,
+        "total": 6
+      }
+    }
+  ]
+}
