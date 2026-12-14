@@ -120,12 +120,16 @@ Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo ca
 3. Upcoming card goes live: Launch Library line via `launchDateLine()`, `nextMove()` line, `progressChip()`.
 4. Updates page `#/updates` with `updatesFeed()`.
 5. Deep links: `#/road/16/B23`, `#/updates`.
+6. **Upcoming card's Road pill expands in place, in v1's look (Bernardo, 14 Dec):** the down-arrow pill opens the quick overview (one row per key milestone: icon, name, status pill, one line). The Phase 2 stand-in in `src/app/fixtures/upcoming.json` is replaced: the overview, the pill's dots and count, and the Road page all read the SAME data (`progressChip()` and the Road page's record), so they cannot disagree. Tapping a row opens the Road page scrolled to that vehicle's card, with that milestone highlighted (deep link `#/road/16/B23?m=static`). Both collapsed Road pill looks (upcoming card and past cards) come from `config/theme.json > pills`.
+7. **The archived Road is built automatically (Bernardo, 14 Dec):** from Flight 16 on, when a flight launches and its events move to `data/archive/flight-N.json`, a pure core function `archivedRoad(events)` builds the past card's Road pill (dots, "6 of 6 done") and its timeline boxes (vehicle, pill, two short lines, dates only from the record). The checker writes the result into `data/flights-auto.json` once, so the Flight Log needs no event history for old flights. Nothing is copied by hand from Flight 16 on. Flights 14 and 15 keep their hand-copied `road` block in `content/flights/N.json` (static, from v1); Flights 1-13 come from Phase 7 research. A hand-written `road` block is used only when there is no automatic one. Scenario first: a fixture Flight 16 event record gives the expected boxes, and a milestone with no record is left out, never guessed.
 
 **Done when** (on Bernardo's phone):
 - The Road page matches the approved mockup's structure: tracker tiles on top, a separate card per vehicle, next step on top as a dashed card, newest first.
 - The upcoming card shows one next line (today: "Booster 23 · Static fire next" unless something changed).
 - No hedge words anywhere. Dates show "NET 16 Dec" or "NET December", never "estimated".
 - Opening `#/updates` shows the latest record entries grouped by day.
+- The upcoming card's pill expands to the overview; its dots, count and rows match the Road page; tapping a row lands on that vehicle's card with the milestone highlighted.
+- A fixture "launched" Flight 16 produces its past-card Road pill and boxes with no hand-written data.
 
 **Do not**: show live-layer signals (moves, closures) as cards. They belong in tiles, General notices and pushes.
 
@@ -179,8 +183,10 @@ Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo ca
 1. For flights 1-14, fill `content/flights/N.json`: headline (short, one idea), story (2-4 sentences, plain words), 4-10 gallery photos in story order, highlights link. Prefer SpaceX's own photos (check the licence; credit SpaceX).
 2. Flight 15: rewrite with Bernardo. Facts to reflect: Ship 42 was the first Starship upper stage caught by the tower after an orbital flight; Booster 22 did not return to the tower (a low-fuel alarm cut its boostback short). Do not claim how the booster ended unless Bernardo confirms the source.
 3. Bernardo approves each flight's text before it ships.
+4. **Every past flight looks like Flight 15** (Bernardo, 14 Dec): a full moving gallery, highlights, and the Road pill with its timeline boxes. Photos that need fill and missing highlights are fixed here, not before.
+5. **Flights 1 to 13 need their Road data researched from trusted sources** (SpaceX, FAA and the other trusted accounts in `config/sources.json`). Only include dates you can confirm, and leave a box out rather than guess. Early flights that don't fit the six milestones just show the ones that apply (the pill's "N of N done" counts only the boxes shown). Each flight's research (box, date, source link) goes to Bernardo for approval before it ships.
 
-**Done when**: Bernardo scrolls the whole log and every card has the same structure and quality.
+**Done when**: Bernardo scrolls the whole log and every card has the same structure and quality: gallery, highlights, and a Road pill with only confirmed boxes.
 
 ---
 
