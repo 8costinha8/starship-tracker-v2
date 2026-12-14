@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-14T15:50:09.423Z",
+ "lastRunAt": "2026-12-14T16:05:18.673Z",
  "backfill": {
   "at": "2026-12-14T15:36:55.873Z",
   "posts": 331,
   "source": "v1 data/review-sources.json"
  },
- "sinceId": "2132501349380001919",
+ "sinceId": "2132503881372356832",
  "health": {
-  "lastRun": "2026-12-14T15:50:09.423Z",
-  "lastRunMs": 9292,
-  "lastSuccess": "2026-12-14T15:50:09.423Z",
+  "lastRun": "2026-12-14T16:05:18.673Z",
+  "lastRunMs": 797,
+  "lastSuccess": "2026-12-14T16:05:18.673Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T15:50:09.423Z",
+  "fetchedAt": "2026-12-14T16:05:18.673Z",
   "launches": [
    {
     "flight": 16,
@@ -92,6 +92,21 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2132503881372356832",
+   "url": "https://x.com/elonmusk/status/2132503881372356832",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "This is why SpaceX had to rescue the astronauts https://t.co/D6uZTEcM0v",
+   "createdAt": "2026-12-14T15:51:59.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "veyra0x",
+    "url": "https://x.com/veyra0x/status/2132176011349668146"
+   }
+  }
+ ],
  "droppedCheckDay": "2026-12-14"
 }
