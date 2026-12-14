@@ -614,20 +614,41 @@
    "backfillPosts": 369,
    "ok": true,
    "ms": 480929
+  },
+  {
+   "at": "2026-12-14T20:15:09.098Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 2,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 2850,
+   "outputTokens": 1060,
+   "reasoningTokens": 846,
+   "ll2Calls": 1,
+   "newsCalls": 1,
+   "posts": 2,
+   "passed": 2,
+   "drafts": 2,
+   "merged": 2,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 25828
   }
  ],
  "days": {
   "2026-12-14": {
-   "runs": 30,
-   "xCalls": 26,
-   "xPosts": 208,
-   "aiCalls": 165,
-   "inputTokens": 798822,
-   "outputTokens": 486596,
-   "reasoningTokens": 167968,
-   "ll2Calls": 13,
-   "newsCalls": 9,
-   "xRepostReads": 16
+   "runs": 31,
+   "xCalls": 27,
+   "xPosts": 210,
+   "aiCalls": 166,
+   "inputTokens": 801672,
+   "outputTokens": 487656,
+   "reasoningTokens": 168814,
+   "ll2Calls": 14,
+   "newsCalls": 10,
+   "xRepostReads": 17
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -688,6 +709,14 @@
     "original": "https://x.com/dpoddolphinpro/status/2132554857865257065",
     "postedAt": "2026-12-14T19:20:58.000Z",
     "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-14T20:15:09.098Z",
+    "post": "https://x.com/Flight2Starship/status/2132566184226857095",
+    "original": "https://x.com/SpaceX/status/2132551060375933140",
+    "postedAt": "2026-12-14T19:59:34.000Z",
+    "event": "ev_1cmvdfv",
     "first": false
    }
   ]
