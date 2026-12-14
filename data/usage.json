@@ -721,20 +721,41 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 3647
+  },
+  {
+   "at": "2026-12-14T21:20:09.651Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 2,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 2956,
+   "outputTokens": 1593,
+   "reasoningTokens": 1165,
+   "ll2Calls": 1,
+   "newsCalls": 1,
+   "posts": 2,
+   "passed": 2,
+   "drafts": 2,
+   "merged": 2,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 19657
   }
  ],
  "days": {
   "2026-12-14": {
-   "runs": 35,
-   "xCalls": 34,
-   "xPosts": 552,
-   "aiCalls": 181,
-   "inputTokens": 881497,
-   "outputTokens": 534636,
-   "reasoningTokens": 182905,
-   "ll2Calls": 16,
-   "newsCalls": 11,
-   "xRepostReads": 34
+   "runs": 36,
+   "xCalls": 35,
+   "xPosts": 554,
+   "aiCalls": 182,
+   "inputTokens": 884453,
+   "outputTokens": 536229,
+   "reasoningTokens": 184070,
+   "ll2Calls": 17,
+   "newsCalls": 12,
+   "xRepostReads": 35
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -802,6 +823,14 @@
     "post": "https://x.com/Flight2Starship/status/2132566184226857095",
     "original": "https://x.com/SpaceX/status/2132551060375933140",
     "postedAt": "2026-12-14T19:59:34.000Z",
+    "event": "ev_1cmvdfv",
+    "first": false
+   },
+   {
+    "at": "2026-12-14T21:20:09.651Z",
+    "post": "https://x.com/TrackingTheSB/status/2132585124185121122",
+    "original": "https://x.com/SpaceX/status/2132551060375933140",
+    "postedAt": "2026-12-14T21:14:49.000Z",
     "event": "ev_1cmvdfv",
     "first": false
    }
