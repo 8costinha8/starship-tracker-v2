@@ -201,14 +201,18 @@ test("backfill: roundup post adds no event, Gigabay in Florida is mapped, and a 
   assert.equal(sf.at, "2026-12-05T16:15:00Z"); assert.equal(sf.sources.length, 2);
   assert.equal(ev.find((e) => e.type === "move" && e.status === "happening").place, "gigabay_florida");
   // a stray event from an older run is gone after the re-run; seeds stay
-  const dirty = { events: [...ev, { id: "junk", vehicle: "S43", type: "static_fire", status: "done", place: "masseys", at: "2026-12-06T21:00:00Z", detail: { engines: 6 }, sources: [], certainty: "reported" }] };
+  const polluted = ev.map((e) => (e.id === "seed-b24" ? { ...e, place: "lc39a", sources: [{ url: "https://x.com/a/status/9" }] } : e));
+  const dirty = { events: [...polluted, { id: "junk", vehicle: "S43", type: "static_fire", status: "done", place: "masseys", at: "2026-12-06T21:00:00Z", detail: { engines: 6 }, sources: [], certainty: "reported", createdAt: "2026-12-14T09:00:00Z" }, { id: "live", vehicle: "B23", type: "cryo", status: "done", place: "masseys", at: "2026-12-14T10:30:00Z", detail: {}, sources: [], certainty: "reported", createdAt: "2026-12-14T10:30:00Z" }] };
   writeFileSync(join(s.opts.dataDir, "data", "events.json"), JSON.stringify(dirty));
   w.ai.push(answer());
   await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T11:00:00Z" });
   ev = s.read("events.json").events;
   assert.equal(ev.some((e) => e.id === "junk"), false);
+  assert.equal(ev.some((e) => e.id === "live"), true, "an event the live checker added after the first backfill is kept");
   assert.equal(ev.filter((e) => e.type === "static_fire").length, 1);
   assert.equal(ev.filter((e) => e.type === "assignment").length, 4);
+  assert.equal(ev.find((e) => e.id === "seed-b24").place, null, "seeds are rebuilt fresh");
+  assert.equal(ev.find((e) => e.id === "seed-b24").sources.length, 0);
 });
 
 test("backfill: a roundup about an event nothing else recorded is listed for review, not created", async () => {

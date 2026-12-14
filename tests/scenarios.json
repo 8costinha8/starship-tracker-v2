@@ -2912,6 +2912,115 @@
           false
         ]
       }
+    },
+    {
+      "name": "places: a draft is placed as of its own time; an assignment never counts as a place",
+      "fn": "placeVariantCases",
+      "now": "2026-12-14T15:00:00Z",
+      "events": [
+        {
+          "id": "seed",
+          "vehicle": "B24",
+          "type": "assignment",
+          "status": "done",
+          "place": "lc39a",
+          "at": "2026-12-14T14:09:00Z",
+          "detail": {
+            "flight": 17,
+            "seeded": true
+          }
+        },
+        {
+          "id": "c1",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "place": "mega_bay_1",
+          "at": "2026-12-01T08:00:00Z",
+          "detail": {}
+        },
+        {
+          "id": "m1",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "place": "port_canaveral",
+          "at": "2026-12-12T15:28:00Z",
+          "detail": {
+            "from": "barge"
+          }
+        }
+      ],
+      "input": {
+        "cases": [
+          {
+            "label": "4 Dec, still in Starbase",
+            "vehicle": "B24",
+            "place": "gigabay",
+            "detail": {},
+            "at": "2026-12-04T01:17:00Z"
+          },
+          {
+            "label": "13 Dec, after Port Canaveral",
+            "vehicle": "B24",
+            "place": "gigabay",
+            "detail": {},
+            "at": "2026-12-13T10:09:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "places": [
+          "gigabay",
+          "gigabay_florida"
+        ]
+      }
+    },
+    {
+      "name": "assignments: a post about the assignment never gives the vehicle a place",
+      "fn": "assignmentPlaceCase",
+      "now": "2026-12-14T15:00:00Z",
+      "events": [
+        {
+          "id": "seed",
+          "vehicle": "B24",
+          "type": "assignment",
+          "status": "done",
+          "place": null,
+          "at": "2026-12-14T14:09:00Z",
+          "detail": {
+            "flight": 17,
+            "seeded": true
+          }
+        }
+      ],
+      "input": {
+        "draft": {
+          "type": "assignment",
+          "status": "done",
+          "vehicle": "B24",
+          "flight": 17,
+          "place": "lc39a",
+          "at": "2026-12-14T15:01:00Z",
+          "atPrecision": "minute",
+          "detail": {
+            "flight": 17
+          },
+          "source": {
+            "handle": "NASASpaceflight",
+            "url": "https://x.com/NASASpaceflight/status/1",
+            "postedAt": "2026-12-14T15:01:00Z",
+            "credit": "NASASpaceflight",
+            "factTier": "reported",
+            "photoRank": null,
+            "media": []
+          }
+        }
+      },
+      "expect": {
+        "place": null,
+        "events": 1
+      }
     }
   ]
 }

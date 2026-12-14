@@ -64,7 +64,7 @@ export function mergeDraft(events, draft0, cfg, now) {
   if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
   for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
   applyNewerValues(ev, prev, draft, cfg);
-  if (!ev.place && draft.place) ev.place = draft.place;
+  if (!ev.place && draft.place && ev.type !== "assignment") ev.place = draft.place; // an assignment has no place
   const before = ev.photo && ev.photo.url;
   ev.photo = choosePhoto(ev, cfg, now);
   if (ev.photoLock && ev.photo && ev.photo.url !== before) ev.photoLock = false; // SpaceX replaced a hand pick: unlock
@@ -119,7 +119,7 @@ function makeId(d) {
 export function localisePlace(draft, events, cfg) {
   const place = draft.place || null, def = place && cfg.places[place];
   if (!def || !def.variants) return place;
-  const at = draft.vehicle ? currentPlace(events, draft.vehicle) : null;
+  const at = draft.vehicle ? currentPlace(events, draft.vehicle, draft.at) : null; // where it was at the time of the post, not now
   const from = draft.detail && draft.detail.from;
   const sites = [at, from].filter((p) => p && cfg.places[p]).map((p) => cfg.places[p].site);
   const v = def.variants.find((x) => sites.some((s) => x.whenVehicleAtSite.includes(s)));
@@ -153,8 +153,8 @@ export function resolveVehicle(draft, events, flights, cfg) {
 }
 
 /** Latest known place id of a vehicle (done/happening events with a place). */
-export function currentPlace(events, vehicle) {
-  const e = events.filter((x) => x.vehicle === vehicle && x.place && (x.type === "move" ? x.status === "done" : x.status === "done" || x.status === "happening")).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+export function currentPlace(events, vehicle, asOf = null) {
+  const e = events.filter((x) => x.vehicle === vehicle && x.place && x.type !== "assignment" && (!asOf || Date.parse(x.at) <= Date.parse(asOf)) && (x.type === "move" ? x.status === "done" : x.status === "done" || x.status === "happening")).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
   return e ? e.place : null;
 }
 

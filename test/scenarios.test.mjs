@@ -160,7 +160,11 @@ const RUN = {
     for (const [k, v] of Object.entries(x.detail)) assert.equal(d.detail[k], v, "detail." + k + " " + i);
     assert.equal(d.source.factTier, x.factTier, "factTier " + i); assert.equal(d.source.media.length, x.media, "media " + i);
   }),
-  placeVariantCases: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.localisePlace({ vehicle: c.vehicle, place: c.place, detail: c.detail }, ev, cfg)), sc.expect.places),
+  placeVariantCases: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.localisePlace({ vehicle: c.vehicle, place: c.place, detail: c.detail, at: c.at }, ev, cfg)), sc.expect.places),
+  assignmentPlaceCase: (sc, ev) => {
+    const r = core.mergeDraft(ev, sc.input.draft, cfg, sc.now);
+    assert.equal(r.event.place, sc.expect.place); assert.equal(r.events.length, sc.expect.events);
+  },
   roundupCases: (sc, ev) => {
     let events = ev; const got = { created: [], skipped: [], at: [], sources: [] };
     for (const c of sc.input.cases) {

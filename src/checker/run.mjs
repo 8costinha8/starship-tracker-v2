@@ -53,7 +53,7 @@ export async function runChecker(o) {
   const usage = newCounters(mode, now), notes = [];
   const seeding = env.SEEDING === "1" || mode === "backfill" || !st.sinceId;
   const ai = { cfg, key: env.XAI_API_KEY, model: env.AI_MODEL || cfg.checker.ai.model, fetch, usage, aiLog: d.aiLog.calls, now };
-  const ctx = { cfg, now, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes };
+  const ctx = { cfg, now, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
   let ok = true, error = null;
   try {
     if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
