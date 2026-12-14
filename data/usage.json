@@ -141,17 +141,38 @@
    "backfillPosts": 331,
    "ok": true,
    "ms": 421686
+  },
+  {
+   "at": "2026-12-14T15:36:55.873Z",
+   "mode": "backfill",
+   "xCalls": 0,
+   "xPosts": 0,
+   "aiCalls": 14,
+   "inputTokens": 68041,
+   "outputTokens": 42679,
+   "reasoningTokens": 12823,
+   "ll2Calls": 0,
+   "newsCalls": 0,
+   "posts": 331,
+   "passed": 328,
+   "drafts": 156,
+   "merged": 149,
+   "rejected": 7,
+   "pushesRecorded": 0,
+   "backfillPosts": 331,
+   "ok": true,
+   "ms": 434132
   }
  ],
  "days": {
   "2026-12-14": {
-   "runs": 7,
+   "runs": 8,
    "xCalls": 5,
    "xPosts": 5,
-   "aiCalls": 31,
-   "inputTokens": 139820,
-   "outputTokens": 89512,
-   "reasoningTokens": 28707,
+   "aiCalls": 45,
+   "inputTokens": 207861,
+   "outputTokens": 132191,
+   "reasoningTokens": 41530,
    "ll2Calls": 4,
    "newsCalls": 2
   }
