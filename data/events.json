@@ -713,14 +713,14 @@
    "type": "launch_date",
    "status": "planned",
    "place": null,
-   "at": "2026-12-11T12:14:54.000Z",
-   "atPrecision": "day",
+   "at": "2026-12-14T18:59:28.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "net": "2026-12-20",
     "official": false
    },
-   "certainty": "reported",
+   "certainty": "confirmed",
    "sources": [
     {
      "handle": "NASASpaceflight",
@@ -798,12 +798,34 @@
      "factTier": "reported",
      "photoRank": 4,
      "net": "2026-12-16"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2132551060375933140",
+     "postedAt": "2026-12-14T18:59:28.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2132551060375933140",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "net": "2026-12-20"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2132551774242529734",
+     "postedAt": "2026-12-14T19:02:18.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2132551060375933140",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T18:21:20.277Z",
-   "updatedAt": "2026-12-14T18:21:20.277Z",
+   "updatedAt": "2026-12-14T19:05:09.834Z",
    "rev": 1
   },
   {

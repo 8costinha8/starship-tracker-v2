@@ -309,6 +309,38 @@
     "handle": "NWSWPC",
     "url": "https://x.com/NWSWPC/status/2132514993572573643"
    }
+  },
+  {
+   "id": "2132551060375933140",
+   "url": "https://x.com/SpaceX/status/2132551060375933140",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "One month since the first Starship catch.\n\nFlight 16 is targeting to launch as early as Sunday, December 20, pending regulatory approval → https://t.co/nMgQ5gsI4K https://t.co/DnW8wezqJb",
+   "createdAt": "2026-12-14T18:59:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132545648889114624/img/oI-1sQFGQHklCQeW.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2132551774242529734",
+   "url": "https://x.com/NASASpaceflight/status/2132551774242529734",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Flight 16 overview with the double catch attempt. FAA approval is the current launch date consideration if they are going to be able to launch it before the new year. https://t.co/k7uSd6snmY",
+   "createdAt": "2026-12-14T19:02:18.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2132551060375933140"
+   }
   }
  ]
 }
