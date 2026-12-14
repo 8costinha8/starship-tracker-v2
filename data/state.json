@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-14T20:49:46.163Z",
+ "lastRunAt": "2026-12-14T21:05:09.635Z",
  "backfill": {
   "at": "2026-12-14T20:49:46.163Z",
   "posts": 395,
@@ -7,13 +7,13 @@
  },
  "sinceId": "2132566857391423862",
  "health": {
-  "lastRun": "2026-12-14T20:49:46.163Z",
-  "lastRunMs": 452196,
-  "lastSuccess": "2026-12-14T20:49:46.163Z",
+  "lastRun": "2026-12-14T21:05:09.635Z",
+  "lastRunMs": 3647,
+  "lastSuccess": "2026-12-14T21:05:09.635Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T20:30:10.160Z",
+  "fetchedAt": "2026-12-14T21:05:09.635Z",
   "launches": [
    {
     "flight": 16,
@@ -21,7 +21,8 @@
     "net": "2026-12-20T21:00:00Z",
     "precision": "minute",
     "status": "TBC",
-    "pad": null
+    "pad": "Orbital Launch Pad 2",
+    "location": "SpaceX Starbase, TX, USA"
    },
    {
     "flight": 17,
@@ -29,7 +30,8 @@
     "net": "2027-01-31T00:00:00Z",
     "precision": "month",
     "status": "TBD",
-    "pad": null
+    "pad": "Launch Complex 39A Starship Pad",
+    "location": "Kennedy Space Center, FL, USA"
    }
   ]
  },
