@@ -85,7 +85,8 @@
       "colour": "#FFC93D",
       "icon": "🗓️",
       "shortLabel": "Launch date",
-      "doneLabel": "Confirmed"
+      "doneLabel": "Confirmed",
+      "overviewPill": "launchDate"
     },
     "flight": {
       "label": "Flight",
@@ -1021,7 +1022,17 @@
     "showDay": "Show 'NET 16 Dec' when Launch Library gives day precision or better, or when at least minTrustedSourcesForDay trusted sources name the same day.",
     "minTrustedSourcesForDay": 2,
     "otherwise": "Show the month only: 'NET December'. If nothing at all: 'No date yet'.",
-    "countdown": "Show a live countdown only when Launch Library precision is hour or better AND status is Go / TBC within 7 days."
+    "countdown": "Show a live countdown only when Launch Library precision is hour or better AND status is Go / TBC within 7 days.",
+    "overviewRow": {
+      "_about": "Pill on the upcoming card's Launch date row. Until the time is confirmed it shows the best known day; once Launch Library gives an hour or better from SpaceX it shows the time in UK time (v1's '20 Dec · 12:30 UK').",
+      "unconfirmed": "{line}",
+      "confirmed": "{date} · {time} UK",
+      "confirmedPrecisions": [
+        "hour",
+        "minute",
+        "second"
+      ]
+    }
   },
   "progressChip": {
     "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",

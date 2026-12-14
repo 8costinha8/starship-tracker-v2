@@ -2,9 +2,13 @@ import React, { useState } from "react";
 import Dots from "./Dots.jsx";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, roadStatusLabel } from "./theme.js";
+import { cfg } from "./cfg.js";
+import { launchDateRow } from "../core/dates.mjs";
 
 const CHEV = <svg className="road-chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const STATE = { full: "done", half: "progress", empty: "none" };
+/** Rows whose pill shows a value instead of a status word (steps.json milestones > overviewPill). */
+const PILL = { launchDate: (u) => launchDateRow(u.launchDate.ll2, u.launchDate.trackers, cfg).text };
 
 /** v1's quick overview: one row per key milestone. Phase 4 fills it from the Road page data and each row opens the Road page at that vehicle's card. */
 function Overview({ u, open }) {
@@ -18,7 +22,7 @@ function Overview({ u, open }) {
             <div className="callout-head callout-static">
               <span className="callout-icon">{m.iconImage ? <img className="cat-img" src={asset(m.iconImage)} alt="" aria-hidden="true" decoding="async" /> : m.icon}</span>
               <span className="callout-body"><span className="callout-name">{m.name}</span><span className="callout-latest">{row.text}</span></span>
-              <span className={"badge badge-" + st}><span className="badge-txt">{roadStatusLabel(row.milestone, st)}</span></span>
+              <span className={"badge badge-" + st}><span className="badge-txt">{PILL[m.pill] ? PILL[m.pill](u) : roadStatusLabel(row.milestone, st)}</span></span>
             </div>
           </div>
         );

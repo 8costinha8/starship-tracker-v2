@@ -142,6 +142,11 @@ const RUN = {
     assert.deepEqual(got.map((g) => g.text), sc.expect.texts);
     assert.deepEqual(got.map((g) => g.official), sc.expect.official);
   },
+  launchDateRowCases: (sc) => {
+    const got = sc.input.cases.map((c) => core.launchDateRow(c.ll2, c.trackers, cfg));
+    assert.deepEqual(got.map((g) => g.text), sc.expect.texts);
+    assert.deepEqual(got.map((g) => g.confirmed), sc.expect.confirmed);
+  },
   guardCases: (sc) => {
     const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg }) !== null);
     assert.deepEqual(got, sc.expect.rejected);

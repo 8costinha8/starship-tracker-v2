@@ -1,5 +1,5 @@
 // Launch date line. 'Say it plainly or say less' (agreed 9 Dec): never 'estimated'/'unofficial'.
-import { shortDate, monthName } from "./util.mjs";
+import { shortDate, monthName, londonParts, fill } from "./util.mjs";
 
 /**
  * @param ll2  { net, precision: 'month'|'day'|'hour'|'minute'|'second', status } from Launch Library (may be null)
@@ -28,4 +28,19 @@ export function ll2Precision(p) {
   if (s.startsWith("day") || s === "d") return "day";
   if (s.startsWith("month") || s === "m") return "month";
   return "month";
+}
+
+/**
+ * Pill on the upcoming card's Launch date row: 'NET 20 Dec' until confirmed, then '20 Dec · 12:30 UK' (London time).
+ * Confirmed = Launch Library gives one of dates.overviewRow.confirmedPrecisions.
+ * @returns { text, confirmed }
+ */
+export function launchDateRow(ll2, trackerDates, cfg) {
+  const row = cfg.dates.overviewRow;
+  const p = ll2 && String(ll2.precision).toLowerCase();
+  if (ll2 && ll2.net && row.confirmedPrecisions.includes(p)) {
+    const t = londonParts(ll2.net), pad = (n) => String(n).padStart(2, "0");
+    return { text: fill(row.confirmed, { date: shortDate(ll2.net), time: pad(t.h) + ":" + pad(t.mi) }), confirmed: true };
+  }
+  return { text: fill(row.unconfirmed, { line: launchDateLine(ll2, trackerDates, cfg).text }), confirmed: false };
 }

@@ -62,5 +62,21 @@
       "milestone": "date",
       "text": "NET 16 Dec."
     }
-  ]
+  ],
+  "launchDate": {
+    "ll2": {
+      "net": "2026-12-31T00:00:00Z",
+      "precision": "month"
+    },
+    "trackers": [
+      {
+        "net": "2026-12-16",
+        "handle": "TrackingTheSB"
+      },
+      {
+        "net": "2026-12-16",
+        "handle": "NASASpaceflight"
+      }
+    ]
+  }
 }

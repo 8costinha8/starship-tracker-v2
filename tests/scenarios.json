@@ -2193,6 +2193,86 @@
           null
         ]
       }
+    },
+    {
+      "name": "dates: overview row shows NET D Mon until confirmed, then the exact time in UK time",
+      "fn": "launchDateRowCases",
+      "input": {
+        "cases": [
+          {
+            "label": "two trackers agree",
+            "ll2": {
+              "net": "2026-12-31T00:00:00Z",
+              "precision": "month"
+            },
+            "trackers": [
+              {
+                "net": "2026-12-20",
+                "handle": "TrackingTheSB"
+              },
+              {
+                "net": "2026-12-20",
+                "handle": "NASASpaceflight"
+              }
+            ]
+          },
+          {
+            "label": "Launch Library day precision",
+            "ll2": {
+              "net": "2026-12-20T00:00:00Z",
+              "precision": "day"
+            },
+            "trackers": []
+          },
+          {
+            "label": "confirmed time, winter",
+            "ll2": {
+              "net": "2026-12-20T12:30:00Z",
+              "precision": "minute"
+            },
+            "trackers": []
+          },
+          {
+            "label": "confirmed time, summer (BST)",
+            "ll2": {
+              "net": "2027-06-01T12:30:00Z",
+              "precision": "second"
+            },
+            "trackers": []
+          },
+          {
+            "label": "month only",
+            "ll2": {
+              "net": "2026-12-31T00:00:00Z",
+              "precision": "month"
+            },
+            "trackers": []
+          },
+          {
+            "label": "nothing",
+            "ll2": null,
+            "trackers": []
+          }
+        ]
+      },
+      "expect": {
+        "texts": [
+          "NET 20 Dec",
+          "NET 20 Dec",
+          "20 Dec · 12:30 UK",
+          "1 Jun · 13:30 UK",
+          "NET December",
+          "No date yet"
+        ],
+        "confirmed": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      }
     }
   ]
 }

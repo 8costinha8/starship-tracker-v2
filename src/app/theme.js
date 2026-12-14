@@ -45,7 +45,7 @@ export const reduceMotion = () => (typeof matchMedia !== "undefined" && matchMed
 /** Row on the upcoming card's overview: name, icon (emoji or image) from config/steps.json. */
 export function milestoneRow(id) {
   const m = steps.milestones[id] || {};
-  return { name: m.rowName || m.label || id, icon: m.icon, iconImage: m.iconImage };
+  return { name: m.rowName || m.label || id, icon: m.icon, iconImage: m.iconImage, pill: m.overviewPill || null };
 }
 /** Pill text on an overview row: done uses the milestone's own word (Installed, Confirmed ...). */
 export const roadStatusLabel = (id, state) => (state === "done" ? (steps.milestones[id] || {}).doneLabel : null) || theme.roadStatus[state];
