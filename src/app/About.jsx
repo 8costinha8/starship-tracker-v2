@@ -16,6 +16,7 @@ export default function About({ open, onClose }) {
         <p>A personal log of every Starship flight. No ads, no tracking.</p>
         <dl>
           <dt>Photos</dt><dd>Each photo is credited to whoever published it.</dd>
+          <dt>Next flight</dt><dd>Launch dates move often. The countdown runs off the best known date and is tagged NET until SpaceX confirms the exact time.</dd>
         </dl>
         <p className="about-foot">Version 2</p>
       </aside>
