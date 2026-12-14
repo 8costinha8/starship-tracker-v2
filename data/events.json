@@ -7,7 +7,7 @@
    "type": "assignment",
    "status": "done",
    "place": null,
-   "at": "2026-12-14T15:36:55.873Z",
+   "at": "2026-12-14T16:13:15.623Z",
    "atPrecision": "day",
    "flight": 16,
    "detail": {
@@ -18,8 +18,8 @@
    "sources": [],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
    "id": "seed-s43",
@@ -28,7 +28,7 @@
    "type": "assignment",
    "status": "done",
    "place": null,
-   "at": "2026-12-14T15:36:55.873Z",
+   "at": "2026-12-14T16:13:15.623Z",
    "atPrecision": "day",
    "flight": 16,
    "detail": {
@@ -39,8 +39,8 @@
    "sources": [],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
    "id": "seed-b24",
@@ -49,7 +49,7 @@
    "type": "assignment",
    "status": "done",
    "place": null,
-   "at": "2026-12-14T15:36:55.873Z",
+   "at": "2026-12-14T16:13:15.623Z",
    "atPrecision": "day",
    "flight": 17,
    "detail": {
@@ -60,8 +60,8 @@
    "sources": [],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
    "id": "seed-s44",
@@ -70,7 +70,7 @@
    "type": "assignment",
    "status": "done",
    "place": null,
-   "at": "2026-12-14T15:36:55.873Z",
+   "at": "2026-12-14T16:13:15.623Z",
    "atPrecision": "day",
    "flight": 17,
    "detail": {
@@ -81,18 +81,18 @@
    "sources": [],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_48ynlc",
+   "id": "ev_14q5qpv",
    "vehicle": "S42",
    "vehicleKind": "ship",
    "type": "cryo",
-   "status": "happening",
+   "status": "done",
    "place": "masseys",
-   "at": "2026-10-09T20:30:41.000Z",
-   "atPrecision": "minute",
+   "at": "2026-10-09T00:00:00.000Z",
+   "atPrecision": "hour",
    "flight": null,
    "detail": {},
    "certainty": "reported",
@@ -106,26 +106,35 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2108857024977268944",
+     "postedAt": "2026-10-10T09:47:50.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2108857024977268944",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1wxtfey",
+   "id": "ev_185nipi",
    "vehicle": "S42",
    "vehicleKind": "ship",
    "type": "move",
    "status": "done",
    "place": "production_site",
    "at": "2026-10-10T12:41:17.000Z",
-   "atPrecision": "minute",
+   "atPrecision": "hour",
    "flight": null,
    "detail": {
-    "from": "masseys",
-    "reason": "engines reinstalled"
+    "from": "masseys"
    },
    "certainty": "reported",
    "sources": [
@@ -162,28 +171,30 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_48ym3y",
+   "id": "ev_g9c9vx",
    "vehicle": "S42",
    "vehicleKind": "ship",
-   "type": "cryo",
-   "status": "done",
-   "place": "masseys",
-   "at": "2026-10-09T00:00:00.000Z",
-   "atPrecision": "day",
+   "type": "return_for_work",
+   "status": "planned",
+   "place": "production_site",
+   "at": "2026-10-10T12:41:17.000Z",
+   "atPrecision": "hour",
    "flight": null,
-   "detail": {},
+   "detail": {
+    "reason": "engines reinstall"
+   },
    "certainty": "reported",
    "sources": [
     {
      "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2108857024977268944",
-     "postedAt": "2026-10-10T09:47:50.000Z",
+     "url": "https://x.com/Blobifie/status/2108900674947915789",
+     "postedAt": "2026-10-10T12:41:17.000Z",
      "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2108857024977268944",
+     "creditUrl": "https://x.com/Blobifie/status/2108900674947915789",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -191,23 +202,200 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_rhh7s7",
+   "id": "ev_1698k9d",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "cryo",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-10-12T20:40:10.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2109745968048668966",
+     "postedAt": "2026-10-12T20:40:10.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2109745968048668966",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_j5x1p7",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-10-12T22:33:18.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2109774440041259378",
+     "postedAt": "2026-10-12T22:33:18.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2109774440041259378",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_yx3x9r",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "cryo",
+   "status": "done",
+   "place": "masseys",
+   "at": "2026-10-16T10:32:49.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2110838763832430884",
+     "postedAt": "2026-10-15T21:02:33.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2110838763832430884",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2110845332728807523",
+     "postedAt": "2026-10-15T21:28:39.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2110845332728807523",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarshipGazer",
+     "url": "https://x.com/StarshipGazer/status/2110889490336350574",
+     "postedAt": "2026-10-16T00:24:07.000Z",
+     "credit": "StarshipGazer",
+     "creditUrl": "https://x.com/StarshipGazer/status/2110889490336350574",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2111042672509252049",
+     "postedAt": "2026-10-16T10:32:49.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2111042672509252049",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_615asb",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "happening",
+   "place": "production_site",
+   "at": "2026-10-18T04:51:09.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {
+    "from": "masseys"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2111681468724601021",
+     "postedAt": "2026-10-18T04:51:09.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2111681468724601021",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1rdi3w9",
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "cryo",
    "status": "done",
    "place": "masseys",
    "at": "2026-10-23T00:00:00.000Z",
-   "atPrecision": "day",
+   "atPrecision": "hour",
    "flight": 16,
    "detail": {},
    "certainty": "reported",
    "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2113124169768718520",
+     "postedAt": "2026-10-22T04:23:56.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2113124169768718520",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2113732225560965198",
+     "postedAt": "2026-10-23T20:40:08.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2113732225560965198",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2113741703119253806",
+     "postedAt": "2026-10-23T21:17:48.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2113741703119253806",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
     {
      "handle": "Blobifie",
      "url": "https://x.com/Blobifie/status/2114022592189493492",
@@ -221,47 +409,68 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_kskpbm",
+   "id": "ev_1j5607m",
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "move",
    "status": "done",
    "place": "masseys",
-   "at": "2026-10-22T00:00:00.000Z",
-   "atPrecision": "day",
+   "at": "2026-10-22T10:18:40.000Z",
+   "atPrecision": "hour",
    "flight": 16,
-   "detail": {},
+   "detail": {
+    "from": "mega_bay_2"
+   },
    "certainty": "reported",
    "sources": [
     {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2114542398537941403",
-     "postedAt": "2026-10-26T02:19:28.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2114542398537941403",
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2113127803361378413",
+     "postedAt": "2026-10-22T04:38:22.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2113127803361378413",
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2113135071335178243",
+     "postedAt": "2026-10-22T05:07:15.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2113135071335178243",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2113213439426617684",
+     "postedAt": "2026-10-22T10:18:40.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2113213439426617684",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_kurvrn",
+   "id": "ev_ll9t0o",
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "move",
    "status": "done",
-   "place": "mega_bay_2",
-   "at": "2026-10-26T10:59:40.000Z",
+   "place": "production_site",
+   "at": "2026-10-26T06:45:32.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -280,6 +489,16 @@
      "photoRank": 2
     },
     {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2114609355538714943",
+     "postedAt": "2026-10-26T06:45:32.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2114609355538714943",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
      "handle": "Blobifie",
      "url": "https://x.com/Blobifie/status/2114673311045353935",
      "postedAt": "2026-10-26T10:59:40.000Z",
@@ -288,28 +507,7 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_1xi5t85",
-   "vehicle": "S42",
-   "vehicleKind": "ship",
-   "type": "move",
-   "status": "done",
-   "place": "masseys",
-   "at": "2026-10-26T00:00:00.000Z",
-   "atPrecision": "day",
-   "flight": null,
-   "detail": {
-    "from": "mega_bay_2"
-   },
-   "certainty": "reported",
-   "sources": [
+    },
     {
      "handle": "LabPadre",
      "url": "https://x.com/LabPadre/status/2114757145245671915",
@@ -323,11 +521,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_du8s4b",
+   "id": "ev_n4p41x",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "cryo",
@@ -352,11 +550,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_75w2bo",
+   "id": "ev_192s9cn",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "move",
@@ -380,6 +578,16 @@
     },
     {
      "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2115315741709001123",
+     "postedAt": "2026-10-28T05:32:28.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2115315741709001123",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "TrackingTheSB",
      "url": "https://x.com/TrackingTheSB/status/2115353615561064723",
      "postedAt": "2026-10-28T08:02:57.000Z",
      "credit": "TrackingTheSB",
@@ -391,11 +599,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_7ijbyz",
+   "id": "ev_uzbmy8",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "move",
@@ -428,52 +636,31 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_r2z0m7",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "pad_work",
-   "status": "happening",
-   "place": "lc39a",
-   "at": "2026-11-30T01:36:52.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "what": "simulating lifting a booster onto the mount"
-   },
-   "certainty": "reported",
-   "sources": [
+    },
     {
-     "handle": "efraser77",
-     "url": "https://x.com/efraser77/status/2127577639468913136",
-     "postedAt": "2026-12-01T01:36:52.000Z",
-     "credit": "efraser77",
-     "creditUrl": "https://x.com/efraser77/status/2127577639468913136",
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2116093506200453375",
+     "postedAt": "2026-10-30T09:03:01.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2116093506200453375",
      "media": [],
      "factTier": "reported",
-     "photoRank": 4
+     "photoRank": 3
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_ls5zw0",
+   "id": "ev_1nzdyya",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "cryo",
    "status": "done",
    "place": "mega_bay_1",
-   "at": "2026-12-01T07:11:47.000Z",
+   "at": "2026-12-01T08:00:02.000Z",
    "atPrecision": "hour",
    "flight": 17,
    "detail": {},
@@ -492,55 +679,14 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z",
    "round": 1
   },
   {
-   "id": "ev_1ii0fvl",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "pad_work",
-   "status": "happening",
-   "place": "pad_1",
-   "at": "2026-12-01T13:00:00.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "what": "making good progress"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2127749556045742392",
-     "postedAt": "2026-12-01T13:00:00.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2127749556045742392",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2127840154819711300",
-     "postedAt": "2026-12-01T19:00:00.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2127840154819711300",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_53180g",
-   "vehicle": null,
-   "vehicleKind": null,
+   "id": "ev_4uov42",
+   "vehicle": "S43.1",
+   "vehicleKind": "ship",
    "type": "test_article",
    "status": "done",
    "place": "masseys",
@@ -548,7 +694,8 @@
    "atPrecision": "hour",
    "flight": null,
    "detail": {
-    "what": "Ship 43.1 cut in half"
+    "what": "cut in half",
+    "notable": false
    },
    "certainty": "reported",
    "sources": [
@@ -565,80 +712,18 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_53181b",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "test_article",
-   "status": "happening",
-   "place": "masseys",
-   "at": "2026-12-02T01:27:33.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "what": "half of S43.1 lifted out of cage"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "efraser77",
-     "url": "https://x.com/efraser77/status/2127937684199125459",
-     "postedAt": "2026-12-02T01:27:33.000Z",
-     "credit": "efraser77",
-     "creditUrl": "https://x.com/efraser77/status/2127937684199125459",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_1iik7q9",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "pad_work",
-   "status": "happening",
-   "place": "lc39a",
-   "at": "2026-12-02T03:57:18.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "what": "chopsticks testing and deluge test"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "efraser77",
-     "url": "https://x.com/efraser77/status/2127975367441072305",
-     "postedAt": "2026-12-02T03:57:18.000Z",
-     "credit": "efraser77",
-     "creditUrl": "https://x.com/efraser77/status/2127975367441072305",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_g8bamx",
+   "id": "ev_1cmvdfv",
    "vehicle": null,
    "vehicleKind": null,
    "type": "launch_date",
    "status": "planned",
    "place": null,
    "at": "2026-12-11T19:05:55.000Z",
-   "atPrecision": "minute",
+   "atPrecision": "day",
    "flight": 16,
    "detail": {
     "net": "2026-12-20",
@@ -657,24 +742,14 @@
      "photoRank": 2
     },
     {
-     "handle": "TrackingTheSB",
-     "url": "https://x.com/TrackingTheSB/status/2129682293681995859",
-     "postedAt": "2026-12-06T21:00:01.000Z",
-     "credit": "TrackingTheSB",
-     "creditUrl": "https://x.com/TrackingTheSB/status/2129682293681995859",
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2128681817087824295",
+     "postedAt": "2026-12-04T02:44:28.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2128681817087824295",
      "media": [],
      "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "Flight2Starship",
-     "url": "https://x.com/Flight2Starship/status/2131039771380404533",
-     "postedAt": "2026-12-10T14:54:08.000Z",
-     "credit": "Flight2Starship",
-     "creditUrl": "https://x.com/Flight2Starship/status/2131039771380404533",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
+     "photoRank": 2
     },
     {
      "handle": "NASASpaceflight",
@@ -689,55 +764,22 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "rev": 1
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z",
+   "rev": 2
   },
   {
-   "id": "ev_18b8e6p",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "static_fire",
-   "status": "planned",
-   "place": "pad_2",
-   "at": "2026-12-03T15:28:13.000Z",
-   "atPrecision": "day",
-   "flight": 16,
-   "detail": {
-    "forStep": "static_fire",
-    "forVehicle": "B23"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2128511630166327534",
-     "postedAt": "2026-12-03T15:28:13.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2128511630166327534",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_6hpxwy",
+   "id": "ev_10d6749",
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "move",
-   "status": "done",
+   "status": "happening",
    "place": "masseys",
-   "at": "2026-12-04T12:14:03.000Z",
+   "at": "2026-12-04T06:47:09.000Z",
    "atPrecision": "hour",
    "flight": 16,
    "detail": {
-    "from": "mega_bay_2",
-    "forStep": "static_fire"
+    "from": "mega_bay_2"
    },
    "certainty": "reported",
    "sources": [
@@ -762,36 +804,6 @@
      "photoRank": 2
     },
     {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2128743124046676437",
-     "postedAt": "2026-12-04T06:48:05.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2128743124046676437",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2128825157313876233",
-     "postedAt": "2026-12-04T12:14:03.000Z",
-     "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2128825157313876233",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 3
-    },
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2128906113282367642",
-     "postedAt": "2026-12-04T17:35:45.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2128906113282367642",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
      "handle": "RGVaerialphotos",
      "url": "https://x.com/RGVaerialphotos/status/2129022242185162831",
      "postedAt": "2026-12-05T01:17:12.000Z",
@@ -804,79 +816,16 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_544t8w",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "test_article",
-   "status": "done",
-   "place": null,
-   "at": "2026-12-04T02:18:26.000Z",
-   "atPrecision": "day",
-   "flight": null,
-   "detail": {
-    "what": "Ship 46 barrel section added",
-    "notable": false
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2128675264716755441",
-     "postedAt": "2026-12-04T02:18:26.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2128675264716755441",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_cuzzum",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "mission_plan",
-   "status": "planned",
-   "place": null,
-   "at": "2026-12-04T02:44:28.000Z",
-   "atPrecision": "day",
-   "flight": 16,
-   "detail": {
-    "what": "Flight 16 mid-December launch from Starbase"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2128681817087824295",
-     "postedAt": "2026-12-04T02:44:28.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2128681817087824295",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_10j7w0x",
+   "id": "ev_15ae0l4",
    "vehicle": null,
    "vehicleKind": null,
    "type": "airspace_notice",
    "status": "planned",
-   "place": null,
+   "place": "masseys",
    "at": "2026-12-04T03:51:41.000Z",
    "atPrecision": "hour",
    "flight": null,
@@ -908,25 +857,146 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_r9tjxn",
+   "id": "ev_1f06xe0",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "happening",
+   "place": "ringyard",
+   "at": "2026-12-04T04:33:28.000Z",
+   "atPrecision": "hour",
+   "flight": 17,
+   "detail": {
+    "from": "mega_bay_1"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2128709247856984292",
+     "postedAt": "2026-12-04T04:33:28.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2128709247856984292",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2128774947418100111",
+     "postedAt": "2026-12-04T08:54:32.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2128774947418100111",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2129022242185162831",
+     "postedAt": "2026-12-05T01:17:12.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2129022242185162831",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_gr6uvn",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "planned",
+   "place": "port_brownsville",
+   "at": "2026-12-04T20:28:18.000Z",
+   "atPrecision": "hour",
+   "flight": 17,
+   "detail": {
+    "from": "gigabay"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2128949538090025014",
+     "postedAt": "2026-12-04T20:28:18.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2128949538090025014",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2129682293681995859",
+     "postedAt": "2026-12-06T21:00:01.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2129682293681995859",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_ldyr9d",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "road_closure",
+   "status": "planned",
+   "place": "highway_4",
+   "at": "2026-12-04T20:35:45.000Z",
+   "atPrecision": "hour",
+   "flight": 17,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2128951412746838376",
+     "postedAt": "2026-12-04T20:35:45.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2128951412746838376",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1qqins6",
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "static_fire",
    "status": "done",
    "place": "masseys",
-   "at": "2026-12-05T00:12:41.000Z",
+   "at": "2026-12-05T16:15:43.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "engines": 1,
+    "engines": 6,
     "allEngines": false,
-    "fullDuration": false
+    "fullDuration": true
    },
-   "certainty": "confirmed",
+   "certainty": "reported",
    "sources": [
     {
      "handle": "NASASpaceflight",
@@ -938,142 +1008,6 @@
      "factTier": "reported",
      "photoRank": 2
     },
-    {
-     "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2129006007086989559",
-     "postedAt": "2026-12-05T00:12:41.000Z",
-     "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2129006007086989559",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 3
-    },
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2129017149859807627",
-     "postedAt": "2026-12-05T00:56:58.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2129017149859807627",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
-    {
-     "handle": "SpaceX",
-     "url": "https://x.com/SpaceX/status/2129052493070123304",
-     "postedAt": "2026-12-05T03:17:24.000Z",
-     "credit": "SpaceX",
-     "creditUrl": "https://x.com/SpaceX/status/2129052493070123304",
-     "media": [],
-     "factTier": "confirmed",
-     "photoRank": 1
-    },
-    {
-     "handle": "TrackingTheSB",
-     "url": "https://x.com/TrackingTheSB/status/2129682293681995859",
-     "postedAt": "2026-12-06T21:00:01.000Z",
-     "credit": "TrackingTheSB",
-     "creditUrl": "https://x.com/TrackingTheSB/status/2129682293681995859",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
-  },
-  {
-   "id": "ev_f60gas",
-   "vehicle": "B24",
-   "vehicleKind": "booster",
-   "type": "move",
-   "status": "happening",
-   "place": null,
-   "at": "2026-12-05T03:56:30.000Z",
-   "atPrecision": "hour",
-   "flight": 17,
-   "detail": {
-    "from": "gigabay"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2129062331783188788",
-     "postedAt": "2026-12-05T03:56:30.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2129062331783188788",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_f60h37",
-   "vehicle": "B24",
-   "vehicleKind": "booster",
-   "type": "move",
-   "status": "planned",
-   "place": null,
-   "at": "2026-12-05T15:58:16.000Z",
-   "atPrecision": "hour",
-   "flight": 17,
-   "detail": {
-    "from": "gigabay"
-   },
-   "certainty": "confirmed",
-   "sources": [
-    {
-     "handle": "SpaceX",
-     "url": "https://x.com/SpaceX/status/2129243969599254697",
-     "postedAt": "2026-12-05T15:58:16.000Z",
-     "credit": "SpaceX",
-     "creditUrl": "https://x.com/SpaceX/status/2129243969599254697",
-     "media": [],
-     "factTier": "confirmed",
-     "photoRank": 1
-    },
-    {
-     "handle": "TrackingTheSB",
-     "url": "https://x.com/TrackingTheSB/status/2129682293681995859",
-     "postedAt": "2026-12-06T21:00:01.000Z",
-     "credit": "TrackingTheSB",
-     "creditUrl": "https://x.com/TrackingTheSB/status/2129682293681995859",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_t98240",
-   "vehicle": "S43",
-   "vehicleKind": "ship",
-   "type": "static_fire",
-   "status": "done",
-   "place": "masseys",
-   "at": "2026-12-05T16:15:43.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {
-    "engines": 6,
-    "allEngines": false,
-    "fullDuration": true
-   },
-   "certainty": "reported",
-   "sources": [
     {
      "handle": "NASASpaceflight",
      "url": "https://x.com/NASASpaceflight/status/2129248360901030299",
@@ -1095,164 +1029,77 @@
      "photoRank": 2
     },
     {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2129682293681995859",
+     "postedAt": "2026-12-06T21:00:01.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2129682293681995859",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2129824987158868380",
+     "postedAt": "2026-12-07T06:27:01.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2129824987158868380",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2129843910231130322",
+     "postedAt": "2026-12-07T07:42:13.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2129843910231130322",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_p3gnr8",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "static_fire",
+   "status": "done",
+   "place": "masseys",
+   "at": "2026-12-05T00:12:41.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "engines": 1,
+    "allEngines": false,
+    "fullDuration": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
      "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2129283095127851485",
-     "postedAt": "2026-12-05T18:33:44.000Z",
+     "url": "https://x.com/LabPadre/status/2129006007086989559",
+     "postedAt": "2026-12-05T00:12:41.000Z",
      "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2129283095127851485",
+     "creditUrl": "https://x.com/LabPadre/status/2129006007086989559",
      "media": [],
      "factTier": "reported",
      "photoRank": 3
     },
     {
      "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2129303008249106546",
-     "postedAt": "2026-12-05T19:52:52.000Z",
+     "url": "https://x.com/RGVaerialphotos/status/2129017149859807627",
+     "postedAt": "2026-12-05T00:56:58.000Z",
      "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2129303008249106546",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2129017149859807627",
      "media": [],
      "factTier": "reported",
      "photoRank": 2
-    },
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2129329857956110835",
-     "postedAt": "2026-12-05T21:39:33.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2129329857956110835",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 2
-  },
-  {
-   "id": "ev_1ik7my0",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "pad_work",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-05T21:56:22.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "what": "deluge system test"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2129334089073487949",
-     "postedAt": "2026-12-05T21:56:22.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2129334089073487949",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_q53qxu",
-   "vehicle": "S43",
-   "vehicleKind": "ship",
-   "type": "road_closure",
-   "status": "planned",
-   "place": "highway_4",
-   "at": "2026-12-06T21:30:00.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {
-    "from": "masseys",
-    "forVehicle": "S43",
-    "state": "closed"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2129590375400493408",
-     "postedAt": "2026-12-06T14:54:46.000Z",
-     "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2129590375400493408",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 3
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_ysugr6",
-   "vehicle": "B24",
-   "vehicleKind": "booster",
-   "type": "road_closure",
-   "status": "planned",
-   "place": "highway_4",
-   "at": "2026-12-06T23:30:00.000Z",
-   "atPrecision": "hour",
-   "flight": 17,
-   "detail": {
-    "forVehicle": "B24",
-    "state": "closed"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2129605734081974658",
-     "postedAt": "2026-12-06T15:55:47.000Z",
-     "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2129605734081974658",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 3
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_tq9p8w",
-   "vehicle": "S43",
-   "vehicleKind": "ship",
-   "type": "static_fire",
-   "status": "done",
-   "place": "masseys",
-   "at": "2026-12-06T17:15:49.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {
-    "engines": 6,
-    "allEngines": false,
-    "fullDuration": true
-   },
-   "certainty": "confirmed",
-   "sources": [
-    {
-     "handle": "SpaceX",
-     "url": "https://x.com/SpaceX/status/2129625872361525345",
-     "postedAt": "2026-12-06T17:15:49.000Z",
-     "credit": "SpaceX",
-     "creditUrl": "https://x.com/SpaceX/status/2129625872361525345",
-     "media": [],
-     "factTier": "confirmed",
-     "photoRank": 1
     },
     {
      "handle": "TrackingTheSB",
@@ -1267,12 +1114,54 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 3
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z",
+   "round": 1
   },
   {
-   "id": "ev_15fae6a",
+   "id": "ev_1q8khjq",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": "highway_4",
+   "at": "2026-12-06T21:30:00.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "forVehicle": "S43",
+    "state": "closed"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2129590375400493408",
+     "postedAt": "2026-12-06T14:54:46.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2129590375400493408",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2129605734081974658",
+     "postedAt": "2026-12-06T15:55:47.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2129605734081974658",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1923ky4",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
@@ -1339,11 +1228,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_12pt91r",
+   "id": "ev_1g0nlpg",
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "move",
@@ -1396,35 +1285,6 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_7ujbev",
-   "vehicle": "S43",
-   "vehicleKind": "ship",
-   "type": "static_fire",
-   "status": "done",
-   "place": "masseys",
-   "at": "2026-12-07T06:27:01.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2129824987158868380",
-     "postedAt": "2026-12-07T06:27:01.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2129824987158868380",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
     },
     {
      "handle": "efraser77",
@@ -1439,12 +1299,42 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 4
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_f742as",
+   "id": "ev_oz9wvj",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "return_for_work",
+   "status": "planned",
+   "place": "mega_bay_2",
+   "at": "2026-12-07T07:34:55.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {
+    "reason": "final pre-launch work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2129842073536967001",
+     "postedAt": "2026-12-07T07:34:55.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2129842073536967001",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_h7txe7",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
@@ -1491,47 +1381,16 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_41wt76",
-   "vehicle": null,
-   "vehicleKind": "booster",
-   "type": "assignment",
-   "status": "planned",
-   "place": "port_canaveral",
-   "at": "2026-12-07T21:27:25.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "forVehicle": "B24"
-   },
-   "certainty": "confirmed",
-   "sources": [
-    {
-     "handle": "SpaceX",
-     "url": "https://x.com/SpaceX/status/2130051577142538496",
-     "postedAt": "2026-12-07T21:27:25.000Z",
-     "credit": "SpaceX",
-     "creditUrl": "https://x.com/SpaceX/status/2130051577142538496",
-     "media": [],
-     "factTier": "confirmed",
-     "photoRank": 1
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_f7nu20",
+   "id": "ev_160kzk0",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
    "status": "happening",
-   "place": "port_canaveral",
+   "place": "gulf",
    "at": "2026-12-08T02:37:14.000Z",
    "atPrecision": "hour",
    "flight": 17,
@@ -1573,22 +1432,24 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_n19eo0",
+   "id": "ev_150utaq",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "to_pad",
-   "status": "planned",
+   "status": "done",
    "place": "pad_2",
-   "at": "2026-12-08T13:18:54.000Z",
+   "at": "2026-12-09T11:33:40.000Z",
    "atPrecision": "hour",
    "flight": 16,
    "detail": {
     "from": "production_site",
-    "forStep": "static_fire"
+    "forStep": "static_fire",
+    "engines": 33,
+    "allEngines": true
    },
    "certainty": "reported",
    "sources": [
@@ -1601,22 +1462,205 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2130626932022681750",
+     "postedAt": "2026-12-09T11:33:40.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2130626932022681750",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2130651281060417830",
+     "postedAt": "2026-12-09T13:10:25.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2130651281060417830",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2130652573166157877",
+     "postedAt": "2026-12-09T13:15:33.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2130652573166157877",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2130848917550252339",
+     "postedAt": "2026-12-10T02:15:45.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2130848917550252339",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1rvo7wg",
+   "id": "ev_13ergv1",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-08T13:18:54.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {
+    "forStep": "static_fire",
+    "forVehicle": "B23"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2130291028787957961",
+     "postedAt": "2026-12-08T13:18:54.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2130291028787957961",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2130308946523046243",
+     "postedAt": "2026-12-08T14:30:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2130308946523046243",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2130454904485359638",
+     "postedAt": "2026-12-09T00:10:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2130454904485359638",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1rjrk7k",
+   "vehicle": "S46",
+   "vehicleKind": "ship",
+   "type": "stacked",
+   "status": "done",
+   "place": "mega_bay_2",
+   "at": "2026-12-08T14:32:50.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2130309633978085596",
+     "postedAt": "2026-12-08T14:32:50.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2130309633978085596",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z",
+   "round": 1
+  },
+  {
+   "id": "ev_3g75i",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "done",
+   "place": "mega_bay_1",
+   "at": "2026-12-08T14:33:47.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {
+    "from": "ringyard",
+    "what": "B26 A3 section moved into MB-1"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2130309870746247409",
+     "postedAt": "2026-12-08T14:33:47.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2130309870746247409",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1bqz92k",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "cancelled",
+   "place": null,
+   "at": "2026-12-09T05:40:06.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2130537952736387091",
+     "postedAt": "2026-12-09T05:40:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2130537952736387091",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1cuc4jr",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "move",
-   "status": "happening",
-   "place": "pad_2",
+   "status": "done",
+   "place": null,
    "at": "2026-12-09T05:59:33.000Z",
-   "atPrecision": "minute",
+   "atPrecision": "hour",
    "flight": 16,
    "detail": {
     "from": "ringyard"
@@ -1629,6 +1673,37 @@
      "postedAt": "2026-12-09T05:59:33.000Z",
      "credit": "RGVaerialphotos",
      "creditUrl": "https://x.com/RGVaerialphotos/status/2130542850400211252",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_19ui4z1",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-09T06:02:29.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {
+    "from": "ringyard"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2130543586831921395",
+     "postedAt": "2026-12-09T06:02:29.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2130543586831921395",
      "media": [],
      "factTier": "reported",
      "photoRank": 2
@@ -1646,33 +1721,70 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1oqghur",
+   "id": "ev_1z0dhek",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-09T07:34:05.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2130549530026201257",
+     "postedAt": "2026-12-09T06:26:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2130549530026201257",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2130566640093864397",
+     "postedAt": "2026-12-09T07:34:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2130566640093864397",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1tlreue",
    "vehicle": "B23",
    "vehicleKind": "booster",
-   "type": "to_pad",
-   "status": "done",
+   "type": "static_fire",
+   "status": "planned",
    "place": "pad_2",
-   "at": "2026-12-09T11:33:40.000Z",
+   "at": "2026-12-09T18:19:02.000Z",
    "atPrecision": "hour",
    "flight": 16,
    "detail": {
-    "from": "production_site",
     "engines": 33,
-    "allEngines": true,
-    "forStep": "static_fire"
+    "allEngines": true
    },
    "certainty": "reported",
    "sources": [
     {
      "handle": "Flight2Starship",
-     "url": "https://x.com/Flight2Starship/status/2130626932022681750",
-     "postedAt": "2026-12-09T11:33:40.000Z",
+     "url": "https://x.com/Flight2Starship/status/2130728944986951830",
+     "postedAt": "2026-12-09T18:19:02.000Z",
      "credit": "Flight2Starship",
-     "creditUrl": "https://x.com/Flight2Starship/status/2130626932022681750",
+     "creditUrl": "https://x.com/Flight2Starship/status/2130728944986951830",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -1680,173 +1792,28 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_9fovo9",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "stacked",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-09T13:10:25.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2130651281060417830",
-     "postedAt": "2026-12-09T13:10:25.000Z",
-     "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2130651281060417830",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 3
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
-  },
-  {
-   "id": "ev_6pc9cc",
-   "vehicle": "S44",
-   "vehicleKind": "ship",
-   "type": "stacked",
-   "status": "done",
-   "place": "mega_bay_2",
-   "at": "2026-12-08T14:32:50.000Z",
-   "atPrecision": "hour",
-   "flight": 17,
-   "detail": {
-    "forVehicle": "S46"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "VickiCocks15",
-     "url": "https://x.com/VickiCocks15/status/2130309633978085596",
-     "postedAt": "2026-12-08T14:32:50.000Z",
-     "credit": "VickiCocks15",
-     "creditUrl": "https://x.com/VickiCocks15/status/2130309633978085596",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
-  },
-  {
-   "id": "ev_1s7p18e",
+   "id": "ev_1phwo6u",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "move",
    "status": "done",
    "place": "pad_2",
    "at": "2026-12-10T02:15:45.000Z",
-   "atPrecision": "day",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2130848917550252339",
-     "postedAt": "2026-12-10T02:15:45.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2130848917550252339",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2130858454449545586",
-     "postedAt": "2026-12-10T02:53:39.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2130858454449545586",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_y8i8ho",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "to_pad",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-10T02:15:45.000Z",
-   "atPrecision": "day",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2130848917550252339",
-     "postedAt": "2026-12-10T02:15:45.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2130848917550252339",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 2
-  },
-  {
-   "id": "ev_5a512y",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "road_closure",
-   "status": "planned",
-   "place": null,
-   "at": "2026-12-10T12:00:06.000Z",
    "atPrecision": "hour",
    "flight": 16,
-   "detail": {
-    "forStep": "static_fire",
-    "forVehicle": "B23"
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2130995973778268342",
-     "postedAt": "2026-12-10T12:00:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2130995973778268342",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131044792507253115",
-     "postedAt": "2026-12-10T15:14:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131044792507253115",
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2130848917550252339",
+     "postedAt": "2026-12-10T02:15:45.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2130848917550252339",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -1854,11 +1821,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1yjcz4n",
+   "id": "ev_9k5gst",
    "vehicle": null,
    "vehicleKind": null,
    "type": "airspace_notice",
@@ -1885,54 +1852,26 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1iyiacj",
+   "id": "ev_1iv2d1y",
    "vehicle": null,
    "vehicleKind": null,
    "type": "pad_work",
    "status": "done",
    "place": "pad_2",
-   "at": "2026-12-12T02:11:21.000Z",
+   "at": "2026-12-11T04:27:05.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "what": "chopsticks to booster hold position"
+    "forStep": "static_fire",
+    "forVehicle": "B23",
+    "what": "deluge test"
    },
    "certainty": "reported",
    "sources": [
-    {
-     "handle": "VickiCocks15",
-     "url": "https://x.com/VickiCocks15/status/2131128606617423973",
-     "postedAt": "2026-12-10T20:47:08.000Z",
-     "credit": "VickiCocks15",
-     "creditUrl": "https://x.com/VickiCocks15/status/2131128606617423973",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "VickiCocks15",
-     "url": "https://x.com/VickiCocks15/status/2131132968080929209",
-     "postedAt": "2026-12-10T21:04:28.000Z",
-     "credit": "VickiCocks15",
-     "creditUrl": "https://x.com/VickiCocks15/status/2131132968080929209",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2131159952542810358",
-     "postedAt": "2026-12-10T22:51:42.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2131159952542810358",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
     {
      "handle": "RGVaerialphotos",
      "url": "https://x.com/RGVaerialphotos/status/2131244353633104242",
@@ -1952,36 +1891,24 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
-    },
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2131934971472515204",
-     "postedAt": "2026-12-13T02:11:21.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2131934971472515204",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_5jj2mk",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "test_article",
+   "id": "ev_wf3dad",
+   "vehicle": "B26",
+   "vehicleKind": "booster",
+   "type": "move",
    "status": "done",
    "place": "mega_bay_1",
    "at": "2026-12-11T13:21:13.000Z",
    "atPrecision": "hour",
    "flight": null,
-   "detail": {
-    "what": "Booster 26 A4 section moved in"
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
@@ -1997,36 +1924,26 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_tq2bwa",
+   "id": "ev_t6hhi",
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
    "status": "cancelled",
-   "place": "masseys",
-   "at": "2026-12-11T23:28:06.000Z",
+   "place": null,
+   "at": "2026-12-12T01:58:05.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
     "forStep": "static_fire",
     "forVehicle": "B23",
-    "from": "production_site"
+    "state": "closed"
    },
    "certainty": "reported",
    "sources": [
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131451468544659571",
-     "postedAt": "2026-12-11T18:10:05.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131451468544659571",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
     {
      "handle": "Flight2Starship",
      "url": "https://x.com/Flight2Starship/status/2131452998324834692",
@@ -2049,20 +1966,20 @@
     },
     {
      "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131531499845390641",
-     "postedAt": "2026-12-11T23:28:06.000Z",
+     "url": "https://x.com/StarbaseInfos/status/2131472115664564707",
+     "postedAt": "2026-12-11T19:32:07.000Z",
      "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131531499845390641",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131472115664564707",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
     },
     {
      "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131540057177653700",
-     "postedAt": "2026-12-12T00:02:06.000Z",
+     "url": "https://x.com/StarbaseInfos/status/2131531499845390641",
+     "postedAt": "2026-12-11T23:28:06.000Z",
      "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131540057177653700",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131531499845390641",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -2076,62 +1993,70 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2131624110308336060",
+     "postedAt": "2026-12-12T05:36:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131624110308336060",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_mueuao",
+   "id": "ev_10u1cs4",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "tanking_test",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-11T20:55:30.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2131493097678999605",
+     "postedAt": "2026-12-11T20:55:30.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2131493097678999605",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
+  },
+  {
+   "id": "ev_1jl5sw1",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "static_fire",
    "status": "done",
    "place": "pad_2",
-   "at": "2026-12-11T21:27:34.000Z",
+   "at": "2026-12-11T21:04:11.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "engines": 33,
     "allEngines": true,
     "fullDuration": true,
-    "forStep": "static_fire",
-    "forVehicle": "B23"
+    "official": true
    },
-   "certainty": "reported",
+   "certainty": "confirmed",
    "sources": [
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2131461098629198094",
-     "postedAt": "2026-12-11T18:48:21.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2131461098629198094",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
-    {
-     "handle": "efraser77",
-     "url": "https://x.com/efraser77/status/2131462100140925288",
-     "postedAt": "2026-12-11T18:52:19.000Z",
-     "credit": "efraser77",
-     "creditUrl": "https://x.com/efraser77/status/2131462100140925288",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2131500974233534973",
-     "postedAt": "2026-12-11T21:26:48.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2131500974233534973",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
     {
      "handle": "Flight2Starship",
      "url": "https://x.com/Flight2Starship/status/2131501168627273786",
@@ -2143,21 +2068,93 @@
      "photoRank": 4
     },
     {
-     "handle": "CSI_Starbase",
-     "url": "https://x.com/CSI_Starbase/status/2131502048994812045",
-     "postedAt": "2026-12-11T21:31:04.000Z",
-     "credit": "CSI_Starbase",
-     "creditUrl": "https://x.com/CSI_Starbase/status/2131502048994812045",
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2131794819584491979",
+     "postedAt": "2026-12-12T16:54:26.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2131794819584491979",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z",
+   "round": 1
+  },
+  {
+   "id": "ev_10d7fjg",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "happening",
+   "place": "highway_4",
+   "at": "2026-12-13T08:32:05.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "state": "closed"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2131543579914850380",
+     "postedAt": "2026-12-12T00:16:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131543579914850380",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
     },
     {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2131929979244154898",
-     "postedAt": "2026-12-13T01:51:31.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2131929979244154898",
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2131623104774361337",
+     "postedAt": "2026-12-12T05:32:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131623104774361337",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2131660348612587786",
+     "postedAt": "2026-12-12T08:00:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131660348612587786",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2131720795223167240",
+     "postedAt": "2026-12-12T12:00:17.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131720795223167240",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2132030788166152304",
+     "postedAt": "2026-12-13T08:32:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2132030788166152304",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2132034819257233661",
+     "postedAt": "2026-12-13T08:48:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2132034819257233661",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -2165,36 +2162,22 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_5b8m9o",
+   "id": "ev_drbtyd",
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
    "status": "cancelled",
-   "place": "production_site",
-   "at": "2026-12-12T05:59:00.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {
-    "forStep": "static_fire",
-    "forVehicle": "B23",
-    "from": "pad_2"
-   },
+   "place": null,
+   "at": "2026-12-12T06:14:06.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {},
    "certainty": "reported",
    "sources": [
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131472115664564707",
-     "postedAt": "2026-12-11T19:32:07.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131472115664564707",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
     {
      "handle": "StarbaseInfos",
      "url": "https://x.com/StarbaseInfos/status/2131568240732045632",
@@ -2207,10 +2190,20 @@
     },
     {
      "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131624110308336060",
-     "postedAt": "2026-12-12T05:36:06.000Z",
+     "url": "https://x.com/StarbaseInfos/status/2131632670027231334",
+     "postedAt": "2026-12-12T06:10:07.000Z",
      "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131624110308336060",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131632670027231334",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2131633673036312966",
+     "postedAt": "2026-12-12T06:14:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2131633673036312966",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -2238,111 +2231,18 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_tc1nq",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "tanking_test",
-   "status": "happening",
-   "place": "pad_2",
-   "at": "2026-12-11T20:55:30.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {
-    "forStep": "static_fire",
-    "forVehicle": "B23"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2131493097678999605",
-     "postedAt": "2026-12-11T20:55:30.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2131493097678999605",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
-    {
-     "handle": "Flight2Starship",
-     "url": "https://x.com/Flight2Starship/status/2131495283531850124",
-     "postedAt": "2026-12-11T21:04:11.000Z",
-     "credit": "Flight2Starship",
-     "creditUrl": "https://x.com/Flight2Starship/status/2131495283531850124",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_tr5w9q",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "road_closure",
-   "status": "cancelled",
-   "place": "masseys",
-   "at": "2026-12-13T05:59:00.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "from": "production_site"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131543579914850380",
-     "postedAt": "2026-12-12T00:16:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131543579914850380",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131623104774361337",
-     "postedAt": "2026-12-12T05:32:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131623104774361337",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131633673036312966",
-     "postedAt": "2026-12-12T06:14:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131633673036312966",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_fqx8dr",
+   "id": "ev_1rs4w93",
    "vehicle": "S42",
    "vehicleKind": "ship",
    "type": "move",
    "status": "done",
    "place": "ringyard",
    "at": "2026-12-12T02:00:47.000Z",
-   "atPrecision": "hour",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {
     "from": "ringyard"
@@ -2402,80 +2302,18 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_tqm3od",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "road_closure",
-   "status": "happening",
-   "place": "production_site",
-   "at": "2026-12-12T05:59:00.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "from": "masseys"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131632670027231334",
-     "postedAt": "2026-12-12T06:10:07.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131632670027231334",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_tr5w9q",
-   "vehicle": null,
-   "vehicleKind": null,
-   "type": "road_closure",
-   "status": "planned",
-   "place": "masseys",
-   "at": "2026-12-13T05:59:00.000Z",
-   "atPrecision": "hour",
-   "flight": null,
-   "detail": {
-    "from": "production_site"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2131660348612587786",
-     "postedAt": "2026-12-12T08:00:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2131660348612587786",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_vxpf3s",
+   "id": "ev_10x1711",
    "vehicle": null,
    "vehicleKind": null,
    "type": "move",
    "status": "done",
    "place": "production_site",
    "at": "2026-12-12T10:48:50.000Z",
-   "atPrecision": "hour",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {
     "from": "masseys"
@@ -2495,11 +2333,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1s8sn5t",
+   "id": "ev_1cfhgug",
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "move",
@@ -2509,8 +2347,7 @@
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "from": "pad_2",
-    "reason": "launch readiness upgrades"
+    "from": "pad_2"
    },
    "certainty": "reported",
    "sources": [
@@ -2546,30 +2383,10 @@
     },
     {
      "handle": "VickiCocks15",
-     "url": "https://x.com/VickiCocks15/status/2131782505586216966",
-     "postedAt": "2026-12-12T16:05:30.000Z",
-     "credit": "VickiCocks15",
-     "creditUrl": "https://x.com/VickiCocks15/status/2131782505586216966",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "VickiCocks15",
      "url": "https://x.com/VickiCocks15/status/2131805022061318163",
      "postedAt": "2026-12-12T17:34:58.000Z",
      "credit": "VickiCocks15",
      "creditUrl": "https://x.com/VickiCocks15/status/2131805022061318163",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    },
-    {
-     "handle": "TrackingTheSB",
-     "url": "https://x.com/TrackingTheSB/status/2131813640466530347",
-     "postedAt": "2026-12-12T18:09:13.000Z",
-     "credit": "TrackingTheSB",
-     "creditUrl": "https://x.com/TrackingTheSB/status/2131813640466530347",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
@@ -2587,53 +2404,20 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_xt40ou",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "to_pad",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-03T15:28:13.000Z",
-   "atPrecision": "hour",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Flight2Starship",
-     "url": "https://x.com/Flight2Starship/status/2131731766180483481",
-     "postedAt": "2026-12-12T12:43:53.000Z",
-     "credit": "Flight2Starship",
-     "creditUrl": "https://x.com/Flight2Starship/status/2131731766180483481",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 3
-  },
-  {
-   "id": "ev_flepog",
+   "id": "ev_1qpe7xb",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
    "status": "done",
    "place": "port_canaveral",
-   "at": "2026-12-12T21:53:01.000Z",
+   "at": "2026-12-12T14:53:38.000Z",
    "atPrecision": "minute",
    "flight": 17,
-   "detail": {
-    "from": "barge",
-    "notable": true
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
@@ -2665,56 +2449,24 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
-    },
-    {
-     "handle": "LabPadre",
-     "url": "https://x.com/LabPadre/status/2131869962583130283",
-     "postedAt": "2026-12-12T21:53:01.000Z",
-     "credit": "LabPadre",
-     "creditUrl": "https://x.com/LabPadre/status/2131869962583130283",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 3
-    },
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2131871671204122987",
-     "postedAt": "2026-12-12T21:59:49.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2131871671204122987",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    },
-    {
-     "handle": "TrackingTheSB",
-     "url": "https://x.com/TrackingTheSB/status/2131876020844159376",
-     "postedAt": "2026-12-12T22:17:06.000Z",
-     "credit": "TrackingTheSB",
-     "creditUrl": "https://x.com/TrackingTheSB/status/2131876020844159376",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_fleppb",
+   "id": "ev_7ksw2o",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
-   "status": "happening",
+   "status": "done",
    "place": "port_canaveral",
-   "at": "2026-12-12T15:47:37.000Z",
+   "at": "2026-12-12T21:53:01.000Z",
    "atPrecision": "minute",
    "flight": 17,
-   "detail": {
-    "from": "barge"
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
@@ -2736,15 +2488,35 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 3
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2131869962583130283",
+     "postedAt": "2026-12-12T21:53:01.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2131869962583130283",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2131876020844159376",
+     "postedAt": "2026-12-12T22:17:06.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2131876020844159376",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_tqm4f2",
+   "id": "ev_1l9ueeg",
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
@@ -2753,9 +2525,7 @@
    "at": "2026-12-12T15:50:06.000Z",
    "atPrecision": "minute",
    "flight": null,
-   "detail": {
-    "from": "pad_2"
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
@@ -2771,76 +2541,52 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1ehuoku",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "static_fire",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-12T16:54:26.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {
-    "engines": 33,
-    "allEngines": true,
-    "fullDuration": true
-   },
-   "certainty": "confirmed",
-   "sources": [
-    {
-     "handle": "SpaceX",
-     "url": "https://x.com/SpaceX/status/2131794819584491979",
-     "postedAt": "2026-12-12T16:54:26.000Z",
-     "credit": "SpaceX",
-     "creditUrl": "https://x.com/SpaceX/status/2131794819584491979",
-     "media": [],
-     "factTier": "confirmed",
-     "photoRank": 1
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 2
-  },
-  {
-   "id": "ev_tr5w9q",
+   "id": "ev_yjsqia",
    "vehicle": null,
    "vehicleKind": null,
-   "type": "road_closure",
-   "status": "happening",
-   "place": "highway_4",
-   "at": "2026-12-13T05:59:00.000Z",
-   "atPrecision": "hour",
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-12T23:09:26.000Z",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "from": "production_site"
+    "what": "Launch Mount Service Structure lifted to LM-2"
    },
    "certainty": "reported",
    "sources": [
     {
-     "handle": "StarbaseInfos",
-     "url": "https://x.com/StarbaseInfos/status/2132034819257233661",
-     "postedAt": "2026-12-13T08:48:06.000Z",
-     "credit": "StarbaseInfos",
-     "creditUrl": "https://x.com/StarbaseInfos/status/2132034819257233661",
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2131889192523219213",
+     "postedAt": "2026-12-12T23:09:26.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2131889192523219213",
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2131934971472515204",
+     "postedAt": "2026-12-13T02:11:21.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2131934971472515204",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1fpo0rv",
+   "id": "ev_1ohzttq",
    "vehicle": "S45",
    "vehicleKind": "ship",
    "type": "move",
@@ -2849,9 +2595,7 @@
    "at": "2026-12-13T09:21:58.000Z",
    "atPrecision": "minute",
    "flight": null,
-   "detail": {
-    "from": "production_site"
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
@@ -2867,11 +2611,11 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_flyi6d",
+   "id": "ev_1wsn9op",
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
@@ -2908,21 +2652,20 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_1fp49g5",
+   "id": "ev_1lmrk62",
    "vehicle": "S45",
    "vehicleKind": "ship",
    "type": "move",
    "status": "done",
    "place": "masseys",
-   "at": "2026-12-12T20:00:00.000Z",
-   "atPrecision": "day",
+   "at": "2026-12-12T20:16:29.000Z",
+   "atPrecision": "hour",
    "flight": null,
    "detail": {
-    "from": "production_site",
     "forStep": "cryo"
    },
    "certainty": "reported",
@@ -2940,97 +2683,37 @@
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   },
   {
-   "id": "ev_fmiaw1",
-   "vehicle": "B24",
-   "vehicleKind": "booster",
+   "id": "ev_19w9bs8",
+   "vehicle": "S47",
+   "vehicleKind": "ship",
    "type": "move",
-   "status": "done",
-   "place": "lc39a",
-   "at": "2026-12-14T15:01:00.000Z",
+   "status": "happening",
+   "place": "mega_bay_2",
+   "at": "2026-12-13T20:44:42.000Z",
    "atPrecision": "minute",
-   "flight": 17,
+   "flight": null,
    "detail": {},
    "certainty": "reported",
    "sources": [
     {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2132491048710557711",
-     "postedAt": "2026-12-14T15:01:00.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2132491048710557711",
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2132215157979775220",
+     "postedAt": "2026-12-13T20:44:42.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2132215157979775220",
      "media": [],
      "factTier": "reported",
-     "photoRank": 2
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z"
-  },
-  {
-   "id": "ev_1kofk4f",
-   "vehicle": "B24",
-   "vehicleKind": "booster",
-   "type": "to_pad",
-   "status": "done",
-   "place": "lc39a",
-   "at": "2026-12-14T15:01:00.000Z",
-   "atPrecision": "minute",
-   "flight": 17,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2132491048710557711",
-     "postedAt": "2026-12-14T15:01:00.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2132491048710557711",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 1
-  },
-  {
-   "id": "ev_18stt69",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "static_fire",
-   "status": "done",
-   "place": null,
-   "at": "2026-12-14T15:01:00.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "NASASpaceflight",
-     "url": "https://x.com/NASASpaceflight/status/2132491048710557711",
-     "postedAt": "2026-12-14T15:01:00.000Z",
-     "credit": "NASASpaceflight",
-     "creditUrl": "https://x.com/NASASpaceflight/status/2132491048710557711",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 2
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-14T15:36:55.873Z",
-   "updatedAt": "2026-12-14T15:36:55.873Z",
-   "round": 3
+   "createdAt": "2026-12-14T16:13:15.623Z",
+   "updatedAt": "2026-12-14T16:13:15.623Z"
   }
  ]
 }
