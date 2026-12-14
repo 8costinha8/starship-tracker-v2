@@ -1,9 +1,11 @@
 // Screen helpers built on the core rules. Still pure: the app passes events, cfg, now and the cached Launch Library answer.
-import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen } from "./util.mjs";
+import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen, londonParts } from "./util.mjs";
 import { stepStates, stepSentence } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
+import { currentPlace } from "./moves.mjs";
+import { launchDateHistory } from "./history.mjs";
 
 /**
  * The General card (Bernardo, 14 Dec): exactly three rows, each once: launch date, FAA licence, airspace.
@@ -22,12 +24,19 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
     .sort((a, b) => posted(b) - posted(a))[0];
   const purpose = (e) => { const st = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep]; return st ? (st.purpose || st.wording.card || st.id).toLowerCase() : "launch"; };
   return [
-    { kind: "date", milestone: "date", text: date.text, at: null },
+    { kind: "date", milestone: "date", text: date.text, at: null, history: launchDateHistory(events, flight, cfg) },
     lic ? { kind: "event", milestone: "licence", text: fill(lw.done, { flight }), date: shortDate(lic.at), at: lic.at, event: lic }
         : { kind: "none", milestone: "licence", text: fill(lw.none, { flight }), at: null },
-    notice ? { kind: "live", milestone: aw.milestone, text: fill(aw.wording.latest, { purpose: purpose(notice), date: shortDate(when(notice)) }), date: shortDate(notice.at), at: notice.at, event: notice }
+    notice ? { kind: "live", milestone: aw.milestone, text: airspaceText(notice, purpose(notice), shortDate(when(notice)), when(notice), cfg), date: shortDate(notice.at), at: notice.at, event: notice }
            : { kind: "none", milestone: aw.milestone, text: aw.wording.none, at: null },
   ];
+}
+
+/** richWording (off until approved): 'Closures for a launch on 21 Dec, from 06:27 UK' when the window start is known. */
+function airspaceText(e, purpose, date, iso, cfg) {
+  const R = cfg.raw.steps.richWording;
+  if (R && R.enabled && R.airspace && e.detail && e.detail.windowStart) { const p = londonParts(iso); return fill(R.airspace, { purpose, date, time: String(p.h).padStart(2, "0") + ":" + String(p.mi).padStart(2, "0") }); }
+  return fill(cfg.eventTypes.airspace_notice.wording.latest, { purpose, date });
 }
 
 /** Record entries for the given flights, newest first, grouped by Europe/London day: [{ day: '9 Dec', items: [...] }]. */
@@ -73,7 +82,8 @@ export function progressChip(events, flight, cfg, dateLine) {
     const [src, what] = d.from.split(":");
     let fillState = "empty";
     if (src === "steps") {
-      const ok = active.map((v) => states[v][what] && ["done", "doneBy"].includes(states[v][what].state));
+      const here = (v) => !d.onlyWhileAt || (cfg.places[currentPlace(events, v)] || {}).kind === d.onlyWhileAt; // the pad dot: only while there
+      const ok = active.map((v) => states[v][what] && ["done", "doneBy"].includes(states[v][what].state) && here(v));
       const prog = active.some((v) => states[v][what] && states[v][what].state === "inProgress");
       fillState = active.length && ok.every(Boolean) ? "full" : ok.some(Boolean) || prog ? "half" : "empty";
     } else if (what === "licence") {

@@ -3424,7 +3424,7 @@
           "Both vehicles done.",
           "Both vehicles' engines are installed.",
           "Both vehicles done.",
-          "Booster 23 rolled to Pad 2 on 9 Dec.",
+          "Booster 23 at Pad 2. Ship 43 at Massey's.",
           "No Flight 16 licence yet.",
           "NET 20 Dec."
         ],
@@ -3818,7 +3818,7 @@
           "Both vehicles done.",
           "Engine installation under way.",
           "Ship 43 fired. Booster 23 next.",
-          "Booster 23 rolled to Pad 2 on 8 Dec.",
+          "Booster 23 at Pad 2. Ship 43 in production.",
           "No Flight 16 licence yet.",
           "NET December."
         ]
@@ -5235,6 +5235,410 @@
       },
       "expect": {
         "newEvents": 2
+      }
+    },
+    {
+      "name": "upcoming card: the Date row hides while the chip shows a NET date and comes back for any other chip state",
+      "fn": "dateRowCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": null,
+            "dateLine": {
+              "text": "NET 20 Dec",
+              "official": false,
+              "day": "2026-12-20"
+            }
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T00:00:00Z",
+              "precision": "day"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec",
+              "official": true,
+              "day": "2026-12-20"
+            }
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T12:30:00Z",
+              "precision": "minute"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec",
+              "official": true,
+              "day": "2026-12-20"
+            }
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T12:30:00Z",
+              "precision": "minute",
+              "status": "In Flight"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec",
+              "official": true,
+              "day": "2026-12-20"
+            }
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T12:30:00Z",
+              "precision": "minute",
+              "status": "Scrubbed"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec",
+              "official": true,
+              "day": "2026-12-20"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "chip": [
+          "net",
+          "net",
+          "countdown",
+          "live",
+          "scrubbed"
+        ],
+        "dateRow": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "merge: a date-only arrival posted after the 'on its way' post joins that move (one entry)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S45",
+            "type": "move",
+            "status": "happening",
+            "place": "masseys",
+            "at": "2026-12-13T09:21:58Z",
+            "detail": {
+              "from": "production_site"
+            },
+            "source": {
+              "handle": "Hs45a",
+              "url": "s45a",
+              "postedAt": "2026-12-13T09:21:58Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S45",
+            "type": "move",
+            "status": "done",
+            "place": "masseys",
+            "at": "2026-12-12T20:00:00Z",
+            "atPrecision": "day",
+            "detail": {
+              "from": "production_site",
+              "forStep": "cryo"
+            },
+            "source": {
+              "handle": "Hs45b",
+              "url": "s45b",
+              "postedAt": "2026-12-13T20:16:29Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "sources": 2
+        }
+      }
+    },
+    {
+      "name": "overview: the pad row says where the vehicles are now (a booster back in production after its roll-out is not at the pad)",
+      "fn": "overviewRow",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "o1",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-09T11:33:00Z",
+          "flight": 16
+        },
+        {
+          "id": "o2",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_1",
+          "at": "2026-12-12T17:34:00Z",
+          "detail": {
+            "from": "pad_2"
+          }
+        },
+        {
+          "id": "o3",
+          "vehicle": "S43",
+          "type": "move",
+          "status": "done",
+          "place": "production_site",
+          "at": "2026-12-07T06:27:00Z",
+          "detail": {
+            "from": "masseys"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "milestone": "pad"
+      },
+      "expect": {
+        "text": "Both vehicles in production.",
+        "state": "none"
+      }
+    },
+    {
+      "name": "overview: the pad row names the vehicle at the pad while it is there",
+      "fn": "overviewRow",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-10T12:00:00Z",
+      "events": [
+        {
+          "id": "o1",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-09T11:33:00Z",
+          "flight": 16
+        },
+        {
+          "id": "o3",
+          "vehicle": "S43",
+          "type": "move",
+          "status": "done",
+          "place": "production_site",
+          "at": "2026-12-07T06:27:00Z",
+          "detail": {
+            "from": "masseys"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "milestone": "pad"
+      },
+      "expect": {
+        "text": "Booster 23 at Pad 2. Ship 43 in production.",
+        "state": "progress"
+      }
+    },
+    {
+      "name": "history: a launch date's earlier updates are the first day announced and each move, newest first, from the sources' own days",
+      "fn": "launchHistory",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T12:00:00Z",
+      "events": [
+        {
+          "id": "ld",
+          "type": "launch_date",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-11T19:05:00Z",
+          "detail": {
+            "net": "2026-12-20"
+          },
+          "sources": [
+            {
+              "handle": "Hl1",
+              "url": "l1",
+              "postedAt": "2026-12-03T10:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-16"
+            },
+            {
+              "handle": "Hl2",
+              "url": "l2",
+              "postedAt": "2026-12-06T10:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-16"
+            },
+            {
+              "handle": "Hl3",
+              "url": "l3",
+              "postedAt": "2026-12-11T12:14:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-20"
+            },
+            {
+              "handle": "Hl4",
+              "url": "l4",
+              "postedAt": "2026-12-11T19:05:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": [],
+              "net": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "flight": 16
+      },
+      "expect": {
+        "lines": [
+          "Moved to NET 20 Dec · 11 Dec",
+          "NET 16 Dec · announced 3 Dec"
+        ]
+      }
+    },
+    {
+      "name": "readers: 'Super Heavy has arrived at Kennedy Space Center' becomes a finished move there for a booster, when the AI read nothing",
+      "fn": "arrivalCases",
+      "input": {
+        "cases": [
+          {
+            "post": {
+              "id": "1",
+              "createdAt": "2026-12-13T19:31:33Z",
+              "text": "Super Heavy has arrived at NASA’s Kennedy Space Center, bringing us one step closer to launching Starship from Florida"
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "2",
+              "createdAt": "2026-12-13T19:31:33Z",
+              "text": "Booster 24 has arrived at Port Canaveral"
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "3",
+              "createdAt": "2026-12-13T19:31:33Z",
+              "text": "Super Heavy has arrived at NASA’s Kennedy Space Center"
+            },
+            "drafts": [
+              {
+                "post": "3",
+                "type": "move",
+                "status": "done",
+                "vehicle": "B24",
+                "place": "gigabay_florida"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "got": [
+          [
+            {
+              "vehicle": null,
+              "vehicleKind": "booster",
+              "place": "ksc",
+              "status": "done"
+            }
+          ],
+          [
+            {
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "place": "port_canaveral",
+              "status": "done"
+            }
+          ],
+          [
+            {
+              "vehicle": "B24",
+              "vehicleKind": null,
+              "place": "gigabay_florida",
+              "status": "done"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "resolve: an unnamed arrival in Florida is the vehicle whose open trip is heading to that site",
+      "fn": "resolveVehicle",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T20:00:00Z",
+      "events": [
+        {
+          "id": "r1",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "production_site",
+          "at": "2026-12-12T18:09:00Z"
+        },
+        {
+          "id": "r2",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "happening",
+          "place": "gigabay_florida",
+          "at": "2026-12-13T13:41:00Z",
+          "detail": {
+            "from": "port_canaveral"
+          }
+        }
+      ],
+      "input": {
+        "flights": [
+          16,
+          17
+        ],
+        "draft": {
+          "vehicle": null,
+          "vehicleKind": "booster",
+          "type": "move",
+          "status": "done",
+          "place": "ksc",
+          "at": "2026-12-13T19:31:33Z"
+        }
+      },
+      "expect": {
+        "vehicle": "B24"
       }
     }
   ]

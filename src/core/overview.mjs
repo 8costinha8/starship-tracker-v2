@@ -5,6 +5,8 @@ import { stepStates, vehicleCards } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine, launchDateRow } from "./dates.mjs";
 import { generalCards, progressChip } from "./views.mjs";
+import { currentPlace } from "./moves.mjs";
+import { launchDateHistory } from "./history.mjs";
 
 const STATE = { full: "done", half: "progress", empty: "none" };
 const isDone = (s) => s && (s.state === "done" || s.state === "doneBy");
@@ -39,6 +41,7 @@ export function overviewRows(events, flight, cfg, now, ll2) {
       const p = { ...ov, ...((ov.byMilestone || {})[m] || {}) };
       const s0 = done.length ? states[done[0]] : null, at0 = s0 && (s0.events.filter((e) => e.status === "done").pop() || s0.impliedBy);
       const vals = { done: list(done), todo: list(todo), who: list(done), place: at0 && cfg.places[at0.place] ? cfg.places[at0.place].name : "", date: s0 && s0.at ? shortDate(s0.at) : "" };
+      if (p.now) return { milestone: m, ...placesNow(events, active, p.now, cfg, list), groups: subCards(events, active, m, flight, cfg) };
       const inProg = todo.filter((v) => states[v] && states[v].state === "inProgress");
       const text = !done.length ? (inProg.length ? fill(p.progress, { list: list(inProg) }) : p.empty)
         : !todo.length ? (active.length === 2 ? p.fullTwo : fill(p.full, { list: list(done) }))
@@ -56,8 +59,27 @@ export function overviewRows(events, flight, cfg, now, ll2) {
     const w = cfg.eventTypes.launch_date.wording;
     const lines = events.filter((e) => e.type === "launch_date" && e.flight === flight && e.status !== "cancelled" && e.detail && e.detail.net).sort(byTimeDesc)
       .map((e) => ({ text: line(ov.dateLabel, fill(w.done, { date: shortDate(e.detail.net + "T12:00:00Z") }), shortDate(e.at)), link: roadLink(flight, "general", "launch_date", e.id), vehicle: null, step: "launch_date", eventId: e.id }));
-    return { milestone: m, state, text: fill(ov.sentence, { text: dateLine.text }), pill: launchDateRow(ll2, trackers, cfg).text, lines };
+    const hist = launchDateHistory(events, flight, cfg);
+    const groups = hist.length ? [{ vehicle: "", items: hist.map((h) => ({ label: h.when, text: h.text, link: roadLink(flight, "general", "launch_date", h.eventId) })) }] : [];
+    return { milestone: m, state, text: fill(ov.sentence, { text: dateLine.text }), pill: launchDateRow(ll2, trackers, cfg).text, lines, groups };
   });
+}
+
+/** A row that says where the vehicles are now (byMilestone.<m>.now): grouped by place, booster first; done = at that place kind. */
+function placesNow(events, active, N, cfg, list) {
+  const at = active.map((v) => ({ v, p: cfg.places[currentPlace(events, v)] || null }));
+  const phrase = (p) => !p ? null : p.kind === "pad" ? ["atPad", p.name] : (N.byKind || {})[p.kind] ? ["kind:" + p.kind, ""] : ["other", p.name];
+  const groups = [];
+  for (const x of at) {
+    const k = phrase(x.p);
+    if (!k) continue;
+    const g = groups.find((y) => y.k[0] === k[0] && y.k[1] === k[1]);
+    if (g) g.vs.push(x.v); else groups.push({ k, vs: [x.v] });
+  }
+  const pat = (k) => k[0] === "atPad" ? N.atPad : k[0] === "other" ? N.other : N.byKind[k[0].slice(5)];
+  const text = !groups.length ? N.nowhere : groups.map((g) => fill(pat(g.k), { list: g.vs.length === 2 && active.length === 2 ? N.both : list(g.vs), place: g.k[1] })).join(" ");
+  const n = at.filter((x) => x.p && x.p.kind === "pad").length;
+  return { state: n && n === active.length ? "done" : n ? "progress" : "none", text, lines: [] };
 }
 
 /**

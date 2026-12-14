@@ -474,3 +474,10 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - General card: exactly three rows: launch date, FAA licence, airspace (newest posted notice only: 'Closures for a launch on 21 Dec').
 - Updates page: completed milestones only (steps.json > updates), vehicles on the shown flights only.
 - Merge: merge.moveIsStep (a move to a pad is the roll-out), merge.arrivalJoinsTrip (one voyage, one entry), merge.closurePurposeNeedsOpenStep. Guard: a step away from the place it needs is rejected.
+
+### b38 (14 Dec): date chip, history, arrivals
+- Date row: dates.chip.hideDateRowWhen (core.chipState/dateRowShown). NET -> chip only; countdown/live/scrubbed -> row back.
+- Earlier updates = one item's changes over time: core.launchDateHistory (eventTypes.launch_date.history patterns), shown in the General launch-date drawer and the pill's Launch date category. Closure/test history can't be rebuilt yet (per-source window/status not stored).
+- Pad row/dot say where vehicles are now (progressChip.overview.byMilestone.pad.now, dot onlyWhileAt "pad").
+- readers.arrival: "has arrived at X" gives a finished move when the AI read nothing; unnamed vehicle resolved by its open trip to the same site. KSC is a transit place, not a pad.
+- richWording (config/steps.json) is OFF until Bernardo approves the wording.

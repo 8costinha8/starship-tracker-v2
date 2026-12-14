@@ -30,7 +30,9 @@ export function sameEvent(ex, d, cfg) {
   if (d.type === "move" && ["happening", "done"].includes(d.status) && ["planned", "happening"].includes(ex.status) && ex.place && ex.place === d.place && cfg && cfg.merge && cfg.merge.arrivalJoinsTrip) {
     const to = cfg.places[d.place];
     const long = to && String(to.site).startsWith("florida"); // the same long-trip rule as the tiles (tracker.mjs)
-    return Math.abs(hoursBetween(ex.at, d.at)) <= (long ? cfg.eventTypes.move.longTripExpiresAfterHours : (cfg.merge.matchHours.move ?? 12));
+    // a date-only arrival is dated by its day; the post itself (sent after the 'on its way' post) dates it too
+    const gap = Math.min(Math.abs(hoursBetween(ex.at, d.at)), d.source && d.source.postedAt ? Math.abs(hoursBetween(ex.at, d.source.postedAt)) : Infinity);
+    return gap <= (long ? cfg.eventTypes.move.longTripExpiresAfterHours : (cfg.merge.matchHours.move ?? 12));
   }
   if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
@@ -194,6 +196,12 @@ export function resolveVehicle(draft, events, flights, cfg) {
   const from = draft.detail && draft.detail.from;
   if (from) cands = cands.filter((v) => where(v) === from);
   if (draft.type === "move" && draft.place) cands = cands.filter((v) => where(v) !== draft.place);
+  // an unnamed arrival: the one vehicle whose open trip is heading to that site
+  if (draft.type === "move" && draft.status === "done" && draft.place && cands.length > 1 && cfg.places[draft.place]) {
+    const site = cfg.places[draft.place].site;
+    const trip = cands.filter((v) => events.some((e) => e.vehicle === v && e.type === "move" && ["planned", "happening"].includes(e.status) && cfg.places[e.place] && cfg.places[e.place].site === site));
+    if (trip.length === 1) cands = trip;
+  }
   const step = cfg.stepById[draft.type];
   if (step) {
     cands = cands.filter((v) => {

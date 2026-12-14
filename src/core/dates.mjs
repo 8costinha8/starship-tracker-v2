@@ -44,3 +44,14 @@ export function launchDateRow(ll2, trackerDates, cfg) {
   }
   return { text: fill(row.unconfirmed, { line: launchDateLine(ll2, trackerDates, cfg).text }), confirmed: false };
 }
+
+/** The upcoming card's chip state (steps.json > dates.chip): a Launch Library status state, else countdown at hour precision or better, else net. */
+export function chipState(ll2, dateLine, cfg) {
+  const C = cfg.raw.steps.dates.chip;
+  const st = ll2 && ll2.status && C.statusStates[typeof ll2.status === "object" ? ll2.status.name : ll2.status];
+  if (st) return st;
+  if (ll2 && C.countdownPrecisions.includes(String(ll2.precision || "").toLowerCase())) return "countdown";
+  return "net";
+}
+/** The Date row shows only when the chip is not already showing the date (one home per fact). */
+export const dateRowShown = (state, cfg) => !cfg.raw.steps.dates.chip.hideDateRowWhen.includes(state);

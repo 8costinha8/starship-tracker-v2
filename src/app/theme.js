@@ -32,9 +32,9 @@ export function applyTheme(root = document.documentElement) {
 }
 
 /** Inline CSS variables for one milestone's dots and boxes: --c plus any dotVars (steps.json). */
-export function milestoneVars(id) {
+export function milestoneVars(id, card = false) {
   const m = steps.milestones[id] || {};
-  const out = { "--c": m.colour };
+  const out = { "--c": card && m.accentColour ? m.accentColour : m.colour }; // a card glows in accentColour (Raptor's black cannot glow)
   for (const [k, v] of Object.entries(m.dotVars || {})) out["--" + k] = v;
   return out;
 }

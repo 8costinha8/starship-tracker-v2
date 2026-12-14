@@ -196,6 +196,16 @@ const RUN = {
     assert.deepEqual(g[1].items.map((i) => i.text), sc.expect.day2);
   },
   updatesTexts: (sc, ev) => assert.deepEqual(core.updatesFeed(ev, sc.input.flights, cfg).flatMap((g) => g.items.map((i) => i.text)), sc.expect.texts),
+  dateRowCases: (sc) => {
+    assert.deepEqual(sc.input.cases.map((c) => core.chipState(c.ll2, c.dateLine, cfg)), sc.expect.chip, "chip state");
+    assert.deepEqual(sc.input.cases.map((c) => core.dateRowShown(core.chipState(c.ll2, c.dateLine, cfg), cfg)), sc.expect.dateRow, "date row");
+  },
+  overviewRow: (sc, ev) => {
+    const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
+    assert.equal(row.text, sc.expect.text); assert.equal(row.state, sc.expect.state);
+  },
+  launchHistory: (sc, ev) => assert.deepEqual(core.launchDateHistory(ev, sc.input.flight, cfg).map((h) => h.line), sc.expect.lines),
+  arrivalCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.addArrivals(c.post, c.drafts, cfg).filter((d) => d.type === "move").map((d) => ({ vehicle: d.vehicle, vehicleKind: d.vehicleKind ?? null, place: d.place, status: d.status }))), sc.expect.got),
   progressChip: (sc, ev) => {
     const c = core.progressChip(ev, sc.input.flight, cfg, sc.input.dateLine);
     assert.deepEqual(c.dots.map((d) => d.fill), sc.expect.fills);

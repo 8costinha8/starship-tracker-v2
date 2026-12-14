@@ -211,6 +211,18 @@
       "tracker": "Arrived in Florida"
     },
     {
+      "id": "ksc",
+      "name": "Kennedy Space Center",
+      "site": "florida",
+      "kind": "transit",
+      "aliases": [
+        "kennedy space center",
+        "ksc"
+      ],
+      "hint": "The whole of NASA's Kennedy Space Center (not a pad). Use lc39a only for the pad itself, gigabay_florida for the Roberts Road Gigabay.",
+      "tracker": "At Kennedy Space Center"
+    },
+    {
       "id": "lc39a",
       "name": "LC-39A",
       "site": "florida_pads",
@@ -220,9 +232,7 @@
         "lc 39a",
         "39a",
         "pad 39a",
-        "launch complex 39a",
-        "kennedy space center",
-        "ksc"
+        "launch complex 39a"
       ],
       "tracker": "At LC-39A",
       "trackerStacked": "Stacked on LC-39A"

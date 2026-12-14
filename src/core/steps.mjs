@@ -50,6 +50,15 @@ function impliedEvent(mine, step, kind, cfg) {
 
 /** Card sentence for one done/aborted step event. `round` is 1-based among that step's done events. */
 export function stepSentence(e, round, cfg) {
+  const base = plainSentence(e, round, cfg);
+  const R = cfg.raw.steps.richWording, pat = R && R.enabled && R.steps && R.steps[e.type];
+  if (!pat || e.status !== "done") return base;
+  const place = cfg.places[e.place], fs = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep];
+  const vars = { sentence: base, place: place ? place.name : "", purpose: fs ? fs.purpose || fs.id : "" };
+  return /{place}/.test(pat) && !vars.place || /{purpose}/.test(pat) && !vars.purpose ? base : fill(pat, vars);
+}
+
+function plainSentence(e, round, cfg) {
   const w = wordingOf(cfg, e.type);
   const kind = vehicleKind(e.vehicle);
   const place = cfg.places[e.place];

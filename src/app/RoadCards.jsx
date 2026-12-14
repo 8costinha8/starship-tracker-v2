@@ -1,5 +1,4 @@
 import React from "react";
-import Dots from "./Dots.jsx";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, reduceMotion } from "./theme.js";
 import { T, fill, whenText, mainSource, isX } from "./live.js";
@@ -18,18 +17,29 @@ export function SourceLink({ url }) {
   return <div className="xm-foot post-credit src-link"><a href={url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}><span className="sl-t">{isX(url) ? T.viewOnX : T.viewSource}</span>{LINK}</a></div>;
 }
 
+/** Earlier updates (14 Dec): one item's changes, newest first, each saying what changed and when (config patterns). */
+function History({ items }) {
+  if (!items || !items.length) return null;
+  return (
+    <details className="buildup feed-bu" onClick={(e) => e.stopPropagation()}>
+      <summary>{T.earlier}</summary>
+      <ul>{items.map((h, i) => <li key={i} className="bu-pill"><div className="bu-text">{h.line}</div></li>)}</ul>
+    </details>
+  );
+}
+
 /** One Road card: next (dashed), done (milestone tint) or plain. Photo 16:9 cover, never padded. */
 export function RoadPost({ c, hl }) {
   const ev = c.event, main = mainSource(ev);
   const done = ["step", "implied", "event"].includes(c.kind) && !c.aborted;
   const date = ev ? whenText(ev.at, ev.atPrecision) : c.date || "";
   return (
-    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone)}
+    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
       data-ms={c.milestone} data-step={c.type || undefined} data-entry={ev ? ev.id : undefined}>
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
       <p className="post-text">{c.text}</p>
       {ev && ev.photo && ev.photo.url && <div className="post-photo"><img src={ev.photo.url} alt="" loading="lazy" decoding="async" /></div>}
-      {ev && main && <div className="card-foot"><SourceLink url={main.url} /></div>}
+      {(ev && main) || (c.history && c.history.length) ? <div className="card-foot">{ev && main && <SourceLink url={main.url} />}<History items={c.history} /></div> : null}
     </article>
   );
 }
@@ -42,7 +52,6 @@ export function Section({ id, title, pill, dots, open, onToggle, children }) {
       <button type="button" className={"feed-pill" + (open ? " open" : "")} onClick={onToggle} aria-expanded={open}>
         <span className="feed-pill-title">{title}</span>
         {pill && <span className="badge badge-none sec-pill">{pill}</span>}
-        {dots && <Dots dots={dots.dots} />}
         <span className="road-count">{count}</span>
         <span className="feed-pill-action">{open ? T.close : T.open}{CHEVRON(open)}</span>
       </button>

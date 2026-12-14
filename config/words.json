@@ -356,6 +356,25 @@
         "Mauritius",
         "Pacific"
       ]
+    },
+    "arrival": {
+      "_about": "A plain arrival post the AI read nothing from ('Super Heavy has arrived at NASA's Kennedy Space Center') still becomes a finished move: the vehicle named (or its kind), the place by its places.json alias in the words after 'arrived at/in'.",
+      "pattern": "\\b(?:has|have)\\s+arrived\\s+(?:at|in)\\b",
+      "vehicles": [
+        {
+          "pattern": "\\bBooster\\s*(\\d{1,3})\\b",
+          "prefix": "B"
+        },
+        {
+          "pattern": "\\bShip\\s*(\\d{1,3})\\b",
+          "prefix": "S"
+        },
+        {
+          "pattern": "\\bSuper Heavy\\b",
+          "kind": "booster"
+        }
+      ],
+      "placeChars": 60
     }
   }
 }

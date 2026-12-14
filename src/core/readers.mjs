@@ -103,3 +103,29 @@ export function closureFacts(text, postedAt, cfg) {
   if (distinct.length === 1) out.windowStart = distinct[0];
   return out;
 }
+
+/**
+ * readers.arrival: a plain arrival post the AI read no move from still becomes a finished move. Vehicle: the named one
+ * ('Booster 24'), else its kind ('Super Heavy' -> booster). Place: the longest places.json alias in the words after 'arrived at'.
+ */
+export function addArrivals(post, drafts, cfg) {
+  const R = cfg.words.readers.arrival, t = String(post.text || "");
+  const m = new RegExp(R.pattern, "i").exec(t);
+  if (!m || drafts.some((d) => d.type === "move")) return drafts;
+  const after = t.slice(m.index + m[0].length, m.index + m[0].length + R.placeChars).toLowerCase();
+  let place = null, len = 0;
+  for (const p of Object.values(cfg.places)) for (const a of p.aliases || []) {
+    if (a.length > len && new RegExp("(^|[^a-z0-9])" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(after)) { place = p.id; len = a.length; }
+  }
+  if (!place) return drafts;
+  const before = t.slice(0, m.index);
+  let vehicle = null, vehicleKind = null;
+  for (const v of R.vehicles) {
+    const x = new RegExp(v.pattern, "i").exec(before);
+    if (!x) continue;
+    if (v.prefix) { vehicle = v.prefix + x[1]; vehicleKind = v.prefix === "B" ? "booster" : "ship"; } else vehicleKind = v.kind;
+    break;
+  }
+  if (!vehicle && !vehicleKind) return drafts;
+  return [...drafts, { post: post.id, photoOfThis: false, vehicle, vehicleKind, type: "move", status: "done", place, from: null, at: post.createdAt, atPrecision: "minute", flight: null, recap: null }];
+}

@@ -18,3 +18,4 @@ export * from "./overview.mjs";
 export * from "./readers.mjs";
 export * from "./wording.mjs";
 export * from "./moves.mjs";
+export * from "./history.mjs";

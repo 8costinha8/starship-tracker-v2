@@ -911,6 +911,15 @@
         "month": "NET {month}",
         "none": "No date yet",
         "moved": "Flight {flight} moved to NET {date}"
+      },
+      "history": {
+        "_about": "Earlier updates for the launch date: the first day announced and each change, newest first, from each source's own day (sources[].net). Shown in the General card's Launch date drawer (line) and the pill's Launch date category (when + text).",
+        "first": "NET {date} · announced {when}",
+        "later": "Moved to NET {date} · {when}",
+        "earlier": "Brought forward to NET {date} · {when}",
+        "firstText": "NET {date} announced.",
+        "laterText": "Moved to NET {date}.",
+        "earlierText": "Brought forward to NET {date}."
       }
     },
     "launch_status": {
@@ -1073,6 +1082,25 @@
         "minute",
         "second"
       ]
+    },
+    "chip": {
+      "_about": "The upcoming card's top-left chip. 'net' while the date is provisional; countdown when Launch Library gives an hour or better; a Launch Library status can set another state. The Date row hides while the chip shows a state in hideDateRowWhen, so the date appears once (Bernardo, 14 Dec).",
+      "countdownPrecisions": [
+        "hour",
+        "minute",
+        "second"
+      ],
+      "statusStates": {
+        "In Flight": "live",
+        "Hold": "hold",
+        "Scrubbed": "scrubbed",
+        "Success": "done",
+        "Failure": "done",
+        "Partial Failure": "done"
+      },
+      "hideDateRowWhen": [
+        "net"
+      ]
     }
   },
   "merge": {
@@ -1123,7 +1151,8 @@
       },
       {
         "milestone": "pad",
-        "from": "steps:to_pad"
+        "from": "steps:to_pad",
+        "onlyWhileAt": "pad"
       },
       {
         "milestone": "licence",
@@ -1163,7 +1192,17 @@
         },
         "pad": {
           "half": "{who} rolled to {place} on {date}.",
-          "progress": "{list} rolling to the pad."
+          "progress": "{list} rolling to the pad.",
+          "now": {
+            "_about": "The pad row says where the vehicles are now (Bernardo, 14 Dec): grouped by place, booster first. A vehicle counts as done for the pad dot only while it is at a pad.",
+            "atPad": "{list} at {place}.",
+            "byKind": {
+              "production": "{list} in production."
+            },
+            "other": "{list} at {place}.",
+            "both": "Both vehicles",
+            "nowhere": "No vehicle at the pad yet."
+          }
         }
       },
       "roundLabel": "Round {n} · {date}",
@@ -1211,5 +1250,26 @@
       "licence",
       "pad_work"
     ]
+  },
+  "richWording": {
+    "_about": "Richer FIXED patterns filled from structured fields already read from the posts (place, forStep, engines, windowStart). Off in the pushed build until Bernardo approves the wording (14 Dec). Missing fields -> today's sentence.",
+    "enabled": false,
+    "steps": {
+      "to_pad": "Rolled out to {place} for its {purpose}",
+      "cryo": "Completed a cryo test at {place}",
+      "static_fire": "{sentence} at {place}",
+      "tanking_test": "Completed a propellant loading test at {place}",
+      "stacked": "Stacked on {place}"
+    },
+    "airspace": "Closures for a {purpose} on {date}, from {time} UK",
+    "roadClosure": {
+      "planned": "Road closure for the {purpose} on {date}, {start}–{end}",
+      "moved": "Road closure for the {purpose} moved to {date}, {start}–{end}",
+      "cancelled": "Road closure for the {purpose} on {date} cancelled"
+    },
+    "move": {
+      "happening": "On the move to {place} since {time}",
+      "done": "Arrived at {place} on {date}"
+    }
   }
 }

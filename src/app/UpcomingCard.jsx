@@ -59,7 +59,7 @@ export default function UpcomingCard({ info, live, onOpenLink }) {
       <div className="next-top"><div className="cd"><span className="cd-val cd-tbc">{live ? date : "NET"}</span></div></div>
       <div className="next-title"><span className="t-word">Starship Flight</span><span className="t-num">{n}</span></div>
       <dl className="facts">
-        <dt>Date</dt><dd>{date}</dd>
+        {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}</dd></>}
         {info.site && <><dt>Site</dt><dd>{info.site}</dd></>}
         {names && <><dt>{info.vehicleLabel || "Vehicles"}</dt><dd>{names}</dd></>}
       </dl>
