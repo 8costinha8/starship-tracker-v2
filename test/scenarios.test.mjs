@@ -288,6 +288,12 @@ const RUN = {
     const p = core.choosePhoto(ev[0], cfg, sc.now);
     assert.deepEqual([p.width, p.height], sc.expect.chosen);
   },
+  lookupCapCase: async (sc) => {
+    const { lookupMedia } = await import("../src/checker/backfill.mjs");
+    const urls = [], c2 = { ...cfg, checker: { ...cfg.checker, backfill: { ...cfg.checker.backfill, mediaLookupMax: sc.input.cap } } };
+    await lookupMedia({ state: {} }, sc.input.posts.map((p) => ({ ...p })), { cfg: c2, xToken: "t", stats: { xCalls: 0, xPosts: 0 }, fetch: async (u) => { urls.push(u); return { ok: true, json: async () => ({ data: [] }) }; } });
+    assert.equal(new URL(urls[0]).searchParams.get("ids"), sc.expect.ids);
+  },
   overviewStory: (sc, ev) => {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
     assert.deepEqual((row.groups || []).flatMap((g) => g.items.map((i) => i.text.replace(/\.$/, ""))), sc.expect.texts);

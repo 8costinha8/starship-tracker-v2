@@ -99,16 +99,18 @@ function plainSentence(e, round, cfg, total = 1) {
 export function vehicleCards(events, vehicle, cfg, next = null) {
   const states = stepStates(events, vehicle, cfg);
   const cards = [];
+  const ended = endedTestCards(events, vehicle, states, cfg); // tests that ended without a 'completed' post count as rounds too
   for (const s of Object.values(states)) {
     const done = s.events.filter((e) => e.status === "done").sort(byTimeAsc);
-    done.forEach((e, i) => cards.push({ kind: "step", type: e.type, milestone: s.step.milestone, text: stepSentence(e, i + 1, cfg, done.length), date: shortDate(e.at), at: e.at, event: e }));
+    const total = done.length + ended.filter((c) => c.type === s.step.id).length;
+    done.forEach((e, i) => cards.push({ kind: "step", type: e.type, milestone: s.step.milestone, text: stepSentence(e, i + 1, cfg, total), date: shortDate(e.at), at: e.at, event: e }));
     if (s.state === "doneBy" && s.step.kind === "core") {
       const w = wordingOf(cfg, s.step.id);
       // sorts just below the event that implies it
       cards.push({ kind: "implied", type: s.step.id, milestone: s.step.milestone, text: fill(w.doneBy, { date: shortDate(s.at), place: s.impliedBy && cfg.places[s.impliedBy.place] ? cfg.places[s.impliedBy.place].name : "" }), date: "", at: new Date(Date.parse(s.at) - 1).toISOString(), event: null });
     }
   }
-  for (const c of endedTestCards(events, vehicle, states, cfg)) cards.push(c);
+  for (const c of ended) cards.push(c);
   for (const c of padWorkCards(events, vehicle, cards, cfg)) cards.push(c);
   for (const c of journeyCards(events, vehicle, cfg)) cards.push(c);
   cards.sort(byTimeDesc);
@@ -183,6 +185,7 @@ export function journeyCards(events, vehicle, cfg) {
     const end = moves[j];
     if (!end || end.status !== "done" || P[end.place].site === P[start.place].site) { i = j + 1; continue; }
     const legs = moves.slice(i, j + 1), dest = P[end.place].site;
+    const tripVessel = (legs.find((m) => m.detail && m.detail.vessel) || {}).detail; // the barge any leg's post named
     const items = [{ text: say(J.left, start.place), at: legs[0].at, url: urlOf(start.sources ? start : legs[0]) }];
     let arrivedInDest = false;
     const departed = new Set();
@@ -190,7 +193,7 @@ export function journeyCards(events, vehicle, cfg) {
       const p = P[m.place], d = m.detail || {};
       if (m === end) { items.push({ text: say(J.arrived, m.place), at: m.at, url: urlOf(m) }); break; }
       if (p.site === dest) { if (m.status === "done" && !arrivedInDest) { arrivedInDest = true; items.push({ text: say(J.arrived, m.place), at: m.at, url: urlOf(m) }); } continue; }
-      if (p.stage === "port" && m.status === "done") { items.push({ text: d.vessel ? say(J.loaded, m.place, { vessel: d.vessel }) : say(J.loadedNoVessel, m.place), at: m.at, url: urlOf(m) }); continue; }
+      if (p.stage === "port" && m.status === "done") { items.push({ text: (d.vessel || (tripVessel && tripVessel.vessel)) ? say(J.loaded, m.place, { vessel: d.vessel || tripVessel.vessel }) : say(J.loadedNoVessel, m.place), at: m.at, url: urlOf(m) }); continue; }
       if (p.stage === "vessel" && P[d.from] && P[d.from].stage === "port" && !departed.has(d.from)) { departed.add(d.from); items.push({ text: say(J.departed, d.from), at: m.at, url: urlOf(m) }); continue; }
       // roads and other stops: notifications only
     }

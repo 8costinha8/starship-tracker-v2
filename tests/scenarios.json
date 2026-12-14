@@ -6317,7 +6317,7 @@
       "expect": {
         "texts": [
           "Second cryo test at Massey's",
-          "Completed a cryo test at Massey's"
+          "Completed its first cryo test at Massey's"
         ]
       }
     },
@@ -9041,6 +9041,288 @@
         "chosen": [
           4031,
           3023
+        ]
+      }
+    },
+    {
+      "name": "b40b photos: with more posts than the lookup cap, the newest posts get their images first",
+      "fn": "lookupCapCase",
+      "input": {
+        "posts": [
+          {
+            "id": "100",
+            "handle": "NASASpaceflight",
+            "media": [],
+            "createdAt": "2026-11-01T10:00:00Z"
+          },
+          {
+            "id": "101",
+            "handle": "NASASpaceflight",
+            "media": [],
+            "createdAt": "2026-11-02T10:00:00Z"
+          },
+          {
+            "id": "102",
+            "handle": "NASASpaceflight",
+            "media": [],
+            "createdAt": "2026-11-03T10:00:00Z"
+          },
+          {
+            "id": "103",
+            "handle": "NASASpaceflight",
+            "media": [],
+            "createdAt": "2026-11-04T10:00:00Z"
+          },
+          {
+            "id": "104",
+            "handle": "NASASpaceflight",
+            "media": [],
+            "createdAt": "2026-11-05T10:00:00Z"
+          }
+        ],
+        "cap": 2
+      },
+      "expect": {
+        "ids": "104,103"
+      }
+    },
+    {
+      "name": "b40b journey: the barge named on any leg of the trip is the one it was loaded onto",
+      "fn": "vehicleCardsHist",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "input": {
+        "vehicle": "B24"
+      },
+      "events": [
+        {
+          "id": "k1",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-06T22:59:00Z",
+          "place": "highway_4",
+          "detail": {
+            "from": "gigabay"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/k1",
+              "postedAt": "2026-12-06T22:59:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "k2",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-07T16:25:00Z",
+          "place": "port_brownsville",
+          "detail": {
+            "from": "highway_4"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/k2",
+              "postedAt": "2026-12-07T16:25:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "k3",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-12T14:28:00Z",
+          "place": "port_canaveral",
+          "detail": {
+            "from": "port_brownsville",
+            "vessel": "You'll Thank Me Later"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/k3",
+              "postedAt": "2026-12-12T14:28:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "k4",
+          "vehicle": "B24",
+          "type": "move",
+          "status": "done",
+          "at": "2026-12-13T19:31:00Z",
+          "place": "gigabay_florida",
+          "detail": {
+            "from": "port_canaveral"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/k4",
+              "postedAt": "2026-12-13T19:31:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "Journey to the Gigabay, Florida",
+            [
+              "Arrived at the Gigabay, Florida · 13 Dec",
+              "Arrived at Port Canaveral · 12 Dec",
+              "Loaded onto the barge You'll Thank Me Later at the Port of Brownsville · 7 Dec",
+              "Left the Gigabay, Starbase · 6 Dec"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "b40b repeat wording counts a test that ended without a 'completed' post: first and second, never 'a cryo test' beside 'Second'",
+      "fn": "vehicleCardsHist",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T16:00:00Z",
+      "input": {
+        "vehicle": "B23"
+      },
+      "events": [
+        {
+          "id": "c1",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "at": "2026-10-16T11:32:00Z",
+          "place": "masseys",
+          "detail": {},
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c1",
+              "postedAt": "2026-10-16T11:32:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "mv1",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "at": "2026-10-20T10:00:00Z",
+          "place": "mega_bay_1",
+          "detail": {},
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/mv1",
+              "postedAt": "2026-10-20T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "mv2",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "at": "2026-10-26T10:00:00Z",
+          "place": "masseys",
+          "detail": {},
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/mv2",
+              "postedAt": "2026-10-26T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "happening",
+          "at": "2026-10-28T02:19:00Z",
+          "place": "masseys",
+          "detail": {},
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c2",
+              "postedAt": "2026-10-28T02:19:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "mv3",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "at": "2026-10-30T10:00:00Z",
+          "place": "mega_bay_1",
+          "detail": {},
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/mv3",
+              "postedAt": "2026-10-30T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "Second cryo test at Massey's",
+            []
+          ],
+          [
+            "Completed its first cryo test at Massey's",
+            []
+          ]
         ]
       }
     }

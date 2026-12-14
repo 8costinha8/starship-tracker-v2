@@ -54,7 +54,8 @@ export async function lookupMedia(d, posts, ctx) {
   const cache = (d.state.mediaCache = d.state.mediaCache || {});
   for (const p of posts) if (!p.media.length && cache[p.id]) p.media = cache[p.id];
   const x = ctx.cfg.raw.sources.x, max = ctx.cfg.checker.backfill.mediaLookupMax || 0;
-  const need = posts.filter((p) => !p.media.length && !(p.id in cache) && (account(ctx.cfg, p.handle) || {}).photos).slice(0, max);
+  const need = posts.filter((p) => !p.media.length && !(p.id in cache) && (account(ctx.cfg, p.handle) || {}).photos)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, max); // newest first: today's cards matter most
   if (!ctx.xToken || !need.length) return 0;
   for (let i = 0; i < need.length; i += 100) {
     const batch = need.slice(i, i + 100);
