@@ -6,6 +6,9 @@ import { hoursBetween, vehicleKind } from "./util.mjs";
 import { stepStates } from "./steps.mjs";
 import { activeVehicles, fleet } from "./fleet.mjs";
 import { choosePhoto } from "./photos.mjs";
+import { currentPlace, repeatArrivalIdx, tidyMove } from "./moves.mjs";
+
+export { currentPlace };
 
 const BY_FLIGHT = new Set(["launch_date", "licence", "mishap_investigation", "launch", "landing"]);
 const PRECISION = { month: 0, day: 1, hour: 2, minute: 3 };
@@ -17,11 +20,13 @@ export function sameEvent(ex, d, cfg) {
   if (d.type === "assignment") return ex.vehicle === d.vehicle && ex.detail.flight === d.detail.flight;
   const vehicleOk = ex.vehicle && d.vehicle ? ex.vehicle === d.vehicle
     : !ex.vehicle && d.vehicle ? (ex.vehicleKind === vehicleKind(d.vehicle)) // an unnamed event can be claimed by a named post
-    : !ex.vehicle && !d.vehicle ? ex.vehicleKind === d.vehicleKind
+    : !ex.vehicle && !d.vehicle ? (ex.vehicleKind || null) === (d.vehicleKind || null)
     : false;
   if (!vehicleOk) return false;
-  if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
   const a = ex.detail || {}, b = d.detail || {};
+  // closures: a known window decides (a cancelled or lifted closure and a new one for another window are two closures)
+  if (d.type === "road_closure" && a.windowStart && b.windowStart) return Math.abs(hoursBetween(a.windowStart, b.windowStart)) <= ((cfg && cfg.merge && cfg.merge.closureWindowHours) || 1);
+  if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
   const hours = (cfg && cfg.merge && cfg.merge.matchHours) || { default: 12 };
@@ -36,6 +41,8 @@ const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, can
 export function mergeDraft(events, draft0, cfg, now) {
   const draft = withMediaRule(draft0);
   if (draft.recap) return mergeRecap(events, draft, now, cfg);
+  const again = repeatArrivalIdx(events, draft);
+  if (again !== -1) return addSource(events, again, draft, now, cfg);
   const idx = closestMatch(events, draft, cfg);
   if (idx === -1) {
     const ev = {
@@ -51,6 +58,7 @@ export function mergeDraft(events, draft0, cfg, now) {
       createdAt: now, updatedAt: now,
     };
     if (cfg.stepById[ev.type] && ev.status === "done" && ev.vehicle) ev.round = events.filter((e) => e.vehicle === ev.vehicle && e.type === ev.type && e.status === "done").length + 1;
+    tidyMove(ev);
     ev.photo = choosePhoto(ev, cfg, now);
     return { events: [...events, ev], event: ev, prev: null, created: true };
   }
@@ -58,12 +66,13 @@ export function mergeDraft(events, draft0, cfg, now) {
   const ev = structuredClone(prev);
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push(draft.source);
   if (!ev.vehicle && draft.vehicle) { ev.vehicle = draft.vehicle; ev.vehicleKind = vehicleKind(draft.vehicle); }
-  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
+  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
   if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
   for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
   applyNewerValues(ev, prev, draft, cfg);
   if (!ev.place && draft.place && ev.type !== "assignment") ev.place = draft.place; // an assignment has no place
+  tidyMove(ev);
   const before = ev.photo && ev.photo.url;
   ev.photo = choosePhoto(ev, cfg, now);
   if (ev.photoLock && ev.photo && ev.photo.url !== before) ev.photoLock = false; // SpaceX replaced a hand pick: unlock
@@ -87,6 +96,21 @@ function mergeRecap(events, draft, now, cfg) {
   if (idx === -1) return { events, event: null, prev: null, created: false, skipped: "recap" };
   const prev = events[idx], ev = structuredClone(prev);
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) { ev.sources.push({ ...draft.source, media: [] }); ev.updatedAt = now; }
+  const next = [...events]; next[idx] = ev;
+  return { events: next, event: ev, prev, created: false };
+}
+
+/** eventTypes.<type>.latestNoticeWins: the newest notice read from the post itself sets the status (a closure re-listed after a cancel, then lifted). */
+function newestNoticeStatus(prev, draft, cfg) {
+  const def = cfg.eventTypes[draft.type];
+  if (!def || !def.latestNoticeWins || !draft.detail || draft.detail.statusFrom !== "post" || !draft.source) return false;
+  return (prev.sources || []).every((s) => Date.parse(s.postedAt) <= Date.parse(draft.source.postedAt));
+}
+
+/** A repeat report (a move to where the vehicle already is): its source joins that arrival; nothing else changes. */
+function addSource(events, idx, draft, now, cfg) {
+  const prev = events[idx], ev = structuredClone(prev);
+  if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) { ev.sources.push(draft.source); ev.photo = choosePhoto(ev, cfg, now); ev.updatedAt = now; }
   const next = [...events]; next[idx] = ev;
   return { events: next, event: ev, prev, created: false };
 }
@@ -166,11 +190,6 @@ export function resolveVehicle(draft, events, flights, cfg) {
   return cands.length === 1 ? cands[0] : null;
 }
 
-/** Latest known place id of a vehicle (done/happening events with a place). */
-export function currentPlace(events, vehicle, asOf = null) {
-  const e = events.filter((x) => x.vehicle === vehicle && x.place && x.type !== "assignment" && (!asOf || Date.parse(x.at) <= Date.parse(asOf)) && (x.type === "move" ? x.status === "done" : x.status === "done" || x.status === "happening")).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
-  return e ? e.place : null;
-}
 
 /**
  * A post's photo belongs ONLY to the event it shows (agreed 13 Dec). Example: 'Ship 43 rolled back after its cryo test'

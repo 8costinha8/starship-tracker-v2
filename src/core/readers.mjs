@@ -1,0 +1,91 @@
+// Facts read straight from a post's words by fixed rules (no AI): launch days and road-closure notices.
+// Patterns live in config/words.json > readers. Pure: text + the post time in, facts out.
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const MONTH = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
+const monthOf = (s) => MONTHS.indexOf(String(s).slice(0, 3).toLowerCase());
+const pad = (n) => String(n).padStart(2, "0");
+
+/** The year of a day named without one: the post's year, or the next year when the month is well behind the post's. */
+function yearFor(month, postedAt) {
+  const p = new Date(postedAt);
+  return month < p.getUTCMonth() - 6 ? p.getUTCFullYear() + 1 : p.getUTCFullYear();
+}
+
+/** Sentences with their start offsets (a day is judged within its own sentence). */
+function sentences(text) {
+  const out = []; const re = /[^.!?\n]+[.!?]*/g; let m;
+  while ((m = re.exec(text))) out.push({ s: m[0], i: m.index });
+  return out;
+}
+
+/**
+ * The launch day a post names: { net: 'YYYY-MM-DD', flight: n|null, via: 'context'|'notice' } or null (notice = a NOTAM start date).
+ * A day counts when a launch word (readers.launchDate.context) or a notice word (noticeContext) comes up to contextChars
+ * before it in the same sentence, and the sentence has no notIn word (road and beach closures list dates too).
+ */
+export function launchDayOf(text, postedAt, cfg) {
+  const R = cfg.words.readers.launchDate, t = String(text || "");
+  const ctx = new RegExp(R.context, "i"), notice = new RegExp(R.noticeContext, "i"), notIn = new RegExp(R.notIn, "i");
+  const flightRe = new RegExp(R.flight, "i");
+  const dayRe = new RegExp("\\b" + MONTH + "\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b|\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+" + MONTH + "\\b", "gi");
+  for (const { s } of sentences(t)) {
+    if (notIn.test(s)) continue;
+    dayRe.lastIndex = 0; let m;
+    while ((m = dayRe.exec(s))) {
+      const month = monthOf(m[1] || m[4]), day = Number(m[2] || m[3]);
+      if (month < 0 || day < 1 || day > 31) continue;
+      const before = s.slice(Math.max(0, m.index - R.contextChars), m.index);
+      const via = ctx.test(before) ? "context" : notice.test(before) ? "notice" : null;
+      if (!via) continue;
+      const fm = s.match(flightRe) || t.match(flightRe);
+      return { net: yearFor(month, postedAt) + "-" + pad(month + 1) + "-" + pad(day), flight: fm ? Number(fm[1]) : null, via };
+    }
+  }
+  return null;
+}
+
+/**
+ * One post's AI drafts, with the launch day read by rule: an AI launch_date draft gets the day the post names; a post that
+ * names a day but got no launch_date draft gets one. The flight comes from the post, else from the post's other drafts,
+ * else it is the next flight (a post about launch timing with no flight number is about the next one).
+ */
+export function addLaunchDates(post, drafts, cfg, nextFlight = null) {
+  const found = launchDayOf(post.text, post.createdAt, cfg);
+  if (!found) return drafts;
+  const flight = found.flight ?? (drafts.find((d) => d.flight != null) || {}).flight ?? nextFlight;
+  if (flight == null) return drafts;
+  if (drafts.some((d) => d.type === "launch_date")) return drafts.map((d) => (d.type === "launch_date" ? { ...d, net: found.net, flight: d.flight ?? flight } : d));
+  return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "launch_date", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "day", flight, net: found.net, official: false, recap: null }];
+}
+
+/** UTC ISO for a wall time in a named zone ('CT' = Central time, summer months from config). */
+function toUtc(y, month, day, h, mi, zone, R) {
+  const z = zone === "CT" ? (R.centralSummerMonths.includes(month + 1) ? "CDT" : "CST") : zone;
+  const off = R.zones[z] ?? 0;
+  return new Date(Date.UTC(y, month, day, h - off, mi)).toISOString();
+}
+
+/**
+ * A road or beach closure notice: { status?, windowStart? }. Status: the first readers.closure.status pattern that matches.
+ * Window: the notice's own start time (its UTC line, a 'Dec 12, 11:59 PM -> ... CT' line, or 'December 6th 2026 21:30 -> ... CST').
+ * An old window ('Was: ...') is used only when no current one is given; several different windows -> none (a digest).
+ */
+export function closureFacts(text, postedAt, cfg) {
+  const R = cfg.words.readers.closure, t = String(text || ""), out = {};
+  const st = R.status.find((x) => new RegExp(x.pattern, "i").test(t));
+  if (st) out.status = st.status;
+  const wins = [];
+  const add = (iso, at) => wins.push({ iso, was: /Was:\s*$/i.test(t.slice(Math.max(0, at - 6), at)) });
+  let m;
+  const utc = /🌐\s*([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*→/g;
+  while ((m = utc.exec(t))) { const mo = monthOf(m[1]); add(toUtc(yearFor(mo, postedAt), mo, +m[2], +m[3], +m[4], "UTC", R), m.index); }
+  const ampm = /([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*→[^🌐\n]*?\b(CT|CST|CDT)\b/g;
+  while ((m = ampm.exec(t))) { const mo = monthOf(m[1]), h = (+m[3] % 12) + (m[5] === "PM" ? 12 : 0); add(toUtc(yearFor(mo, postedAt), mo, +m[2], h, +m[4], m[6], R), m.index); }
+  const long = new RegExp(MONTH + "\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+(\\d{4})\\s+(\\d{1,2}):(\\d{2})\\s*→[^\\n]*?\\b(CT|CST|CDT|UTC)\\b", "gi");
+  while ((m = long.exec(t))) { const mo = monthOf(m[1]); add(toUtc(+m[3], mo, +m[2], +m[4], +m[5], m[6].toUpperCase(), R), m.index); }
+  const current = wins.filter((w) => !w.was), use = current.length ? current : wins;
+  const distinct = [...new Set(use.map((w) => w.iso))];
+  if (distinct.length === 1) out.windowStart = distinct[0];
+  return out;
+}

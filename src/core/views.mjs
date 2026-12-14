@@ -3,7 +3,7 @@ import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen } 
 import { stepStates, stepSentence } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine } from "./dates.mjs";
-import { purposeOf } from "./config.mjs";
+import { recordText, recordShown } from "./wording.mjs";
 
 /** Cards for a flight's General section: date line, licence, then newest first (live notices only while not expired). */
 export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
@@ -27,10 +27,8 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
       if (hoursBetween(e.at, now) > (def.expiresAfterHours || 48)) continue;
     } else if (!(e.status === "done" || (e.type === "mishap_investigation" && e.status === "happening"))) continue;
     if (!live && forFlight == null) continue;
-    const w = def.wording || {};
-    const place = cfg.places[e.place];
-    const d = e.detail || {};
-    const text = fill(w[e.status] || w.done || "", { flight, place: place ? place.name : "", what: d.what || "", purpose: purposeOf(cfg, d.forStep), when: relativeWhen(d.windowStart || e.at, now) });
+    if (!recordShown(def, e)) continue;
+    const text = recordText(def, e, cfg, { flight, now });
     rest.push({ kind: live ? "live" : "event", milestone: def.milestone, text, date: shortDate(e.at), at: e.at, event: e });
   }
   return [...head, ...rest.sort(byTimeDesc)];
@@ -49,9 +47,8 @@ export function updatesFeed(events, flights, cfg) {
       if (e.status === "done") rounds[k] = (rounds[k] || 0) + 1;
       items.push({ at: e.at, milestone: step.milestone, vehicle: e.vehicle, text: `${vehicleName(e.vehicle)}: ${stepSentence(e, rounds[k] || 1, cfg)}`, event: e });
     } else if (def && (def.layer === "record" || def.layer === "both") && def.section !== "hidden" && def.section !== "none" && e.status === "done") {
-      if (def.recordOnlyIfReasonKnown && !(e.detail && e.detail.reason)) continue;
-      const place = cfg.places[e.place];
-      const text = fill(def.wording.done || "", { vehicle: vehicleName(e.vehicle), place: place ? place.name : "", flight: e.flight, what: (e.detail && e.detail.what) || "", reason: (e.detail && e.detail.reason) || "", date: e.detail && e.detail.net ? shortDate(e.detail.net + "T12:00:00Z") : "" });
+      if (!recordShown(def, e)) continue;
+      const text = recordText(def, { ...e, status: "done" }, cfg);
       items.push({ at: e.at, milestone: def.milestone, vehicle: e.vehicle, text, event: e });
     }
   }

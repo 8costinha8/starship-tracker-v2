@@ -4,7 +4,7 @@
 import { account } from "../core/config.mjs";
 import { processPosts } from "./pipeline.mjs";
 import { fetchPosts } from "./x.mjs";
-import { keepSeen } from "./store.mjs";
+import { keepSeen, liveSinceOf } from "./store.mjs";
 
 export function backfillPostsFrom(json, cfg) {
   return (json.sources || []).filter((s) => s.kind === "x_post")
@@ -16,7 +16,8 @@ export function backfillPostsFrom(json, cfg) {
 
 /** X recent search from live checking's start (an hour's overlap), never further back than X allows. */
 async function livePostsFromX(d, ctx) {
-  const since = d.state.liveSince, b = ctx.cfg.checker.backfill;
+  const since = liveSinceOf(d), b = ctx.cfg.checker.backfill;
+  if (since && !d.state.liveSince) d.state.liveSince = since; // found from the usage log: keep it
   if (!since || !ctx.xToken) return [];
   const floor = Date.parse(ctx.now) - (b.xMaxDays * 24 - 1) * 3600000;
   const start = new Date(Math.max(Date.parse(since) - 3600000, floor)).toISOString();

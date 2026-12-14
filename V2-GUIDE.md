@@ -111,6 +111,9 @@ starship-tracker-v2/
       guards.mjs         sanity guards
       push.mjs           push decision, push text, 08:45 recap
       views.mjs          General card, Updates feed, upcoming-card dots
+      readers.mjs        fixed readers: launch days and closure notices from a post's words (no AI)
+      wording.mjs        record-card text from config patterns only
+      moves.mjs          where a vehicle is; repeat arrivals; tidy moves
       overview.mjs       upcoming overview rows + milestone lines (overviewRows), archivedRoad(), trackerDatesOf()
       cadence.mjs        checker cadence
       extract.mjs        AI schema + prompt (no network)
@@ -417,6 +420,7 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - **Roundups and places (14 Dec):** a roundup or recap post (the AI's `recap` flag, or a title in `config/words.json > recapPosts`) can only add a source to an event already recorded: it never creates an event or moves a date; if nothing matches it is listed in `review.json > rejected`. A place with `variants` in `places.json` becomes the variant when the vehicle is already at that site (`localisePlace()`): Gigabay for a vehicle in Florida is `gigabay_florida`. `mode=backfill` rebuilds the history from scratch (seeds kept), so a re-run never doubles it.
 - **Rebuilds and merge rules (14 Dec, Phase 4 step 1):** the backfill is a full rebuild: v1's review-sources posts + `data/posts.json` + X recent search from `state.liveSince` (when live checking began, at most 7 days), one copy per post, nothing else kept. Same-event windows are in `steps.json > merge.matchHours` (test steps 48 h); the closest match wins. News headlines that sum up earlier milestones are recaps (`words.json > recapPosts`, a pattern match beats the AI's 'false'). Ids include place and status, and a clash gets `-2`. Guards reject assignments with no vehicle or flight and moves whose start and end are the same place. A planned or started step older than `nextMove.staleAfterHours` no longer makes the next line.
 - **Phase 4 (14 Dec):** the app reads `events.json`, `state.json` and `flights-auto.json` (refresh every 2 min and on focus). The upcoming card, its overview (`overviewRows`), the Road page and `#/updates` all read one model (`src/app/live.js`). Deep links: `#/road/16/S43?m=static_fire&e=<event id>` opens the Road page at that card and lights it up (v1's highlight). From Flight 16 on, archiving writes `archivedRoad()` into `flights-auto.json` once (`checker.json > archivedRoadFrom`).
+- **Clean-up pass (14 Dec, before Phase 5):** no AI words on screen: pad work and return-for-work reasons are ids the AI picks from config lists (`eventTypes.pad_work.tasks`, `return_for_work.reasons`), shown with config labels (`src/core/wording.mjs`); a test fails if any AI text reaches a card, line, row or tile. Overview rows are back to v1's style from fixed patterns (`progressChip.overview.byMilestone`). Fixed readers (`src/core/readers.mjs`, patterns in `words.json > readers`) read launch days ('NET December 20', a NOTAM start date) and closure notices (status, window) from the post itself; each launch-date source counts only for the day it named. Moves: a move to where the vehicle already is joins its arrival; a move never starts where it ends; a move needs a destination and a vehicle (or ship/booster). Closures with a known window are one closure per window, newest notice sets the status. The backfill finds when live checking began from the usage log if state has none.
 
 ---
 

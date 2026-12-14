@@ -739,7 +739,9 @@
       "wording": {
         "planned": "Road closure {when} for a {purpose}",
         "cancelled": "Road closure {when} cancelled"
-      }
+      },
+      "latestNoticeWins": true,
+      "_latestNoticeWins": "The newest closure notice (status read from the notice itself) sets the status, even back from cancelled or lifted: the source re-lists and lifts closures."
     },
     "airspace_notice": {
       "layer": "live",
@@ -795,6 +797,14 @@
       },
       "wording": {
         "done": "Back at {place} for {reason}"
+      },
+      "reasons": {
+        "_about": "What the AI may pick as the reason (an id, never its own words). The card reads 'Back at {place} for {reason}'; no known reason -> no card (recordOnlyIfReasonKnown).",
+        "final_work": "final work",
+        "engine_work": "engine work",
+        "repairs": "repairs",
+        "upgrades": "upgrades",
+        "inspection": "inspections"
       }
     },
     "scrapped": {
@@ -958,7 +968,16 @@
         "done": "normal"
       },
       "wording": {
-        "done": "{what} at {place}"
+        "done": "{task} at {place}"
+      },
+      "tasks": {
+        "_about": "What the AI may pick for pad work (an id, never its own words). The card reads '{task} at {place}'; no task -> other.",
+        "deluge_test": "Deluge test",
+        "chopstick_test": "Chopstick test",
+        "mount_work": "Launch mount work",
+        "tower_work": "Tower work",
+        "tank_farm": "Tank farm work",
+        "other": "Pad work"
       }
     },
     "mission_plan": {
@@ -975,7 +994,7 @@
         "Only official sources (SpaceX, Elon Musk Starship statements) create mission_plan events."
       ],
       "wording": {
-        "done": "{what}"
+        "done": "Flight {flight} mission plan updated"
       }
     },
     "test_article": {
@@ -992,7 +1011,7 @@
         "Normal only when notable=true (Moon / HLS / depot / first of its kind)."
       ],
       "wording": {
-        "done": "{what}"
+        "done": "{vehicle} test article work"
       }
     },
     "unknown": {
@@ -1057,7 +1076,9 @@
       "flight_event": 3,
       "pad_work": 24,
       "default": 12
-    }
+    },
+    "_closures": "Road closures with a known window (read from the notice itself, see words.json > readers.closure) are the same closure only when their windows start within closureWindowHours; otherwise the time window above applies.",
+    "closureWindowHours": 1
   },
   "progressChip": {
     "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
@@ -1088,18 +1109,37 @@
       }
     ],
     "overview": {
-      "_about": "The upcoming card's quick overview (Phase 4): one row per dot above, filled from the same record as the Road page. Row line: every active vehicle done -> full (or fullTwo for two vehicles); some -> half; none -> empty. A tapped row lists its milestones, one line each: line (vehicle or label, the Road card's sentence, its date).",
+      "_about": "The upcoming card's quick overview: one row per dot above, in v1's style, from fixed patterns only (no AI wording). Every active vehicle done -> fullTwo (two vehicles) or full; some done -> half ({done} and {todo} are vehicle names); none done but one under way -> progress; nothing -> empty. byMilestone overrides a pattern for one row ({who}, {place}, {date} = the latest roll-out for the pad row). A tapped row lists its milestones, one line each: line (vehicle or label, the Road card's sentence, its date).",
       "fullTwo": "Both vehicles done.",
       "full": "{list} done.",
-      "half": "{done} done. {todo} to go.",
+      "half": "{done} done. {todo} next.",
       "progress": "{list} under way.",
-      "empty": "Not started yet.",
+      "empty": "Nothing reported yet.",
       "sentence": "{text}.",
       "line": "{who} · {text} · {date}",
       "lineNoDate": "{who} · {text}",
       "and": " and ",
       "dateLabel": "Launch date",
-      "licenceLabel": "FAA licence"
+      "licenceLabel": "FAA licence",
+      "byMilestone": {
+        "cryo": {
+          "progress": "{list} in cryo testing."
+        },
+        "engines": {
+          "fullTwo": "Both vehicles' engines are installed.",
+          "full": "Engines are installed.",
+          "half": "Engine installation under way.",
+          "progress": "Engine installation under way."
+        },
+        "static": {
+          "half": "{done} fired. {todo} next.",
+          "progress": "{list} static fire under way."
+        },
+        "pad": {
+          "half": "{who} rolled to {place} on {date}.",
+          "progress": "{list} rolling to the pad."
+        }
+      }
     }
   },
   "archivedRoad": {

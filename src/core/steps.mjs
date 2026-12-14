@@ -1,6 +1,7 @@
 // Step states and record cards for ONE vehicle. Everything is derived from events + steps.json.
 import { byTimeAsc, byTimeDesc, vehicleKind, ordinal, numberWord, shortDate, fill, vehicleName } from "./util.mjs";
 import { wordingOf, orderOf } from "./config.mjs";
+import { recordText, recordShown } from "./wording.mjs";
 
 const isDone = (e) => e.status === "done";
 
@@ -89,9 +90,8 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
   }
   for (const e of events.filter((x) => x.vehicle === vehicle && cfg.eventTypes[x.type] && cfg.eventTypes[x.type].section === "vehicle" && x.status === "done")) {
     const def = cfg.eventTypes[e.type];
-    if (def.recordOnlyIfReasonKnown && !(e.detail && e.detail.reason)) continue;
-    const place = cfg.places[e.place];
-    cards.push({ kind: "event", type: e.type, milestone: def.milestone, text: fill(def.wording.done, { vehicle: vehicleName(e.vehicle), place: place ? place.name : "", reason: e.detail && e.detail.reason }), date: shortDate(e.at), at: e.at, event: e });
+    if (!recordShown(def, e)) continue;
+    cards.push({ kind: "event", type: e.type, milestone: def.milestone, text: recordText(def, e, cfg), date: shortDate(e.at), at: e.at, event: e });
   }
   cards.sort(byTimeDesc);
   // `next` = a step id, or { step, text } from vehicleNext() so the card says 'Static fire tomorrow' like the tile.

@@ -19,5 +19,8 @@ export function rejectReason(d, ctx) {
   if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
   if (d.type === "assignment" && (!d.vehicle || !(d.flight ?? (d.detail && d.detail.flight)))) return "assignment without a vehicle or a flight";
   if (d.type === "move" && d.place && d.detail && d.detail.from === d.place) return "move to the place it started from";
+  if (d.type === "move" && !d.place) return "move without a destination";
+  if (d.type === "launch_date" && !/^\d{4}-\d{2}-\d{2}$/.test(String((d.detail && d.detail.net) || ""))) return "launch date without a day";
+  if (d.type === "move" && !d.vehicle && !d.vehicleKind) return "move without a vehicle";
   return null;
 }

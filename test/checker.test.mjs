@@ -252,6 +252,23 @@ test("backfill: a rebuild never loses live-found posts (data/posts.json, then X 
   assert.equal(s.read("events.json").events.filter((e) => e.type === "airspace_notice").length, 1, "recovered from posts.json");
 });
 
+test("backfill: with no committing live run yet, the rebuild finds when live checking began itself and keeps the 21 Dec LabPadre airspace notice", async () => {
+  const w = world(), s = setup();
+  w.users[4] = "LabPadre";
+  // live runs happened (usage rows) but none committed: state has no liveSince and posts.json is empty
+  writeFileSync(join(s.opts.dataDir, "data", "usage.json"), JSON.stringify({ runs: [{ at: "2026-12-14T14:00:00Z", mode: "backfill" }, { at: "2026-12-14T14:17:00Z", mode: "run" }], days: {} }));
+  w.tweets.push(tw("2132492968732791176", "4", "✈️ New airspace closure for Starship Flight 16: Monday, December 21st 2026, launch window", "2026-12-14T14:40:00Z"));
+  const src = { sources: [] }, f0 = w.fetch;
+  const fetch = async (url, o) => (String(url).startsWith("https://raw.githubusercontent.com/") ? { ok: true, status: 200, json: async () => src } : f0(url, o));
+  w.ai.push([{ ...D, post: "2132492968732791176", type: "airspace_notice", status: "planned", flight: 16, forStep: "launch", at: "2026-12-14T14:40:00Z" }]);
+  await runChecker({ ...s.opts, fetch, mode: "backfill", now: "2026-12-14T16:13:00Z" });
+  assert.equal(s.read("state.json").liveSince, "2026-12-14T14:17:00Z", "live checking began at the first live run");
+  assert.ok(w.calls.some((u) => u.includes("search/recent") && u.includes("start_time=2026-12-14T13%3A17")), "X is asked from an hour before that");
+  const air = s.read("events.json").events.filter((e) => e.type === "airspace_notice");
+  assert.equal(air.length, 1); assert.equal(air[0].sources[0].url, "https://x.com/LabPadre/status/2132492968732791176");
+  assert.equal(s.read("posts.json").posts.map((p) => p.id).join(), "2132492968732791176", "the rebuild keeps the live-found post");
+});
+
 test("archive: a launched Flight 16 gets its past-card Road built from the record, written once to flights-auto.json", async () => {
   const { archiveFlown } = await import("../src/checker/archive.mjs");
   const a = (v, f) => ({ id: "a-" + v, vehicle: v, vehicleKind: v[0] === "B" ? "booster" : "ship", type: "assignment", status: "done", place: null, at: "2026-10-01T00:00:00Z", flight: f, detail: { flight: f }, sources: [], certainty: "confirmed" });

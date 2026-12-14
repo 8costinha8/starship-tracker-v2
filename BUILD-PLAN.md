@@ -136,6 +136,7 @@ Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo ca
 **Do not**: show live-layer signals (moves, closures) as cards. They belong in tiles, General notices and pushes.
 
 **Status (14 Dec)**: built (one push with the step 1 data fixes). Live data on the upcoming card, overview, Road page and Updates page; deep links with highlight; `archivedRoad` into `flights-auto.json` from Flight 16. Not built here: live countdown (precision is month today), Phase 5 pushes, Phase 6 photo logo badges.
+**Clean-up (14 Dec, Bernardo: "Let's pause before phase 5 and do a clean-up pass, with no new features")**: v1-style overview rows, no AI wording on screen, data-rule fixes for every open ⚠ line, launch-date reading fix, backfill live-start fix. Waiting on Bernardo's decision for the Earlier updates drawers, the All updates page, the 'Pad activity' chip name and the two next-line rules. Phase 5 starts only once v2 looks at least as clean as v1.
 
 ---
 

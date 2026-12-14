@@ -2,6 +2,7 @@
 import { passesFilter } from "../core/sources.mjs";
 import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
+import { addLaunchDates } from "../core/readers.mjs";
 import { rejectReason } from "../core/guards.mjs";
 import { pushDecision } from "../core/push.mjs";
 import { photoReviewItem } from "../core/photos.mjs";
@@ -32,7 +33,9 @@ export async function processPosts(d, posts, ctx) {
   for (let i = 0; i < passed.length; i += size) {
     const batch = passed.slice(i, i + size), byId = Object.fromEntries(batch.map((p) => [p.id, p]));
     const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
-    const drafts = applyPostMediaRule(await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights));
+    const raw = await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights);
+    // launch days are read by rule as well (the AI can miss a day named in a long post)
+    const drafts = applyPostMediaRule(batch.flatMap((p) => addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0])));
     s.drafts += drafts.length;
     for (const a of drafts) {
       const post = byId[a.post];

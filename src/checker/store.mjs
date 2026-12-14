@@ -64,6 +64,11 @@ export function gitCommit(dataDir, message, run = (args) => execFileSync("git", 
   return true;
 }
 
+/** When live checking began: saved in state, else the first live run in the usage log (quiet runs commit nothing). */
+export function liveSinceOf(d) {
+  return d.state.liveSince || ((d.usage && d.usage.runs) || []).find((u) => u.mode === "run")?.at || null;
+}
+
 /** The Actions cache file (run times and usage rows not yet written), so quiet runs need no commit. */
 export function readCache(cacheDir) {
   return readJson(join(cacheDir, "checker-cache.json"), { pending: [] });

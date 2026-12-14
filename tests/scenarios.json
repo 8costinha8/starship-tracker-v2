@@ -1987,7 +1987,8 @@
           "flight": 16,
           "at": "2026-12-05T01:14:00Z",
           "detail": {
-            "what": "Deluge system part-tested"
+            "what": "Deluge system part-tested",
+            "task": "deluge_test"
           }
         },
         {
@@ -1998,7 +1999,8 @@
           "flight": 17,
           "at": "2026-12-06T01:14:00Z",
           "detail": {
-            "what": "Chopsticks lifted"
+            "what": "Chopsticks lifted",
+            "task": "chopstick_test"
           }
         }
       ],
@@ -2024,7 +2026,7 @@
           "NET 16 Dec",
           "No Flight 16 licence yet",
           "Airspace closures posted tomorrow for a static fire",
-          "Deluge system part-tested at Pad 2"
+          "Deluge test at Pad 2"
         ]
       }
     },
@@ -3421,9 +3423,9 @@
         ],
         "texts": [
           "Both vehicles done.",
+          "Both vehicles' engines are installed.",
           "Both vehicles done.",
-          "Both vehicles done.",
-          "Booster 23 done. Ship 43 to go.",
+          "Booster 23 rolled to Pad 2 on 9 Dec.",
           "No Flight 16 licence yet.",
           "NET 20 Dec."
         ],
@@ -3779,6 +3781,704 @@
       "expect": {
         "text": "Ship 43 · Roll to the pad next",
         "imminent": false
+      }
+    },
+    {
+      "name": "overview: rows read like v1, from fixed patterns (Ship 43 fired. Booster 23 next.)",
+      "fn": "overviewRows",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "flight": 16,
+        "ll2": {
+          "net": "2026-12-31T00:00:00Z",
+          "precision": "month"
+        }
+      },
+      "expect": {
+        "milestones": [
+          "cryo",
+          "engines",
+          "static",
+          "pad",
+          "licence",
+          "date"
+        ],
+        "states": [
+          "done",
+          "progress",
+          "progress",
+          "progress",
+          "none",
+          "none"
+        ],
+        "texts": [
+          "Both vehicles done.",
+          "Engine installation under way.",
+          "Ship 43 fired. Booster 23 next.",
+          "Booster 23 rolled to Pad 2 on 8 Dec.",
+          "No Flight 16 licence yet.",
+          "NET December."
+        ]
+      }
+    },
+    {
+      "name": "moves: a move to where the vehicle already is adds a source to its arrival (B23's 10 Dec 'move to Pad 2' after the 9 Dec roll-out)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-10T03:00:00Z",
+      "events": [
+        {
+          "id": "pad9",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-09T11:33:00Z",
+          "detail": {}
+        }
+      ],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-10T02:15:00Z",
+            "atPrecision": "minute",
+            "detail": {},
+            "source": {
+              "handle": "Blobifie",
+              "url": "https://x.com/Blobifie/status/9001",
+              "postedAt": "2026-12-10T02:15:00Z"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 0,
+        "sourcesOf": {
+          "to_pad": 1
+        }
+      }
+    },
+    {
+      "name": "moves: later reports of an arrival join it, even when they read as still under way (B24's two Port Canaveral arrivals)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T00:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B24",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "done",
+            "place": "port_canaveral",
+            "at": "2026-12-12T14:53:00Z",
+            "atPrecision": "minute",
+            "detail": {},
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/9002",
+              "postedAt": "2026-12-12T14:53:00Z"
+            }
+          },
+          {
+            "vehicle": "B24",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "happening",
+            "place": "port_canaveral",
+            "at": "2026-12-12T15:47:00Z",
+            "atPrecision": "minute",
+            "detail": {},
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/9003",
+              "postedAt": "2026-12-12T15:47:00Z"
+            }
+          },
+          {
+            "vehicle": "B24",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "done",
+            "place": "port_canaveral",
+            "at": "2026-12-12T21:53:00Z",
+            "atPrecision": "minute",
+            "detail": {},
+            "source": {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/9004",
+              "postedAt": "2026-12-12T21:53:00Z"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "sources": 3
+        }
+      }
+    },
+    {
+      "name": "moves: a merged move never starts and ends at the same place (S42 Ringyard, B24 Port of Brownsville)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-12T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S42",
+            "vehicleKind": "ship",
+            "type": "move",
+            "status": "happening",
+            "place": "ringyard",
+            "at": "2026-12-12T02:00:00Z",
+            "atPrecision": "minute",
+            "detail": {
+              "from": "mega_bay_2"
+            },
+            "source": {
+              "handle": "VickiCocks15",
+              "url": "https://x.com/VickiCocks15/status/9005",
+              "postedAt": "2026-12-12T02:00:00Z"
+            }
+          },
+          {
+            "vehicle": "S42",
+            "vehicleKind": "ship",
+            "type": "move",
+            "status": "done",
+            "place": "ringyard",
+            "at": "2026-12-12T07:29:00Z",
+            "atPrecision": "minute",
+            "detail": {},
+            "source": {
+              "handle": "RGVaerialphotos",
+              "url": "https://x.com/RGVaerialphotos/status/9006",
+              "postedAt": "2026-12-12T07:29:00Z"
+            }
+          },
+          {
+            "vehicle": "B24",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "happening",
+            "place": null,
+            "at": "2026-12-07T10:00:00Z",
+            "atPrecision": "minute",
+            "detail": {
+              "from": "port_brownsville"
+            },
+            "source": {
+              "handle": "Blobifie",
+              "url": "https://x.com/Blobifie/status/9007",
+              "postedAt": "2026-12-07T10:00:00Z"
+            }
+          },
+          {
+            "vehicle": "B24",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "done",
+            "place": "port_brownsville",
+            "at": "2026-12-07T16:25:00Z",
+            "atPrecision": "minute",
+            "detail": {},
+            "source": {
+              "handle": "Blobifie",
+              "url": "https://x.com/Blobifie/status/9008",
+              "postedAt": "2026-12-07T16:25:00Z"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 2,
+        "last": {
+          "place": "port_brownsville",
+          "detailAbsent": [
+            "from"
+          ]
+        }
+      }
+    },
+    {
+      "name": "guards: a move needs a destination and a vehicle (or at least ship or booster)",
+      "fn": "guardCases",
+      "now": "2026-12-13T12:00:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "done",
+            "place": null,
+            "at": "2026-12-09T05:59:00Z",
+            "detail": {
+              "from": "ringyard"
+            }
+          },
+          {
+            "vehicle": null,
+            "vehicleKind": null,
+            "type": "move",
+            "status": "done",
+            "place": "production_site",
+            "at": "2026-12-12T10:48:00Z",
+            "detail": {
+              "from": "masseys"
+            }
+          },
+          {
+            "vehicle": null,
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "done",
+            "place": "production_site",
+            "at": "2026-12-12T10:48:00Z",
+            "detail": {
+              "from": "masseys"
+            }
+          },
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "move",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-09T06:02:00Z",
+            "detail": {
+              "from": "ringyard"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "road closures: status and window come from the notice itself (cancelled, lifted early, in progress, new)",
+      "fn": "closureCases",
+      "input": {
+        "cases": [
+          {
+            "aiStatus": "happening",
+            "at": "2026-12-12T01:58:00Z",
+            "text": "❌ CANCELLED · Starbase road delay Production to Masseys Was: Dec 12, 11:59 PM → Dec 13, 4:00 AM CT Removed from the city's list before the window started."
+          },
+          {
+            "aiStatus": "cancelled",
+            "at": "2026-12-13T08:32:00Z",
+            "text": "✅ LIFTED EARLY · Starbase road delay Production to Masseys Was: Dec 12, 11:59 PM → Dec 13, 4:00 AM CT Removed from the city's list 1h 27 before the scheduled end."
+          },
+          {
+            "aiStatus": "planned",
+            "at": "2026-12-12T15:50:00Z",
+            "text": "🚧 NEW · Starbase road delay Pad to Production 🕒 Dec 12, 8:30 AM → 12:30 PM CT 🌐 Dec 12, 14:30 → 18:30 UTC ⏳ In progress, ends in 2h 39 Likely vehicle transport"
+          },
+          {
+            "aiStatus": "happening",
+            "at": "2026-12-12T00:16:00Z",
+            "text": "🚧 NEW · Starbase road delay Production to Masseys 🕒 Dec 12, 11:59 PM → Dec 13, 4:00 AM CT 🌐 Dec 13, 05:59 → 10:00 UTC ⏳ Starts in 1d 5h Likely vehicle transport"
+          },
+          {
+            "aiStatus": "planned",
+            "handle": "LabPadre",
+            "at": "2026-12-06T14:54:00Z",
+            "text": "🐢 New road delay — Texas State Highway 4 Sunday, December 6th 2026 21:30 → 7th 01:30 CST — Masseys to Production https://t.co/x"
+          }
+        ]
+      },
+      "expect": {
+        "got": [
+          [
+            "cancelled",
+            "2026-12-13T05:59:00.000Z"
+          ],
+          [
+            "done",
+            "2026-12-13T05:59:00.000Z"
+          ],
+          [
+            "happening",
+            "2026-12-12T14:30:00.000Z"
+          ],
+          [
+            "planned",
+            "2026-12-13T05:59:00.000Z"
+          ],
+          [
+            "planned",
+            "2026-12-07T03:30:00.000Z"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "road closures: notices for different windows stay separate; updates to one window join it",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "road_closure",
+            "status": "planned",
+            "place": "highway_4",
+            "at": "2026-12-12T01:54:00Z",
+            "detail": {
+              "windowStart": "2026-12-12T14:30:00.000Z"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9010",
+              "postedAt": "2026-12-12T01:54:00Z"
+            }
+          },
+          {
+            "type": "road_closure",
+            "status": "happening",
+            "place": "highway_4",
+            "at": "2026-12-12T06:10:00Z",
+            "detail": {
+              "windowStart": "2026-12-12T05:59:00.000Z"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9011",
+              "postedAt": "2026-12-12T06:10:00Z"
+            }
+          },
+          {
+            "type": "road_closure",
+            "status": "cancelled",
+            "place": "highway_4",
+            "at": "2026-12-12T06:14:00Z",
+            "detail": {
+              "windowStart": "2026-12-13T05:59:00.000Z"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9012",
+              "postedAt": "2026-12-12T06:14:00Z"
+            }
+          },
+          {
+            "type": "road_closure",
+            "status": "done",
+            "place": "highway_4",
+            "at": "2026-12-12T08:04:00Z",
+            "detail": {
+              "windowStart": "2026-12-12T05:59:00.000Z"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9013",
+              "postedAt": "2026-12-12T08:04:00Z"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 3,
+        "uniqueIds": true,
+        "last": {
+          "sources": 2
+        }
+      }
+    },
+    {
+      "name": "launch date: the two real posts that named 20 Dec give NET 20 Dec, even when the AI read nothing from one (posts that named 16 Dec count for 16 Dec only)",
+      "fn": "launchDateFromPosts",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-12T00:00:00Z",
+      "input": {
+        "flight": 16,
+        "ll2": {
+          "net": "2026-12-31T00:00:00Z",
+          "precision": "month"
+        },
+        "posts": [
+          {
+            "post": {
+              "id": "2128511630166327534",
+              "url": "https://x.com/NASASpaceflight/status/2128511630166327534",
+              "handle": "NASASpaceflight",
+              "createdAt": "2026-12-03T15:28:13Z",
+              "text": "Starship Flight 16: NET December 16 with Booster 23 and Ship 43. Likely to see the booster roll to Pad 2 for a Static Fire test in the coming days. Booster 24 will also be heading to Florida in the coming days.",
+              "media": []
+            },
+            "drafts": [
+              {
+                "photoOfThis": true,
+                "vehicle": null,
+                "vehicleKind": null,
+                "place": null,
+                "from": null,
+                "atPrecision": "day",
+                "flight": 16,
+                "engines": null,
+                "allEngines": null,
+                "fullDuration": null,
+                "result": null,
+                "forStep": null,
+                "forVehicle": null,
+                "reason": null,
+                "what": null,
+                "notable": null,
+                "net": "2026-12-16",
+                "official": false,
+                "state": null,
+                "phase": null,
+                "recap": false,
+                "post": "2128511630166327534",
+                "type": "launch_date",
+                "status": "planned",
+                "at": "2026-12-03T15:28:13Z"
+              }
+            ]
+          },
+          {
+            "post": {
+              "id": "2129682293681995859",
+              "url": "https://x.com/TrackingTheSB/status/2129682293681995859",
+              "handle": "TrackingTheSB",
+              "createdAt": "2026-12-06T21:00:01Z",
+              "text": "Starbase This Week (2026-12-06) | Written by @Bastiaan_2 It has been a few weeks at Starbase. Speaking of Flight 16, CADENA has posted that Flight 16 has a NET (no earlier than) date on how fitting, 16 December. Whether it will make that date is another question.",
+              "media": []
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "2131039771380404533",
+              "url": "https://x.com/Flight2Starship/status/2131039771380404533",
+              "handle": "Flight2Starship",
+              "createdAt": "2026-12-10T14:54:08Z",
+              "text": "A NOTAM for a Hawaii contingency splashdown has been posted for Starship Flight 16!! Launch is still set for December 16th. https://t.co/Vv0mtu3X1v",
+              "media": []
+            },
+            "drafts": [
+              {
+                "photoOfThis": true,
+                "vehicle": null,
+                "vehicleKind": null,
+                "place": null,
+                "from": null,
+                "atPrecision": "minute",
+                "flight": 16,
+                "engines": null,
+                "allEngines": null,
+                "fullDuration": null,
+                "result": null,
+                "forStep": "launch",
+                "forVehicle": null,
+                "reason": null,
+                "what": null,
+                "notable": null,
+                "net": null,
+                "official": null,
+                "state": null,
+                "phase": null,
+                "recap": false,
+                "post": "2131039771380404533",
+                "type": "airspace_notice",
+                "status": "planned",
+                "at": "2026-12-10T14:54:08Z"
+              }
+            ]
+          },
+          {
+            "post": {
+              "id": "2131362083425984689",
+              "url": "https://x.com/Flight2Starship/status/2131362083425984689",
+              "handle": "Flight2Starship",
+              "createdAt": "2026-12-11T12:14:00Z",
+              "text": "This NOTAM is now set to start December 20th. Last night a deluge test was conducted and everything is looking good for today’s Booster 23 static fire. https://t.co/leXgkgRbbB",
+              "media": []
+            },
+            "drafts": []
+          },
+          {
+            "post": {
+              "id": "2131465522352975906",
+              "url": "https://x.com/NASASpaceflight/status/2131465522352975906",
+              "handle": "NASASpaceflight",
+              "createdAt": "2026-12-11T19:05:55Z",
+              "text": "More notices point to Flight 16 being NET (No Earlier Than) December 20. SpaceX will want to get the Booster static fire out of the way before firming up the target date.",
+              "media": []
+            },
+            "drafts": [
+              {
+                "photoOfThis": true,
+                "vehicle": null,
+                "vehicleKind": null,
+                "place": null,
+                "from": null,
+                "atPrecision": "day",
+                "flight": 16,
+                "engines": null,
+                "allEngines": null,
+                "fullDuration": null,
+                "result": null,
+                "forStep": null,
+                "forVehicle": null,
+                "reason": null,
+                "what": null,
+                "notable": null,
+                "net": "2026-12-20",
+                "official": false,
+                "state": null,
+                "phase": null,
+                "recap": false,
+                "post": "2131465522352975906",
+                "type": "launch_date",
+                "status": "planned",
+                "at": "2026-12-11T19:05:55Z"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "text": "NET 20 Dec",
+        "net": "2026-12-20",
+        "handles": [
+          "Flight2Starship",
+          "NASASpaceflight"
+        ]
+      }
+    },
+    {
+      "name": "road closures: the newest notice about a window sets its status (cancelled, then re-listed, then lifted early = done)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "road_closure",
+            "vehicleKind": null,
+            "status": "cancelled",
+            "place": null,
+            "at": "2026-12-09T05:40:00Z",
+            "detail": {
+              "windowStart": "2026-12-09T05:59:00.000Z",
+              "statusFrom": "post"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9020",
+              "postedAt": "2026-12-09T05:40:00Z"
+            }
+          },
+          {
+            "type": "road_closure",
+            "vehicleKind": null,
+            "status": "happening",
+            "place": null,
+            "at": "2026-12-09T06:26:00Z",
+            "detail": {
+              "windowStart": "2026-12-09T05:59:00.000Z",
+              "statusFrom": "post"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9021",
+              "postedAt": "2026-12-09T06:26:00Z"
+            }
+          },
+          {
+            "type": "road_closure",
+            "vehicleKind": null,
+            "status": "done",
+            "place": null,
+            "at": "2026-12-09T07:34:00Z",
+            "detail": {
+              "windowStart": "2026-12-09T05:59:00.000Z",
+              "statusFrom": "post"
+            },
+            "source": {
+              "handle": "StarbaseInfos",
+              "url": "https://x.com/StarbaseInfos/status/9022",
+              "postedAt": "2026-12-09T07:34:00Z"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "sources": 3,
+          "status": "done"
+        }
+      }
+    },
+    {
+      "name": "guards: a launch date needs a day (a month alone is not a launch_date draft)",
+      "fn": "guardCases",
+      "now": "2026-12-13T12:00:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "type": "launch_date",
+            "status": "planned",
+            "flight": 16,
+            "at": "2026-12-11T19:05:00Z",
+            "detail": {
+              "net": "2026-12",
+              "official": false
+            }
+          },
+          {
+            "type": "launch_date",
+            "status": "planned",
+            "flight": 16,
+            "at": "2026-12-11T19:05:00Z",
+            "detail": {
+              "net": "2026-12-20",
+              "official": false
+            }
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          false
+        ]
       }
     }
   ]

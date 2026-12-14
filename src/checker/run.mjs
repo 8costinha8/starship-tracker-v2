@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
 import { cadenceInputs, shouldRunTick } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
-import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen } from "./store.mjs";
+import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen, liveSinceOf } from "./store.mjs";
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
 import { refreshLaunchLibrary, refreshNews } from "./feeds.mjs";
@@ -66,7 +66,7 @@ export async function runChecker(o) {
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, fetch });
       usage.xCalls += x.calls; usage.xPosts += x.read;
       keepSeen(d, x.posts, cfg);
-      if (!st.liveSince) st.liveSince = ((d.usage.runs || []).find((u) => u.mode === "run") || {}).at || now; // when live checking began
+      if (!st.liveSince) st.liveSince = liveSinceOf(d) || now; // when live checking began
       await processPosts(d, x.posts, ctx);
       if (x.newestId) st.sinceId = x.newestId; // only after the posts are merged: a failed run reads them again
       await droppedCheck(d, ctx);

@@ -11,8 +11,9 @@ const isDone = (s) => s && (s.state === "done" || s.state === "doneBy");
 
 /** Tracker dates for launchDateLine: one entry per source of each unofficial launch_date event of the flight. */
 export function trackerDatesOf(events, flight) {
+  // each source counts for the day IT named (a post that said 16 Dec never counts for 20 Dec after the date moved)
   return events.filter((e) => e.type === "launch_date" && e.flight === flight && e.status !== "cancelled" && !(e.detail && e.detail.official) && e.detail && e.detail.net)
-    .flatMap((e) => (e.sources || []).map((s) => ({ net: e.detail.net, handle: s.handle })));
+    .flatMap((e) => (e.sources || []).filter((s) => (s.net || e.detail.net) === e.detail.net).map((s) => ({ net: e.detail.net, handle: s.handle })));
 }
 
 /** Deep link to a Road card: #/road/16/B23?m=static_fire&e=<event id>. 'general' for the General card. */
@@ -35,9 +36,13 @@ export function overviewRows(events, flight, cfg, now, ll2) {
     if (src === "steps") {
       const states = Object.fromEntries(active.map((v) => [v, stepStates(events, v, cfg)[what]]));
       const done = active.filter((v) => isDone(states[v])), todo = active.filter((v) => !isDone(states[v]));
-      const text = !done.length ? (todo.some((v) => states[v] && states[v].state === "inProgress") ? fill(ov.progress, { list: list(todo) }) : ov.empty)
-        : !todo.length ? (active.length === 2 ? ov.fullTwo : fill(ov.full, { list: list(done) }))
-        : fill(ov.half, { done: list(done), todo: list(todo) });
+      const p = { ...ov, ...((ov.byMilestone || {})[m] || {}) };
+      const s0 = done.length ? states[done[0]] : null, at0 = s0 && (s0.events.filter((e) => e.status === "done").pop() || s0.impliedBy);
+      const vals = { done: list(done), todo: list(todo), who: list(done), place: at0 && cfg.places[at0.place] ? cfg.places[at0.place].name : "", date: s0 && s0.at ? shortDate(s0.at) : "" };
+      const inProg = todo.filter((v) => states[v] && states[v].state === "inProgress");
+      const text = !done.length ? (inProg.length ? fill(p.progress, { list: list(inProg) }) : p.empty)
+        : !todo.length ? (active.length === 2 ? p.fullTwo : fill(p.full, { list: list(done) }))
+        : fill(p.half, vals);
       const lines = active.flatMap((v) => vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m && !c.aborted)
         .map((c) => ({ text: line(vehicleName(v), c.text, c.date), link: roadLink(flight, v, c.type, c.event && c.event.id), vehicle: v, step: c.type, eventId: c.event ? c.event.id : null })));
       return { milestone: m, state, text, lines };

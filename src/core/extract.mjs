@@ -3,6 +3,9 @@
 // strict) and the prompt. The network call lives in the checker (src/checker/ai.mjs), not here.
 import { creditOf } from "./sources.mjs";
 import { normaliseVehicle, vehicleKind } from "./util.mjs";
+import { closureFacts } from "./readers.mjs";
+
+const ids = (list) => Object.keys(list || {}).filter((k) => !k.startsWith("_"));
 
 export function draftSchema(cfg) {
   const types = [...cfg.steps.map((s) => s.id), ...Object.keys(cfg.eventTypes).filter((k) => k !== "_about")];
@@ -11,7 +14,7 @@ export function draftSchema(cfg) {
   const nullable = (schema) => ({ ...schema, type: [schema.type, "null"], ...(schema.enum ? { enum: [...schema.enum, null] } : {}) });
   const draft = {
     type: "object", additionalProperties: false,
-    required: ["post", "photoOfThis", "vehicle", "vehicleKind", "type", "status", "place", "from", "at", "atPrecision", "flight", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "what", "notable", "net", "official", "state", "phase", "recap"],
+    required: ["post", "photoOfThis", "vehicle", "vehicleKind", "type", "status", "place", "from", "at", "atPrecision", "flight", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "task", "what", "notable", "net", "official", "state", "phase", "recap"],
     properties: {
       post: { type: "string", description: "id of the post this draft comes from" },
       photoOfThis: { type: "boolean", description: "true ONLY if the post's photo/video shows THIS event itself (e.g. the ship frosted during the cryo test). false if it shows something else (a later move, a rollback, the vehicle parked) or the post has no media." },
@@ -30,8 +33,9 @@ export function draftSchema(cfg) {
       result: nullable({ type: "string", enum: ["caught", "splashdown", "lost"] }),
       forStep: nullable({ type: "string", enum: cfg.steps.map((s) => s.id) }),
       forVehicle: nullable({ type: "string" }),
-      reason: nullable({ type: "string", description: "only for return_for_work, max 6 words, only if the post states it" }),
-      what: nullable({ type: "string", description: "only for pad_work / mission_plan / test_article, max 10 words, plain facts" }),
+      reason: nullable({ type: "string", enum: ids(cfg.eventTypes.return_for_work.reasons), description: "only for return_for_work, and only if the post states why" }),
+      task: nullable({ type: "string", enum: ids(cfg.eventTypes.pad_work.tasks), description: "only for pad_work: what kind of pad work (other if none fits)" }),
+      what: nullable({ type: "string", description: "internal note for pad_work / mission_plan / test_article, max 10 words (never shown in the app)" }),
       notable: nullable({ type: "boolean" }),
       net: nullable({ type: "string", description: "launch_date only: YYYY-MM-DD" }),
       official: nullable({ type: "boolean" }),
@@ -60,6 +64,7 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
     "- A vehicle movement is type 'move' with place = destination and from = origin. If it ends at a pad, ALSO add a 'to_pad' draft.",
     "- Road closures / beach closures -> road_closure with forStep/forVehicle only if the post says what they are for.",
     "- Airspace closures, TFRs, hazard notices -> airspace_notice with forStep (static_fire or launch).",
+    "- Pad work: set task to the closest id (other if none fits). Return for work: set reason only from its list and only if the post says why.",
     "- Static fires: set engines (1, 6, 33 ...) and fullDuration only if the post says so.",
     "- A launch date named by a tracker -> launch_date with net and official=false. Only SpaceX/FAA/Launch Library make official=true.",
     "- Test tanks, test articles, '43.1' style sections -> test_article (notable=true only for Moon/HLS/depot/first-of-its-kind).",
@@ -80,7 +85,7 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
   ].join("\n");
 }
 
-const DETAIL_KEYS = ["from", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "what", "notable", "net", "official", "state", "phase"];
+const DETAIL_KEYS = ["from", "engines", "allEngines", "fullDuration", "result", "forStep", "forVehicle", "reason", "task", "what", "notable", "net", "official", "state", "phase"];
 
 /**
  * One AI draft + its post -> the draft mergeDraft() takes: flat AI fields go into detail, vehicle ids are normalised,
@@ -93,13 +98,19 @@ export function toMergeDraft(a, post, cfg) {
   const c = creditOf(post, cfg);
   if (detail.official && c.factTier !== "confirmed") detail.official = false;
   const vehicle = normaliseVehicle(a.vehicle);
+  let status = a.status;
+  if (a.type === "road_closure") { // the notice's own status and window beat the AI's reading
+    const f = closureFacts(post.text, post.createdAt, cfg);
+    if (f.status) { status = f.status; detail.statusFrom = "post"; }
+    if (f.windowStart) detail.windowStart = f.windowStart;
+  }
   return {
     post: a.post, photoOfThis: a.photoOfThis, recap: a.recap === true || isRecapPost(post.text, cfg),
     vehicle, vehicleKind: vehicle ? vehicleKind(vehicle) : a.vehicleKind || null,
-    type: a.type, status: a.status, place: a.place || null,
+    type: a.type, status, place: a.place || null,
     at: a.at || post.createdAt, atPrecision: a.atPrecision || "minute",
     flight: a.flight ?? null, detail,
-    source: { handle: post.handle, url: post.url, postedAt: post.createdAt, credit: c.credit, creditUrl: c.creditUrl, media: post.media || [], factTier: c.factTier, photoRank: c.photoRank },
+    source: { handle: post.handle, url: post.url, postedAt: post.createdAt, credit: c.credit, creditUrl: c.creditUrl, media: post.media || [], factTier: c.factTier, photoRank: c.photoRank, ...(a.type === "launch_date" && detail.net ? { net: detail.net } : {}) },
   };
 }
 
