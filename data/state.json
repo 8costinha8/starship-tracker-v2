@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-14T19:22:02.643Z",
+ "lastRunAt": "2026-12-14T19:35:09.358Z",
  "backfill": {
   "at": "2026-12-14T19:22:02.643Z",
   "posts": 364,
   "source": "v1 data/review-sources.json + data/posts.json"
  },
- "sinceId": "2132556473146413415",
+ "sinceId": "2132558683955716546",
  "health": {
-  "lastRun": "2026-12-14T19:22:02.643Z",
-  "lastRunMs": 441007,
-  "lastSuccess": "2026-12-14T19:22:02.643Z",
+  "lastRun": "2026-12-14T19:35:09.358Z",
+  "lastRunMs": 13186,
+  "lastSuccess": "2026-12-14T19:35:09.358Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -32,7 +32,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-14T18:50:11.879Z",
+  "fetchedAt": "2026-12-14T19:35:09.358Z",
   "articles": [
    {
     "id": 41425,
@@ -134,6 +134,84 @@
     "handle": "zarathustra5150",
     "url": "https://x.com/zarathustra5150/status/2132281300329386096"
    }
+  },
+  {
+   "id": "2132557645722583113",
+   "url": "https://x.com/elonmusk/status/2132557645722583113",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "BREAKING: SpaceX is now shipping Starlink Mini 2 to its first U.S. customers.\n\n• Removable 71Wh battery with up to 4.5 hours of connectivity\n• Built-in Wi-Fi 6 covering up to 1,800 sq ft\n• 60W USB-C charging while staying online\n• IP67 dust and water resistance\n• Just 23.1mm thin\n• Get online in about 60 seconds with a clear view of the sky.",
+   "createdAt": "2026-12-14T19:25:38.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZg0qH3bQAAZNx5.jpg",
+     "width": 750,
+     "height": 1095,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "cb_doge",
+    "url": "https://x.com/cb_doge/status/2132512339912192398"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132557938967601219",
+   "url": "https://x.com/elonmusk/status/2132557938967601219",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Grok seeing dramatically improved loss curves in-line with what we have seen from other labs/models.\n\nA 5-player frontier would be quite a change from most of 2026.\n\nAnything that lowers margins at the model layer is good for AI infra, apps and literally *every* other company. https://t.co/G4gKvn9twD",
+   "createdAt": "2026-12-14T19:26:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZf88orXQAAvCqa.jpg",
+     "width": 1214,
+     "height": 589,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "GavinSBaker",
+    "url": "https://x.com/GavinSBaker/status/2132542282016694613"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132558122975711262",
+   "url": "https://x.com/elonmusk/status/2132558122975711262",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@CJHandmer True\n\n@CJHandmer: Relatively few papers are actually fraudulent. \n\nThe vast majority are merely irrelevant. https://t.co/ie0taEJtjS",
+   "createdAt": "2026-12-14T19:27:32.000Z",
+   "inReplyToUserId": "613926689",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132558683955716546",
+   "url": "https://x.com/elonmusk/status/2132558683955716546",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Progressives complain about @elonmusk's wealth.\n\nBut Musk creates things.\n\nAt least one Democrat, @SenFettermanPA agrees saying: \"He built rockets. How many jobs have you created?\"\n\nFor more on why I want MORE billionaires: https://t.co/oGVUmnIOON",
+   "createdAt": "2026-12-14T19:29:45.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HTG4bjGXIAETiyr.jpg",
+     "width": 1906,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "JohnStossel",
+    "url": "https://x.com/JohnStossel/status/2132526531620503592"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-14",
