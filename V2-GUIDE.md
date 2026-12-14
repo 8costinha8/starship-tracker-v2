@@ -462,3 +462,15 @@ Notifications (on/off; later: "Big only" / "Everything"), About, Feedback, and *
 - **Implied / doneBy**: a step proven by a later step; shown as "… by {date}", never pushed.
 - **Next flight**: the lowest flight number that has not launched. **Next two flights**: the app's scope today (grows later).
 - **Admin**: Bernardo's devices.
+
+---
+
+## One home per fact (Bernardo, 14 Dec 2026, 17:34 UK)
+
+"Every piece of information has one home and appears once."
+- Upcoming card (v1 layout): Date, Site, Vehicle, description, then the 'Road to Flight N' pill (dots + 'X of 6 done'). Open: six categories (icon, title, status chip, one-line summary). Tapping one opens only that one: v1's vertical rule with each vehicle's sub-cards (ship first, newest first, 'Round N · date' + sentence). Tapping a sub-card opens that Road card. No next line, no 'as of' line on the card.
+- Road page vehicle cards: the next step (dashed), then one card per done milestone, newest first (date, sentence, photo, View on X). No Earlier updates drawers. A real repeat is its own card (static_fire.wording.repeatRound).
+- Next fits where the vehicle is now: steps.<id>.needsPlaceKind + nextMove.goTo (stacking needs a pad; back in a Mega Bay -> roll to the pad next).
+- General card: exactly three rows: launch date, FAA licence, airspace (newest posted notice only: 'Closures for a launch on 21 Dec').
+- Updates page: completed milestones only (steps.json > updates), vehicles on the shown flights only.
+- Merge: merge.moveIsStep (a move to a pad is the roll-out), merge.arrivalJoinsTrip (one voyage, one entry), merge.closurePurposeNeedsOpenStep. Guard: a step away from the place it needs is rejected.

@@ -218,3 +218,5 @@ Numbers: <bundle size / calls per run / cost, when relevant>
 Decisions I need from you: <none | 1-3 short questions>
 Next: Phase N+1 (<name>). Reply "go" to start.
 ```
+
+- 14 Dec 2026: one-home-per-fact pass (Bernardo's five points + decide answers A no, B yes, C v1 name, D yes, E 'Closures for a launch on {date}'). Phase 5 waits for Bernardo's confirmation.

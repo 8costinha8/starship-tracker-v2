@@ -5,46 +5,46 @@ import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
 
-/** Cards for a flight's General section: date line, licence, then newest first (live notices only while not expired). */
+/**
+ * The General card (Bernardo, 14 Dec): exactly three rows, each once: launch date, FAA licence, airspace.
+ * Airspace = the most recently posted notice for the flight (planned or happening) whose window has not passed by more
+ * than expiresAfterHours; older or replaced notices disappear.
+ */
 export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
   const date = launchDateLine(ll2, trackerDates, cfg);
-  const lw = cfg.eventTypes.licence.wording;
+  const lw = cfg.eventTypes.licence.wording, aw = cfg.eventTypes.airspace_notice;
   const lic = events.filter((e) => e.type === "licence" && e.flight === flight && e.status === "done").sort(byTimeDesc)[0];
-  const head = [
+  const posted = (e) => Math.max(...(e.sources || []).map((x) => Date.parse(x.postedAt) || 0), 0);
+  const when = (e) => (e.detail && e.detail.windowStart) || e.at;
+  const notice = events.filter((e) => e.type === "airspace_notice" && ["planned", "happening"].includes(e.status))
+    .filter((e) => { const f = e.flight != null ? e.flight : e.detail && e.detail.forFlight; return f == null || f === flight; })
+    .filter((e) => hoursBetween(when(e), now) <= (aw.expiresAfterHours || 48))
+    .sort((a, b) => posted(b) - posted(a))[0];
+  const purpose = (e) => { const st = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep]; return st ? (st.purpose || st.wording.card || st.id).toLowerCase() : "launch"; };
+  return [
     { kind: "date", milestone: "date", text: date.text, at: null },
     lic ? { kind: "event", milestone: "licence", text: fill(lw.done, { flight }), date: shortDate(lic.at), at: lic.at, event: lic }
         : { kind: "none", milestone: "licence", text: fill(lw.none, { flight }), at: null },
+    notice ? { kind: "live", milestone: aw.milestone, text: fill(aw.wording.latest, { purpose: purpose(notice), date: shortDate(when(notice)) }), date: shortDate(notice.at), at: notice.at, event: notice }
+           : { kind: "none", milestone: aw.milestone, text: aw.wording.none, at: null },
   ];
-  const rest = [];
-  for (const e of events) {
-    const def = cfg.eventTypes[e.type];
-    if (!def || def.section !== "general" || e.type === "licence" || e.type === "launch_date") continue;
-    const forFlight = e.flight != null ? e.flight : e.detail && e.detail.forFlight;
-    if (forFlight != null && forFlight !== flight) continue;
-    const live = def.layer === "live" || e.type === "airspace_notice";
-    if (live) {
-      if (!["planned", "happening"].includes(e.status)) continue;
-      if (hoursBetween(e.at, now) > (def.expiresAfterHours || 48)) continue;
-    } else if (!(e.status === "done" || (e.type === "mishap_investigation" && e.status === "happening"))) continue;
-    if (!live && forFlight == null) continue;
-    if (!recordShown(def, e)) continue;
-    const text = recordText(def, e, cfg, { flight, now });
-    rest.push({ kind: live ? "live" : "event", milestone: def.milestone, text, date: shortDate(e.at), at: e.at, event: e });
-  }
-  return [...head, ...rest.sort(byTimeDesc)];
 }
 
 /** Record entries for the given flights, newest first, grouped by Europe/London day: [{ day: '9 Dec', items: [...] }]. */
 export function updatesFeed(events, flights, cfg) {
   const items = [];
   const rounds = {};
+  const onFlights = new Set(flights.flatMap((f) => vehiclesForFlight(events, f).map((v) => v.id)));
+  const extra = new Set((cfg.raw.steps.updates || {}).eventTypes || []);
   for (const e of [...events].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
     if (e.flight != null && !flights.includes(e.flight)) continue;
+    if (e.vehicle && !onFlights.has(e.vehicle)) continue; // a vehicle with no flight on show never appears
+    if (!cfg.stepById[e.type] && !extra.has(e.type)) continue; // completed milestones only (config steps.json > updates)
     const step = cfg.stepById[e.type];
     const def = cfg.eventTypes[e.type];
-    if (step && (e.status === "done" || e.status === "aborted") && e.vehicle) {
+    if (step && e.status === "done" && e.vehicle) {
       const k = `${e.vehicle}|${e.type}`;
-      if (e.status === "done") rounds[k] = (rounds[k] || 0) + 1;
+      rounds[k] = (rounds[k] || 0) + 1;
       items.push({ at: e.at, milestone: step.milestone, vehicle: e.vehicle, text: `${vehicleName(e.vehicle)}: ${stepSentence(e, rounds[k] || 1, cfg)}`, event: e });
     } else if (def && (def.layer === "record" || def.layer === "both") && def.section !== "hidden" && def.section !== "none" && e.status === "done") {
       if (!recordShown(def, e)) continue;

@@ -1,7 +1,6 @@
 // Step states and record cards for ONE vehicle. Everything is derived from events + steps.json.
 import { byTimeAsc, byTimeDesc, vehicleKind, ordinal, numberWord, shortDate, fill, vehicleName } from "./util.mjs";
 import { wordingOf, orderOf } from "./config.mjs";
-import { recordText, recordShown } from "./wording.mjs";
 
 const isDone = (e) => e.status === "done";
 
@@ -59,9 +58,10 @@ export function stepSentence(e, round, cfg) {
   if (e.type === "static_fire" && e.detail && e.detail.engines) {
     const all = cfg.vehicleTypes[kind].engineCount;
     const n = e.detail.engines;
-    if (n === 1) return w.doneSingle;
-    if (n === all || e.detail.allEngines) return fill(e.detail.fullDuration ? w.doneAllFull : w.doneAll, { engineCount: numberWord(all) });
-    return fill(w.doneCount, { engines: numberWord(n) });
+    const text = n === 1 ? w.doneSingle
+      : n === all || e.detail.allEngines ? fill(e.detail.fullDuration ? w.doneAllFull : w.doneAll, { engineCount: numberWord(all) })
+      : fill(w.doneCount, { engines: numberWord(n) });
+    return round >= 2 && w.repeatRound ? fill(w.repeatRound, { sentence: text, ordinal: ordinal(round) }) : text;
   }
   if (e.type === "landing" && e.detail && e.detail.result) {
     const key = { caught: "doneCaught", splashdown: "doneSplashdown", lost: "doneLost" }[e.detail.result];
@@ -72,7 +72,8 @@ export function stepSentence(e, round, cfg) {
 }
 
 /**
- * Record cards for a vehicle's section, newest first, with the 'next' card on top.
+ * Record cards for a vehicle's section (Bernardo, 14 Dec: one home per fact): the next step on top, then one card per done
+ * milestone, newest first. A real repeat is its own card with repeat wording. No other entries.
  * Card: { kind: 'step'|'implied'|'event'|'next', type, milestone, text, date, event }
  */
 export function vehicleCards(events, vehicle, cfg, next = null) {
@@ -81,17 +82,11 @@ export function vehicleCards(events, vehicle, cfg, next = null) {
   for (const s of Object.values(states)) {
     const done = s.events.filter((e) => e.status === "done").sort(byTimeAsc);
     done.forEach((e, i) => cards.push({ kind: "step", type: e.type, milestone: s.step.milestone, text: stepSentence(e, i + 1, cfg), date: shortDate(e.at), at: e.at, event: e }));
-    s.events.filter((e) => e.status === "aborted").forEach((e) => cards.push({ kind: "step", type: e.type, milestone: s.step.milestone, text: stepSentence(e, 0, cfg), date: shortDate(e.at), at: e.at, event: e, aborted: true }));
     if (s.state === "doneBy" && s.step.kind === "core") {
       const w = wordingOf(cfg, s.step.id);
       // sorts just below the event that implies it
       cards.push({ kind: "implied", type: s.step.id, milestone: s.step.milestone, text: fill(w.doneBy, { date: shortDate(s.at), place: s.impliedBy && cfg.places[s.impliedBy.place] ? cfg.places[s.impliedBy.place].name : "" }), date: "", at: new Date(Date.parse(s.at) - 1).toISOString(), event: null });
     }
-  }
-  for (const e of events.filter((x) => x.vehicle === vehicle && cfg.eventTypes[x.type] && cfg.eventTypes[x.type].section === "vehicle" && x.status === "done")) {
-    const def = cfg.eventTypes[e.type];
-    if (!recordShown(def, e)) continue;
-    cards.push({ kind: "event", type: e.type, milestone: def.milestone, text: recordText(def, e, cfg), date: shortDate(e.at), at: e.at, event: e });
   }
   cards.sort(byTimeDesc);
   // `next` = a step id, or { step, text } from vehicleNext() so the card says 'Static fire tomorrow' like the tile.

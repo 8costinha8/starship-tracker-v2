@@ -107,6 +107,12 @@
       "label": "Road closure",
       "colour": "#AAB6D6",
       "icon": "🚧"
+    },
+    "airspace": {
+      "label": "Airspace",
+      "colour": "#FFC93D",
+      "icon": "✈️",
+      "shortLabel": "Airspace"
     }
   },
   "vehicleTypes": {
@@ -334,7 +340,9 @@
         "happening": "{vehicle} static fire under way at {place}",
         "planned": "{vehicle} static fire {when}",
         "aborted": "Static fire attempt stopped",
-        "card": "Static fires"
+        "card": "Static fires",
+        "repeatRound": "{sentence} ({ordinal} round)",
+        "_repeatRound": "A real repeat (a second firing after the first one finished) keeps its own sentence and adds the round, e.g. 'Fired all six engines in a full-duration static fire (2nd round)'."
       },
       "purpose": "static fire"
     },
@@ -455,7 +463,9 @@
         "aborted": "Stacking paused",
         "card": "Stacking"
       },
-      "purpose": "stacking"
+      "purpose": "stacking",
+      "needsPlaceKind": "pad",
+      "_needsPlaceKind": "Stacking happens at a pad. A stacked report away from a pad is rejected (guards), and while the vehicle is not at a pad the next step is getting there (nextMove.goTo)."
     },
     {
       "id": "wdr",
@@ -746,7 +756,7 @@
     "airspace_notice": {
       "layer": "live",
       "section": "general",
-      "milestone": "date",
+      "milestone": "airspace",
       "expiresAfterHours": 48,
       "fields": [
         "forStep",
@@ -762,8 +772,11 @@
       },
       "wording": {
         "planned": "Airspace closures posted {when} for a {purpose}",
-        "cancelled": "Airspace closures {when} lifted"
-      }
+        "cancelled": "Airspace closures {when} lifted",
+        "latest": "Closures for a {purpose} on {date}",
+        "none": "No closures posted yet"
+      },
+      "_general": "The General card shows ONE airspace row: the most recently posted notice for the flight (planned or happening) while its window has not passed by more than expiresAfterHours. Older or replaced notices disappear."
     },
     "assignment": {
       "layer": "record",
@@ -1034,11 +1047,16 @@
       "3. Imminent candidates win, earliest time first.",
       "4. Otherwise highest importance wins.",
       "5. Tie: the candidate with the earlier planned time wins; still tied: booster before ship.",
-      "6. The flight-level step (flightLevelStep, launch) is next only when no vehicle on the flight has another candidate: launch is never next while a vehicle still has a step before it."
+      "6. The flight-level step (flightLevelStep, launch) is next only when no vehicle on the flight has another candidate: launch is never next while a vehicle still has a step before it.",
+      "7. Place rule (goTo): a next step that needs a place kind the vehicle is not at becomes the step that gets it there."
     ],
     "format": "{vehicle} {stepNext}",
     "formatWhen": "{vehicle} {stepNextWhen}",
-    "flightLevelStep": "launch"
+    "flightLevelStep": "launch",
+    "goTo": {
+      "pad": "to_pad"
+    },
+    "_goTo": "'Next' fits where the vehicle is now: when its next step needs a place kind (steps.<id>.needsPlaceKind) and the vehicle is somewhere else (e.g. back in a Mega Bay), the step that takes it there is next instead (pad -> roll to the pad)."
   },
   "dates": {
     "_about": "Say it plainly or say less. Never add hedge words.",
@@ -1078,7 +1096,15 @@
       "default": 12
     },
     "_closures": "Road closures with a known window (read from the notice itself, see words.json > readers.closure) are the same closure only when their windows start within closureWindowHours; otherwise the time window above applies.",
-    "closureWindowHours": 1
+    "closureWindowHours": 1,
+    "moveIsStep": {
+      "to_pad": "pad"
+    },
+    "_moveIsStep": "A move (on its way or arrived) to a place of this kind is the same thing as that step (a move to a pad is the roll-out): they merge into one step event within matchHours of the step.",
+    "arrivalJoinsTrip": true,
+    "_arrivalJoinsTrip": "An update or arrival (happening or done move) joins the open move (planned or under way) of the same vehicle to the same place. For a trip to Florida (a barge trip, the tiles' long-trip rule) the window is eventTypes.move.longTripExpiresAfterHours; otherwise matchHours.move, so one voyage is one entry.",
+    "closurePurposeNeedsOpenStep": true,
+    "_closurePurposeNeedsOpenStep": "A road closure whose window starts after its vehicle already finished the step (with no newer plan for that step) is not for that step: its vehicle and step are dropped."
   },
   "progressChip": {
     "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
@@ -1139,7 +1165,11 @@
           "half": "{who} rolled to {place} on {date}.",
           "progress": "{list} rolling to the pad."
         }
-      }
+      },
+      "roundLabel": "Round {n} · {date}",
+      "dateLabelOnly": "{date}",
+      "subText": "{sentence}.",
+      "_sub": "An open category lists each vehicle (ship first) with its milestones newest first, v1 style: a small label ('Round 2 · 5 Dec' when the step has more than one round, else the date) and the Road card's sentence."
     }
   },
   "archivedRoad": {
@@ -1174,5 +1204,12 @@
       "implied": "By {date}",
       "stack": "Stacked {date}"
     }
+  },
+  "updates": {
+    "_about": "The Updates page: completed milestones only (a vehicle's finished steps, the licence, finished pad work), newest first, grouped by day. Only vehicles on the shown flights. Never moves, road closures, notices or launch dates.",
+    "eventTypes": [
+      "licence",
+      "pad_work"
+    ]
   }
 }

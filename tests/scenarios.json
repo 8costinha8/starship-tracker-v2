@@ -378,7 +378,7 @@
       "expect": {
         "texts": [
           "Roll to the pad next",
-          "Fired all six engines in a full-duration static fire",
+          "Fired all six engines in a full-duration static fire (2nd round)",
           "Completed a single-engine static fire",
           "Raptors installed by 5 Dec",
           "Completed a 2nd round of cryo tests",
@@ -1951,7 +1951,7 @@
       }
     },
     {
-      "name": "general: date line, licence line, live notices (until they expire), pad work, newest first",
+      "name": "general: exactly three rows (date, licence, airspace); the newest notice only, old ones disappear",
       "fn": "generalCards",
       "use": [
         "fleet"
@@ -2025,8 +2025,7 @@
         "texts": [
           "NET 16 Dec",
           "No Flight 16 licence yet",
-          "Airspace closures posted tomorrow for a static fire",
-          "Deluge test at Pad 2"
+          "Closures for a static fire on 10 Dec"
         ]
       }
     },
@@ -2056,7 +2055,7 @@
         ],
         "first": "Booster 23: Rolled out to Pad 2",
         "day2": [
-          "Ship 43: Fired all six engines in a full-duration static fire",
+          "Ship 43: Fired all six engines in a full-duration static fire (2nd round)",
           "Ship 43: Completed a single-engine static fire"
         ]
       }
@@ -3432,7 +3431,7 @@
         "datePill": "NET 20 Dec",
         "lines": [
           "Booster 23 · Fired all 33 engines in a full-duration static fire · 11 Dec",
-          "Ship 43 · Fired all six engines in a full-duration static fire · 5 Dec",
+          "Ship 43 · Fired all six engines in a full-duration static fire (2nd round) · 5 Dec",
           "Ship 43 · Completed a single-engine static fire · 5 Dec"
         ],
         "firstLink": "#/road/16/B23?m=static_fire&e=sf-b23",
@@ -4545,6 +4544,697 @@
           ],
           []
         ]
+      }
+    },
+    {
+      "name": "next: a vehicle back in production after its static fire rolls to the pad next, not stacking (next fits where it is)",
+      "fn": "vehicleNextCase",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "events": [
+        {
+          "id": "n1",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-09T11:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "n2",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-11T21:27:00Z",
+          "flight": 16,
+          "detail": {
+            "engines": 33,
+            "allEngines": true
+          }
+        },
+        {
+          "id": "n3",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "production_site",
+          "at": "2026-12-12T18:09:00Z",
+          "detail": {
+            "from": "pad_2"
+          }
+        }
+      ],
+      "input": {
+        "vehicles": [
+          "B23"
+        ]
+      },
+      "expect": {
+        "texts": [
+          "Roll to the pad next"
+        ]
+      }
+    },
+    {
+      "name": "guards: stacking away from a pad is rejected (a ship 'stacked' in a Mega Bay)",
+      "fn": "guardCases",
+      "now": "2026-12-13T12:00:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "vehicle": "S46",
+            "type": "stacked",
+            "status": "done",
+            "place": "mega_bay_2",
+            "at": "2026-12-12T10:00:00Z"
+          },
+          {
+            "vehicle": "S43",
+            "type": "stacked",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-12T10:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "merge: a finished move to the pad is the roll-out (one entry, not a move beside it)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-10T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "type": "to_pad",
+            "status": "planned",
+            "place": "pad_2",
+            "at": "2026-12-08T13:18:00Z",
+            "source": {
+              "handle": "LabPadre",
+              "url": "m1",
+              "postedAt": "2026-12-08T13:18:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-09T00:00:00Z",
+            "atPrecision": "day",
+            "detail": {
+              "from": "ringyard"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "m2",
+              "postedAt": "2026-12-09T05:59:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "to_pad",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-09T11:33:00Z",
+            "source": {
+              "handle": "LabPadre",
+              "url": "m3",
+              "postedAt": "2026-12-09T11:33:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "sources": 3
+        }
+      }
+    },
+    {
+      "name": "merge: a move to the pad posted before the roll-out folds into it",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-10T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-09T00:00:00Z",
+            "atPrecision": "day",
+            "detail": {
+              "from": "ringyard"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "f1",
+              "postedAt": "2026-12-09T05:59:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "to_pad",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-09T11:33:00Z",
+            "source": {
+              "handle": "LabPadre",
+              "url": "f2",
+              "postedAt": "2026-12-09T11:33:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "sources": 2
+        }
+      }
+    },
+    {
+      "name": "merge: an arrival joins the open trip to the same place (one voyage, one entry)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "happening",
+            "place": "port_canaveral",
+            "at": "2026-12-08T02:37:00Z",
+            "detail": {
+              "from": "port_brownsville"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "v1",
+              "postedAt": "2026-12-08T02:37:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "done",
+            "place": "port_canaveral",
+            "at": "2026-12-12T14:53:00Z",
+            "detail": {
+              "from": "barge"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "v2",
+              "postedAt": "2026-12-12T14:53:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "sources": 2,
+          "place": "port_canaveral"
+        }
+      }
+    },
+    {
+      "name": "merge: a road closure starting after its vehicle finished that step is not for that step",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "events": [
+        {
+          "id": "c1",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-11T21:27:00Z",
+          "flight": 16,
+          "detail": {
+            "engines": 33
+          }
+        }
+      ],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": null,
+            "type": "road_closure",
+            "status": "planned",
+            "place": "masseys",
+            "at": "2026-12-12T08:00:00Z",
+            "detail": {
+              "forStep": "static_fire",
+              "forVehicle": "B23",
+              "windowStart": "2026-12-13T05:59:00Z",
+              "statusFrom": "post"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "r1",
+              "postedAt": "2026-12-12T08:00:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "detailAbsent": [
+            "forVehicle",
+            "forStep"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cards: a vehicle card lists the next step and done milestones only (no aborted tries, no other entries)",
+      "fn": "vehicleCards",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "events": [
+        {
+          "id": "k1",
+          "vehicle": "B24",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-11-20T07:00:00Z"
+        },
+        {
+          "id": "k2",
+          "vehicle": "B24",
+          "type": "static_fire",
+          "status": "aborted",
+          "place": "pad_1",
+          "at": "2026-12-02T07:00:00Z"
+        },
+        {
+          "id": "k3",
+          "vehicle": "B24",
+          "vehicleKind": "booster",
+          "type": "return_for_work",
+          "status": "done",
+          "place": "mega_bay_1",
+          "at": "2026-12-03T07:00:00Z",
+          "detail": {
+            "reason": "final_work"
+          }
+        }
+      ],
+      "input": {
+        "vehicle": "B24"
+      },
+      "expect": {
+        "texts": [
+          "Completed a cryo test"
+        ]
+      }
+    },
+    {
+      "name": "general: the airspace row shows the most recently posted notice, by its window day",
+      "fn": "generalCards",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T17:00:00Z",
+      "events": [
+        {
+          "id": "a1",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-16T00:00:00Z",
+          "detail": {
+            "forStep": "launch",
+            "forFlight": 16
+          },
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "a1",
+              "postedAt": "2026-12-10T14:54:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-14T15:08:00Z",
+          "detail": {
+            "forStep": "launch",
+            "forFlight": 16,
+            "windowStart": "2026-12-21T06:27:00.000Z"
+          },
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "a2",
+              "postedAt": "2026-12-14T15:08:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "ll2": null,
+        "trackers": [
+          {
+            "net": "2026-12-20",
+            "handle": "Flight2Starship"
+          },
+          {
+            "net": "2026-12-20",
+            "handle": "NASASpaceflight"
+          }
+        ]
+      },
+      "expect": {
+        "texts": [
+          "NET 20 Dec",
+          "No Flight 16 licence yet",
+          "Closures for a launch on 21 Dec"
+        ]
+      }
+    },
+    {
+      "name": "updates: completed milestones of vehicles on the flights only (no moves, closures, notices, launch dates, no flight-less vehicles)",
+      "fn": "updatesTexts",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T17:00:00Z",
+      "events": [
+        {
+          "id": "u1",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-11T21:27:00Z",
+          "flight": 16,
+          "detail": {
+            "engines": 33,
+            "allEngines": true,
+            "fullDuration": true
+          }
+        },
+        {
+          "id": "u2",
+          "vehicle": "S42",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-10-09T10:00:00Z"
+        },
+        {
+          "id": "u3",
+          "vehicle": "B23",
+          "type": "move",
+          "status": "done",
+          "place": "production_site",
+          "at": "2026-12-12T18:09:00Z"
+        },
+        {
+          "id": "u4",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-14T15:08:00Z",
+          "detail": {
+            "forStep": "launch",
+            "forFlight": 16
+          }
+        },
+        {
+          "id": "u5",
+          "type": "launch_date",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-11T19:05:00Z",
+          "detail": {
+            "net": "2026-12-20"
+          }
+        },
+        {
+          "id": "u6",
+          "type": "road_closure",
+          "status": "done",
+          "at": "2026-12-12T14:30:00Z",
+          "detail": {}
+        }
+      ],
+      "input": {
+        "flights": [
+          16,
+          17
+        ]
+      },
+      "expect": {
+        "texts": [
+          "Booster 23: Fired all 33 engines in a full-duration static fire"
+        ]
+      }
+    },
+    {
+      "name": "merge: a trip reported 'arriving' and then 'arrived' days later is still the one voyage",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-13T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "happening",
+            "place": "port_canaveral",
+            "at": "2026-12-08T02:37:00Z",
+            "detail": {
+              "from": "port_brownsville"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "w1",
+              "postedAt": "2026-12-08T02:37:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "happening",
+            "place": "port_canaveral",
+            "at": "2026-12-12T14:28:00Z",
+            "detail": {
+              "from": "barge"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "w2",
+              "postedAt": "2026-12-12T14:28:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B24",
+            "type": "move",
+            "status": "done",
+            "place": "port_canaveral",
+            "at": "2026-12-12T14:53:00Z",
+            "source": {
+              "handle": "LabPadre",
+              "url": "w3",
+              "postedAt": "2026-12-12T14:53:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "sources": 3
+        }
+      }
+    },
+    {
+      "name": "merge: a move on its way to the pad joins the roll-out (the roll-out is the one entry)",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-10T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-09T05:59:00Z",
+            "detail": {
+              "from": "ringyard"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "h1",
+              "postedAt": "2026-12-09T05:59:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "to_pad",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-09T11:33:00Z",
+            "source": {
+              "handle": "LabPadre",
+              "url": "h2",
+              "postedAt": "2026-12-09T11:33:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "sources": 2
+        }
+      }
+    },
+    {
+      "name": "merge: a Starbase move that was never reported arriving does not swallow a later trip to the same place",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-11-01T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "happening",
+            "place": "production_site",
+            "at": "2026-10-18T04:51:00Z",
+            "detail": {
+              "from": "masseys"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "s1",
+              "postedAt": "2026-10-18T04:51:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "done",
+            "place": "production_site",
+            "at": "2026-10-30T06:38:00Z",
+            "detail": {
+              "from": "masseys"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "s2",
+              "postedAt": "2026-10-30T06:38:00Z",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 2
       }
     }
   ]

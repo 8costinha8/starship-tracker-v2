@@ -6,7 +6,7 @@ import { hoursBetween, vehicleKind } from "./util.mjs";
 import { stepStates } from "./steps.mjs";
 import { activeVehicles, fleet } from "./fleet.mjs";
 import { choosePhoto } from "./photos.mjs";
-import { currentPlace, repeatArrivalIdx, tidyMove } from "./moves.mjs";
+import { currentPlace, repeatArrivalIdx, tidyMove, stepIdxForMove, absorbMoves, tidyClosurePurpose } from "./moves.mjs";
 
 export { currentPlace };
 
@@ -26,6 +26,12 @@ export function sameEvent(ex, d, cfg) {
   const a = ex.detail || {}, b = d.detail || {};
   // closures: a known window decides (a cancelled or lifted closure and a new one for another window are two closures)
   if (d.type === "road_closure" && a.windowStart && b.windowStart) return Math.abs(hoursBetween(a.windowStart, b.windowStart)) <= ((cfg && cfg.merge && cfg.merge.closureWindowHours) || 1);
+  // merge.arrivalJoinsTrip: an update or arrival joins the open move to the same place (a barge trip takes days)
+  if (d.type === "move" && ["happening", "done"].includes(d.status) && ["planned", "happening"].includes(ex.status) && ex.place && ex.place === d.place && cfg && cfg.merge && cfg.merge.arrivalJoinsTrip) {
+    const to = cfg.places[d.place];
+    const long = to && String(to.site).startsWith("florida"); // the same long-trip rule as the tiles (tracker.mjs)
+    return Math.abs(hoursBetween(ex.at, d.at)) <= (long ? cfg.eventTypes.move.longTripExpiresAfterHours : (cfg.merge.matchHours.move ?? 12));
+  }
   if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
@@ -39,11 +45,23 @@ const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, can
  * `draft.source` = { handle, url, postedAt, credit, creditUrl, media:[{url,width,height,type}], factTier, photoRank }.
  */
 export function mergeDraft(events, draft0, cfg, now) {
-  const draft = withMediaRule(draft0);
+  const out = mergeDraft0(events, draft0, cfg, now);
+  if (!out.event) return out;
+  let list = out.events;
+  if (out.event.type === "road_closure") tidyClosurePurpose(out.event, list, cfg);
+  const n = absorbMoves(list, out.event, cfg);
+  if (n !== list) { out.event.photo = choosePhoto(out.event, cfg, now); list = n; }
+  return { ...out, events: list };
+}
+
+function mergeDraft0(events, draft0, cfg, now) {
+  let draft = withMediaRule(draft0);
+  const asStep = stepIdxForMove(events, draft, cfg);
+  if (asStep !== -1) draft = { ...draft, type: events[asStep].type, detail: { ...(draft.detail || {}) } };
   if (draft.recap) return mergeRecap(events, draft, now, cfg);
   const again = repeatArrivalIdx(events, draft);
   if (again !== -1) return addSource(events, again, draft, now, cfg);
-  const idx = closestMatch(events, draft, cfg);
+  const idx = asStep !== -1 ? asStep : closestMatch(events, draft, cfg);
   if (idx === -1) {
     const ev = {
       id: draft.id || makeId(draft, events),

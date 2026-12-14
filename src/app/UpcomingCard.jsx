@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Dots from "./Dots.jsx";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, roadStatusLabel } from "./theme.js";
-import { T, fill, ukTime } from "./live.js";
+import { T } from "./live.js";
 
 const CHEV = <svg className="road-chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
@@ -15,7 +15,8 @@ function Overview({ rows, main, onOpenLink }) {
   return (
     <div className="road-list"><div className="road-list-inner">
       {rows.map((row) => {
-        const m = milestoneRow(row.milestone), canOpen = row.lines.length > 0, isOpen = canOpen && open === row.milestone;
+        const groups = row.groups || (row.milestone === "date" ? [] : row.lines.length ? [{ vehicle: "", items: row.lines.map((l) => ({ label: "", text: l.text, link: l.link })) }] : []);
+        const m = milestoneRow(row.milestone), canOpen = groups.length > 0, isOpen = canOpen && open === row.milestone;
         const Head = canOpen ? "button" : "div";
         const head = canOpen ? { className: "callout-head", tabIndex: main ? 0 : -1, "aria-expanded": isOpen, onClick: () => setOpen(isOpen ? null : row.milestone) } : { className: "callout-head callout-static" };
         return (
@@ -26,9 +27,16 @@ function Overview({ rows, main, onOpenLink }) {
               <span className={"badge badge-" + row.state}><span className="badge-txt">{row.pill || roadStatusLabel(row.milestone, row.state)}</span></span>
             </Head>
             {canOpen && <div className="callout-hist"><div className="callout-hist-inner">
-              {row.lines.map((l) => (
-                <button type="button" key={l.link + l.text} className="ov-line" tabIndex={isOpen ? 0 : -1} data-link={l.link} onClick={() => onOpenLink(l.link)}>{l.text}</button>
-              ))}
+              <div className="rev-pills">{groups.map((g) => (
+                <div className="rev-veh" key={g.vehicle || "all"}>
+                  {g.vehicle && <div className="rev-veh-name">{g.vehicle}</div>}
+                  {g.items.map((p) => (
+                    <button type="button" key={p.link + p.text} className="rev-pill" tabIndex={isOpen ? 0 : -1} data-link={p.link} onClick={() => onOpenLink(p.link)}>
+                      {p.label && <span className="rev-pill-label">{p.label}</span>}<span className="rev-pill-text">{p.text}</span>
+                    </button>
+                  ))}
+                </div>
+              ))}</div>
             </div></div>}
           </div>
         );
@@ -38,10 +46,10 @@ function Overview({ rows, main, onOpenLink }) {
 }
 
 /**
- * The upcoming flight (v1 hero look). Facts from content/upcoming/N.json; date, vehicles, the 'next' line, the pill and its
- * overview from the live record (live.js). 'as of' = the checker's last good run.
+ * The upcoming flight (v1 hero look): Date, Site, Vehicle, the description, then the 'Road to Flight N' pill and its overview.
+ * One home per fact (Bernardo, 14 Dec): the next step lives on the Road page's vehicle cards, not here.
  */
-export default function UpcomingCard({ info, live, asOf, onOpenLink }) {
+export default function UpcomingCard({ info, live, onOpenLink }) {
   const [open, setOpen] = useState(false);
   const n = info.flight, title = "Road to Flight " + n;
   const date = live ? live.dateLine.text : T.loading;
@@ -55,9 +63,7 @@ export default function UpcomingCard({ info, live, asOf, onOpenLink }) {
         {info.site && <><dt>Site</dt><dd>{info.site}</dd></>}
         {names && <><dt>{info.vehicleLabel || "Vehicles"}</dt><dd>{names}</dd></>}
       </dl>
-      {live && live.next && <p className="next-line">{"→ " + live.next.text}</p>}
       {info.note && <p className="next-note">{info.note}</p>}
-      {asOf && <p className="next-upd next-asof">{fill(T.asOf, { time: ukTime(asOf) })}</p>}
       {live && <section className={"road" + (open ? " main-open" : "")} aria-label={title}>
         <button className="road-head" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           <span className="road-title"><h2>{title}</h2></span>

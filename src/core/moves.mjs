@@ -27,3 +27,46 @@ export function tidyMove(ev) {
   if (ev.type === "move" && ev.detail && ev.detail.from && ev.detail.from === ev.place) delete ev.detail.from;
   return ev;
 }
+
+const hrs = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 3600000;
+const stepOfMove = (cfg, place) => { const k = cfg.places[place] && cfg.places[place].kind; return Object.entries((cfg.merge && cfg.merge.moveIsStep) || {}).find(([, kind]) => kind === k)?.[0] || null; };
+
+/**
+ * merge.moveIsStep: a move to a pad (on its way or arrived) is the roll-out. Returns the index of the vehicle's matching step event
+ * (same place or no place yet, within matchHours of the step), or -1.
+ */
+export function stepIdxForMove(events, d, cfg) {
+  if (d.type !== "move" || d.status === "cancelled" || !d.vehicle || !d.place || d.recap) return -1;
+  const step = stepOfMove(cfg, d.place);
+  if (!step) return -1;
+  const win = (cfg.merge.matchHours || {})[step] ?? 48;
+  let idx = -1;
+  events.forEach((e, i) => {
+    if (e.vehicle !== d.vehicle || e.type !== step || (e.place && e.place !== d.place) || e.status === "cancelled" || hrs(e.at, d.at) > win) return;
+    if (idx === -1 || hrs(e.at, d.at) < hrs(events[idx].at, d.at)) idx = i;
+  });
+  return idx;
+}
+
+/** The other way round: moves (any status but cancelled) to the place of this step event (same vehicle, within the window) fold into it. Returns the new list. */
+export function absorbMoves(events, ev, cfg) {
+  if (!ev || !ev.vehicle || !ev.place || stepOfMove(cfg, ev.place) !== ev.type) return events;
+  const win = (cfg.merge.matchHours || {})[ev.type] ?? 48;
+  const gone = events.filter((e) => e.type === "move" && e.status !== "cancelled" && e.vehicle === ev.vehicle && e.place === ev.place && hrs(e.at, ev.at) <= win);
+  if (!gone.length) return events;
+  for (const g of gone) for (const s of g.sources || []) if (!ev.sources.some((x) => x.url === s.url)) ev.sources.push(s);
+  return events.filter((e) => !gone.includes(e));
+}
+
+/** merge.closurePurposeNeedsOpenStep: a closure starting after its vehicle finished the step (no newer plan) is not for that step. */
+export function tidyClosurePurpose(ev, events, cfg) {
+  const d = ev.detail || {};
+  if (ev.type !== "road_closure" || !(cfg.merge && cfg.merge.closurePurposeNeedsOpenStep) || !d.forVehicle || !d.forStep || !cfg.stepById[d.forStep]) return ev;
+  const start = Date.parse(d.windowStart || ev.at);
+  const evs = events.filter((e) => e.vehicle === d.forVehicle && e.type === d.forStep);
+  const lastDone = Math.max(0, ...evs.filter((e) => e.status === "done").map((e) => Date.parse(e.at)));
+  if (!lastDone || lastDone >= start) return ev;
+  if (evs.some((e) => ["planned", "happening"].includes(e.status) && Date.parse(e.at) > lastDone)) return ev;
+  delete d.forVehicle; delete d.forStep;
+  return ev;
+}

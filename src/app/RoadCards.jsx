@@ -18,23 +18,6 @@ export function SourceLink({ url }) {
   return <div className="xm-foot post-credit src-link"><a href={url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}><span className="sl-t">{isX(url) ? T.viewOnX : T.viewSource}</span>{LINK}</a></div>;
 }
 
-/** 'Earlier updates': the event's other posts, newest first (time + link; no source names in card text). */
-function Earlier({ ev, main }) {
-  const rows = (ev.sources || []).filter((s) => s.url && s !== main).sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));
-  if (!rows.length) return null;
-  return (
-    <details className="buildup feed-bu" onClick={(e) => e.stopPropagation()}>
-      <summary>{T.earlier}</summary>
-      <ul>{rows.map((s) => (
-        <li key={s.url} className="bu-pill bu-ext"><a href={s.url} target="_blank" rel="noopener noreferrer">
-          <div className="bu-top"><span className="bu-date">{whenText(s.postedAt, "minute")}</span></div>
-          <div className="bu-text">{isX(s.url) ? T.viewOnX : T.viewSource}</div>
-        </a></li>
-      ))}</ul>
-    </details>
-  );
-}
-
 /** One Road card: next (dashed), done (milestone tint) or plain. Photo 16:9 cover, never padded. */
 export function RoadPost({ c, hl }) {
   const ev = c.event, main = mainSource(ev);
@@ -46,7 +29,7 @@ export function RoadPost({ c, hl }) {
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
       <p className="post-text">{c.text}</p>
       {ev && ev.photo && ev.photo.url && <div className="post-photo"><img src={ev.photo.url} alt="" loading="lazy" decoding="async" /></div>}
-      {ev && (main || (ev.sources || []).length > 1) && <div className="card-foot"><SourceLink url={main && main.url} /><Earlier ev={ev} main={main} /></div>}
+      {ev && main && <div className="card-foot"><SourceLink url={main.url} /></div>}
     </article>
   );
 }

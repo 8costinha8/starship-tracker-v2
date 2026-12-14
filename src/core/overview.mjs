@@ -45,7 +45,7 @@ export function overviewRows(events, flight, cfg, now, ll2) {
         : fill(p.half, vals);
       const lines = active.flatMap((v) => vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m && !c.aborted)
         .map((c) => ({ text: line(vehicleName(v), c.text, c.date), link: roadLink(flight, v, c.type, c.event && c.event.id), vehicle: v, step: c.type, eventId: c.event ? c.event.id : null })));
-      return { milestone: m, state, text, lines };
+      return { milestone: m, state, text, lines, groups: subCards(events, active, m, flight, cfg) };
     }
     if (what === "licence") {
       const g = generalCards(events, flight, cfg, now, ll2, trackers).find((c) => c.milestone === "licence");
@@ -58,6 +58,25 @@ export function overviewRows(events, flight, cfg, now, ll2) {
       .map((e) => ({ text: line(ov.dateLabel, fill(w.done, { date: shortDate(e.detail.net + "T12:00:00Z") }), shortDate(e.at)), link: roadLink(flight, "general", "launch_date", e.id), vehicle: null, step: "launch_date", eventId: e.id }));
     return { milestone: m, state, text: fill(ov.sentence, { text: dateLine.text }), pill: launchDateRow(ll2, trackers, cfg).text, lines };
   });
+}
+
+/**
+ * v1's open-category look: one group per vehicle (ship first), its milestones newest first:
+ * { vehicle, items: [{ label: 'Round 2 · 5 Dec' | '5 Dec' | '', text, link }] }.
+ */
+function subCards(events, active, m, flight, cfg) {
+  const ov = cfg.raw.steps.progressChip.overview;
+  const vs = [...active].sort((a, b) => (vehicleKind(a) === "ship" ? 0 : 1) - (vehicleKind(b) === "ship" ? 0 : 1));
+  return vs.map((v) => {
+    const cards = vehicleCards(events, v, cfg).filter((c) => c.kind !== "next" && c.milestone === m);
+    const items = cards.map((c) => {
+      const same = cards.filter((x) => x.kind === "step" && x.type === c.type).reverse(); // oldest first
+      const n = c.kind === "step" ? same.indexOf(c) + 1 : 0;
+      const label = !c.date ? "" : n && same.length > 1 ? fill(ov.roundLabel, { n, date: c.date }) : fill(ov.dateLabelOnly, { date: c.date });
+      return { label, text: fill(ov.subText, { sentence: c.text }), link: roadLink(flight, v, c.type, c.event && c.event.id) };
+    });
+    return { vehicle: vehicleName(v), items };
+  }).filter((g) => g.items.length);
 }
 
 /**

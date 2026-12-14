@@ -174,3 +174,17 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 .ov-line { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: var(--tap); margin: 6px 0 0; padding: 11px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--c) 35%, rgba(255,255,255,.12)); background: rgba(255,255,255,.035); font-size: 13px; line-height: 1.4; color: var(--text, #E8ECF7); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ov-line:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 2px; }
 .ov-line:active { transform: scale(.985); }
+
+/* v1's open category (14 Dec): only the tapped category opens; a vertical rule, each vehicle's sub-cards newest first */
+.callout-hist { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.callout.open .callout-hist { grid-template-rows: 1fr; }
+.callout-hist-inner { overflow: hidden; padding: 0 14px 0 30px; position: relative; min-height: 0; }
+.callout.open .callout-hist-inner { padding-bottom: 14px; }
+.callout-hist-inner::before { content: ""; position: absolute; left: 22px; top: 4px; bottom: 18px; width: 2px; background: color-mix(in srgb, var(--c) 40%, transparent); }
+.rev-pills { min-width: 0; padding: 8px 12px 12px; }
+.rev-veh { margin-bottom: 10px; }
+.rev-veh-name { font-weight: 600; font-size: 11px; line-height: 1.2; color: var(--on, #e8eaee); opacity: .75; margin: 2px 0 6px; }
+.rev-pill { display: block; text-decoration: none; color: inherit; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 9px 14px; margin-bottom: 8px; background: rgba(0,0,0,.2); }
+button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer; appearance: none; -webkit-tap-highlight-color: transparent; }
+.rev-pill-label { display: block; font-weight: 500; font-size: 10.5px; line-height: 1.3; color: #9aa0a8; margin-bottom: 2px; }
+.rev-pill-text { display: block; font-weight: 400; font-size: 13.5px; line-height: 1.35; }

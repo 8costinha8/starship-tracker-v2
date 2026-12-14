@@ -2,6 +2,7 @@
 import { stepStates } from "./steps.mjs";
 import { vehiclesForFlight, fleet } from "./fleet.mjs";
 import { wordingOf } from "./config.mjs";
+import { currentPlace } from "./moves.mjs";
 import { hoursBetween, vehicleKind, vehicleName, relativeWhen, fill } from "./util.mjs";
 
 const OPEN = new Set(["notYet", "planned", "inProgress"]);
@@ -15,7 +16,7 @@ export function candidates(events, vehicle, cfg, now) {
   const core = Object.values(states).filter((s) => s.step.kind === "core").sort((a, b) => a.order - b.order);
   // Never point backwards: only steps after the furthest done/doneBy core step can be 'next'.
   const furthest = Math.max(0, ...core.filter((s) => s.state === "done" || s.state === "doneBy").map((s) => s.order));
-  const firstOpen = core.find((s) => s.order > furthest && s.step.canBeNext === true && OPEN.has(s.state));
+  const firstOpen = placeFit(core.find((s) => s.order > furthest && s.step.canBeNext === true && OPEN.has(s.state)), states, events, vehicle, cfg);
   if (firstOpen) out.push(firstOpen);
   for (const s of Object.values(states)) {
     if (s === firstOpen) continue;
@@ -27,6 +28,14 @@ export function candidates(events, vehicle, cfg, now) {
     if (s.step.canBeNext === "onlyIfAnnounced" || s.step.canBeNext === true) out.push(s);
   }
   return out.map((s) => describe(events, vehicle, s, cfg, now));
+}
+
+/** nextMove.goTo: a step that needs a place kind (steps.<id>.needsPlaceKind) the vehicle is not at gives way to the step that gets it there. */
+function placeFit(s, states, events, vehicle, cfg) {
+  const need = s && s.step.needsPlaceKind, go = need && (cfg.nextMove.goTo || {})[need];
+  if (!go || !states[go]) return s;
+  const here = cfg.places[currentPlace(events, vehicle)];
+  return here && here.kind !== need ? states[go] : s;
 }
 
 function describe(events, vehicle, s, cfg, now) {

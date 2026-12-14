@@ -195,6 +195,7 @@ const RUN = {
     assert.equal(g[0].items[0].text, sc.expect.first);
     assert.deepEqual(g[1].items.map((i) => i.text), sc.expect.day2);
   },
+  updatesTexts: (sc, ev) => assert.deepEqual(core.updatesFeed(ev, sc.input.flights, cfg).flatMap((g) => g.items.map((i) => i.text)), sc.expect.texts),
   progressChip: (sc, ev) => {
     const c = core.progressChip(ev, sc.input.flight, cfg, sc.input.dateLine);
     assert.deepEqual(c.dots.map((d) => d.fill), sc.expect.fills);
@@ -355,7 +356,7 @@ test("screen text: no card, line, row or tile ever shows the AI's own words", ()
   ]);
   assert.ok(!out.includes(AI), "AI text reached the screen");
   assert.ok(out.includes("Deluge test at Pad 2"), "pad work uses the config wording");
-  assert.ok(out.includes("Back at Mega Bay 1 for final work"), "return for work uses the config reason wording");
+  assert.ok(!out.includes("Back at Mega Bay 1"), "vehicle cards hold the next step and done milestones only (14 Dec)");
   const pats = [...Object.entries(cfg.eventTypes).filter(([k]) => k !== "_about").flatMap(([k, d]) => allWording(d.wording || {}, k)), ...cfg.steps.flatMap((s) => allWording(s.wording, s.id))];
   for (const [p, s] of pats) assert.ok(!/\{(what|notable|text|summary)\}/.test(s), p + " fills in AI free text: " + s);
 });
