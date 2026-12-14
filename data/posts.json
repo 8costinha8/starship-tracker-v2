@@ -238,6 +238,31 @@
    "inReplyToUserId": "17050482",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2132521024709161288",
+   "url": "https://x.com/elonmusk/status/2132521024709161288",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Interesting https://t.co/R7CZi2umLQ",
+   "createdAt": "2026-12-14T17:00:07.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "IterIntellectus",
+    "url": "https://x.com/IterIntellectus/status/2132450502872859073"
+   }
+  },
+  {
+   "id": "2132521192066019339",
+   "url": "https://x.com/elonmusk/status/2132521192066019339",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@cb_doge Cool",
+   "createdAt": "2026-12-14T17:00:47.000Z",
+   "inReplyToUserId": "1389913567671975937",
+   "media": [],
+   "quoted": null
   }
  ]
 }
