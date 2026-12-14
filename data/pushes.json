@@ -35,6 +35,18 @@
    "at": "2026-12-14T15:15:11.379Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_ch5k6e",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗓️ Launch date",
+   "body": "Airspace closures posted today for a launch",
+   "link": "#/updates",
+   "at": "2026-12-14T16:45:09.016Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }
