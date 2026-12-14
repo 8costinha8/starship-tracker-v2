@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-14T18:21:20.277Z",
+ "lastRunAt": "2026-12-14T18:35:10.128Z",
  "backfill": {
   "at": "2026-12-14T18:21:20.277Z",
   "posts": 347,
   "source": "v1 data/review-sources.json + data/posts.json"
  },
- "sinceId": "2132528678101746063",
+ "sinceId": "2132544101979664398",
  "health": {
-  "lastRun": "2026-12-14T18:21:20.277Z",
-  "lastRunMs": 395018,
-  "lastSuccess": "2026-12-14T18:21:20.277Z",
+  "lastRun": "2026-12-14T18:35:10.128Z",
+  "lastRunMs": 945,
+  "lastSuccess": "2026-12-14T18:35:10.128Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-14T18:00:12.247Z",
+  "fetchedAt": "2026-12-14T18:35:10.128Z",
   "launches": [
    {
     "flight": 16,
@@ -119,6 +119,20 @@
    "quoted": {
     "handle": "IterIntellectus",
     "url": "https://x.com/IterIntellectus/status/2132450502872859073"
+   }
+  },
+  {
+   "id": "2132544101979664398",
+   "url": "https://x.com/elonmusk/status/2132544101979664398",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "This still has old Model S/X cars in the mix. Tesla maintenance cost today are already much lower. https://t.co/eDpfSPbyO6",
+   "createdAt": "2026-12-14T18:31:49.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "zarathustra5150",
+    "url": "https://x.com/zarathustra5150/status/2132281300329386096"
    }
   }
  ],
