@@ -2086,6 +2086,113 @@
         "done": 1,
         "total": 6
       }
+    },
+    {
+      "name": "merge: a newer official launch date replaces the old one and pushes once",
+      "fn": "mergeSequence",
+      "now": "2026-12-11T16:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "launch_date",
+            "status": "done",
+            "flight": 16,
+            "at": "2026-12-11T08:00:00Z",
+            "detail": {
+              "net": "2026-12-16",
+              "official": true
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/101",
+              "postedAt": "2026-12-11T08:00:00Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": null,
+              "media": []
+            }
+          },
+          {
+            "type": "launch_date",
+            "status": "done",
+            "flight": 16,
+            "at": "2026-12-11T14:00:00Z",
+            "detail": {
+              "net": "2026-12-20",
+              "official": true
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/102",
+              "postedAt": "2026-12-11T14:00:00Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": null,
+              "media": []
+            }
+          },
+          {
+            "type": "launch_date",
+            "status": "done",
+            "flight": 16,
+            "at": "2026-12-11T15:00:00Z",
+            "detail": {
+              "net": "2026-12-20",
+              "official": true
+            },
+            "source": {
+              "handle": "FAANews",
+              "url": "https://x.com/FAANews/status/103",
+              "postedAt": "2026-12-11T15:00:00Z",
+              "credit": "FAANews",
+              "factTier": "confirmed",
+              "photoRank": null,
+              "media": []
+            }
+          },
+          {
+            "type": "launch_date",
+            "status": "done",
+            "flight": 16,
+            "at": "2026-12-11T15:30:00Z",
+            "detail": {
+              "net": "2026-12-18",
+              "official": false
+            },
+            "source": {
+              "handle": "TrackingTheSB",
+              "url": "https://x.com/TrackingTheSB/status/104",
+              "postedAt": "2026-12-11T15:30:00Z",
+              "credit": "TrackingTheSB",
+              "factTier": "reported",
+              "photoRank": null,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "pushes": [
+          "big",
+          "big",
+          null,
+          null
+        ],
+        "last": {
+          "sources": 4,
+          "detail": {
+            "net": "2026-12-20",
+            "official": true
+          }
+        },
+        "pushBodies": [
+          "NET 16 Dec",
+          "Flight 16 moved to NET 20 Dec",
+          null,
+          null
+        ]
+      }
     }
   ]
 }

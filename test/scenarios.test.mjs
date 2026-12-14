@@ -58,6 +58,7 @@ const RUN = {
   mergeSequence: (sc, ev) => {
     let events = ev, last = null;
     const start = events.length;
+    const pushLog = [], pushes = [], bodies = [];
     const drafts = sc.input.postMediaRule ? core.applyPostMediaRule(sc.input.drafts) : sc.input.drafts;
     drafts.forEach((d0, i) => {
       const d = { ...d0 };
@@ -65,7 +66,15 @@ const RUN = {
       if (i === 0 && "afterFirstVehicle" in sc.expect) assert.equal(d.vehicle, sc.expect.afterFirstVehicle, "first draft vehicle");
       last = core.mergeDraft(events, d, cfg, sc.now);
       events = last.events;
+      if (sc.expect.pushes) {
+        const p = core.pushDecision(last.prev, last.event, cfg, { now: sc.now, pushLog });
+        if (p) pushLog.push({ eventId: last.event.id, status: last.event.status, rev: last.event.rev || 0, level: p.level, at: sc.now });
+        pushes.push(p ? p.level : null);
+        bodies.push(p ? p.body : null);
+      }
     });
+    if (sc.expect.pushes) assert.deepEqual(pushes, sc.expect.pushes, "push after each draft");
+    if (sc.expect.pushBodies) assert.deepEqual(bodies, sc.expect.pushBodies, "push text after each draft");
     assert.equal(events.length - start, sc.expect.newEvents, "new events");
     if (sc.expect.last) {
       const e = last.event, x = sc.expect.last;
@@ -73,6 +82,7 @@ const RUN = {
       if (x.sources) assert.equal(e.sources.length, x.sources);
       if (x.photoUrl) assert.equal(e.photo && e.photo.url, x.photoUrl);
       if (x.vehicle) assert.equal(e.vehicle, x.vehicle);
+      if (x.detail) for (const [k, v] of Object.entries(x.detail)) assert.equal(e.detail[k], v, `detail.${k}`);
     }
     if (sc.expect.photoOf) for (const [type, url] of Object.entries(sc.expect.photoOf)) assert.equal(events.find((e) => e.type === type && e.vehicle).photo.url, url, `photo of ${type}`);
     if (sc.expect.sourcesOf) for (const [type, n] of Object.entries(sc.expect.sourcesOf)) assert.equal(events.find((e) => e.type === type && e.vehicle).sources.length, n, `sources of ${type}`);
