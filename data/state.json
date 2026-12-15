@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-15T18:45:11.001Z",
+ "lastRunAt": "2026-12-15T19:00:11.441Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,20 +7,20 @@
  },
  "sinceId": "2132909565062897768",
  "health": {
-  "lastRun": "2026-12-15T18:45:11.001Z",
-  "lastRunMs": 21760,
-  "lastSuccess": "2026-12-15T18:45:11.001Z",
+  "lastRun": "2026-12-15T19:00:11.441Z",
+  "lastRunMs": 16200,
+  "lastSuccess": "2026-12-15T19:00:11.441Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T18:45:11.001Z",
+  "fetchedAt": "2026-12-15T19:00:11.441Z",
   "launches": [
    {
     "flight": 16,
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
     "net": "2026-12-20T21:00:00Z",
     "precision": "minute",
-    "status": "TBC",
+    "status": "Go",
     "pad": "Orbital Launch Pad 2",
     "location": "SpaceX Starbase, TX, USA"
    },
