@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T08:30:20.321Z",
+ "lastRunAt": "2026-12-15T09:00:09.487Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132729718835425443",
+ "sinceId": "2132762463804244140",
  "health": {
-  "lastRun": "2026-12-15T08:30:20.321Z",
-  "lastRunMs": 17222,
-  "lastSuccess": "2026-12-15T08:30:20.321Z",
+  "lastRun": "2026-12-15T09:00:09.487Z",
+  "lastRunMs": 3957,
+  "lastSuccess": "2026-12-15T09:00:09.487Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T08:30:20.321Z",
+  "fetchedAt": "2026-12-15T09:00:09.487Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T08:15:08.837Z",
+  "fetchedAt": "2026-12-15T08:45:10.082Z",
   "articles": [
    {
     "id": 41425,
@@ -96,7 +96,20 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2132762463804244140",
+   "url": "https://x.com/Blobifie/status/2132762463804244140",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@NolanTrees I was trying to think of what to call it because i only know I and H beams but they both look the same anyways so i cant tell them apart\n\n@NolanTrees: @Blobifie That’s a upper case T beam. Amateur hour out here….",
+   "createdAt": "2026-12-15T08:59:30.000Z",
+   "inReplyToUserId": "2489347327",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  }
+ ],
  "droppedCheckDay": "2026-12-15",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
