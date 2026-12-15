@@ -3496,6 +3496,30 @@
     "url": "https://x.com/tim_cook/status/2132811255551262838"
    },
    "reposted": true
+  },
+  {
+   "id": "2132958894133833790",
+   "url": "https://x.com/RGVaerialphotos/status/2132958894133833790",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Pad 1 versus Pad 2 as of Sunday.\n\nWhen do you think we will see Pad 1's next launch? https://t.co/KsyiUKas5W",
+   "createdAt": "2026-12-15T22:00:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZjy21casAA86Hp.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZjy21dbgAAuYev.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
