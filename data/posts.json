@@ -2480,6 +2480,68 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132853194732790195",
+   "url": "https://x.com/RGVaerialphotos/status/2132853194732790195",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Massey's as of Sunday. https://t.co/wvlPjXrXjZ",
+   "createdAt": "2026-12-15T15:00:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZjyJhhbMAEGhst.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2132853732362887284",
+   "url": "https://x.com/Blobifie/status/2132853732362887284",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Massey's as of Sunday. https://t.co/wvlPjXrXjZ",
+   "createdAt": "2026-12-15T15:02:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZjyJhhbMAEGhst.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "RGVaerialphotos",
+    "url": "https://x.com/RGVaerialphotos/status/2132853194732790195"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132854669886263722",
+   "url": "https://x.com/Blobifie/status/2132854669886263722",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Our uncrewed Boeing Starliner-1 mission to the @Space_Station is preparing to lift off from Cape Canaveral Space Force Station in Florida as early as January 2027. More: https://t.co/UrpqCPQKgu https://t.co/X599gi2UaY",
+   "createdAt": "2026-12-15T15:05:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZlrQEZXEAE52_F.jpg",
+     "width": 2048,
+     "height": 1365,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "NASA",
+    "url": "https://x.com/NASA/status/2132853825924993370"
+   },
+   "reposted": true
   }
  ]
 }
