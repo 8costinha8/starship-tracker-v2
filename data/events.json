@@ -5166,9 +5166,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "airspace_notice",
-   "status": "planned",
+   "status": "done",
    "place": null,
-   "at": "2026-12-14T15:08:38.000Z",
+   "at": "2026-12-15T13:40:36.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -5196,18 +5196,36 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 3
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2132833201995280829",
+     "postedAt": "2026-12-15T13:40:36.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2132833201995280829",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T21:20:09.651Z",
+   "updatedAt": "2026-12-15T13:45:16.403Z",
    "versions": [
     {
      "changedAt": "2026-12-14T15:08:38.000Z",
      "post": "https://x.com/LabPadre/status/2132492968732791176",
      "status": "planned",
      "at": "2026-12-14T15:08:38.000Z",
+     "windowStart": "2026-12-21T06:27:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-15T13:40:36.000Z",
+     "post": "https://x.com/LabPadre/status/2132833201995280829",
+     "status": "done",
+     "at": "2026-12-15T13:40:36.000Z",
      "windowStart": "2026-12-21T06:27:00.000Z",
      "windowEnd": null
     }
