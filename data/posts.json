@@ -2706,6 +2706,20 @@
     "url": "https://x.com/XFreeze/status/2132730253886071184"
    },
    "reposted": true
+  },
+  {
+   "id": "2132871227039416589",
+   "url": "https://x.com/elonmusk/status/2132871227039416589",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Thank you to the European Union member countries who voted overwhelmingly to approve Tesla supervised FSD in Europe (called Assisted Driving there)!\n\nGreat work by the amazing Tesla team who have put years of intense effort into providing the supporting analyses needed to achieve this great milestone!\n\n@teslaeurope: EU countries have voted to approve Assisted Driving across the continent 🇪🇺",
+   "createdAt": "2026-12-15T16:11:42.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "teslaeurope",
+    "url": "https://x.com/teslaeurope/status/2132784551839637855"
+   }
   }
  ]
 }

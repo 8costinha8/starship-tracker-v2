@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T16:00:10.164Z",
+ "lastRunAt": "2026-12-15T16:15:10.448Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132868187859362198",
+ "sinceId": "2132871227039416589",
  "health": {
-  "lastRun": "2026-12-15T16:00:10.164Z",
-  "lastRunMs": 302,
-  "lastSuccess": "2026-12-15T16:00:10.164Z",
+  "lastRun": "2026-12-15T16:15:10.448Z",
+  "lastRunMs": 5090,
+  "lastSuccess": "2026-12-15T16:15:10.448Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T15:45:10.243Z",
+  "fetchedAt": "2026-12-15T16:15:10.448Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T15:30:15.374Z",
+  "fetchedAt": "2026-12-15T16:15:10.448Z",
   "articles": [
    {
     "id": 41425,
@@ -550,6 +550,20 @@
     "url": "https://x.com/XFreeze/status/2132730253886071184"
    },
    "reposted": true
+  },
+  {
+   "id": "2132871227039416589",
+   "url": "https://x.com/elonmusk/status/2132871227039416589",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Thank you to the European Union member countries who voted overwhelmingly to approve Tesla supervised FSD in Europe (called Assisted Driving there)!\n\nGreat work by the amazing Tesla team who have put years of intense effort into providing the supporting analyses needed to achieve this great milestone!\n\n@teslaeurope: EU countries have voted to approve Assisted Driving across the continent 🇪🇺",
+   "createdAt": "2026-12-15T16:11:42.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "teslaeurope",
+    "url": "https://x.com/teslaeurope/status/2132784551839637855"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-15",
