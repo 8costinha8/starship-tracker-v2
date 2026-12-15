@@ -1121,6 +1121,28 @@
     "url": "https://x.com/dublerix/status/2132415499506188351"
    },
    "replyContext": true
+  },
+  {
+   "id": "2132628410723918296",
+   "url": "https://x.com/RGVaerialphotos/status/2132628410723918296",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Flight 16 has a target date. It doesn't have approval yet.\n\nSpaceX: as early as Sun, Dec 20, pending regulatory approval. 75-minute window opens 3:00 PM CT. Backups Dec 21 and 22.\n\nOur guests watch from the Outpost, 3.7 mi from the launch mount.\n\nTickets in bio https://t.co/ep3TLJMB2I",
+   "createdAt": "2026-12-15T00:06:50.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/ext_tw_video_thumb/2132604105218535424/pu/img/FvtX7TmHyfR6eAOm.jpg",
+     "width": 1080,
+     "height": 1920,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "RocketRanchTX",
+    "url": "https://x.com/RocketRanchTX/status/2132604328569459185"
+   },
+   "reposted": true
   }
  ]
 }
