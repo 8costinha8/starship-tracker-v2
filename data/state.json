@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T06:15:09.954Z",
+ "lastRunAt": "2026-12-15T06:30:09.474Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132720282880131556",
+ "sinceId": "2132723624620720302",
  "health": {
-  "lastRun": "2026-12-15T06:15:09.954Z",
-  "lastRunMs": 5657,
-  "lastSuccess": "2026-12-15T06:15:09.954Z",
+  "lastRun": "2026-12-15T06:30:09.474Z",
+  "lastRunMs": 52871,
+  "lastSuccess": "2026-12-15T06:30:09.474Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T05:45:13.756Z",
+  "fetchedAt": "2026-12-15T06:30:09.474Z",
   "articles": [
    {
     "id": 41425,
@@ -785,6 +785,62 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132721820797161501",
+   "url": "https://x.com/elonmusk/status/2132721820797161501",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@wholemars Widescale Cybercab rollout must be breaking his brain\n\n@wholemars: Remember Dan O’Dowd?",
+   "createdAt": "2026-12-15T06:18:00.000Z",
+   "inReplyToUserId": "1263491240336769026",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132722149278326870",
+   "url": "https://x.com/elonmusk/status/2132722149278326870",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "UNBELIEVABLE WHAT LOS ANGELES IS TURNING INTO.\n\nFour armed men kicked down the bedroom door at The Killers guitarist Dave Keuning's Brentwood home Friday night while his wife Emilie was inside with their baby girl, Odette. Knowing she couldn't fight off four gunmen, she tucked her daughter tight against her chest and jumped straight out of a second story window, taking the entire impact on her feet and ankles before rolling onto her back so the baby wouldn't take a single hit.\n\nEmilie confirmed she still can't walk from the fall, yet somehow miraculously, their little girl is completely unharmed. Meanwhile, the crew fled in a Dodge Charger and LAPD still hasn't made a single arrest.",
+   "createdAt": "2026-12-15T06:19:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZdistRWkAARnJU.jpg",
+     "width": 1752,
+     "height": 2264,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "DesireeAmerica4",
+    "url": "https://x.com/DesireeAmerica4/status/2132281479811985884"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132723624620720302",
+   "url": "https://x.com/elonmusk/status/2132723624620720302",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Elon Musk at TED in 2013, when asked  \"most American electricity comes from burning fossil fuels, so how does plugging in an electric car help?\n\nElon said even with the exact same fuel, the electric car still wins.\n\n\"If you take, say, natural gas, which is the most prevalent hydrocarbon source fuel, if you burn that in a modern General Electric natural gas turbine, you'll get about 60% efficiency. If you put that same fuel in a combustion engine car, you get about 20% efficiency.\"\n\nThe reason is scale. A power plant doesn't have to fit under a hood. \"You can afford to have something that weighs a lot more, is voluminous, and you can take the waste heat and run a steam turbine to generate a secondary power source.\"\n\nHis conclusion: \"Even after you've taken transmission losses into account and everything, even using the same source fuel, you're at least twice as better off charging an electric car.\"",
+   "createdAt": "2026-12-15T06:25:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132622710446739456/img/SvjdxoGeomU0lby3.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Dogetothemoon",
+    "url": "https://x.com/Dogetothemoon/status/2132623610582077714"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-14",

@@ -1459,6 +1459,27 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 5657
+  },
+  {
+   "at": "2026-12-15T06:30:09.474Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 6,
+   "xRepostReads": 3,
+   "aiCalls": 1,
+   "inputTokens": 3133,
+   "outputTokens": 1350,
+   "reasoningTokens": 1342,
+   "ll2Calls": 0,
+   "newsCalls": 1,
+   "posts": 6,
+   "passed": 3,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 52871
   }
  ],
  "days": {
@@ -1475,16 +1496,16 @@
    "xRepostReads": 81
   },
   "2026-12-15": {
-   "runs": 26,
-   "xCalls": 26,
-   "xPosts": 36,
-   "xRepostReads": 20,
-   "aiCalls": 9,
-   "inputTokens": 26154,
-   "outputTokens": 6168,
-   "reasoningTokens": 4842,
+   "runs": 27,
+   "xCalls": 27,
+   "xPosts": 42,
+   "xRepostReads": 23,
+   "aiCalls": 10,
+   "inputTokens": 29287,
+   "outputTokens": 7518,
+   "reasoningTokens": 6184,
    "ll2Calls": 16,
-   "newsCalls": 10
+   "newsCalls": 11
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -1640,6 +1661,14 @@
     "post": "https://x.com/Blobifie/status/2132674361190715710",
     "original": "https://x.com/zh_sos1/status/2132547328166789129",
     "postedAt": "2026-12-15T03:09:25.000Z",
+    "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-15T06:30:09.474Z",
+    "post": "https://x.com/Blobifie/status/2132722543501217933",
+    "original": "https://x.com/RGVaerialphotos/status/2132718582429892880",
+    "postedAt": "2026-12-15T06:20:53.000Z",
     "event": null,
     "first": false
    }
