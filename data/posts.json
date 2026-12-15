@@ -3609,6 +3609,156 @@
     "url": "https://x.com/poteto/status/2132948132262727718"
    },
    "reposted": true
+  },
+  {
+   "id": "2132974018571681861",
+   "url": "https://x.com/elonmusk/status/2132974018571681861",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Grok @Bot upgrades https://t.co/1439M4arwO\n\n@bot: Your Grok Bot usage now goes much further.\n\nUsing code mode, we transform routines into repeatable scripts. Routines now run twice as fast and uses 30% fewer tokens on complex tasks. https://t.co/aZu3117SZG",
+   "createdAt": "2026-12-15T23:00:09.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "bot",
+    "url": "https://x.com/bot/status/2132945446033133958"
+   }
+  },
+  {
+   "id": "2132974163522642312",
+   "url": "https://x.com/elonmusk/status/2132974163522642312",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@askaya Pure evil\n\n@askaya: White people, you are not mad enough! \n\nThis is an art piece created by Rébecca Chaillon. \n\nShe is in the last photo. https://t.co/nSjm6F9OTi",
+   "createdAt": "2026-12-15T23:00:43.000Z",
+   "inReplyToUserId": "1175518965713580035",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132974300210864399",
+   "url": "https://x.com/elonmusk/status/2132974300210864399",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@willdepue obv\n\n@willdepue: i warned you all https://t.co/KyfM1bPLt2",
+   "createdAt": "2026-12-15T23:01:16.000Z",
+   "inReplyToUserId": "998575387067142144",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132974736019964273",
+   "url": "https://x.com/elonmusk/status/2132974736019964273",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Important to give kids a stake in the future",
+   "createdAt": "2026-12-15T23:03:00.000Z",
+   "inReplyToUserId": "44196397",
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2132974919038480622",
+   "url": "https://x.com/elonmusk/status/2132974919038480622",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@KatieMiller Wow\n\n@KatieMiller: The Washington Post’s AI/SI reporter who was the primary reporter covering the Elon Musk v OpenAI trial is leaving to work at OpenAI. \n\nThe Legacy Media is insanely biased, especially against Elon and here’s your proof: https://t.co/nsfxVKoSJj",
+   "createdAt": "2026-12-15T23:03:44.000Z",
+   "inReplyToUserId": "240504013",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132974968430555592",
+   "url": "https://x.com/elonmusk/status/2132974968430555592",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "While President Trump is in office, OpenAI is funding efforts to undermine him. \n\nOpenAI donated to an organization whose goal is a \"volunteer army on a mission\" to \"register Democrats\" and \"save the democracy.\" https://t.co/8u9xGnXzAF",
+   "createdAt": "2026-12-15T23:03:55.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "KatieMiller",
+    "url": "https://x.com/KatieMiller/status/2132973812170027178"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132975366134534633",
+   "url": "https://x.com/elonmusk/status/2132975366134534633",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Definitely https://t.co/vXTKUzDQ3J\n\n@XFreeze: Elon Musk warned about the coming electricity crunch years ago, long before most people realized just how much energy the race for digital superintelligence would demand\n\n“I can't emphasize enough, we need more electricity. However much it is you think we need, it's more than that”\n\nNow, we're witnessing exactly what he warned about\n\nIn 2025 alone, electricity consumption at AI-focused data centers surged 50%, compared with just 3% growth in global electricity demand\n\nThat's nearly 17 TIMES the global growth rate\n\nAnd look at how long it takes to build the infrastructure needed to support this expansion\n\n• Data center construction — 1–3 years \n• Grid connection process — 2–5 years \n• Electricity grid expansion — 5–15 years\n\nWe're building enormous compute clusters faster than we're expanding the electrical infrastructure needed to power them\nThe race for digital superintelligence is rapidly becoming an ENERGY RACE\n\nHaving the world's most advanced chips means nothing without enough electricity to run them\n\nScaling energy production is becoming much more critical than scaling compute itself\n\n https://t.co/T0fC2XkvN4",
+   "createdAt": "2026-12-15T23:05:30.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "XFreeze",
+    "url": "https://x.com/XFreeze/status/2132955234939126198"
+   }
+  },
+  {
+   "id": "2132975943321104522",
+   "url": "https://x.com/elonmusk/status/2132975943321104522",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@cz_binance Both will happen\n\n@cz_binance: We were suppose to cure cancer and explore the galaxy...",
+   "createdAt": "2026-12-15T23:07:48.000Z",
+   "inReplyToUserId": "902926941413453824",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132976188541022464",
+   "url": "https://x.com/elonmusk/status/2132976188541022464",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Electricity generation is a good proxy for industrial might https://t.co/n5sFv32sHh\n\n@XFreeze: The sheer scale of China’s electricity generation is insane\n\nIn 2025, China alone accounted for more than ONE-THIRD of global electricity generation\n\n• 🇨🇳 China — 33.6% (10,696 TWh)\n• 🇺🇸 United States — 14.2% (4,523 TWh)\n• 🌍 Rest of the world — 52.2%\n\nChina generated nearly 2.4 TIMES as much electricity as the United States and more than the US, India and Russia combined",
+   "createdAt": "2026-12-15T23:08:46.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "XFreeze",
+    "url": "https://x.com/XFreeze/status/2132962055590486472"
+   }
+  },
+  {
+   "id": "2132976388617773480",
+   "url": "https://x.com/elonmusk/status/2132976388617773480",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@davelee 💯\n\n@davelee: By end of next year probably going to see Optimus humanoid robots cleaning Cybercabs at Tesla's private supercharging lots.",
+   "createdAt": "2026-12-15T23:09:34.000Z",
+   "inReplyToUserId": "29893444",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132976773956792551",
+   "url": "https://x.com/FAANews/status/2132976773956792551",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "Over $100 MILLION is headed to America’s airports ✈️\n\nUnder @SecDuffy, @FAANews is delivering 65 Airport Infrastructure Grants across 13 states to modernize critical hubs, elevate safety, and deliver smoother travel for generations https://t.co/11TsANfllh",
+   "createdAt": "2026-12-15T23:11:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZnCoF3XUAAyI9J.jpg",
+     "width": 2400,
+     "height": 2400,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "USDOT",
+    "url": "https://x.com/USDOT/status/2132958899670052922"
+   },
+   "reposted": true
   }
  ]
 }
