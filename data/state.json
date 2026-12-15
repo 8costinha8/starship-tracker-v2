@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T05:45:13.756Z",
+ "lastRunAt": "2026-12-15T06:00:09.443Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132711515870711960",
+ "sinceId": "2132716968897634747",
  "health": {
-  "lastRun": "2026-12-15T05:45:13.756Z",
-  "lastRunMs": 59664,
-  "lastSuccess": "2026-12-15T05:45:13.756Z",
+  "lastRun": "2026-12-15T06:00:09.443Z",
+  "lastRunMs": 3464,
+  "lastSuccess": "2026-12-15T06:00:09.443Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -632,6 +632,110 @@
     "url": "https://x.com/Cyber_Trailer/status/2132473278707233072"
    },
    "reposted": true
+  },
+  {
+   "id": "2132715330082623500",
+   "url": "https://x.com/Blobifie/status/2132715330082623500",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@nelson_qui43171 @skylynyan Mate, this is fake. Shes doing a bit 💔💔💔\n\n@nelson_qui43171: @skylynyan @Blobifie Yeah if your biologically male and you take a pregnancy test and it comes back positive it usually means you have cancer. I'd say just get it checked out. I get your trans but this is about your health.",
+   "createdAt": "2026-12-15T05:52:13.000Z",
+   "inReplyToUserId": "1985775303906783232",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132715359912292726",
+   "url": "https://x.com/elonmusk/status/2132715359912292726",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "🚨🚨🚨 \n\"The anti-data-center movement is a Communist plot sounds like something you might hear from an AI executive or read on Donald Trump's Truth Social feed. But it turns out to be partly true.\"",
+   "createdAt": "2026-12-15T05:52:20.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZh7BLzXAAAGl90.jpg",
+     "width": 1962,
+     "height": 890,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "peterjhasson",
+    "url": "https://x.com/peterjhasson/status/2132589864595886547"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132715371727831079",
+   "url": "https://x.com/elonmusk/status/2132715371727831079",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@peterjhasson Hmm\n\n@peterjhasson: 🚨🚨🚨 \n\"The anti-data-center movement is a Communist plot sounds like something you might hear from an AI executive or read on Donald Trump's Truth Social feed. But it turns out to be partly true.\"",
+   "createdAt": "2026-12-15T05:52:23.000Z",
+   "inReplyToUserId": "2935489123",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132716703683625312",
+   "url": "https://x.com/Blobifie/status/2132716703683625312",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Are we loosing the ancient texts?? Christmas is literally a week away and I didn’t see anyone post her https://t.co/jZPxTdZtW0",
+   "createdAt": "2026-12-15T05:57:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132641619518140417/img/c3E5x2dc2ZzjpTci.jpg",
+     "width": 310,
+     "height": 310,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "TechnoKittyX3",
+    "url": "https://x.com/TechnoKittyX3/status/2132641638417887589"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132716762491761032",
+   "url": "https://x.com/Blobifie/status/2132716762491761032",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "literally the cutest ever omfg i love her so much https://t.co/uERv7oKM9S",
+   "createdAt": "2026-12-15T05:57:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132644554113507328/img/jyqbfenKjbN4T7Cf.jpg",
+     "width": 720,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "saltwatersweets",
+    "url": "https://x.com/saltwatersweets/status/2132644567027708129"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132716968897634747",
+   "url": "https://x.com/elonmusk/status/2132716968897634747",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "True https://t.co/FJCBKVtx9V\n\n@anabology: This is actually a singularity indicator\n\nAs agents do more work, what do most people do while the agents are working?\n\nOpen X https://t.co/nTzxJcxlCW",
+   "createdAt": "2026-12-15T05:58:44.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "anabology",
+    "url": "https://x.com/anabology/status/2132658056253034825"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-14",
