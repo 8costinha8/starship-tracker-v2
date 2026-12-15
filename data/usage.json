@@ -2154,6 +2154,48 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 4812
+  },
+  {
+   "at": "2026-12-15T14:45:21.481Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 0,
+   "xRepostReads": 0,
+   "aiCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "reasoningTokens": 0,
+   "ll2Calls": 1,
+   "newsCalls": 1,
+   "posts": 0,
+   "passed": 0,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 3062
+  },
+  {
+   "at": "2026-12-15T15:00:09.378Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 2,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 2908,
+   "outputTokens": 200,
+   "reasoningTokens": 195,
+   "ll2Calls": 0,
+   "newsCalls": 0,
+   "posts": 2,
+   "passed": 1,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 3714
   }
  ],
  "days": {
@@ -2170,16 +2212,16 @@
    "xRepostReads": 81
   },
   "2026-12-15": {
-   "runs": 59,
-   "xCalls": 59,
-   "xPosts": 75,
-   "xRepostReads": 33,
-   "aiCalls": 17,
-   "inputTokens": 52187,
-   "outputTokens": 12692,
-   "reasoningTokens": 10469,
-   "ll2Calls": 35,
-   "newsCalls": 24
+   "runs": 61,
+   "xCalls": 61,
+   "xPosts": 77,
+   "xRepostReads": 34,
+   "aiCalls": 18,
+   "inputTokens": 55095,
+   "outputTokens": 12892,
+   "reasoningTokens": 10664,
+   "ll2Calls": 36,
+   "newsCalls": 25
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -2359,6 +2401,14 @@
     "post": "https://x.com/NASASpaceflight/status/2132845272317493285",
     "original": "https://x.com/stoke_space/status/2132837212953952527",
     "postedAt": "2026-12-15T14:28:33.000Z",
+    "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-15T15:00:09.378Z",
+    "post": "https://x.com/Blobifie/status/2132851320390660542",
+    "original": "https://x.com/blueorigin/status/2132849334521565454",
+    "postedAt": "2026-12-15T14:52:35.000Z",
     "event": null,
     "first": false
    }

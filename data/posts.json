@@ -2446,6 +2446,40 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132851320390660542",
+   "url": "https://x.com/Blobifie/status/2132851320390660542",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Returning to the Moon is the start. Staying is the goal. Going further is the purpose. \n\nNew Glenn, Raven (formerly Blue Ring), and Blue Moon Mark 1 are helping build @NASA's Moon Base and the road to deep space beyond it: https://t.co/G25OEO2XIQ https://t.co/kpPnGVxPIe",
+   "createdAt": "2026-12-15T14:52:35.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZlnKpXWcAAgnrK.jpg",
+     "width": 2189,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "blueorigin",
+    "url": "https://x.com/blueorigin/status/2132849334521565454"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132851735437910018",
+   "url": "https://x.com/Blobifie/status/2132851735437910018",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Echo5550 @SpaceBasedFox Yea its the mass simulator and OSA STA\n\n@Echo5550: @SpaceBasedFox Isn’t that just a mass simulator + the STA OSA (A3 OSA) and not a transporter? https://t.co/akdxvzYK4C",
+   "createdAt": "2026-12-15T14:54:14.000Z",
+   "inReplyToUserId": "1744529279201824768",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T14:30:09.504Z",
+ "lastRunAt": "2026-12-15T15:00:09.378Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132845404324860137",
+ "sinceId": "2132851735437910018",
  "health": {
-  "lastRun": "2026-12-15T14:30:09.504Z",
-  "lastRunMs": 4812,
-  "lastSuccess": "2026-12-15T14:30:09.504Z",
+  "lastRun": "2026-12-15T15:00:09.378Z",
+  "lastRunMs": 3714,
+  "lastSuccess": "2026-12-15T15:00:09.378Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T14:15:17.131Z",
+  "fetchedAt": "2026-12-15T14:45:21.481Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T14:00:13.451Z",
+  "fetchedAt": "2026-12-15T14:45:21.481Z",
   "articles": [
    {
     "id": 41425,
@@ -374,6 +374,18 @@
     "url": "https://x.com/HenSomeMan/status/2132822390703001784"
    },
    "reposted": true
+  },
+  {
+   "id": "2132851735437910018",
+   "url": "https://x.com/Blobifie/status/2132851735437910018",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Echo5550 @SpaceBasedFox Yea its the mass simulator and OSA STA\n\n@Echo5550: @SpaceBasedFox Isn’t that just a mass simulator + the STA OSA (A3 OSA) and not a transporter? https://t.co/akdxvzYK4C",
+   "createdAt": "2026-12-15T14:54:14.000Z",
+   "inReplyToUserId": "1744529279201824768",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
