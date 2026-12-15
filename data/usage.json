@@ -2007,6 +2007,27 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 2677
+  },
+  {
+   "at": "2026-12-15T13:00:09.659Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 2,
+   "xRepostReads": 2,
+   "aiCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "reasoningTokens": 0,
+   "ll2Calls": 0,
+   "newsCalls": 1,
+   "posts": 2,
+   "passed": 0,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 1189
   }
  ],
  "days": {
@@ -2023,16 +2044,16 @@
    "xRepostReads": 81
   },
   "2026-12-15": {
-   "runs": 52,
-   "xCalls": 52,
-   "xPosts": 65,
-   "xRepostReads": 28,
+   "runs": 53,
+   "xCalls": 53,
+   "xPosts": 67,
+   "xRepostReads": 30,
    "aiCalls": 13,
    "inputTokens": 40319,
    "outputTokens": 10841,
    "reasoningTokens": 8850,
    "ll2Calls": 31,
-   "newsCalls": 21
+   "newsCalls": 22
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",

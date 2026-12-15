@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T12:45:15.620Z",
+ "lastRunAt": "2026-12-15T13:00:09.659Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132816899797049535",
+ "sinceId": "2132821295561867302",
  "health": {
-  "lastRun": "2026-12-15T12:45:15.620Z",
-  "lastRunMs": 2677,
-  "lastSuccess": "2026-12-15T12:45:15.620Z",
+  "lastRun": "2026-12-15T13:00:09.659Z",
+  "lastRunMs": 1189,
+  "lastSuccess": "2026-12-15T13:00:09.659Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T12:15:17.624Z",
+  "fetchedAt": "2026-12-15T13:00:09.659Z",
   "articles": [
    {
     "id": 41425,
@@ -296,6 +296,50 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132819656251674973",
+   "url": "https://x.com/Blobifie/status/2132819656251674973",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Animation by: @/rinkoree on Insta\nGO SUPPORT THEIR PEAK WORK :D\n\n#deltarune #animation #fanarts https://t.co/qoT9COgDP2",
+   "createdAt": "2026-12-15T12:46:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2098590023973015555/img/tFLfjAABrbcrVpTZ.jpg",
+     "width": 720,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Sanstopi",
+    "url": "https://x.com/Sanstopi/status/2098590052964077569"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132821295561867302",
+   "url": "https://x.com/Blobifie/status/2132821295561867302",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "https://t.co/6kztALeYwR",
+   "createdAt": "2026-12-15T12:53:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132658307823194114/img/HnF-4zBiof3Yd64e.jpg",
+     "width": 1056,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "danicacerez",
+    "url": "https://x.com/danicacerez/status/2132658336734789911"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
