@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T17:45:08.804Z",
+ "lastRunAt": "2026-12-15T18:00:09.698Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132894134876963114",
+ "sinceId": "2132898487859634227",
  "health": {
-  "lastRun": "2026-12-15T17:45:08.804Z",
-  "lastRunMs": 2067,
-  "lastSuccess": "2026-12-15T17:45:08.804Z",
+  "lastRun": "2026-12-15T18:00:09.698Z",
+  "lastRunMs": 19946,
+  "lastSuccess": "2026-12-15T18:00:09.698Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T17:45:08.804Z",
+  "fetchedAt": "2026-12-15T18:00:09.698Z",
   "launches": [
    {
     "flight": 16,
@@ -818,6 +818,46 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132894925138366706",
+   "url": "https://x.com/elonmusk/status/2132894925138366706",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@number_pizza111 Yup\n\n@number_pizza111: “…within a few decades machines will be developed that will be more intelligent than even the smartest human beings.”\n\n“This will happen to everyone eventually, but mathematicians probably will become obsolete before anyone else.”\n\n- Ted Kaczynski, 2004 https://t.co/tZAocW2pNq https://t.co/MA7G7yhCbe",
+   "createdAt": "2026-12-15T17:45:52.000Z",
+   "inReplyToUserId": "1255467922224545797",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132897558586355895",
+   "url": "https://x.com/elonmusk/status/2132897558586355895",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "i am at 99% FSD and that is only 86th percentile https://t.co/ikUZ2t4NKp",
+   "createdAt": "2026-12-15T17:56:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZmBuRxbYAI381q.jpg",
+     "width": 1338,
+     "height": 2048,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZmBuR2a0AAbUf7.jpg",
+     "width": 1338,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "sampullara",
+    "url": "https://x.com/sampullara/status/2132878534289088719"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
