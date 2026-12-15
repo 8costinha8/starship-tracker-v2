@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T01:45:19.638Z",
+ "lastRunAt": "2026-12-15T02:00:08.950Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132653141518889066",
+ "sinceId": "2132654720343023833",
  "health": {
-  "lastRun": "2026-12-15T01:45:19.638Z",
-  "lastRunMs": 32823,
-  "lastSuccess": "2026-12-15T01:45:19.638Z",
+  "lastRun": "2026-12-15T02:00:08.950Z",
+  "lastRunMs": 15107,
+  "lastSuccess": "2026-12-15T02:00:08.950Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -446,6 +446,33 @@
    "quoted": {
     "handle": "movies4guyss",
     "url": "https://x.com/movies4guyss/status/2132556654088741269"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132654070905311315",
+   "url": "https://x.com/Blobifie/status/2132654070905311315",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@DGNaylon @nathans_codes_2 But... susie is a lizard... not a goats. The goat is ralsei. From deltatale.\n\n@DGNaylon: @nathans_codes_2 Goat becomes goat",
+   "createdAt": "2026-12-15T01:48:47.000Z",
+   "inReplyToUserId": "1395052838326259714",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132654164845175233",
+   "url": "https://x.com/Blobifie/status/2132654164845175233",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "\"people say I'm-\" i don't know\n\"I often feel-\" i don't know\n\"I'm good at-\" i don't know!!!!!!!!!! https://t.co/iVgzjAqRWU",
+   "createdAt": "2026-12-15T01:49:10.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "suwibi_n",
+    "url": "https://x.com/suwibi_n/status/2132545248106803674"
    },
    "reposted": true
   }

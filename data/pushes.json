@@ -71,6 +71,30 @@
    "at": "2026-12-15T01:45:19.638Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_ohkkni",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move",
+   "body": " arrived at Kennedy Space Center",
+   "link": "#/updates",
+   "at": "2026-12-15T02:00:08.950Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1jhn70z",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🛰️ Update",
+   "body": " test article work",
+   "link": "#/updates",
+   "at": "2026-12-15T02:00:08.950Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

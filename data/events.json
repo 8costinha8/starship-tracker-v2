@@ -5316,6 +5316,96 @@
    "photoLock": false,
    "createdAt": "2026-12-15T01:45:19.638Z",
    "updatedAt": "2026-12-15T01:45:19.638Z"
+  },
+  {
+   "id": "ev_ohkkni",
+   "vehicle": null,
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "done",
+   "place": "ksc",
+   "at": "2026-12-15T01:46:39.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2132653531790541240",
+     "postedAt": "2026-12-15T01:46:39.000Z",
+     "credit": "NASAArtemis",
+     "creditUrl": "https://x.com/NASAArtemis/status/2132574664538947875",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZhtT10XEAAyr4u.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZhtWTDWAAAgc2-.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZhtWqaWgAA82pE.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T02:00:08.950Z",
+   "updatedAt": "2026-12-15T02:00:08.950Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-15T01:46:39.000Z",
+     "post": "https://x.com/Blobifie/status/2132653531790541240",
+     "status": "done",
+     "at": "2026-12-15T01:46:39.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1jhn70z",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-15T01:46:39.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "what": "Artemis III lunar lander test article",
+    "notable": true
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2132653531790541240",
+     "postedAt": "2026-12-15T01:46:39.000Z",
+     "credit": "NASAArtemis",
+     "creditUrl": "https://x.com/NASAArtemis/status/2132574664538947875",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T02:00:08.950Z",
+   "updatedAt": "2026-12-15T02:00:08.950Z"
   }
  ]
 }

@@ -7385,6 +7385,75 @@
      "phase": null
     }
    ]
+  },
+  "2132653531790541240": {
+   "v": 1,
+   "at": "2026-12-15T02:00:08.950Z",
+   "drafts": [
+    {
+     "post": "2132653531790541240",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "done",
+     "place": "ksc",
+     "from": null,
+     "at": "2026-12-15T01:46:39.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2132653531790541240",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "test_article",
+     "status": "planned",
+     "place": null,
+     "from": null,
+     "at": "2026-12-15T01:46:39.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": "Artemis III lunar lander test article",
+     "notable": true,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2132654720343023833": {
+   "v": 1,
+   "at": "2026-12-15T02:00:08.950Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

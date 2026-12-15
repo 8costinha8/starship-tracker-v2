@@ -49,7 +49,15 @@
    "reason": "unknown type (review as newType)"
   }
  ],
- "unnamed": [],
+ "unnamed": [
+  {
+   "eventId": "ev_ohkkni",
+   "type": "move",
+   "vehicleKind": "booster",
+   "at": "2026-12-15T01:46:39.000Z",
+   "post": "https://x.com/Blobifie/status/2132653531790541240"
+  }
+ ],
  "rejected": [
   {
    "at": "2026-12-14T22:15:43.373Z",
