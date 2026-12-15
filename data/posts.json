@@ -1143,6 +1143,28 @@
     "url": "https://x.com/RocketRanchTX/status/2132604328569459185"
    },
    "reposted": true
+  },
+  {
+   "id": "2132638342890360883",
+   "url": "https://x.com/NASASpaceflight/status/2132638342890360883",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Unless my eyes are deceiving me...@stoke_space's first Nova Pathfinder booster appears frosty at LC-14! And perhaps active flare stack(s) as well. \n\nUnsure if this is its first ever cryo test here at the Cape, but this is the first we've observed. Either way, exciting!\n\n📸 - @NASASpaceflight",
+   "createdAt": "2026-12-15T00:46:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZimV7HW0AAb1Xd.jpg",
+     "width": 1280,
+     "height": 1280,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "_MaxQ_",
+    "url": "https://x.com/_MaxQ_/status/2132637324190114168"
+   },
+   "reposted": true
   }
  ]
 }
