@@ -3373,6 +3373,24 @@
     "url": "https://x.com/laralogan/status/2132910031280718092"
    },
    "reposted": true
+  },
+  {
+   "id": "2132942642069614803",
+   "url": "https://x.com/FAANews/status/2132942642069614803",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "#FAAWeatherSquad guest @KOAA meteorologist @LaurenBrandwx has your forecast! Remember to check your flight status with your airline and get real-time airport updates at https://t.co/9HQhAFJBaW. ✈️ https://t.co/GgO7h5bc26",
+   "createdAt": "2026-12-15T20:55:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZm8B1lWQAAqzvc.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
