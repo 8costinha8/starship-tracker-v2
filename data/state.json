@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T16:15:10.448Z",
+ "lastRunAt": "2026-12-15T17:15:13.697Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132871227039416589",
+ "sinceId": "2132887165486895280",
  "health": {
-  "lastRun": "2026-12-15T16:15:10.448Z",
-  "lastRunMs": 5090,
-  "lastSuccess": "2026-12-15T16:15:10.448Z",
+  "lastRun": "2026-12-15T17:15:13.697Z",
+  "lastRunMs": 1084,
+  "lastSuccess": "2026-12-15T17:15:13.697Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T16:15:10.448Z",
+  "fetchedAt": "2026-12-15T17:15:13.697Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T16:15:10.448Z",
+  "fetchedAt": "2026-12-15T16:45:22.239Z",
   "articles": [
    {
     "id": 41425,
@@ -564,6 +564,114 @@
     "handle": "teslaeurope",
     "url": "https://x.com/teslaeurope/status/2132784551839637855"
    }
+  },
+  {
+   "id": "2132884907961782699",
+   "url": "https://x.com/elonmusk/status/2132884907961782699",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Thank you to the European Union member countries who voted overwhelmingly to approve Tesla supervised FSD in Europe (called Assisted Driving there)!\n\nGreat work by the amazing Tesla team who have put years of intense effort into providing the supporting analyses needed to achieve this great milestone!",
+   "createdAt": "2026-12-15T17:06:03.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2132871227039416589"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132885995670450206",
+   "url": "https://x.com/elonmusk/status/2132885995670450206",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Bolshevik assault on the family and children. Evil. https://t.co/coALZ4n4uh",
+   "createdAt": "2026-12-15T17:10:23.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "trussliz",
+    "url": "https://x.com/trussliz/status/2132861023350616398"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132886221852426300",
+   "url": "https://x.com/elonmusk/status/2132886221852426300",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@Erdayastronaut Thanks for the feedback. We will make this change.\n\n@Erdayastronaut: Finally got my dad to try out FSD 14 lite and there's two things that almost made him turn it off immediately. \n\n1st. It let him accept the invitation and then \"start trying the new FSD\" on his OLD FSD stack! So he uses it and says \"This feels like the same crap as 3 years ago\" - it was. It was FSD 12 that he tried at the beginning of 2024 with a trial. The car took TWO DAYS to update to the FSD 14 that he thought he was trying out. \n\nOnce someone accepts the trial, the car shouldn't even enable FSD until it's updated to the latest version because it almost made him rage quit IRL. Probably an edge case, but I'm sure he's not alone. This is about getting people to trust the software and be excited about it, driving around on the FSD 12 did not help that.\n\n2nd. The car STILL gets speed limits VERY wrong with NO manual override. WHY?!? Why can we drive down the same street marked 25 mph, have the car say 15 mph and go 10 under, then it turns onto a 35 mph road and it'll go 52? Then it'll switch from 35 down to 25 and it takes a mile for it to slow down to 25. How is this still a thing? \n\nI've heard every excuse in the book, but it's been 10 years now and the car still has the underlying issue that it either doesn't know the real speed limit, it isn't learning the real speed limit through human inputs and corrections and reading the actual road signs, or worse, it doesn't care. It's frustrating because he's a rule follower and wants the car to drive 3 mph over at most. He's right to get frustrated that it constantly is wrong. STILL. He's the one who would get a ticket if the car is 17 mph over.\n\n@Tesla @elonmusk some feedback from a 72 year old engineer who wants to enjoy FSD but the speed limit thing is keeping him from subscribing.",
+   "createdAt": "2026-12-15T17:11:17.000Z",
+   "inReplyToUserId": "3167257102",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132886398910988783",
+   "url": "https://x.com/elonmusk/status/2132886398910988783",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "New Private Supercharger: Austin, TX (96 stalls Robotaxi Only) https://t.co/uy60MaP7DI",
+   "createdAt": "2026-12-15T17:11:59.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZdStpdaUAA2bAj.jpg",
+     "width": 3373,
+     "height": 2527,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "TeslaCharging",
+    "url": "https://x.com/TeslaCharging/status/2132411685591716351"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132886409170313272",
+   "url": "https://x.com/elonmusk/status/2132886409170313272",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "For the first time ever, Tesla has announced that it has brought online two new private Superchargers exclusively for their Robotaxis.\n\nBoth are in Austin, Texas:\n• First one: 24 stalls\n• Second one: 96 stalls (pictured below) https://t.co/aYwFWXRCZH",
+   "createdAt": "2026-12-15T17:12:01.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZdStpdaUAA2bAj.jpg",
+     "width": 3373,
+     "height": 2527,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SawyerMerritt",
+    "url": "https://x.com/SawyerMerritt/status/2132458819938590819"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132887165486895280",
+   "url": "https://x.com/elonmusk/status/2132887165486895280",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "This is how important Elon Musk is to America.\n\nThese photos show the respect he’s earned, seated alongside presidents and world leaders at every major event.\n\nHis work is helping shape the future of entire nations.\n\nOne of the greatest national assets of our time. 🇺🇸 https://t.co/GIRAj6hfXG",
+   "createdAt": "2026-12-15T17:15:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZmJN5abkAA6FVO.jpg",
+     "width": 2048,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "cb_doge",
+    "url": "https://x.com/cb_doge/status/2132886774011814042"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
