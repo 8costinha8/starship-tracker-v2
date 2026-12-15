@@ -5678,6 +5678,59 @@
    "photoLock": false,
    "createdAt": "2026-12-15T19:30:10.059Z",
    "updatedAt": "2026-12-15T19:30:10.059Z"
+  },
+  {
+   "id": "ev_1an6a9i",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-15T20:00:00.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "what": "nosecone cut in two",
+    "notable": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2132928682079694869",
+     "postedAt": "2026-12-15T20:00:00.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2132928682079694869",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZjymbqasAA-JmB.jpg",
+       "width": 3258,
+       "height": 2172,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZjymcYbIAANDrp.jpg",
+       "width": 3813,
+       "height": 2542,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HZjymbqasAA-JmB.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-15T20:00:00.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2132928682079694869",
+    "width": 3258,
+    "height": 2172
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-15T20:00:22.461Z",
+   "updatedAt": "2026-12-15T20:00:22.461Z"
   }
  ]
 }
