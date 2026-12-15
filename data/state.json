@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T12:00:11.970Z",
+ "lastRunAt": "2026-12-15T12:30:11.571Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132807911222992900",
+ "sinceId": "2132815224319467592",
  "health": {
-  "lastRun": "2026-12-15T12:00:11.970Z",
-  "lastRunMs": 27701,
-  "lastSuccess": "2026-12-15T12:00:11.970Z",
+  "lastRun": "2026-12-15T12:30:11.571Z",
+  "lastRunMs": 251,
+  "lastSuccess": "2026-12-15T12:30:11.571Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T12:00:11.970Z",
+  "fetchedAt": "2026-12-15T12:15:17.624Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T11:45:10.327Z",
+  "fetchedAt": "2026-12-15T12:15:17.624Z",
   "articles": [
    {
     "id": 41425,
@@ -216,6 +216,18 @@
     "url": "https://x.com/ralseibrownies/status/2132634774938488855"
    },
    "reposted": true
+  },
+  {
+   "id": "2132815224319467592",
+   "url": "https://x.com/Blobifie/status/2132815224319467592",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Tygget FUCK\n\n@Tygget: @Blobifie Im afraid to say it's already happened 😔 😔😔😔😔",
+   "createdAt": "2026-12-15T12:29:09.000Z",
+   "inReplyToUserId": "1311315911425568770",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
