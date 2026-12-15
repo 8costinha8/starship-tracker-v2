@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T06:00:09.443Z",
+ "lastRunAt": "2026-12-15T06:15:09.954Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132716968897634747",
+ "sinceId": "2132720282880131556",
  "health": {
-  "lastRun": "2026-12-15T06:00:09.443Z",
-  "lastRunMs": 3464,
-  "lastSuccess": "2026-12-15T06:00:09.443Z",
+  "lastRun": "2026-12-15T06:15:09.954Z",
+  "lastRunMs": 5657,
+  "lastSuccess": "2026-12-15T06:15:09.954Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T05:45:13.756Z",
+  "fetchedAt": "2026-12-15T06:15:09.954Z",
   "launches": [
    {
     "flight": 16,
@@ -736,6 +736,55 @@
     "handle": "anabology",
     "url": "https://x.com/anabology/status/2132658056253034825"
    }
+  },
+  {
+   "id": "2132719072316100841",
+   "url": "https://x.com/Blobifie/status/2132719072316100841",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "In some parallel universe, Tom became a superhero: https://t.co/IR7zBF7iJb",
+   "createdAt": "2026-12-15T06:07:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132553268794462208/img/cv0F1GdWKZ4DeNEs.jpg",
+     "width": 720,
+     "height": 1280,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Geloson_1",
+    "url": "https://x.com/Geloson_1/status/2132553350600421488"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132720265662488823",
+   "url": "https://x.com/elonmusk/status/2132720265662488823",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "From the before times https://t.co/I00Eqe7gpK",
+   "createdAt": "2026-12-15T06:11:50.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "growing_daniel",
+    "url": "https://x.com/growing_daniel/status/2132534897655115897"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132720282880131556",
+   "url": "https://x.com/elonmusk/status/2132720282880131556",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@growing_daniel Banger\n\n@growing_daniel: From the before times https://t.co/I00Eqe7gpK",
+   "createdAt": "2026-12-15T06:11:54.000Z",
+   "inReplyToUserId": "1457558434044203013",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-14",
