@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T22:30:11.743Z",
+ "lastRunAt": "2026-12-15T23:00:09.475Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132966352113844699",
+ "sinceId": "2132973934429810833",
  "health": {
-  "lastRun": "2026-12-15T22:30:11.743Z",
-  "lastRunMs": 18242,
-  "lastSuccess": "2026-12-15T22:30:11.743Z",
+  "lastRun": "2026-12-15T23:00:09.475Z",
+  "lastRunMs": 381,
+  "lastSuccess": "2026-12-15T23:00:09.475Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T22:15:14.950Z",
+  "fetchedAt": "2026-12-15T22:45:18.792Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T22:15:14.950Z",
+  "fetchedAt": "2026-12-15T22:45:18.792Z",
   "articles": [
    {
     "id": 41425,
@@ -1148,6 +1148,59 @@
    "quoted": {
     "handle": "tim_cook",
     "url": "https://x.com/tim_cook/status/2132811255551262838"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132971675478347816",
+   "url": "https://x.com/elonmusk/status/2132971675478347816",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@TheJadeWarwick Absolutely\n\n@TheJadeWarwick: This is not art. This is evil. https://t.co/ArrJoP4bs4",
+   "createdAt": "2026-12-15T22:50:50.000Z",
+   "inReplyToUserId": "1455658366290722816",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132971683976028425",
+   "url": "https://x.com/elonmusk/status/2132971683976028425",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "This is not art. This is evil. https://t.co/ArrJoP4bs4",
+   "createdAt": "2026-12-15T22:50:52.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "TheJadeWarwick",
+    "url": "https://x.com/TheJadeWarwick/status/2132911196785484095"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132973758302548014",
+   "url": "https://x.com/elonmusk/status/2132973758302548014",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Hoping to start distributing @SpaceX shares to kids in America this week. \n\nMake sure to sign up your child as soon as possible!\n\nhttps://t.co/imnop8x2Mr",
+   "createdAt": "2026-12-15T22:59:07.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2132973934429810833",
+   "url": "https://x.com/elonmusk/status/2132973934429810833",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "enjoy more efficient bots! https://t.co/yYDjakeBRf",
+   "createdAt": "2026-12-15T22:59:49.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "poteto",
+    "url": "https://x.com/poteto/status/2132948132262727718"
    },
    "reposted": true
   }
