@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T10:15:09.032Z",
+ "lastRunAt": "2026-12-15T11:15:17.468Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132779889065328890",
+ "sinceId": "2132795264859779174",
  "health": {
-  "lastRun": "2026-12-15T10:15:09.032Z",
-  "lastRunMs": 1138,
-  "lastSuccess": "2026-12-15T10:15:09.032Z",
+  "lastRun": "2026-12-15T11:15:17.468Z",
+  "lastRunMs": 238,
+  "lastSuccess": "2026-12-15T11:15:17.468Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T10:15:09.032Z",
+  "fetchedAt": "2026-12-15T11:00:19.836Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T10:00:11.460Z",
+  "fetchedAt": "2026-12-15T11:00:19.836Z",
   "articles": [
    {
     "id": 41425,
@@ -170,6 +170,30 @@
     "url": "https://x.com/someintention/status/2132715509712035978"
    },
    "reposted": true
+  },
+  {
+   "id": "2132794923661553738",
+   "url": "https://x.com/Blobifie/status/2132794923661553738",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@slvulture I will never do that for you vulture\n\n@slvulture: @Blobifie How bro feels after typing this https://t.co/S4GXPSMwut",
+   "createdAt": "2026-12-15T11:08:29.000Z",
+   "inReplyToUserId": "1460818592174247944",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132795264859779174",
+   "url": "https://x.com/Blobifie/status/2132795264859779174",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@HenSomeMan You will uhhh... you uhhhh.. um uh... uhm... mmmm.... i think you will die... in... uhhh.... like... idk... maybe 3.. or no i mean 4.. like days i think\n\n@HenSomeMan: @Blobifie Chat EZP uhhh when will I die? Fast, no mistakes!",
+   "createdAt": "2026-12-15T11:09:51.000Z",
+   "inReplyToUserId": "1197036111341604870",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
