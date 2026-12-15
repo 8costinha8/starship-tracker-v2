@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T02:15:08.094Z",
+ "lastRunAt": "2026-12-15T03:15:11.420Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132659033521918213",
+ "sinceId": "2132674450344874136",
  "health": {
-  "lastRun": "2026-12-15T02:15:08.094Z",
-  "lastRunMs": 16938,
-  "lastSuccess": "2026-12-15T02:15:08.094Z",
+  "lastRun": "2026-12-15T03:15:11.420Z",
+  "lastRunMs": 5927,
+  "lastSuccess": "2026-12-15T03:15:11.420Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T02:15:08.094Z",
+  "fetchedAt": "2026-12-15T03:15:11.420Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T01:45:19.638Z",
+  "fetchedAt": "2026-12-15T03:15:11.420Z",
   "articles": [
    {
     "id": 41425,
@@ -473,6 +473,50 @@
    "quoted": {
     "handle": "suwibi_n",
     "url": "https://x.com/suwibi_n/status/2132545248106803674"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132673277403549733",
+   "url": "https://x.com/Blobifie/status/2132673277403549733",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "knife game https://t.co/D8ZLh1eZtw",
+   "createdAt": "2026-12-15T03:05:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZh9Y9dWIAEpM2E.jpg",
+     "width": 1000,
+     "height": 1000,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SebaDoesntExist",
+    "url": "https://x.com/SebaDoesntExist/status/2132592323074679180"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132674450344874136",
+   "url": "https://x.com/Blobifie/status/2132674450344874136",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "never made one of these before but they’re fun #kralsei https://t.co/ozMHRSdX2v",
+   "createdAt": "2026-12-15T03:09:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZi6KyqaIAAhOGN.jpg",
+     "width": 1536,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "ralseisversion",
+    "url": "https://x.com/ralseisversion/status/2132659122546041078"
    },
    "reposted": true
   }
