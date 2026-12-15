@@ -1389,6 +1389,24 @@
     "url": "https://x.com/exskullsev/status/2132319828472139787"
    },
    "reposted": true
+  },
+  {
+   "id": "2132659033521918213",
+   "url": "https://x.com/NASASpaceflight/status/2132659033521918213",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "This Week In Spaceflight with Elysia Segal (@elysiasegal)\n\nhttps://t.co/a2mdQX3GUR https://t.co/YbcTjigVWY",
+   "createdAt": "2026-12-15T02:08:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132658916844613633/img/k8y5yOBva_ERt-bz.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
