@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T01:30:10.999Z",
+ "lastRunAt": "2026-12-15T01:45:19.638Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132646480305619108",
+ "sinceId": "2132653141518889066",
  "health": {
-  "lastRun": "2026-12-15T01:30:10.999Z",
-  "lastRunMs": 4327,
-  "lastSuccess": "2026-12-15T01:30:10.999Z",
+  "lastRun": "2026-12-15T01:45:19.638Z",
+  "lastRunMs": 32823,
+  "lastSuccess": "2026-12-15T01:45:19.638Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T01:30:10.999Z",
+  "fetchedAt": "2026-12-15T01:45:19.638Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T01:15:13.534Z",
+  "fetchedAt": "2026-12-15T01:45:19.638Z",
   "articles": [
    {
     "id": 41425,
@@ -431,6 +431,21 @@
    "quoted": {
     "handle": "Kewa967301",
     "url": "https://x.com/Kewa967301/status/2132095079489868244"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132653141518889066",
+   "url": "https://x.com/Blobifie/status/2132653141518889066",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "can we grow as a society and start treating vultures as the cute ass birds they are https://t.co/SjUNseIVDw",
+   "createdAt": "2026-12-15T01:45:06.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "movies4guyss",
+    "url": "https://x.com/movies4guyss/status/2132556654088741269"
    },
    "reposted": true
   }

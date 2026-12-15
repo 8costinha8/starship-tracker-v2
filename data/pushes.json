@@ -59,6 +59,18 @@
    "at": "2026-12-14T23:00:09.520Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_9st93w",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests",
+   "body": "Ship 45: Completed a cryo test at Massey's",
+   "link": "#/road//S45",
+   "at": "2026-12-15T01:45:19.638Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

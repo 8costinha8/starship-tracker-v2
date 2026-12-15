@@ -5196,9 +5196,9 @@
    "vehicle": "S45",
    "vehicleKind": "ship",
    "type": "cryo",
-   "status": "happening",
+   "status": "done",
    "place": "masseys",
-   "at": "2026-12-14T22:59:44.000Z",
+   "at": "2026-12-15T01:32:50.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {},
@@ -5237,12 +5237,29 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2132650056482443513",
+     "postedAt": "2026-12-15T01:32:50.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2132650056482443513",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2132649917910769664/img/WmZHEQb8OrSPCJNg.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T23:00:09.520Z",
-   "updatedAt": "2026-12-14T23:15:12.263Z",
+   "updatedAt": "2026-12-15T01:45:19.638Z",
    "versions": [
     {
      "changedAt": "2026-12-14T22:59:44.000Z",
@@ -5251,8 +5268,54 @@
      "at": "2026-12-14T22:59:44.000Z",
      "windowStart": null,
      "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-15T01:32:50.000Z",
+     "post": "https://x.com/VickiCocks15/status/2132650056482443513",
+     "status": "done",
+     "at": "2026-12-15T01:32:50.000Z",
+     "windowStart": null,
+     "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1vermab",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-15T01:34:01.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {
+    "task": "chopstick_test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2132650351924768781",
+     "postedAt": "2026-12-15T01:34:01.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2132650351924768781",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2132650093710843904/img/Fsod6mhupeD-VHEp.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T01:45:19.638Z",
+   "updatedAt": "2026-12-15T01:45:19.638Z"
   }
  ]
 }
