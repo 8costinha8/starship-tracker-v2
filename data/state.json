@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T18:15:09.651Z",
+ "lastRunAt": "2026-12-15T18:30:10.320Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132900867829608708",
+ "sinceId": "2132905771440476433",
  "health": {
-  "lastRun": "2026-12-15T18:15:09.651Z",
-  "lastRunMs": 1759,
-  "lastSuccess": "2026-12-15T18:15:09.651Z",
+  "lastRun": "2026-12-15T18:30:10.320Z",
+  "lastRunMs": 15612,
+  "lastSuccess": "2026-12-15T18:30:10.320Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T18:00:09.698Z",
+  "fetchedAt": "2026-12-15T18:30:10.320Z",
   "launches": [
    {
     "flight": 16,
@@ -880,6 +880,122 @@
     "url": "https://x.com/boringcompany/status/2132875216045125987"
    },
    "reposted": true
+  },
+  {
+   "id": "2132902849541775846",
+   "url": "https://x.com/elonmusk/status/2132902849541775846",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Little girls were being raped and the BBC called them prostitutes\n\nNever forget https://t.co/A1OUm3BTDG",
+   "createdAt": "2026-12-15T18:17:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZmLfuNXQAAQu0z.jpg",
+     "width": 714,
+     "height": 959,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "BasilTheGreat",
+    "url": "https://x.com/BasilTheGreat/status/2132889470290559430"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132902896643522564",
+   "url": "https://x.com/elonmusk/status/2132902896643522564",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@BasilTheGreat @TheAliceSmith Unforgivable\n\n@BasilTheGreat: Little girls were being raped and the BBC called them prostitutes\n\nNever forget https://t.co/A1OUm3BTDG",
+   "createdAt": "2026-12-15T18:17:32.000Z",
+   "inReplyToUserId": "1722014154322575360",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132903192073797898",
+   "url": "https://x.com/elonmusk/status/2132903192073797898",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@iAnonPatriot Soon\n\n@iAnonPatriot: When is the West going to start EXPELLING this degeneracy and get back to being a proper society. https://t.co/1LmkgszxCW",
+   "createdAt": "2026-12-15T18:18:43.000Z",
+   "inReplyToUserId": "1389833864122613761",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132903325565964773",
+   "url": "https://x.com/elonmusk/status/2132903325565964773",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@peterrhague @Tesla Probably approved in the UK by then\n\n@peterrhague: My @tesla is due to be delivered late February or Early March. I’m hoping that, by then, we might have full fat FSD in the UK. The basic version is nice, but I’m not sure I’d pay the subscription price as it is.",
+   "createdAt": "2026-12-15T18:19:14.000Z",
+   "inReplyToUserId": "28138103",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132903547859878300",
+   "url": "https://x.com/elonmusk/status/2132903547859878300",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "It's now been revealed that the Met Police are now investigating a possible 9,000 rape gang cases in London. \n\nThis was Sadiq Khan when he was asked about it last year.\n\nHe did everything possible to not answer the question.\n\nWe all know why. https://t.co/HSeYhYdOeU",
+   "createdAt": "2026-12-15T18:20:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132599989113135104/img/zdjqQ52hirmU8rAw.jpg",
+     "width": 830,
+     "height": 478,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "TRobinsonNewEra",
+    "url": "https://x.com/TRobinsonNewEra/status/2132600080691515471"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132903558152335465",
+   "url": "https://x.com/elonmusk/status/2132903558152335465",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@TRobinsonNewEra !!\n\n@TRobinsonNewEra: It's now been revealed that the Met Police are now investigating a possible 9,000 rape gang cases in London. \n\nThis was Sadiq Khan when he was asked about it last year.\n\nHe did everything possible to not answer the question.\n\nWe all know why. https://t.co/HSeYhYdOeU",
+   "createdAt": "2026-12-15T18:20:10.000Z",
+   "inReplyToUserId": "374712154",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132904571844399463",
+   "url": "https://x.com/elonmusk/status/2132904571844399463",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@BasilTheGreat 💯\n\n@BasilTheGreat: The BBC really hate white men https://t.co/FCibIOeZjX",
+   "createdAt": "2026-12-15T18:24:12.000Z",
+   "inReplyToUserId": "1722014154322575360",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132904759476601217",
+   "url": "https://x.com/elonmusk/status/2132904759476601217",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@JessePeltan Texas in general is an industrial powerhouse\n\n@JessePeltan: Houston is going to make so many things. https://t.co/vURFNVD5B9",
+   "createdAt": "2026-12-15T18:24:56.000Z",
+   "inReplyToUserId": "1123808797556920325",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",

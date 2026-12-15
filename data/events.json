@@ -2126,12 +2126,23 @@
      "photoRank": 4,
      "net": "2026-12-20",
      "netAt": "2026-12-20T21:00:00.000Z"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2132905771440476433",
+     "postedAt": "2026-12-15T18:28:58.000Z",
+     "credit": "TylerG1998",
+     "creditUrl": "https://x.com/TylerG1998/status/2132905458687963276",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-15T12:00:11.970Z",
+   "updatedAt": "2026-12-15T18:30:10.320Z",
    "rev": 3
   },
   {
