@@ -5600,12 +5600,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2132966352113844699",
+     "postedAt": "2026-12-15T22:29:41.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2132919735884947672",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-15T18:45:11.001Z",
-   "updatedAt": "2026-12-15T20:15:10.985Z",
+   "updatedAt": "2026-12-15T22:30:11.743Z",
    "versions": [
     {
      "changedAt": "2026-12-15T18:36:48.000Z",
