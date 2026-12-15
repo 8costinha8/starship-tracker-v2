@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T23:15:11.228Z",
+ "lastRunAt": "2026-12-15T23:30:10.163Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132976773956792551",
+ "sinceId": "2132980224761688469",
  "health": {
-  "lastRun": "2026-12-15T23:15:11.228Z",
-  "lastRunMs": 4177,
-  "lastSuccess": "2026-12-15T23:15:11.228Z",
+  "lastRun": "2026-12-15T23:30:10.163Z",
+  "lastRunMs": 1966,
+  "lastSuccess": "2026-12-15T23:30:10.163Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T22:45:18.792Z",
+  "fetchedAt": "2026-12-15T23:30:10.163Z",
   "articles": [
    {
     "id": 41425,
@@ -1331,6 +1331,59 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132977880959455600",
+   "url": "https://x.com/elonmusk/status/2132977880959455600",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@Rothmus Yes\n\n@Rothmus: It’s not complicated. They hate white people and want to genocide them. https://t.co/cgddRAalHs",
+   "createdAt": "2026-12-15T23:15:30.000Z",
+   "inReplyToUserId": "294293982",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132977888098185721",
+   "url": "https://x.com/elonmusk/status/2132977888098185721",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "It’s not complicated. They hate white people and want to genocide them. https://t.co/cgddRAalHs",
+   "createdAt": "2026-12-15T23:15:31.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "Rothmus",
+    "url": "https://x.com/Rothmus/status/2132955919935824244"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132978164611842157",
+   "url": "https://x.com/elonmusk/status/2132978164611842157",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@AIDRIVR They will get bored a lot faster than the car\n\n@AIDRIVR: keep circling. it’s all training data https://t.co/XvS6XLAQJk",
+   "createdAt": "2026-12-15T23:16:37.000Z",
+   "inReplyToUserId": "1137314605422657537",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132980224761688469",
+   "url": "https://x.com/elonmusk/status/2132980224761688469",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "It will be wild ride! https://t.co/aQOYyXwojl\n\n@AndrewCurran_: The invisible frontier. https://t.co/N6L1y9XjoR https://t.co/q6FLsSUdVP",
+   "createdAt": "2026-12-15T23:24:49.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "AndrewCurran_",
+    "url": "https://x.com/AndrewCurran_/status/2132908620023206248"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-15",
