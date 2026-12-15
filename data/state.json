@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T20:15:10.985Z",
+ "lastRunAt": "2026-12-15T20:30:09.541Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132930755399729580",
+ "sinceId": "2132935043823661195",
  "health": {
-  "lastRun": "2026-12-15T20:15:10.985Z",
-  "lastRunMs": 5666,
-  "lastSuccess": "2026-12-15T20:15:10.985Z",
+  "lastRun": "2026-12-15T20:30:09.541Z",
+  "lastRunMs": 2775,
+  "lastSuccess": "2026-12-15T20:30:09.541Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T20:00:22.461Z",
+  "fetchedAt": "2026-12-15T20:30:09.541Z",
   "launches": [
    {
     "flight": 16,
@@ -996,6 +996,55 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132934495993209178",
+   "url": "https://x.com/elonmusk/status/2132934495993209178",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "X is the way to watch the world.\n\nThis is X Pro.\n\nAnd in comments I will share everything you need to use to “monitor the situation.” https://t.co/YB9vMRGftx",
+   "createdAt": "2026-12-15T20:23:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132925284479602688/img/Kx7Y3Otg2FU9ubvc.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Scobleizer",
+    "url": "https://x.com/Scobleizer/status/2132925906327155038"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132935032729927829",
+   "url": "https://x.com/elonmusk/status/2132935032729927829",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@laralogan Yeah\n\n@laralogan: Tell me again how there is no war against white people. I’m listening. And spare me the justification. Just be honest about the nature of the war. Is the goal to take over or not? https://t.co/ECtxVWmAcG",
+   "createdAt": "2026-12-15T20:25:14.000Z",
+   "inReplyToUserId": "1098091506886471680",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132935043823661195",
+   "url": "https://x.com/elonmusk/status/2132935043823661195",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Tell me again how there is no war against white people. I’m listening. And spare me the justification. Just be honest about the nature of the war. Is the goal to take over or not? https://t.co/ECtxVWmAcG",
+   "createdAt": "2026-12-15T20:25:17.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "laralogan",
+    "url": "https://x.com/laralogan/status/2132910031280718092"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
