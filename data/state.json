@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T09:45:14.241Z",
+ "lastRunAt": "2026-12-15T10:15:09.032Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132772019423056245",
+ "sinceId": "2132779889065328890",
  "health": {
-  "lastRun": "2026-12-15T09:45:14.241Z",
-  "lastRunMs": 1420,
-  "lastSuccess": "2026-12-15T09:45:14.241Z",
+  "lastRun": "2026-12-15T10:15:09.032Z",
+  "lastRunMs": 1138,
+  "lastSuccess": "2026-12-15T10:15:09.032Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T09:45:14.241Z",
+  "fetchedAt": "2026-12-15T10:15:09.032Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T09:15:15.328Z",
+  "fetchedAt": "2026-12-15T10:00:11.460Z",
   "articles": [
    {
     "id": 41425,
@@ -143,6 +143,33 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2132778986174636092",
+   "url": "https://x.com/Blobifie/status/2132778986174636092",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@SylvySnooVT @nelson_qui43171 @skylynyan No no they're talking about what happens if skyly and her biological male [pet?] [Freind?] [Object?] Both take a pregnancy test and it comes back positive\n\n@SylvySnooVT: @nelson_qui43171 @skylynyan @Blobifie Can you at the very least use the correct ‘you’re’",
+   "createdAt": "2026-12-15T10:05:10.000Z",
+   "inReplyToUserId": "1292874334541877248",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132779889065328890",
+   "url": "https://x.com/Blobifie/status/2132779889065328890",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Born to wear winter clothes \n\nForced to live in Australia",
+   "createdAt": "2026-12-15T10:08:45.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "someintention",
+    "url": "https://x.com/someintention/status/2132715509712035978"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
