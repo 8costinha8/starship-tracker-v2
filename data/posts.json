@@ -3812,6 +3812,40 @@
     "handle": "AndrewCurran_",
     "url": "https://x.com/AndrewCurran_/status/2132908620023206248"
    }
+  },
+  {
+   "id": "2132983882576466372",
+   "url": "https://x.com/NASASpaceflight/status/2132983882576466372",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Even the local wildlife is interested in SpaceX hardware 🐦\n\nAfter the 77 seconds static fire performed on December 7th, Falcon Heavy Center Core B1111 left the test area while a little bird landed on one of the 9 Merlin 1D engines 😍\n\nhttps://t.co/P82SjTwlpP - @NASASpaceflight https://t.co/v9kfr1yjZl",
+   "createdAt": "2026-12-15T23:39:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132981091635998720/img/MiKkkusqIbwWvQxo.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Rex_MKR",
+    "url": "https://x.com/Rex_MKR/status/2132981684412842292"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132984081243865218",
+   "url": "https://x.com/NASASpaceflight/status/2132984081243865218",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@Rex_MKR I hope the bird has security clearance!\n\n@Rex_MKR: Even the local wildlife is interested in SpaceX hardware 🐦\n\nAfter the 77 seconds static fire performed on December 7th, Falcon Heavy Center Core B1111 left the test area while a little bird landed on one of the 9 Merlin 1D engines 😍\n\nhttps://t.co/P82SjTwlpP - @NASASpaceflight https://t.co/v9kfr1yjZl",
+   "createdAt": "2026-12-15T23:40:08.000Z",
+   "inReplyToUserId": "1028356685239398402",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
