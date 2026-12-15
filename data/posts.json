@@ -1582,6 +1582,28 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132711515870711960",
+   "url": "https://x.com/elonmusk/status/2132711515870711960",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "On the fence?\nTesla has Grok (and now Grok Bots)\nSiri can take a permanent nap.  \nWe ain’t the same.  \n\n🎥 makeupgirlericakate on TikTok https://t.co/g1Y7rbp0La",
+   "createdAt": "2026-12-15T05:37:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132473199652950017/img/2roP-o1iub3WuG0V.jpg",
+     "width": 930,
+     "height": 1888,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Cyber_Trailer",
+    "url": "https://x.com/Cyber_Trailer/status/2132473278707233072"
+   },
+   "reposted": true
   }
  ]
 }
