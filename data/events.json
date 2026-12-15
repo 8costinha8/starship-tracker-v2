@@ -5406,6 +5406,52 @@
    "photoLock": false,
    "createdAt": "2026-12-15T02:00:08.950Z",
    "updatedAt": "2026-12-15T02:00:08.950Z"
+  },
+  {
+   "id": "ev_lpd7co",
+   "vehicle": "S45",
+   "vehicleKind": "ship",
+   "type": "cryo",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-12-15T09:00:05.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2132762607492936172",
+     "postedAt": "2026-12-15T09:00:05.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2132762607492936172",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZjx0CzbgAAuQrW.jpg",
+       "width": 2731,
+       "height": 4096,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T09:15:15.328Z",
+   "updatedAt": "2026-12-15T09:15:15.328Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-15T09:00:05.000Z",
+     "post": "https://x.com/RGVaerialphotos/status/2132762607492936172",
+     "status": "planned",
+     "at": "2026-12-15T09:00:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
