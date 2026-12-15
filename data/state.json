@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T17:15:13.697Z",
+ "lastRunAt": "2026-12-15T17:30:11.789Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132887165486895280",
+ "sinceId": "2132890569622122961",
  "health": {
-  "lastRun": "2026-12-15T17:15:13.697Z",
-  "lastRunMs": 1084,
-  "lastSuccess": "2026-12-15T17:15:13.697Z",
+  "lastRun": "2026-12-15T17:30:11.789Z",
+  "lastRunMs": 1301,
+  "lastSuccess": "2026-12-15T17:30:11.789Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T16:45:22.239Z",
+  "fetchedAt": "2026-12-15T17:30:11.789Z",
   "articles": [
    {
     "id": 41425,
@@ -672,6 +672,128 @@
     "url": "https://x.com/cb_doge/status/2132886774011814042"
    },
    "reposted": true
+  },
+  {
+   "id": "2132887295749722169",
+   "url": "https://x.com/elonmusk/status/2132887295749722169",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "https://t.co/0eWNVhsVfC",
+   "createdAt": "2026-12-15T17:15:33.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZmJsDiXEAArRZ3.jpg",
+     "width": 2048,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2132888896975319385",
+   "url": "https://x.com/elonmusk/status/2132888896975319385",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Tesla also ranks #1 among 29 automotive brands for the lowest maintenance and repair costs over 10 years in Consumer Reports’ latest rankings, beating even Toyota and Honda\n\n• First 5 years — $1,080\n• Average annual cost during the first 5 years — Just $216\n• Total cost over 10 years — $5,655\n\nFrom driving experience and reliability to exceptionally low maintenance and repair costs, Tesla is delivering incredible long-term value to vehicle owners while outperforming some of the most established names in the automotive industry",
+   "createdAt": "2026-12-15T17:21:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZhjjVRawAA4a3A.jpg",
+     "width": 2160,
+     "height": 1863,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "XFreeze",
+    "url": "https://x.com/XFreeze/status/2132563896242511917"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132889042748662251",
+   "url": "https://x.com/elonmusk/status/2132889042748662251",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Tesla is the most satisfying car brand according to Consumer Reports, with 86% of owners saying they’d buy the same vehicle again.\n\nTop 5:\n1.  Tesla — 86%\n2.  Rivian — 76%\n3.  Porsche — 74%\n4.  Mini — 73%\n5.  Ford — 70%\n\nAudi ranks last at 39%.",
+   "createdAt": "2026-12-15T17:22:29.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "engineers_feed",
+    "url": "https://x.com/engineers_feed/status/2132796736280101374"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132890066213372050",
+   "url": "https://x.com/elonmusk/status/2132890066213372050",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Of all European Union member countries that were present for today's vote, none voted against approving @Tesla’s FSD (Tesla Assisted Driving).\n\n• 22 countries voted yes\n• 1 country abstained\n• The rest of the countries did not attend the vote https://t.co/2tKOHTF0xg",
+   "createdAt": "2026-12-15T17:26:33.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SawyerMerritt",
+    "url": "https://x.com/SawyerMerritt/status/2132889066291294546"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132890178431971343",
+   "url": "https://x.com/elonmusk/status/2132890178431971343",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@Timcast Indeed\n\n@Timcast: Strap in lads... https://t.co/Wkz4pKUB03",
+   "createdAt": "2026-12-15T17:27:00.000Z",
+   "inReplyToUserId": "27000730",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132890482602623063",
+   "url": "https://x.com/elonmusk/status/2132890482602623063",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "This is a real theatre show in France\n\nBlack people parading around the theatre stage skewering white babies\n\n'Carte noire nommée Désir' is described as a long-form Afro-feminist, queer, and decolonial performance piece produced by Rébecca Chaillon \n\nImagine if the races were reversed\n\nThe producer would have been arrested",
+   "createdAt": "2026-12-15T17:28:12.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZktcAQWAAAAYW1.jpg",
+     "width": 1280,
+     "height": 853,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZkteO_XAAAf5no.png",
+     "width": 651,
+     "height": 405,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "BasilTheGreat",
+    "url": "https://x.com/BasilTheGreat/status/2132787153704825311"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132890569622122961",
+   "url": "https://x.com/elonmusk/status/2132890569622122961",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@BasilTheGreat wtf!? \n\nWho is funding this abomination?\n\n@BasilTheGreat: This is a real theatre show in France\n\nBlack people parading around the theatre stage skewering white babies\n\n'Carte noire nommée Désir' is described as a long-form Afro-feminist, queer, and decolonial performance piece produced by Rébecca Chaillon \n\nImagine if the races were reversed\n\nThe producer would have been arrested",
+   "createdAt": "2026-12-15T17:28:33.000Z",
+   "inReplyToUserId": "1722014154322575360",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
