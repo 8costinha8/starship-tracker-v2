@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-15T03:15:11.420Z",
+ "lastRunAt": "2026-12-15T04:15:21.853Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132674450344874136",
+ "sinceId": "2132687552771662251",
  "health": {
-  "lastRun": "2026-12-15T03:15:11.420Z",
-  "lastRunMs": 5927,
-  "lastSuccess": "2026-12-15T03:15:11.420Z",
+  "lastRun": "2026-12-15T04:15:21.853Z",
+  "lastRunMs": 73117,
+  "lastSuccess": "2026-12-15T04:15:21.853Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-15T03:15:11.420Z",
+  "fetchedAt": "2026-12-15T04:15:21.853Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T03:15:11.420Z",
+  "fetchedAt": "2026-12-15T04:15:21.853Z",
   "articles": [
    {
     "id": 41425,
@@ -519,6 +519,47 @@
     "url": "https://x.com/ralseisversion/status/2132659122546041078"
    },
    "reposted": true
+  },
+  {
+   "id": "2132687384844415296",
+   "url": "https://x.com/Blobifie/status/2132687384844415296",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Today is national Horse day?! \nHorse character from Loihi, she’s only in the film for a few seconds, but I gave her a bit of a backstory https://t.co/mKjNff1HCG",
+   "createdAt": "2026-12-15T04:01:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZi2CcjakAAIsJa.jpg",
+     "width": 2048,
+     "height": 1076,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceBasedFox",
+    "url": "https://x.com/SpaceBasedFox/status/2132654580446195781"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132687552771662251",
+   "url": "https://x.com/Blobifie/status/2132687552771662251",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@SpaceBasedFox https://t.co/smZvDpaiog\n\n@SpaceBasedFox: Today is national Horse day?! \nHorse character from Loihi, she’s only in the film for a few seconds, but I gave her a bit of a backstory https://t.co/mKjNff1HCG",
+   "createdAt": "2026-12-15T04:01:50.000Z",
+   "inReplyToUserId": "1592412358789705728",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HZjUBI8acAA1w_x.jpg",
+     "width": 480,
+     "height": 370,
+     "type": "animated_gif"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-14",
