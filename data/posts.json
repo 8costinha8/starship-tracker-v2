@@ -1532,6 +1532,56 @@
    ],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132704307560727032",
+   "url": "https://x.com/Blobifie/status/2132704307560727032",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Echo5550 If you made the LVSA white with orange rings at the top and bottom it would be peak\n\n@Echo5550: My gosh, it's beautiful… \n\nSomeone tell the administration to get started on this now and say it's for the greater good. https://t.co/AqKSMgPkAd https://t.co/keYQBbnS5X",
+   "createdAt": "2026-12-15T05:08:25.000Z",
+   "inReplyToUserId": "1744529279201824768",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132704448736829539",
+   "url": "https://x.com/Blobifie/status/2132704448736829539",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Echo5550 And give it 6 segment srbs for fun",
+   "createdAt": "2026-12-15T05:08:58.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2132705171834810864",
+   "url": "https://x.com/elonmusk/status/2132705171834810864",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Interesting experience today taking Cybercab in Austin.\n\nIt was 5:30pm and Cybercab was charging me $13 to get to my destination.  I opened the Uber app, and it was charging $42 for the same ride (due to surge pricing).  Cybercab was 1/3 the price of Uber.\n\nOne the way back Uber's price dropped to $16 (for the same ride but reverse).  I ended up taking the same Cybercab back and it charged $9-10.\n\nThe Cybercab is just a great experience. I kicked back and listened to music from my linked Spotify account.  Got off and felt refreshed.\n\nCybercab is such a great product.  Can't wait to see its rollout in 2027.  Lots of people are going to love it.",
+   "createdAt": "2026-12-15T05:11:51.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "davelee",
+    "url": "https://x.com/davelee/status/2132641019774857467"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132705710786167284",
+   "url": "https://x.com/elonmusk/status/2132705710786167284",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@VTchuiev @pathofexile I mostly agree, except you can’t play with friends in SSF\n\n@VTchuiev: @elonmusk @pathofexile The right choice is hardcore SSF. All other choiced are inferior choices for inferior people",
+   "createdAt": "2026-12-15T05:13:59.000Z",
+   "inReplyToUserId": "1347202618255429632",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
