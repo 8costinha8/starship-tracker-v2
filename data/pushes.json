@@ -95,6 +95,18 @@
    "at": "2026-12-15T02:00:08.950Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_11tx4q8",
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "📜 FAA licence · Flight 16",
+   "body": "FAA licence granted for Flight 16",
+   "link": "#/updates",
+   "at": "2026-12-15T18:45:11.001Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

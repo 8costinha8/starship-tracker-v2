@@ -1907,8 +1907,8 @@
    "type": "launch_date",
    "status": "planned",
    "place": null,
-   "at": "2026-12-14T21:51:12.000Z",
-   "atPrecision": "day",
+   "at": "2026-12-15T18:36:48.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "net": "2026-12-20",
@@ -2137,12 +2137,34 @@
      "factTier": "reported",
      "photoRank": 2,
      "net": "2026-12-20"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2132907746559164575",
+     "postedAt": "2026-12-15T18:36:48.000Z",
+     "credit": "SpaceNotices",
+     "creditUrl": "https://x.com/SpaceNotices/status/2132907382389063941",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "net": "2026-12-20"
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2132909565062897768",
+     "postedAt": "2026-12-15T18:44:02.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2132907746559164575",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-15T18:30:10.320Z",
+   "updatedAt": "2026-12-15T18:45:11.001Z",
    "rev": 3
   },
   {
@@ -5499,6 +5521,55 @@
      "post": "https://x.com/RGVaerialphotos/status/2132762607492936172",
      "status": "planned",
      "at": "2026-12-15T09:00:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_11tx4q8",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "licence",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-15T18:36:48.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2132907746559164575",
+     "postedAt": "2026-12-15T18:36:48.000Z",
+     "credit": "SpaceNotices",
+     "creditUrl": "https://x.com/SpaceNotices/status/2132907382389063941",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2132909565062897768",
+     "postedAt": "2026-12-15T18:44:02.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2132907746559164575",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T18:45:11.001Z",
+   "updatedAt": "2026-12-15T18:45:11.001Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-15T18:36:48.000Z",
+     "post": "https://x.com/NASASpaceflight/status/2132907746559164575",
+     "status": "done",
+     "at": "2026-12-15T18:36:48.000Z",
      "windowStart": null,
      "windowEnd": null
     }

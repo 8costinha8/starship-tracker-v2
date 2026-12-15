@@ -3214,6 +3214,35 @@
     "url": "https://x.com/TylerG1998/status/2132905458687963276"
    },
    "reposted": true
+  },
+  {
+   "id": "2132907746559164575",
+   "url": "https://x.com/NASASpaceflight/status/2132907746559164575",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16 has its regulatory approval! FAA Launch and Reentry License.\n\nLaunch is NET December 20. https://t.co/Uwkb5MImGF\n\n@SpaceNotices: The Starship launch and reentry license modification for Flight 16 has been published\n\nhttps://t.co/GqeQSal6hn https://t.co/4xIFkGBxq0",
+   "createdAt": "2026-12-15T18:36:48.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceNotices",
+    "url": "https://x.com/SpaceNotices/status/2132907382389063941"
+   }
+  },
+  {
+   "id": "2132909565062897768",
+   "url": "https://x.com/efraser77/status/2132909565062897768",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Starship Flight 16 has its regulatory approval! FAA Launch and Reentry License.\n\nLaunch is NET December 20. https://t.co/Uwkb5MImGF",
+   "createdAt": "2026-12-15T18:44:02.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2132907746559164575"
+   },
+   "reposted": true
   }
  ]
 }
