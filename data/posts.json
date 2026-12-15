@@ -3520,6 +3520,21 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2132960130283278564",
+   "url": "https://x.com/NASASpaceflight/status/2132960130283278564",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "We submitted Haven Station to NASA’s Commercial LEO Destinations program. Built on Haven-1's technology, it’s designed to succeed the ISS. Our approach: fly, learn, improve. Haven-1 is in integration, targeting launch in 2027. Ready to deliver for NASA. https://t.co/1DoOe4tiF4",
+   "createdAt": "2026-12-15T22:04:58.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "vast",
+    "url": "https://x.com/vast/status/2132929588091367741"
+   },
+   "reposted": true
   }
  ]
 }
