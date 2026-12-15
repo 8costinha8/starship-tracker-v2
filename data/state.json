@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-15T01:00:14.135Z",
+ "lastRunAt": "2026-12-15T01:15:13.534Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2132638342890360883",
+ "sinceId": "2132645519830987140",
  "health": {
-  "lastRun": "2026-12-15T01:00:14.135Z",
-  "lastRunMs": 15158,
-  "lastSuccess": "2026-12-15T01:00:14.135Z",
+  "lastRun": "2026-12-15T01:15:13.534Z",
+  "lastRunMs": 7774,
+  "lastSuccess": "2026-12-15T01:15:13.534Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-15T00:45:09.190Z",
+  "fetchedAt": "2026-12-15T01:15:13.534Z",
   "articles": [
    {
     "id": 41425,
@@ -364,6 +364,18 @@
     "handle": "dublerix",
     "url": "https://x.com/dublerix/status/2132415499506188351"
    },
+   "replyContext": true
+  },
+  {
+   "id": "2132643594792292449",
+   "url": "https://x.com/efraser77/status/2132643594792292449",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@SFGiants I’ll tell you when the lockouts over\n\n@SFGiants: We want to know where you were for these iconic moments in #SFGiants history 👀 https://t.co/4bn5kEhHfc",
+   "createdAt": "2026-12-15T01:07:10.000Z",
+   "inReplyToUserId": "43024351",
+   "media": [],
+   "quoted": null,
    "replyContext": true
   }
  ],

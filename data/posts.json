@@ -1165,6 +1165,40 @@
     "url": "https://x.com/_MaxQ_/status/2132637324190114168"
    },
    "reposted": true
+  },
+  {
+   "id": "2132643594792292449",
+   "url": "https://x.com/efraser77/status/2132643594792292449",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@SFGiants I’ll tell you when the lockouts over\n\n@SFGiants: We want to know where you were for these iconic moments in #SFGiants history 👀 https://t.co/4bn5kEhHfc",
+   "createdAt": "2026-12-15T01:07:10.000Z",
+   "inReplyToUserId": "43024351",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2132645519830987140",
+   "url": "https://x.com/Blobifie/status/2132645519830987140",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "One month since the first Starship catch.\n\nFlight 16 is targeting to launch as early as Sunday, December 20, pending regulatory approval → https://t.co/nMgQ5gsI4K https://t.co/DnW8wezqJb",
+   "createdAt": "2026-12-15T01:14:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132545648889114624/img/oI-1sQFGQHklCQeW.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2132551060375933140"
+   },
+   "reposted": true
   }
  ]
 }

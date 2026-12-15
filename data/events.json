@@ -2103,12 +2103,23 @@
      "factTier": "reported",
      "photoRank": 2,
      "net": "2026-12-20"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2132645519830987140",
+     "postedAt": "2026-12-15T01:14:49.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2132551060375933140",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-15T00:15:09.809Z",
+   "updatedAt": "2026-12-15T01:15:13.534Z",
    "rev": 3
   },
   {
