@@ -2406,6 +2406,46 @@
     "url": "https://x.com/stoke_space/status/2132837212953952527"
    },
    "reposted": true
+  },
+  {
+   "id": "2132845272317493285",
+   "url": "https://x.com/NASASpaceflight/status/2132845272317493285",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "The first integrated Stage 1 test at SLC-14 is COMPLETE. ✅\n\nWe conducted an inert wet dress rehearsal to load liquid oxygen and inert liquid nitrogen (rather than liquid natural gas fuel) into their respective tanks. A battery of tests produced nominal results. ☃️🚀 https://t.co/HyA3SOQVse",
+   "createdAt": "2026-12-15T14:28:33.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZlb2iYXIAA-W2Q.jpg",
+     "width": 3240,
+     "height": 2160,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZlb2iXW4AA6x73.jpg",
+     "width": 3240,
+     "height": 2160,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "stoke_space",
+    "url": "https://x.com/stoke_space/status/2132837212953952527"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2132845404324860137",
+   "url": "https://x.com/NASASpaceflight/status/2132845404324860137",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@stoke_space @AndyLapsa @Rkt_Da Excellent!\n\n@stoke_space: The first integrated Stage 1 test at SLC-14 is COMPLETE. ✅\n\nWe conducted an inert wet dress rehearsal to load liquid oxygen and inert liquid nitrogen (rather than liquid natural gas fuel) into their respective tanks. A battery of tests produced nominal results. ☃️🚀 https://t.co/HyA3SOQVse",
+   "createdAt": "2026-12-15T14:29:05.000Z",
+   "inReplyToUserId": "1175971050556801024",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
