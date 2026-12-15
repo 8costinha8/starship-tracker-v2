@@ -3243,6 +3243,45 @@
     "url": "https://x.com/NASASpaceflight/status/2132907746559164575"
    },
    "reposted": true
+  },
+  {
+   "id": "2132919146392195127",
+   "url": "https://x.com/StarbaseInfos/status/2132919146392195127",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚀 Starship Flight 16 · launch signals\n🔄 Status now: Go for Launch\nNET Dec 20, 21:00 UTC (3:00 PM CT) · T-5d 1h\n⬜ Beach closure: not posted yet\n⬜ Airspace TFR: not posted yet\n⬜ Marine hazard area: not posted yet\n0/3 official signals in\n#Starship #Starbase https://t.co/vUX2iyVftu",
+   "createdAt": "2026-12-15T19:22:06.000Z",
+   "inReplyToUserId": "1540341580158099457",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZmmqQiXAAAGd0K.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2132919735884947672",
+   "url": "https://x.com/Flight2Starship/status/2132919735884947672",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "T-122 hours to the 16th flight of Starship Super Heavy!!\n\nThe launch license for Starship Flight 16 has been released. https://t.co/KdYGnVnXa8 https://t.co/N7zxbSFh8O\n\n@Flight2Starship: Booster 23 has been lifted to catch height at Pad 2. It is going to rollback to Megabay 1 for final checkouts ahead of launch.\n\n📸Avidspace https://t.co/ghZGWEc1ru https://t.co/N2xU8OwHV4",
+   "createdAt": "2026-12-15T19:24:27.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZmnMX0XkAAgCJ9.jpg",
+     "width": 1033,
+     "height": 1166,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2131731766180483481"
+   }
   }
  ]
 }

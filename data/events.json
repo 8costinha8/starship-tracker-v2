@@ -2159,12 +2159,24 @@
      "factTier": "reported",
      "photoRank": 2,
      "net": "2026-12-20"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2132919146392195127",
+     "postedAt": "2026-12-15T19:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2132919146392195127",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-20",
+     "netAt": "2026-12-20T21:00:00.000Z"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-15T18:45:11.001Z",
+   "updatedAt": "2026-12-15T19:30:10.059Z",
    "rev": 3
   },
   {
@@ -4853,6 +4865,16 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2132919735884947672",
+     "postedAt": "2026-12-15T19:24:27.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2131731766180483481",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -4864,7 +4886,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T20:49:46.163Z",
+   "updatedAt": "2026-12-15T19:30:10.059Z",
    "versions": [
     {
      "changedAt": "2026-12-12T12:43:53.000Z",
@@ -5558,12 +5580,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2132919735884947672",
+     "postedAt": "2026-12-15T19:24:27.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2131731766180483481",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-15T18:45:11.001Z",
-   "updatedAt": "2026-12-15T18:45:11.001Z",
+   "updatedAt": "2026-12-15T19:30:10.059Z",
    "versions": [
     {
      "changedAt": "2026-12-15T18:36:48.000Z",
@@ -5574,6 +5606,78 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_17r71s6",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-15T19:22:06.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2132919146392195127",
+     "postedAt": "2026-12-15T19:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2132919146392195127",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T19:30:10.059Z",
+   "updatedAt": "2026-12-15T19:30:10.059Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-15T19:22:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2132919146392195127",
+     "status": "happening",
+     "at": "2026-12-15T19:22:06.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_c4hb2a",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "return_for_work",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-15T19:24:27.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "reason": "final_work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2132919735884947672",
+     "postedAt": "2026-12-15T19:24:27.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2131731766180483481",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-15T19:30:10.059Z",
+   "updatedAt": "2026-12-15T19:30:10.059Z"
   }
  ]
 }
