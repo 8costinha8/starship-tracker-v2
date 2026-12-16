@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T04:15:09.165Z",
+ "lastRunAt": "2026-12-16T04:30:10.111Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133051437626348021",
+ "sinceId": "2133055490179649671",
  "health": {
-  "lastRun": "2026-12-16T04:15:09.165Z",
-  "lastRunMs": 1095,
-  "lastSuccess": "2026-12-16T04:15:09.165Z",
+  "lastRun": "2026-12-16T04:30:10.111Z",
+  "lastRunMs": 2449,
+  "lastSuccess": "2026-12-16T04:30:10.111Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T04:00:09.195Z",
+  "fetchedAt": "2026-12-16T04:30:10.111Z",
   "launches": [
    {
     "flight": 16,
@@ -1483,6 +1483,18 @@
     "url": "https://x.com/torybruno/status/2132843145754988630"
    },
    "reposted": true
+  },
+  {
+   "id": "2133055490179649671",
+   "url": "https://x.com/elonmusk/status/2133055490179649671",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@XFreeze It’s insane\n\n@XFreeze: I honestly don't know how we got here\nBecause of some things that happened centuries ago, now you just let Black people be as sick and dangerously evil as they want, become complete monsters, and pretend it's normal\n\nThey're literally on a stage in France skewering white babies and everybody just tolerates it\n\nI don't even know what to call this, it's some of the most evil shit I've ever seen",
+   "createdAt": "2026-12-16T04:23:53.000Z",
+   "inReplyToUserId": "1818311005698678784",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
