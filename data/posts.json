@@ -4567,6 +4567,50 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133050481371172869",
+   "url": "https://x.com/Blobifie/status/2133050481371172869",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Is Starliner getting a new ride? Patents released by Blue Origin seem to show Starliner riding on top of New Glenn, with the name” Reconfigurable Space Vehicle.”\n\nThis document shows potential configurations for Starliner, but the most interesting one is where Starliner rides on top of its own module. It kinda reminds me of Japan’s cancelled Fuji spacecraft.\n\nWill this happen? Potentially, but nothing has been confirmed up to this point.",
+   "createdAt": "2026-12-16T04:03:59.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZocpI6XYAAX6i1.jpg",
+     "width": 2458,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Echo5550",
+    "url": "https://x.com/Echo5550/status/2133048871601266720"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133051437626348021",
+   "url": "https://x.com/Blobifie/status/2133051437626348021",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Blue Ring has a new name: Raven. \n\nSame spacecraft. A name that better reflects the team behind it and what it was built to do. \n  \nAgile. Resourceful. Intelligent. Built for communications, national security, and beyond. Proud to introduce the Raven. https://t.co/2StJKrllXS",
+   "createdAt": "2026-12-16T04:07:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132843039014236161/img/3Ep0QFf_VOc4eFno.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "torybruno",
+    "url": "https://x.com/torybruno/status/2132843145754988630"
+   },
+   "reposted": true
   }
  ]
 }
