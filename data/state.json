@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T15:30:10.338Z",
+ "lastRunAt": "2026-12-16T15:45:17.188Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133222360681791907",
+ "sinceId": "2133226645297471678",
  "health": {
-  "lastRun": "2026-12-16T15:30:10.338Z",
-  "lastRunMs": 284,
-  "lastSuccess": "2026-12-16T15:30:10.338Z",
+  "lastRun": "2026-12-16T15:45:17.188Z",
+  "lastRunMs": 18796,
+  "lastSuccess": "2026-12-16T15:45:17.188Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T15:15:14.081Z",
+  "fetchedAt": "2026-12-16T15:45:17.188Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T15:00:11.214Z",
+  "fetchedAt": "2026-12-16T15:45:17.188Z",
   "articles": [
    {
     "id": 41425,
@@ -545,6 +545,79 @@
    "text": "@TRobinsonNewEra Good for you\n\n@TRobinsonNewEra: I genuinely thought I was going back to prison today.\n\nSitting there in court, I was already thinking about arriving at Wandsworth.\n\nInstead, I’m going home to have Christmas dinner with my kids. ❤️\n\nGod is good. 🙏 https://t.co/svVhkvM98w",
    "createdAt": "2026-12-16T15:26:58.000Z",
    "inReplyToUserId": "374712154",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133223376802251182",
+   "url": "https://x.com/Blobifie/status/2133223376802251182",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@megagoose11 Slop\nGem\nSlop\nGem\nSlop\nSlop (High Quality)\n\n@megagoose11: Sometimes I really do wonder about my role in this community\n\n“Added you to their list Spitter” https://t.co/FokcV5qNyX",
+   "createdAt": "2026-12-16T15:31:01.000Z",
+   "inReplyToUserId": "1800179877879898112",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133225462105268416",
+   "url": "https://x.com/Blobifie/status/2133225462105268416",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "🚨ATTENTION!!! \n\nHere is my cat\n\nThat is all. https://t.co/qBca2rqrU2",
+   "createdAt": "2026-12-16T15:39:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqmqoEW4AATR2V.jpg",
+     "width": 1536,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Aquatic_SCP",
+    "url": "https://x.com/Aquatic_SCP/status/2133200631355556043"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133226175799648491",
+   "url": "https://x.com/elonmusk/status/2133226175799648491",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@AmyMek ❤️\n\n@AmyMek: @elonmusk Thank you for being such a loyal friend and fighting for Tommy. It mattered in such a major way. You have a good heart.",
+   "createdAt": "2026-12-16T15:42:08.000Z",
+   "inReplyToUserId": "954124423",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133226586359083448",
+   "url": "https://x.com/elonmusk/status/2133226586359083448",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Today I learned that one of the biggest bottlenecks in studying ancient history is the shortage of people who can actually read the manuscripts we already have.\n\nWhat an exciting application of AI.",
+   "createdAt": "2026-12-16T15:43:46.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "luismbat",
+    "url": "https://x.com/luismbat/status/2133216416396718314"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133226645297471678",
+   "url": "https://x.com/Blobifie/status/2133226645297471678",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@megagoose11 I retract my compliment\n\n@megagoose11: @Blobifie “Jarvis, mingle this guys dingle” https://t.co/0rDKC1dkQB",
+   "createdAt": "2026-12-16T15:44:00.000Z",
+   "inReplyToUserId": "1800179877879898112",
    "media": [],
    "quoted": null,
    "replyContext": true
