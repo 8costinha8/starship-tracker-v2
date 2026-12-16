@@ -143,6 +143,18 @@
    "at": "2026-12-16T11:15:09.710Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1ikur5u",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure",
+   "body": "Road closure tomorrow for a rollout",
+   "link": "#/updates",
+   "at": "2026-12-16T14:45:10.011Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

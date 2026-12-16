@@ -5595,6 +5595,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133210059299541013",
+   "url": "https://x.com/StarbaseInfos/status/2133210059299541013",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Pad\n🕒 Dec 17, 10:00 AM → 2:00 PM CT\n🌐 Dec 17, 16:00 → 20:00 UTC\n⏳ Starts in 1d 1h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/gcm49gewie",
+   "createdAt": "2026-12-16T14:38:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqvPlmWgAAWpUc.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
