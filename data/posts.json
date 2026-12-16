@@ -6676,6 +6676,46 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2133307923858379200",
+   "url": "https://x.com/NASASpaceflight/status/2133307923858379200",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16 has been added to the FAA Operations Advisory for NET December 20 at 21:00 UTC\n\nhttps://t.co/4soLLzb6ms https://t.co/ALlTF87hYg",
+   "createdAt": "2026-12-16T21:06:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZsH0vwXEAA3daC.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceNotices",
+    "url": "https://x.com/SpaceNotices/status/2133307597788741811"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133309212289605838",
+   "url": "https://x.com/StarbaseInfos/status/2133309212289605838",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nMasseys to Production\n🕒 Dec 16, 11:59 PM → Dec 17, 4:00 AM CT\n🌐 Dec 17, 05:59 → 10:00 UTC\n⏳ Starts in 8h\nLikely vehicle transport to/from the Massey's test site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/wVmUvV49EN",
+   "createdAt": "2026-12-16T21:12:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZsJbGoWcAAIlPC.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
