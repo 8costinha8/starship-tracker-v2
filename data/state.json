@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T18:30:11.297Z",
+ "lastRunAt": "2026-12-16T18:45:10.991Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133268043531010192",
+ "sinceId": "2133271025706291367",
  "health": {
-  "lastRun": "2026-12-16T18:30:11.297Z",
-  "lastRunMs": 8196,
-  "lastSuccess": "2026-12-16T18:30:11.297Z",
+  "lastRun": "2026-12-16T18:45:10.991Z",
+  "lastRunMs": 5277,
+  "lastSuccess": "2026-12-16T18:45:10.991Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T18:00:11.720Z",
+  "fetchedAt": "2026-12-16T18:45:10.991Z",
   "articles": [
    {
     "id": 41425,
@@ -979,6 +979,40 @@
      "type": "photo"
     }
    ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133270824677462294",
+   "url": "https://x.com/elonmusk/status/2133270824677462294",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "🇬🇧 “The only man they arrested was my father”\n\nA Rotherham Pakistani grooming gang victim has described how police arrested her father when he tried to save her.\n\nIn 2005 she was sexually abused by a group of men for ten weeks. Her father reported her disappearances to South Yorkshire Police more than 200 times. Officers accused the parents of failing to control their daughter.\n\nWhen he found where she was being held, he tried to take her himself. Police arrested him, ordered him not to return, then detained him again when he tried a second time. Years later, several of the men who abused her were sentenced to prison.\n\nThe 2014 Alexis Jay inquiry already documented at least two cases of fathers being arrested while trying to rescue their daughters. In other cases police arrested the underage victims themselves. https://t.co/Rh3oPFON7v",
+   "createdAt": "2026-12-16T18:39:33.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZkohPDW0AAzKxG.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "visegrad24",
+    "url": "https://x.com/visegrad24/status/2133246691868598752"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133271025706291367",
+   "url": "https://x.com/elonmusk/status/2133271025706291367",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@visegrad24 They arrested the father of the little girl who was being gangraped when he tried to rescue her\n\n@visegrad24: 🇬🇧 “The only man they arrested was my father”\n\nA Rotherham Pakistani grooming gang victim has described how police arrested her father when he tried to save her.\n\nIn 2005 she was sexually abused by a group of men for ten weeks. Her father reported her disappearances to South Yorkshire Police more than 200 times. Officers accused the parents of failing to control their daughter.\n\nWhen he found where she was being held, he tried to take her himself. Police arrested him, ordered him not to return, then detained him again when he tried a second time. Years later, several of the men who abused her were sentenced to prison.\n\nThe 2014 Alexis Jay inquiry already documented at least two cases of fathers being arrested while trying to rescue their daughters. In other cases police arrested the underage victims themselves. https://t.co/Rh3oPFON7v",
+   "createdAt": "2026-12-16T18:40:21.000Z",
+   "inReplyToUserId": "1222773302441148416",
+   "media": [],
    "quoted": null,
    "replyContext": true
   }
