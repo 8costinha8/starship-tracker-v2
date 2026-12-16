@@ -6716,6 +6716,62 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133310176145162534",
+   "url": "https://x.com/NASASpaceflight/status/2133310176145162534",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "We hit a new annual launch record this year. We're set to beat it in 2027. \n\nWith more launches than ever on the manifest and increased rocket production rates, we're building new test infrastructure to match demand. \n\nMore launches, streamlined speed, same testing rigor = increased, reliable access to space.",
+   "createdAt": "2026-12-16T21:15:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133286106116603904/img/CC_fNMMzYx6Ude3b.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "RocketLab",
+    "url": "https://x.com/RocketLab/status/2133292273106620471"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133310216196538718",
+   "url": "https://x.com/NASASpaceflight/status/2133310216196538718",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@RocketLab Some nice TVC action in this vid!\n\n@RocketLab: We hit a new annual launch record this year. We're set to beat it in 2027. \n\nWith more launches than ever on the manifest and increased rocket production rates, we're building new test infrastructure to match demand. \n\nMore launches, streamlined speed, same testing rigor = increased, reliable access to space.",
+   "createdAt": "2026-12-16T21:16:05.000Z",
+   "inReplyToUserId": "91145174",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133312523562827875",
+   "url": "https://x.com/efraser77/status/2133312523562827875",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Starship Flight 16 has been added to the FAA Operations Advisory for NET December 20 at 21:00 UTC\n\nhttps://t.co/4soLLzb6ms https://t.co/ALlTF87hYg",
+   "createdAt": "2026-12-16T21:25:15.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZsH0vwXEAA3daC.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceNotices",
+    "url": "https://x.com/SpaceNotices/status/2133307597788741811"
+   },
+   "reposted": true
   }
  ]
 }
