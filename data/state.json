@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T11:45:11.928Z",
+ "lastRunAt": "2026-12-16T12:00:16.487Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133166302995058905",
+ "sinceId": "2133170348590051432",
  "health": {
-  "lastRun": "2026-12-16T11:45:11.928Z",
-  "lastRunMs": 3568,
-  "lastSuccess": "2026-12-16T11:45:11.928Z",
+  "lastRun": "2026-12-16T12:00:16.487Z",
+  "lastRunMs": 32678,
+  "lastSuccess": "2026-12-16T12:00:16.487Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T11:30:13.328Z",
+  "fetchedAt": "2026-12-16T12:00:16.487Z",
   "launches": [
    {
     "flight": 16,
@@ -468,6 +468,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133170348590051432",
+   "url": "https://x.com/Blobifie/status/2133170348590051432",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "&gt;Touches down in a desert instead of the ocean\n&gt;Entirely covered in thermal blankets\n&gt;Next mission keeps the same designation if the previous failed \n&gt;Now has an orbital module \nStarliner is spiritually Soyuz https://t.co/1Dm9pjvGyu https://t.co/67Wa8xbp1V",
+   "createdAt": "2026-12-16T12:00:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqDhk-asAA_oc9.png",
+     "width": 1099,
+     "height": 862,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceBasedFox",
+    "url": "https://x.com/SpaceBasedFox/status/2133164287283900621"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
