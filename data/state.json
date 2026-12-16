@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T12:00:16.487Z",
+ "lastRunAt": "2026-12-16T12:15:11.894Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133170348590051432",
+ "sinceId": "2133173400801591666",
  "health": {
-  "lastRun": "2026-12-16T12:00:16.487Z",
-  "lastRunMs": 32678,
-  "lastSuccess": "2026-12-16T12:00:16.487Z",
+  "lastRun": "2026-12-16T12:15:11.894Z",
+  "lastRunMs": 4842,
+  "lastSuccess": "2026-12-16T12:15:11.894Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -488,6 +488,28 @@
    "quoted": {
     "handle": "SpaceBasedFox",
     "url": "https://x.com/SpaceBasedFox/status/2133164287283900621"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133170587342450823",
+   "url": "https://x.com/Blobifie/status/2133170587342450823",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "thank god it didn't overreact https://t.co/gmllrSuFjB",
+   "createdAt": "2026-12-16T12:01:15.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133137014107037696/img/XbGIFaL5-UP69DXe.jpg",
+     "width": 1280,
+     "height": 800,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "grace3D",
+    "url": "https://x.com/grace3D/status/2133137029408117131"
    },
    "reposted": true
   }
