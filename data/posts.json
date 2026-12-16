@@ -5525,6 +5525,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133185957998608740",
+   "url": "https://x.com/NASASpaceflight/status/2133185957998608740",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "𝗠𝗜𝗨𝗥𝗔 𝟱 𝘀𝘁𝗮𝗴𝗲 𝟭 𝗲𝗻𝗴𝗶𝗻𝗲 𝗾𝘂𝗮𝗹𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗰𝗮𝗺𝗽𝗮𝗶𝗴𝗻. 𝟭𝟮𝟬 𝘀𝗲𝗰𝗼𝗻𝗱𝘀 𝗼𝗳 𝗧𝗘𝗣𝗥𝗘𝗟-𝗖 𝗵𝗼𝘁 𝗳𝗶𝗿𝗲.\n \nTEPREL-C hot fire test complete. Developed internally by PLD Space with proprietary technology. This engine is 100% designed, manufactured and tested in-house, including the combustion chamber, turbomachinery and power-pack, feed lines and all avionics hardware.\n \nOne more test behind us. One more step towards MIURA 5's first flight. That's how progress is built. MIURA 5 maiden flight is closer today.",
+   "createdAt": "2026-12-16T13:02:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133161188175265792/img/9D8lySVH0ZE0klvy.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "PLD_Space",
+    "url": "https://x.com/PLD_Space/status/2133161570310013280"
+   },
+   "reposted": true
   }
  ]
 }
