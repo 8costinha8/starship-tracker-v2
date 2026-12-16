@@ -8323,6 +8323,41 @@
    "v": 1,
    "at": "2026-12-16T02:15:10.423Z",
    "drafts": []
+  },
+  "2133027607516168244": {
+   "v": 1,
+   "at": "2026-12-16T02:45:09.617Z",
+   "drafts": [
+    {
+     "post": "2133027607516168244",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "unknown",
+     "status": "happening",
+     "place": "masseys",
+     "from": null,
+     "at": "2026-12-16T02:33:06.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
