@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T07:30:10.435Z",
+ "lastRunAt": "2026-12-16T07:45:09.792Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133099524847472986",
+ "sinceId": "2133104388302622937",
  "health": {
-  "lastRun": "2026-12-16T07:30:10.435Z",
-  "lastRunMs": 28711,
-  "lastSuccess": "2026-12-16T07:30:10.435Z",
+  "lastRun": "2026-12-16T07:45:09.792Z",
+  "lastRunMs": 19578,
+  "lastSuccess": "2026-12-16T07:45:09.792Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -1527,6 +1527,25 @@
    "createdAt": "2026-12-16T07:14:11.000Z",
    "inReplyToUserId": "1197036111341604870",
    "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133102759054590197",
+   "url": "https://x.com/Blobifie/status/2133102759054590197",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@standardcritter @skylynyan Omg so thats where this lady ive seen on twitter is from https://t.co/iYPZX6mXDS\n\n@standardcritter: @Blobifie @skylynyan Like the protagonist of money for girls: amortized??? Awesome!!",
+   "createdAt": "2026-12-16T07:31:43.000Z",
+   "inReplyToUserId": "2089683739274346496",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZpNmsXbUAAhvEy.png",
+     "width": 250,
+     "height": 250,
+     "type": "photo"
+    }
+   ],
    "quoted": null,
    "replyContext": true
   }

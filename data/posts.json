@@ -4745,6 +4745,98 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2132966352113844699"
    }
+  },
+  {
+   "id": "2133102759054590197",
+   "url": "https://x.com/Blobifie/status/2133102759054590197",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@standardcritter @skylynyan Omg so thats where this lady ive seen on twitter is from https://t.co/iYPZX6mXDS\n\n@standardcritter: @Blobifie @skylynyan Like the protagonist of money for girls: amortized??? Awesome!!",
+   "createdAt": "2026-12-16T07:31:43.000Z",
+   "inReplyToUserId": "2089683739274346496",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZpNmsXbUAAhvEy.png",
+     "width": 250,
+     "height": 250,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133104324536570196",
+   "url": "https://x.com/Blobifie/status/2133104324536570196",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "3,463 hours (144 days) after Ship 40 made history as the first starship to survive tip over in the indian ocean and became the first 2nd stage of a rocket to be recovered, Workers have begun removing its aft flaps. \n\nThis could signal the end of Ship 40 😥 https://t.co/M9IfsyLTnM https://t.co/0oRkk9JPmq\n\n@Blobifie: Ship 40 was moved out of Megabay 2 and was then moved into the 1st left bay of the Gigabay's starfactory facing aisle. \n\nThis is the first time a vehicle has been inside the Gigabay! Though its unknown what they plan on doing with it while its inside there. https://t.co/h0IyhPdWx7 https://t.co/nudfHeGjlk",
+   "createdAt": "2026-12-16T07:37:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZpOvIEaUAAqjWY.jpg",
+     "width": 946,
+     "height": 1012,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133104075197825024/img/0fes4Mtp4QmMFCGV.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZpO9ODaoAAO69v.jpg",
+     "width": 4096,
+     "height": 1891,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2119307301056344128"
+   }
+  },
+  {
+   "id": "2133104388302622937",
+   "url": "https://x.com/Blobifie/status/2133104388302622937",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Dismantling taking down the flap of starship. https://t.co/k6M3yWbNC4",
+   "createdAt": "2026-12-16T07:38:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZovm0xXwAAWxIx.jpg",
+     "width": 1848,
+     "height": 4000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZovnnWXsAAVWo9.jpg",
+     "width": 1891,
+     "height": 4096,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZovoPDWMAASI53.jpg",
+     "width": 1891,
+     "height": 4096,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZovo1eWgAA3XFf.jpg",
+     "width": 4096,
+     "height": 1891,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "theshapeofstars",
+    "url": "https://x.com/theshapeofstars/status/2133069758492819779"
+   },
+   "reposted": true
   }
  ]
 }

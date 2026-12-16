@@ -63,6 +63,14 @@
    "vehicle": null,
    "status": "happening",
    "reason": "unknown type (review as newType)"
+  },
+  {
+   "at": "2026-12-16T07:45:09.792Z",
+   "post": "https://x.com/Blobifie/status/2133104388302622937",
+   "type": "unknown",
+   "vehicle": "S40",
+   "status": "happening",
+   "reason": "unknown type (review as newType)"
   }
  ],
  "unnamed": [

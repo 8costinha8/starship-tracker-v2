@@ -5800,6 +5800,66 @@
    "photoLock": false,
    "createdAt": "2026-12-16T07:30:10.435Z",
    "updatedAt": "2026-12-16T07:30:10.435Z"
+  },
+  {
+   "id": "ev_1q5itt",
+   "vehicle": "S40",
+   "vehicleKind": "ship",
+   "type": "move",
+   "status": "done",
+   "place": "gigabay",
+   "at": "2026-12-16T07:37:56.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "from": "mega_bay_2"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133104324536570196",
+     "postedAt": "2026-12-16T07:37:56.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2119307301056344128",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZpOvIEaUAAqjWY.jpg",
+       "width": 946,
+       "height": 1012,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133104075197825024/img/0fes4Mtp4QmMFCGV.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZpO9ODaoAAO69v.jpg",
+       "width": 4096,
+       "height": 1891,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T07:45:09.792Z",
+   "updatedAt": "2026-12-16T07:45:09.792Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-16T07:37:56.000Z",
+     "post": "https://x.com/Blobifie/status/2133104324536570196",
+     "status": "done",
+     "at": "2026-12-16T07:37:56.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
