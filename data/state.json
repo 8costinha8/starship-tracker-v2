@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T03:30:15.975Z",
+ "lastRunAt": "2026-12-16T03:45:10.841Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133041609360966133",
+ "sinceId": "2133045628624318827",
  "health": {
-  "lastRun": "2026-12-16T03:30:15.975Z",
-  "lastRunMs": 18390,
-  "lastSuccess": "2026-12-16T03:30:15.975Z",
+  "lastRun": "2026-12-16T03:45:10.841Z",
+  "lastRunMs": 6743,
+  "lastSuccess": "2026-12-16T03:45:10.841Z",
   "failuresInRow": 0
  },
  "ll2": {

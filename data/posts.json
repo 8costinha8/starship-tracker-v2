@@ -4446,6 +4446,89 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133043021277229056",
+   "url": "https://x.com/efraser77/status/2133043021277229056",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "NSF's @colleenadastra captured this evening's fire at the Starbase Massey's Test Site - SpaceX has confirmed it has been extinguished and that it was unrelated to Ship 45, currently on the stand. https://t.co/CTP6sSPsSU",
+   "createdAt": "2026-12-16T03:34:20.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZoWBZzXkAAQtUP.jpg",
+     "width": 4096,
+     "height": 2305,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2133041609360966133"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133043133403513301",
+   "url": "https://x.com/NASASpaceflight/status/2133043133403513301",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Forgive me, but I can already tell this reply might get a bit lengthy. I will say that anyone who knows me or works for me would know that I would never say, “Not my problem.” \n\nNow, you are asking about continuity of the revised architecture, and I will get to the changes I think will endure, but I also recognize the question may be another way of expressing some frustration that we made any changes at all. This is somewhat repetitive, as I have actually spoken publicly quite a bit about all these points, from the rationale behind the present architecture changes and what was unworkable and uneconomical within the timeframes available to why sitting on our hands was never an option. That is not how we did it in our glory days. The OIG reports over the last few decades tell you how well it’s worked since, and it’s not how we will do it now. But the changes of the day are also not meant to endure forever. At some point in the future, there will be simpler, more economical paths to the lunar surface, and I suspect that pairing Orion with other launch vehicles and using transfer stages to get to the landers will make lunar missions more affordable and hopefully routine.\n\nI have also spoken about why brand-new programs like Moon Base and what we are doing with “Nuclear NASA” and the SR missions will proceed in a logical, iterative way, so we can build up to doing the extraordinarily hard things. Fundamentally, this will make it very easy for future administrations to dial those efforts up or down and avoid building a “too big to fail” monstrosity that is obsolete before the hardware is delivered. Because with the missions ahead and all we might learn, why would we tolerate needless delays. \n\nThe key to all this, though, is an empowered workforce, putting NASA back in charge of NASA and focusing resources on the main objectives. And I think it’s fair to say that for a few decades, everyone but NASA was in charge, and money was spent to spread happiness vs. programmatic excellence or expedience. We are restoring the agency’s organic capabilities, recognizing that industry priorities are not always NASA priorities. We rebuilt the workforce to over 20,000 civil servants this year, the highest since 1997, and got the machine shops going again so we can be builders again. We are already seeing that with the SLS QD and the Artemis III spacer, and there will be many more examples as the team rebuilds those muscles. We have deployed NASA personnel across all the programs and throughout the supply chain to drive outcomes, because everyone can use a little NASA help. We will leverage the best industry in the world in every way we can to accelerate the mission while retaining the ability to do what has no economic model but needs to be done for the good of the nation and humanity.\n\nAnd will it hold? I certainly hope so. We are putting a lot of thought into it, we have put a lot of wins this year, and despite the doubters, we have had bipartisan support in Congress, from the Senate authorization bill earlier this year to the 2026 bill that was unveiled last week. We have briefed Congress on the reality of the second space race and how the third should never be in question, providing roadmap recommendations into the 2040s. The political support and political will are there. We will see if Congress can find a way to fund the $2 billion supplemental request backed by the White House, but if they don’t, it’s not for any lack of love for the agency or support for the direction we need to go.\n\nSo despite the affinity for EUS that seems to be all-consuming for a subset of the community, there is no denying we needed a kick stage to get Orion to LLO, and we would have needed one with EUS just the same. The only alternative is to sit back and say NRHO was part of some grand design of greatness and that it should always have been the landers’ job to cover the distance from there. As I have said before, it is a lazy way to relieve NASA of the near-impossible burden we should always own.\n\nSo for those who are uncomfortable with the pace of change, find a way to adjust, because we are still a long way from the agility of our heyday, but I will say we are getting our swagger back. Take comfort that we are not going to fly an unsafe rocket, that the decisions are going through the right channels, and that we have been in lockstep with the Aerospace Safety Advisory Panel from the start, and while consensus from Discord would be nice, it is hardly a requirement.  If Centaur and a Castor kick stage are what it takes to get Orion where we need it and help the landers do the job when we need it done, so be it, because at long last, we will have returned to the Moon.\n\nHope the reply meets your expectations. Have a good night, Happy Holidays, and Merry Christmas!",
+   "createdAt": "2026-12-16T03:34:47.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASAAdmin",
+    "url": "https://x.com/NASAAdmin/status/2133037852355088537"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133045628624318827",
+   "url": "https://x.com/Blobifie/status/2133045628624318827",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Patent from Blue origin with Starliner flying on New Glenn with a mission module \n\nPatent Number is US-12829272-B1\n\nhttps://t.co/2PsXTPApEC https://t.co/84XUbIcSnK",
+   "createdAt": "2026-12-16T03:44:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZoQt22W0AA3AZw.jpg",
+     "width": 640,
+     "height": 886,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZoQuEdWgAA2nTy.jpg",
+     "width": 640,
+     "height": 442,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZoQuOfXYAA6YXP.jpg",
+     "width": 640,
+     "height": 713,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZoQuZ1WkAEXn6C.jpg",
+     "width": 640,
+     "height": 677,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZoQuknWwAE4gIb.jpg",
+     "width": 640,
+     "height": 510,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "K3PLRLEAF",
+    "url": "https://x.com/K3PLRLEAF/status/2133035769082020044"
+   },
+   "reposted": true
   }
  ]
 }
