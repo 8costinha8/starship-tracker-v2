@@ -6804,6 +6804,46 @@
     "handle": "SpaceNotices",
     "url": "https://x.com/SpaceNotices/status/2133307597788741811"
    }
+  },
+  {
+   "id": "2133324747416928753",
+   "url": "https://x.com/NASASpaceflight/status/2133324747416928753",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "We're making steady progress on Artemis III!\n\nThe spacer completed primer applications, including the addition of a U.S. flag, and teams are continuing to install brackets and cables.\n\nThe LVSA also completed primer work ahead of its thermal protection spray foam application. https://t.co/eouoK9Tu2z",
+   "createdAt": "2026-12-16T22:13:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZr_zN_X0AEGLoO.jpg",
+     "width": 6000,
+     "height": 4000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZr_0WwXgAA1OtK.jpg",
+     "width": 7008,
+     "height": 4672,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZr_1HtXAAA4Fi9.jpg",
+     "width": 4476,
+     "height": 5968,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZr_2BxXsAEuvtl.jpg",
+     "width": 4240,
+     "height": 2832,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "NASA_Marshall",
+    "url": "https://x.com/NASA_Marshall/status/2133298682850103504"
+   },
+   "reposted": true
   }
  ]
 }
