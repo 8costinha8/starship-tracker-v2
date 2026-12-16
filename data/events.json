@@ -5794,12 +5794,29 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133131703770300713",
+     "postedAt": "2026-12-16T09:26:44.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2133104324536570196",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133131534903508992/img/j4ijQI8PqtOL3TTJ.jpg",
+       "width": 640,
+       "height": 640,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T07:30:10.435Z",
-   "updatedAt": "2026-12-16T07:30:10.435Z"
+   "updatedAt": "2026-12-16T09:30:15.264Z"
   },
   {
    "id": "ev_1q5itt",
