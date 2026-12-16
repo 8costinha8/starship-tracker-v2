@@ -5077,6 +5077,28 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2133104324536570196"
    }
+  },
+  {
+   "id": "2133133151514042578",
+   "url": "https://x.com/elonmusk/status/2133133151514042578",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "A Tesla Cybertruck helped save a father and his daughter’s lives after being hit 13 TIMES during an armed ambush in Bolivia\n\nOn December 14, businessman Rafael Paz Aguilera was returning home with his daughter in Santa Cruz when at least five armed attackers opened fire on their Cybertruck\n\nDespite the vehicle being hit 13 TIMES, neither the father nor his daughter was struck by a bullet\n\nHis daughter escaped completely unharmed, while he sustained only minor injuries to his left arm from shattered glass\n\nSanta Cruz’s public security secretary credited the Cybertruck with helping them survive and indicated that this particular vehicle had additional armor beyond its factory specifications\n\nA father and his daughter survived a terrifying attack and made it out alive together\n\n https://t.co/yygWGg4CFD",
+   "createdAt": "2026-12-16T09:32:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132963201977339904/img/FyPZKttnPZy6PTpF.jpg",
+     "width": 1260,
+     "height": 600,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "XFreeze",
+    "url": "https://x.com/XFreeze/status/2133097658499907834"
+   },
+   "reposted": true
   }
  ]
 }
