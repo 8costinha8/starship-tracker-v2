@@ -4638,6 +4638,68 @@
     "url": "https://x.com/SpaceX/status/2133033120706216370"
    },
    "reposted": true
+  },
+  {
+   "id": "2133069048720273553",
+   "url": "https://x.com/efraser77/status/2133069048720273553",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Is Starliner getting a new ride? Patents released by Blue Origin seem to show Starliner riding on top of New Glenn, with the name” Reconfigurable Space Vehicle.”\n\nThis document shows potential configurations for Starliner, but the most interesting one is where Starliner rides on top of its own module. It kinda reminds me of Japan’s cancelled Fuji spacecraft.\n\nWill this happen? Potentially, but nothing has been confirmed up to this point.",
+   "createdAt": "2026-12-16T05:17:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZocpI6XYAAX6i1.jpg",
+     "width": 2458,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Echo5550",
+    "url": "https://x.com/Echo5550/status/2133048871601266720"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133069555874558042",
+   "url": "https://x.com/efraser77/status/2133069555874558042",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Ship 40 has had one of its aft flaps removed in the Gigabay tonight. Is this the end for our dear friend Starboat???\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/bkunci6K0k",
+   "createdAt": "2026-12-16T05:19:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133069149505294336/img/GqqCNujfu_ZQC4vd.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133072172805730536",
+   "url": "https://x.com/NASASpaceflight/status/2133072172805730536",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 40 has had one of its aft flaps removed in the Gigabay tonight. Is this the end for our dear friend Starboat???\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/bkunci6K0k",
+   "createdAt": "2026-12-16T05:30:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133069149505294336/img/GqqCNujfu_ZQC4vd.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "efraser77",
+    "url": "https://x.com/efraser77/status/2133069555874558042"
+   },
+   "reposted": true
   }
  ]
 }

@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T05:15:11.287Z",
+ "lastRunAt": "2026-12-16T05:30:20.668Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133066959835255001",
+ "sinceId": "2133072172805730536",
  "health": {
-  "lastRun": "2026-12-16T05:15:11.287Z",
-  "lastRunMs": 3419,
-  "lastSuccess": "2026-12-16T05:15:11.287Z",
+  "lastRun": "2026-12-16T05:30:20.668Z",
+  "lastRunMs": 9747,
+  "lastSuccess": "2026-12-16T05:30:20.668Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T05:00:13.810Z",
+  "fetchedAt": "2026-12-16T05:30:20.668Z",
   "launches": [
    {
     "flight": 16,
@@ -1495,6 +1495,28 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133069048720273553",
+   "url": "https://x.com/efraser77/status/2133069048720273553",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Is Starliner getting a new ride? Patents released by Blue Origin seem to show Starliner riding on top of New Glenn, with the name” Reconfigurable Space Vehicle.”\n\nThis document shows potential configurations for Starliner, but the most interesting one is where Starliner rides on top of its own module. It kinda reminds me of Japan’s cancelled Fuji spacecraft.\n\nWill this happen? Potentially, but nothing has been confirmed up to this point.",
+   "createdAt": "2026-12-16T05:17:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZocpI6XYAAX6i1.jpg",
+     "width": 2458,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Echo5550",
+    "url": "https://x.com/Echo5550/status/2133048871601266720"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
