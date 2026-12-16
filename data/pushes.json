@@ -179,6 +179,18 @@
    "at": "2026-12-16T16:30:12.426Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_130ea8w",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking · Flight 17",
+   "body": "Wet dress rehearsal tomorrow",
+   "link": "#/road/17/B24",
+   "at": "2026-12-16T17:30:10.064Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

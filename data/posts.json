@@ -6121,6 +6121,142 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133251132567032065",
+   "url": "https://x.com/NASASpaceflight/status/2133251132567032065",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 17: SpaceX plans to perform a Wet Dress Rehearsal of Booster 24 at LC-39A tomorrow, between 12:00-20:00 EST (17:00–01:00 UTC), per the PA system at the KSC Press Site.\n\nThis test will mark the first test of a Starship vehicle on the Space Coast.\n\n@NASASpaceflight | https://t.co/a8M3dIiBFb",
+   "createdAt": "2026-12-16T17:21:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133248123250081793/img/Wk8WvtkQEPjEfr1S.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "_jaykeegan_",
+    "url": "https://x.com/_jaykeegan_/status/2133248843416326621"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133251222199275728",
+   "url": "https://x.com/SpaceX/status/2133251222199275728",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida. Next up, the vehicle will be transported vertically to Starship’s 39A launch pad for a series of tests, including the first propellant loading operation on the newly built pad https://t.co/Wz8Ad3wmxy",
+   "createdAt": "2026-12-16T17:21:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrUYVYXYAA8cw_.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUaorXQAA6-oP.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUc3GXYAAiyDF.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUe9HW0AAf-gS.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUgsyXYAALfiU.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUhuTWsAIjhxn.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133251374154756484",
+   "url": "https://x.com/Flight2Starship/status/2133251374154756484",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida. Next up, the vehicle will be transported vertically to Starship’s 39A launch pad for a series of tests, including the first propellant loading operation on the newly built pad https://t.co/Wz8Ad3wmxy",
+   "createdAt": "2026-12-16T17:22:16.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrUYVYXYAA8cw_.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUaorXQAA6-oP.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUc3GXYAAiyDF.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUe9HW0AAf-gS.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUgsyXYAALfiU.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUhuTWsAIjhxn.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133251222199275728"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133251845095297431",
+   "url": "https://x.com/NASASpaceflight/status/2133251845095297431",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Exciting times. We'll be streaming the roll to 39A tonight and the tanking test tomorrow. https://t.co/NRWSyjz0KU\n\n@SpaceX: Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida. Next up, the vehicle will be transported vertically to Starship’s 39A launch pad for a series of tests, including the first propellant loading operation on the newly built pad https://t.co/Wz8Ad3wmxy",
+   "createdAt": "2026-12-16T17:24:08.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133251222199275728"
+   }
   }
  ]
 }
