@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T02:45:09.617Z",
+ "lastRunAt": "2026-12-16T03:00:11.018Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133027607516168244",
+ "sinceId": "2133033687298257361",
  "health": {
-  "lastRun": "2026-12-16T02:45:09.617Z",
-  "lastRunMs": 10940,
-  "lastSuccess": "2026-12-16T02:45:09.617Z",
+  "lastRun": "2026-12-16T03:00:11.018Z",
+  "lastRunMs": 10167,
+  "lastSuccess": "2026-12-16T03:00:11.018Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T02:45:09.617Z",
+  "fetchedAt": "2026-12-16T03:00:11.018Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T02:30:09.220Z",
+  "fetchedAt": "2026-12-16T03:00:11.018Z",
   "articles": [
    {
     "id": 41425,
@@ -1425,6 +1425,18 @@
      "type": "animated_gif"
     }
    ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133031614053798306",
+   "url": "https://x.com/efraser77/status/2133031614053798306",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@sparkyinfinity @TheAstroN8 Fire = engagement\n\n@sparkyinfinity: @TheAstroN8 I agree. My immediate response was “Why are y’all watching NSF right now?”",
+   "createdAt": "2026-12-16T02:49:01.000Z",
+   "inReplyToUserId": "1357774441019826179",
+   "media": [],
    "quoted": null,
    "replyContext": true
   }

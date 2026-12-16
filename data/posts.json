@@ -4225,6 +4225,44 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133031614053798306",
+   "url": "https://x.com/efraser77/status/2133031614053798306",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@sparkyinfinity @TheAstroN8 Fire = engagement\n\n@sparkyinfinity: @TheAstroN8 I agree. My immediate response was “Why are y’all watching NSF right now?”",
+   "createdAt": "2026-12-16T02:49:01.000Z",
+   "inReplyToUserId": "1357774441019826179",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133033120706216370",
+   "url": "https://x.com/SpaceX/status/2133033120706216370",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "This evening we had a small fire at the Massey’s test site at Starbase that was unrelated to the Starship vehicle or the test being conducted. Starbase and Brownsville fire departments responded and quickly extinguished the fire. There were no injuries and no danger to the public.\n\n@StarshipGazer: Something has caught on fire at Starbase Massey's test site tonight. Starship 45 is there for cryo testing but doesn't appear to be impacted yet.\n\n12/15/26 https://t.co/uP8OfUHU4d",
+   "createdAt": "2026-12-16T02:55:00.000Z",
+   "inReplyToUserId": "1348638512267079683",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133033687298257361",
+   "url": "https://x.com/efraser77/status/2133033687298257361",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Good news…not related to the ship https://t.co/oa4n5yyRlU\n\n@SpaceX: This evening we had a small fire at the Massey’s test site at Starbase that was unrelated to the Starship vehicle or the test being conducted. Starbase and Brownsville fire departments responded and quickly extinguished the fire. There were no injuries and no danger to the public.",
+   "createdAt": "2026-12-16T02:57:15.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133033120706216370"
+   }
   }
  ]
 }
