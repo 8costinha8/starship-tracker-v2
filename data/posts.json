@@ -4188,6 +4188,25 @@
    "inReplyToUserId": "108167190",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2133025969279807841",
+   "url": "https://x.com/efraser77/status/2133025969279807841",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@TheAstroN8 https://t.co/v35NB5BEWa\n\n@TheAstroN8: Tank watchers monitoring the situation. https://t.co/X0X85dAEhn https://t.co/Ic5WqBKGk6",
+   "createdAt": "2026-12-16T02:26:35.000Z",
+   "inReplyToUserId": "786650911967883266",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HZoHz_Ha8AAcwwg.jpg",
+     "width": 400,
+     "height": 198,
+     "type": "animated_gif"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
