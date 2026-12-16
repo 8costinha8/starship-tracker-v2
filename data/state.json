@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T06:00:13.428Z",
+ "lastRunAt": "2026-12-16T07:15:12.390Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133079210512322758",
+ "sinceId": "2133098346051166408",
  "health": {
-  "lastRun": "2026-12-16T06:00:13.428Z",
-  "lastRunMs": 48961,
-  "lastSuccess": "2026-12-16T06:00:13.428Z",
+  "lastRun": "2026-12-16T07:15:12.390Z",
+  "lastRunMs": 889,
+  "lastSuccess": "2026-12-16T07:15:12.390Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T06:00:13.428Z",
+  "fetchedAt": "2026-12-16T07:00:17.699Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T06:00:13.428Z",
+  "fetchedAt": "2026-12-16T07:15:12.390Z",
   "articles": [
    {
     "id": 41425,
@@ -1517,6 +1517,18 @@
     "url": "https://x.com/Echo5550/status/2133048871601266720"
    },
    "reposted": true
+  },
+  {
+   "id": "2133098346051166408",
+   "url": "https://x.com/Blobifie/status/2133098346051166408",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@HenSomeMan Give it a fairing from GS2 to the starliner skirt and its peak\n\n@HenSomeMan: @Blobifie Taper, after taper, after taper, ts is ugly af 😭😭😭",
+   "createdAt": "2026-12-16T07:14:11.000Z",
+   "inReplyToUserId": "1197036111341604870",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
