@@ -6360,6 +6360,58 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_5ax73x",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-16T19:59:09.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133290854605353370",
+     "postedAt": "2026-12-16T19:59:09.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2133290854605353370",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133290871017685068",
+     "postedAt": "2026-12-16T19:59:12.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2133290871017685068",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T20:00:09.010Z",
+   "updatedAt": "2026-12-16T20:00:09.010Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-16T19:59:09.000Z",
+     "post": "https://x.com/NASASpaceflight/status/2133290854605353370",
+     "status": "done",
+     "at": "2026-12-16T19:59:09.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

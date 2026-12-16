@@ -6616,6 +6616,55 @@
     "url": "https://x.com/Chesschick01/status/2133166114792259598"
    },
    "reposted": true
+  },
+  {
+   "id": "2133287494242422925",
+   "url": "https://x.com/elonmusk/status/2133287494242422925",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "A phenomenon we've seen in predictions made by mathematicians over the last few years:\n\nExperts in a field are often quite bad at understanding the true production function of progress in their domain, and anticipating how future AIs would fit into that production function. \n\nThey're bad at thinking about questions like, \"Even with diminishing returns, how much faster would progress in your field be if there were a million of *you* thinking 100 times faster, living on a server?\"\n\nI know that the production function of mathematics is unusually dependent on pure thought, and thus amenable to huge serial time speedups. \n\nBut this is not a point that most *mathematicians* thought was obvious a year or two ago. \n\nSo why not think there will be similar surprises in many other fields? It's likely that many other fields also have a production function that is surprisingly elastic to more automated labor, but the subject matter experts simply don't see this coming.\n\nKeep this in mind when thinking about how crazy progress over the next year or two could be in material science, biology, robotics production, surveillance, etc etc.",
+   "createdAt": "2026-12-16T19:45:47.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "dwarkesh_sp",
+    "url": "https://x.com/dwarkesh_sp/status/2133241293480542492"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133288779591078116",
+   "url": "https://x.com/elonmusk/status/2133288779591078116",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@Rothmus Even the Mormon birthrate is low these days\n\n@Rothmus: How rich and fertile is your religion\n\nAnd it’s basically just mormons. https://t.co/l1uDmnxHOW",
+   "createdAt": "2026-12-16T19:50:54.000Z",
+   "inReplyToUserId": "294293982",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133290854605353370",
+   "url": "https://x.com/NASASpaceflight/status/2133290854605353370",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "No longer \"Pending Regulatory Approval\" - Starship Flight 16 - Countdown to Launch https://t.co/fG34BtTl4u",
+   "createdAt": "2026-12-16T19:59:09.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2133290871017685068",
+   "url": "https://x.com/NASASpaceflight/status/2133290871017685068",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "No longer \"Pending Regulatory Approval\" - Starship Flight 16 - Countdown to Launch https://t.co/Dp0L5NoXhr",
+   "createdAt": "2026-12-16T19:59:12.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }

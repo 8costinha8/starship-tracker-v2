@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T19:45:09.981Z",
+ "lastRunAt": "2026-12-16T20:00:09.010Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133287260326174852",
+ "sinceId": "2133290871017685068",
  "health": {
-  "lastRun": "2026-12-16T19:45:09.981Z",
-  "lastRunMs": 264,
-  "lastSuccess": "2026-12-16T19:45:09.981Z",
+  "lastRun": "2026-12-16T20:00:09.010Z",
+  "lastRunMs": 27206,
+  "lastSuccess": "2026-12-16T20:00:09.010Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T19:30:10.827Z",
+  "fetchedAt": "2026-12-16T20:00:09.010Z",
   "launches": [
    {
     "flight": 16,
@@ -1037,6 +1037,33 @@
     "url": "https://x.com/Chesschick01/status/2133166114792259598"
    },
    "reposted": true
+  },
+  {
+   "id": "2133287494242422925",
+   "url": "https://x.com/elonmusk/status/2133287494242422925",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "A phenomenon we've seen in predictions made by mathematicians over the last few years:\n\nExperts in a field are often quite bad at understanding the true production function of progress in their domain, and anticipating how future AIs would fit into that production function. \n\nThey're bad at thinking about questions like, \"Even with diminishing returns, how much faster would progress in your field be if there were a million of *you* thinking 100 times faster, living on a server?\"\n\nI know that the production function of mathematics is unusually dependent on pure thought, and thus amenable to huge serial time speedups. \n\nBut this is not a point that most *mathematicians* thought was obvious a year or two ago. \n\nSo why not think there will be similar surprises in many other fields? It's likely that many other fields also have a production function that is surprisingly elastic to more automated labor, but the subject matter experts simply don't see this coming.\n\nKeep this in mind when thinking about how crazy progress over the next year or two could be in material science, biology, robotics production, surveillance, etc etc.",
+   "createdAt": "2026-12-16T19:45:47.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "dwarkesh_sp",
+    "url": "https://x.com/dwarkesh_sp/status/2133241293480542492"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133288779591078116",
+   "url": "https://x.com/elonmusk/status/2133288779591078116",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@Rothmus Even the Mormon birthrate is low these days\n\n@Rothmus: How rich and fertile is your religion\n\nAnd it’s basically just mormons. https://t.co/l1uDmnxHOW",
+   "createdAt": "2026-12-16T19:50:54.000Z",
+   "inReplyToUserId": "294293982",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
