@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T01:45:08.675Z",
+ "lastRunAt": "2026-12-16T02:00:08.956Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133015458219798780",
+ "sinceId": "2133017577727397974",
  "health": {
-  "lastRun": "2026-12-16T01:45:08.675Z",
-  "lastRunMs": 8938,
-  "lastSuccess": "2026-12-16T01:45:08.675Z",
+  "lastRun": "2026-12-16T02:00:08.956Z",
+  "lastRunMs": 18457,
+  "lastSuccess": "2026-12-16T02:00:08.956Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T01:45:08.675Z",
+  "fetchedAt": "2026-12-16T02:00:08.956Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T01:30:07.738Z",
+  "fetchedAt": "2026-12-16T02:00:08.956Z",
   "articles": [
    {
     "id": 41425,
@@ -1384,6 +1384,18 @@
     "handle": "AndrewCurran_",
     "url": "https://x.com/AndrewCurran_/status/2132908620023206248"
    }
+  },
+  {
+   "id": "2133016304185655693",
+   "url": "https://x.com/Blobifie/status/2133016304185655693",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@starship_block4 Nah they've put it out mostly\n\n@starship_block4: @Blobifie Is this bad?",
+   "createdAt": "2026-12-16T01:48:11.000Z",
+   "inReplyToUserId": "1929941915807690756",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-15",
