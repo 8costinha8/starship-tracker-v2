@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T13:45:17.981Z",
+ "lastRunAt": "2026-12-16T14:00:11.264Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133195080596926859",
+ "sinceId": "2133200065447760329",
  "health": {
-  "lastRun": "2026-12-16T13:45:17.981Z",
-  "lastRunMs": 3386,
-  "lastSuccess": "2026-12-16T13:45:17.981Z",
+  "lastRun": "2026-12-16T14:00:11.264Z",
+  "lastRunMs": 311,
+  "lastSuccess": "2026-12-16T14:00:11.264Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -521,6 +521,18 @@
    "text": "@INiallAnderson @booster_10 @LabPadre Let's face it...it's a common fault with me!\n\n@INiallAnderson: @booster_10 @VickiCocks15 @LabPadre Vix hitting send on this post https://t.co/VyXxPqvx7J",
    "createdAt": "2026-12-16T12:23:12.000Z",
    "inReplyToUserId": "1675781539",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133200065447760329",
+   "url": "https://x.com/Blobifie/status/2133200065447760329",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@_Testflight_ I didnt have a computer untill yesterday and i wasnt able to use it till like 11pm 😭😭\n\nI recorded this at midnight yesterday\n\n@_Testflight_: @Blobifie Better late than never ahh",
+   "createdAt": "2026-12-16T13:58:23.000Z",
+   "inReplyToUserId": "1513306897666875394",
    "media": [],
    "quoted": null,
    "replyContext": true
