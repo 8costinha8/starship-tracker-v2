@@ -131,6 +131,18 @@
    "at": "2026-12-16T10:30:23.193Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_2bd9dv",
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "🛰️ Update",
+   "body": "Ship 42 has been scrapped",
+   "link": "#/road//S42",
+   "at": "2026-12-16T11:15:09.710Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

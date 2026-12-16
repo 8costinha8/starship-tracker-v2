@@ -5935,6 +5935,42 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_2bd9dv",
+   "vehicle": "S42",
+   "vehicleKind": "ship",
+   "type": "scrapped",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-16T11:12:56.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133158430630195582",
+     "postedAt": "2026-12-16T11:12:56.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133158430630195582",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133158170717503488/img/dfH69nPu6_8M1ai_.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T11:15:09.710Z",
+   "updatedAt": "2026-12-16T11:15:09.710Z"
   }
  ]
 }

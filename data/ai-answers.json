@@ -8711,6 +8711,41 @@
      "phase": null
     }
    ]
+  },
+  "2133158430630195582": {
+   "v": 1,
+   "at": "2026-12-16T11:15:09.710Z",
+   "drafts": [
+    {
+     "post": "2133158430630195582",
+     "photoOfThis": true,
+     "vehicle": "S42",
+     "vehicleKind": "ship",
+     "type": "scrapped",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-16T11:12:56.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
