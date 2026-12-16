@@ -4623,6 +4623,21 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133066959835255001",
+   "url": "https://x.com/Flight2Starship/status/2133066959835255001",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "This evening we had a small fire at the Massey’s test site at Starbase that was unrelated to the Starship vehicle or the test being conducted. Starbase and Brownsville fire departments responded and quickly extinguished the fire. There were no injuries and no danger to the public.",
+   "createdAt": "2026-12-16T05:09:28.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133033120706216370"
+   },
+   "reposted": true
   }
  ]
 }
