@@ -215,6 +215,18 @@
    "at": "2026-12-16T22:00:12.450Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1ikur5u",
+   "status": "cancelled",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure",
+   "body": "Road closure tonight cancelled",
+   "link": "#/updates",
+   "at": "2026-12-16T23:15:23.051Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

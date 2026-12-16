@@ -6844,6 +6844,46 @@
     "url": "https://x.com/NASA_Marshall/status/2133298682850103504"
    },
    "reposted": true
+  },
+  {
+   "id": "2133337096677204279",
+   "url": "https://x.com/SpaceX/status/2133337096677204279",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Thank you to the people of Louisiana and @LAGovJeffLandry for your hospitality (and for asking the hard questions)! We're excited to build Starbase Louisiana together and we’re committed to doing it the right way → https://t.co/u31UqVuqTz https://t.co/Ksf8uAq0e9",
+   "createdAt": "2026-12-16T23:02:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZsbf7RWAAA6OEK.jpg",
+     "width": 2048,
+     "height": 1704,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Gwynne_Shotwell",
+    "url": "https://x.com/Gwynne_Shotwell/status/2133329091487318308"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133337399673364532",
+   "url": "https://x.com/StarbaseInfos/status/2133337399673364532",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ CANCELLED · Starbase road delay\nProduction to Pad\nWas: Dec 17, 10:00 AM → 2:00 PM CT\nRemoved from the city's list before the window started.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/IJH9sE9POB",
+   "createdAt": "2026-12-16T23:04:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZsjD0pWQAArsGQ.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
