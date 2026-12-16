@@ -2207,12 +2207,24 @@
      "photoRank": 4,
      "net": "2026-12-20",
      "netAt": "2026-12-20T21:00:00.000Z"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133318834878554442",
+     "postedAt": "2026-12-16T21:50:20.000Z",
+     "credit": "SpaceNotices",
+     "creditUrl": "https://x.com/SpaceNotices/status/2133307597788741811",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-20",
+     "netAt": "2026-12-20T21:00:00.000Z"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-16T21:30:08.773Z",
+   "updatedAt": "2026-12-16T22:00:12.450Z",
    "rev": 3
   },
   {
@@ -5593,10 +5605,10 @@
    "vehicle": "S45",
    "vehicleKind": "ship",
    "type": "cryo",
-   "status": "planned",
+   "status": "happening",
    "place": "masseys",
-   "at": "2026-12-15T09:00:05.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-16T21:47:16.000Z",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {},
    "certainty": "reported",
@@ -5617,18 +5629,36 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133318063206346813",
+     "postedAt": "2026-12-16T21:47:16.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133318063206346813",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-15T09:15:15.328Z",
-   "updatedAt": "2026-12-15T09:15:15.328Z",
+   "updatedAt": "2026-12-16T22:00:12.450Z",
    "versions": [
     {
      "changedAt": "2026-12-15T09:00:05.000Z",
      "post": "https://x.com/RGVaerialphotos/status/2132762607492936172",
      "status": "planned",
      "at": "2026-12-15T09:00:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-16T21:47:16.000Z",
+     "post": "https://x.com/VickiCocks15/status/2133318063206346813",
+     "status": "happening",
+     "at": "2026-12-16T21:47:16.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -6190,10 +6220,11 @@
    "status": "planned",
    "place": null,
    "at": "2026-12-20T21:00:00.000Z",
-   "atPrecision": "hour",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "forStep": "launch"
+    "forStep": "launch",
+    "state": "open"
    },
    "certainty": "reported",
    "sources": [
@@ -6206,12 +6237,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 3
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133318834878554442",
+     "postedAt": "2026-12-16T21:50:20.000Z",
+     "credit": "SpaceNotices",
+     "creditUrl": "https://x.com/SpaceNotices/status/2133307597788741811",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T15:00:11.214Z",
-   "updatedAt": "2026-12-16T15:00:11.214Z",
+   "updatedAt": "2026-12-16T22:00:12.450Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:48:13.000Z",
@@ -6475,6 +6516,48 @@
      "status": "planned",
      "at": "2026-12-17T05:59:00.000Z",
      "windowStart": "2026-12-17T05:59:00.000Z",
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1ut0ogx",
+   "vehicle": "S45",
+   "vehicleKind": "ship",
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-16T21:47:16.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "forVehicle": "S45",
+    "statusFrom": "post"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133318063206346813",
+     "postedAt": "2026-12-16T21:47:16.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133318063206346813",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T22:00:12.450Z",
+   "updatedAt": "2026-12-16T22:00:12.450Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-16T21:47:16.000Z",
+     "post": "https://x.com/VickiCocks15/status/2133318063206346813",
+     "status": "planned",
+     "at": "2026-12-16T21:47:16.000Z",
+     "windowStart": null,
      "windowEnd": null
     }
    ]
