@@ -3846,6 +3846,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2132989085920928209",
+   "url": "https://x.com/RGVaerialphotos/status/2132989085920928209",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "The production site. https://t.co/kb0tDsBN9N",
+   "createdAt": "2026-12-16T00:00:01.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZjzDbaaAAEn3F2.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
