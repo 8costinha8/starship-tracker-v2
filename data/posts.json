@@ -4724,6 +4724,27 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133099524847472986",
+   "url": "https://x.com/Flight2Starship/status/2133099524847472986",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Nearing T-100 hours\n\nOne of Ship 40’s aft flaps was removed. Unfortunately this is likely the start of scrapping of the vehicle.\n\nMeanwhile the Booster Transport Stand was moved into Megabay 1.\n\n📸Avidspace https://t.co/l5pnXmITAM https://t.co/MGIQTk1PmW\n\n@Flight2Starship: A Booster Transport Stand has been moved to the ringyard in preparation for Booster 23 rollout!!\n\n📸Avidspace https://t.co/oxNKHJQeAW https://t.co/wJ1uBiWjNh",
+   "createdAt": "2026-12-16T07:18:52.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZpKtQzWYAAAl6_.jpg",
+     "width": 2048,
+     "height": 1063,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2132966352113844699"
+   }
   }
  ]
 }

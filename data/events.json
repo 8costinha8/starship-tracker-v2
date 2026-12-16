@@ -5771,6 +5771,35 @@
    "photoLock": false,
    "createdAt": "2026-12-15T20:00:22.461Z",
    "updatedAt": "2026-12-16T01:30:07.738Z"
+  },
+  {
+   "id": "ev_1ohhc3s",
+   "vehicle": "S40",
+   "vehicleKind": "ship",
+   "type": "scrapped",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-16T07:18:52.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2133099524847472986",
+     "postedAt": "2026-12-16T07:18:52.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2132966352113844699",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T07:30:10.435Z",
+   "updatedAt": "2026-12-16T07:30:10.435Z"
   }
  ]
 }
