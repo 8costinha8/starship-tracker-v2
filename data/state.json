@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T15:45:17.188Z",
+ "lastRunAt": "2026-12-16T16:00:09.886Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133226645297471678",
+ "sinceId": "2133230161286049800",
  "health": {
-  "lastRun": "2026-12-16T15:45:17.188Z",
-  "lastRunMs": 18796,
-  "lastSuccess": "2026-12-16T15:45:17.188Z",
+  "lastRun": "2026-12-16T16:00:09.886Z",
+  "lastRunMs": 387,
+  "lastSuccess": "2026-12-16T16:00:09.886Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -621,6 +621,183 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133227315023024163",
+   "url": "https://x.com/Blobifie/status/2133227315023024163",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "https://t.co/wm74iW023z",
+   "createdAt": "2026-12-16T15:46:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2024206215388270592/img/v4K-mCIKYxjJn7yc.jpg",
+     "width": 1484,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "carloscarloswas",
+    "url": "https://x.com/carloscarloswas/status/2024206586714227166"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133227361999213027",
+   "url": "https://x.com/elonmusk/status/2133227361999213027",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "True https://t.co/rPg7KnPfXa\n\n@ArthurMacwaters: most people are not ready for this but the vast majority of internet traffic, tokens used, work done, hours of tasks undertaken, words said, things read, thoughts thought - will be agents https://t.co/Vg8wO2tRNf https://t.co/C4K8YiuAYM",
+   "createdAt": "2026-12-16T15:46:51.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "ArthurMacwaters",
+    "url": "https://x.com/ArthurMacwaters/status/2132963525614289007"
+   }
+  },
+  {
+   "id": "2133228211089866975",
+   "url": "https://x.com/elonmusk/status/2133228211089866975",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "That's 30% more usage for more tasks! https://t.co/zIu6s66jfF",
+   "createdAt": "2026-12-16T15:50:13.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "parkersmith",
+    "url": "https://x.com/parkersmith/status/2132948477554626849"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133228421266522448",
+   "url": "https://x.com/elonmusk/status/2133228421266522448",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Cool https://t.co/Us1sx1R4nw\n\n@shubgaur: PSA: If you really need a specific model for a Grok Bot task, you can ask your Bot to use that model in Grok Build. \n\nYou can even get your Bots to orchestrate swarms of agents in end-to-end Grok Build Projects that get better as you use them- all you have to do is ask!",
+   "createdAt": "2026-12-16T15:51:03.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "shubgaur",
+    "url": "https://x.com/shubgaur/status/2132936613068239355"
+   }
+  },
+  {
+   "id": "2133228522890264886",
+   "url": "https://x.com/elonmusk/status/2133228522890264886",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "I’m grateful to Elon and the whole Neuralink team for helping me get back to what I love: designing parts and building things. Seeing an idea turn into something real never gets old.\n\nI don’t have any fundraisers or crypto coins. If you see one using my name, it isn’t mine. https://t.co/iReorQPyRq",
+   "createdAt": "2026-12-16T15:51:27.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "Bcidesign",
+    "url": "https://x.com/Bcidesign/status/2132948157684195715"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133228769729257814",
+   "url": "https://x.com/elonmusk/status/2133228769729257814",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Is this really happening ? https://t.co/xDTFeWc4EL",
+   "createdAt": "2026-12-16T15:52:26.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JohnCleese",
+    "url": "https://x.com/JohnCleese/status/2132916464755552406"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133228796388204687",
+   "url": "https://x.com/elonmusk/status/2133228796388204687",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@JohnCleese Madness\n\n@JohnCleese: Is this really happening ? https://t.co/xDTFeWc4EL",
+   "createdAt": "2026-12-16T15:52:33.000Z",
+   "inReplyToUserId": "10810102",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133228988042825943",
+   "url": "https://x.com/elonmusk/status/2133228988042825943",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@spencerpratt !!\n\n@spencerpratt: More Asian hate. 27 year old Anthony Chapman punches to death an 85 year old Korean man in KTown. \n\nI’m sorry, but who punches an 85 year old man? https://t.co/icGlHNl6yd",
+   "createdAt": "2026-12-16T15:53:18.000Z",
+   "inReplyToUserId": "23395456",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133229639896326248",
+   "url": "https://x.com/elonmusk/status/2133229639896326248",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Last night, @poteto's 4.5-hour stream was a masterclass in building with agents. Here's a recap of the best learnings:\n\n1. Name your agents and give each one a job\n2. Hand off work to a specialist agent\n3. Have it restate what you said\n4. Lost? Ask the agent for the vocabulary\n5. Ask it questions, don't just yell\n6. But make it research and pick defaults\n7. Send agents to do the research\n8. Ask for the short version\n9. Don't use max mode for everything\n10. Save swarms for parallel work\n11. Ask for a status update\n12. Run a 1:1 and ask for honest feedback\n13. Give it a performance review\n14. Try calm rage prompting\n15. Scope your feedback, or fire the agent\n16. Raise the stakes\n17. Have it build you a feedback button\n18. Let agents do the playtesting\n19. End the day with a handoff note\n20. Use ElevenLabs",
+   "createdAt": "2026-12-16T15:55:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132897431260114944/img/Rga-d-tYR5efyWW_.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "0xaneri",
+    "url": "https://x.com/0xaneri/status/2132897573266772327"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133229690563493996",
+   "url": "https://x.com/elonmusk/status/2133229690563493996",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "TUI Tip: Grok Build supports /goal\n\nUse it to give concrete outcomes for your agents to work towards https://t.co/vCsMN8Hd9V",
+   "createdAt": "2026-12-16T15:56:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132838091346038784/img/fPUQ30C6zXecKc4u.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "mattyp",
+    "url": "https://x.com/mattyp/status/2132838132026589246"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133230161286049800",
+   "url": "https://x.com/elonmusk/status/2133230161286049800",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Agents will drive communication bandwidth requirements up by &gt;1000X. Bodes well for Starlink. https://t.co/1bnFz4N4fd\n\n@AnthropicAI: New from the Anthropic Institute: How teams of agents are changing the nature of research at Anthropic.\n\nSince late 2025, the number of hours worked by AI agents at Anthropic has increased around 500-fold. Our median researcher works with up to 10 agents at once; 38% of agents work in teams of 100 or more.\n\nThe expansion of agent teams has dramatically changed the nature of our research work. 99% of our public internal messages are now written to or by an agent. And we’re often able to make progress on hard research tasks by increasing the number of agents that tackle a task at once.\n\nIn this report, we describe these changes in more detail. We also offer a first look at how teams of agents might begin to change scientific discovery in some very similar ways—and at some of the safety and security implications that these teams of agents carry with them.\nhttps://t.co/mAGVsZgNqR",
+   "createdAt": "2026-12-16T15:57:58.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "AnthropicAI",
+    "url": "https://x.com/AnthropicAI/status/2132907661876142081"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-16",
