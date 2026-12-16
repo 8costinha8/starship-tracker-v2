@@ -5705,7 +5705,7 @@
    "vehicleKind": null,
    "type": "test_article",
    "status": "done",
-   "place": null,
+   "place": "production_site",
    "at": "2026-12-15T20:00:00.000Z",
    "atPrecision": "by",
    "flight": null,
@@ -5737,6 +5737,26 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133009228856176751",
+     "postedAt": "2026-12-16T01:20:04.000Z",
+     "credit": "mcrs987",
+     "creditUrl": "https://x.com/mcrs987/status/2133009109905506403",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133009368111325279",
+     "postedAt": "2026-12-16T01:20:37.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2132928682079694869",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
     }
    ],
    "photo": {
@@ -5750,7 +5770,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-15T20:00:22.461Z",
-   "updatedAt": "2026-12-15T20:00:22.461Z"
+   "updatedAt": "2026-12-16T01:30:07.738Z"
   }
  ]
 }

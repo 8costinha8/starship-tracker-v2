@@ -3864,6 +3864,74 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133009228856176751",
+   "url": "https://x.com/Blobifie/status/2133009228856176751",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "HLS Cabin 1 moved between columns M-N in the factory some time in the last two days and was stacked on a 3-ring barrel. First time it has moved since it started outfitting back in April.\nMy reconstruction of all details on the exterior of the article I have been able to discern so far:",
+   "createdAt": "2026-12-16T01:20:04.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZn4DHDXUAElUMU.jpg",
+     "width": 1636,
+     "height": 2338,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZn4EflWoAE_Dgk.jpg",
+     "width": 2562,
+     "height": 2290,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZn4GdGWAAAx7Bf.jpg",
+     "width": 1558,
+     "height": 2324,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZn4INiWIAAit7v.jpg",
+     "width": 1680,
+     "height": 2348,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "mcrs987",
+    "url": "https://x.com/mcrs987/status/2133009109905506403"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133009368111325279",
+   "url": "https://x.com/Blobifie/status/2133009368111325279",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43.1, the Ship Nosecone and Payload bay test article has had its nosecone cut in two.\n\nThe rest of it is still sitting in the can crusher. https://t.co/4CAgPBNpcj",
+   "createdAt": "2026-12-16T01:20:37.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZjymbqasAA-JmB.jpg",
+     "width": 3258,
+     "height": 2172,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZjymcYbIAANDrp.jpg",
+     "width": 3813,
+     "height": 2542,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "RGVaerialphotos",
+    "url": "https://x.com/RGVaerialphotos/status/2132928682079694869"
+   },
+   "reposted": true
   }
  ]
 }

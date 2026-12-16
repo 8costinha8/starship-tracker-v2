@@ -8178,6 +8178,76 @@
    "v": 1,
    "at": "2026-12-16T00:00:15.727Z",
    "drafts": []
+  },
+  "2133009228856176751": {
+   "v": 1,
+   "at": "2026-12-16T01:30:07.738Z",
+   "drafts": [
+    {
+     "post": "2133009228856176751",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "test_article",
+     "status": "done",
+     "place": "production_site",
+     "from": null,
+     "at": "2026-12-16T01:20:04.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": "HLS Cabin 1 moved and stacked",
+     "notable": true,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2133009368111325279": {
+   "v": 1,
+   "at": "2026-12-16T01:30:07.738Z",
+   "drafts": [
+    {
+     "post": "2133009368111325279",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "test_article",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-16T01:20:37.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": "Ship 43.1 nosecone cut",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
