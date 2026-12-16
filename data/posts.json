@@ -6097,6 +6097,30 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133247920220864887",
+   "url": "https://x.com/efraser77/status/2133247920220864887",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Here is @NASASpaceflight's expected stream schedule for both the lead-up to Starship Flight 16 and during the mission itself. As with Flight 15, it's subject to change depending on how the mission progresses, but here's our plan. https://t.co/l4MeraYKtk",
+   "createdAt": "2026-12-16T17:08:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrRJQPaMAAPL_i.png",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrRJQRaIAErE-D.png",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
