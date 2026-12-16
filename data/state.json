@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T18:00:11.720Z",
+ "lastRunAt": "2026-12-16T18:15:11.045Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133258062614221099",
+ "sinceId": "2133264191477940488",
  "health": {
-  "lastRun": "2026-12-16T18:00:11.720Z",
-  "lastRunMs": 13737,
-  "lastSuccess": "2026-12-16T18:00:11.720Z",
+  "lastRun": "2026-12-16T18:15:11.045Z",
+  "lastRunMs": 334,
+  "lastSuccess": "2026-12-16T18:15:11.045Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -879,6 +879,89 @@
     "handle": "mattyp",
     "url": "https://x.com/mattyp/status/2133252259081539722"
    }
+  },
+  {
+   "id": "2133260976866967623",
+   "url": "https://x.com/elonmusk/status/2133260976866967623",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@willdepue 🚀🚀\n\n@willdepue: x guys are coooking with new design. app feels so much better",
+   "createdAt": "2026-12-16T18:00:25.000Z",
+   "inReplyToUserId": "998575387067142144",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133261160518738018",
+   "url": "https://x.com/elonmusk/status/2133261160518738018",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "The SNL sketch that never happened 😂\nhttps://t.co/cyo2lKKr4o",
+   "createdAt": "2026-12-16T18:01:09.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2133263887961399798",
+   "url": "https://x.com/elonmusk/status/2133263887961399798",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@JMilei ❤️\n\n@JMilei: Y otra vez la pone en la luna...!!!\nLeonardo da Vinci del Siglo XXI.\nVLLC!\n\nCc: @elonmusk https://t.co/00ntCaMfSE",
+   "createdAt": "2026-12-16T18:11:59.000Z",
+   "inReplyToUserId": "4020276615",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133264056345878737",
+   "url": "https://x.com/elonmusk/status/2133264056345878737",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Neuralink https://t.co/KznPBG9xpC\n\n@neuralink: A piece from @LIFE and @corememory that covers our third participant, his wife, and their three children as they navigate life with ALS with the help of a Neuralink. https://t.co/dL1MjIIUFQ",
+   "createdAt": "2026-12-16T18:12:39.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "neuralink",
+    "url": "https://x.com/neuralink/status/2133257973879480412"
+   }
+  },
+  {
+   "id": "2133264159555068278",
+   "url": "https://x.com/elonmusk/status/2133264159555068278",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks.\n\nIt excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering malware, security operations, and AI red teaming.\n\nTitanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.\n\nAvailable to approved partners through Fairwind Beacon, a new dedicated tier of our Fairwind Program with additional vetting and the strongest security controls.",
+   "createdAt": "2026-12-16T18:13:04.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZq_K4kaAAALhMB.png",
+     "width": 1920,
+     "height": 1003,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "sundarpichai",
+    "url": "https://x.com/sundarpichai/status/2133230996388827377"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133264191477940488",
+   "url": "https://x.com/elonmusk/status/2133264191477940488",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@sundarpichai Congrats!\n\n@sundarpichai: Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks.\n\nIt excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering malware, security operations, and AI red teaming.\n\nTitanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.\n\nAvailable to approved partners through Fairwind Beacon, a new dedicated tier of our Fairwind Program with additional vetting and the strongest security controls.",
+   "createdAt": "2026-12-16T18:13:12.000Z",
+   "inReplyToUserId": "14130366",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
