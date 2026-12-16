@@ -6350,6 +6350,88 @@
     "handle": "mattyp",
     "url": "https://x.com/mattyp/status/2133252259081539722"
    }
+  },
+  {
+   "id": "2133257332385845465",
+   "url": "https://x.com/NASASpaceflight/status/2133257332385845465",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 23 looks to be the first Super Heavy to get decals!\n\n@NASASpaceflight | https://t.co/tPjkWXgBZC https://t.co/WW4CL9K9t8",
+   "createdAt": "2026-12-16T17:45:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZraCpdWUAAqk2T.jpg",
+     "width": 3276,
+     "height": 1844,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "colleenadastra",
+    "url": "https://x.com/colleenadastra/status/2133257272273035415"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133257479220052088",
+   "url": "https://x.com/efraser77/status/2133257479220052088",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Booster 23 looks to be the first Super Heavy to get decals!\n\n@NASASpaceflight | https://t.co/tPjkWXgBZC https://t.co/WW4CL9K9t8",
+   "createdAt": "2026-12-16T17:46:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZraCpdWUAAqk2T.jpg",
+     "width": 3276,
+     "height": 1844,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "colleenadastra",
+    "url": "https://x.com/colleenadastra/status/2133257272273035415"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133257582949310910",
+   "url": "https://x.com/efraser77/status/2133257582949310910",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Booster decal!\n\n@BoosterTribe if this is your doing, the Space Nerd community thanks you! https://t.co/EJvfoIF0qf\n\n@colleenadastra: Booster 23 looks to be the first Super Heavy to get decals!\n\n@NASASpaceflight | https://t.co/tPjkWXgBZC https://t.co/WW4CL9K9t8",
+   "createdAt": "2026-12-16T17:46:56.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "colleenadastra",
+    "url": "https://x.com/colleenadastra/status/2133257272273035415"
+   }
+  },
+  {
+   "id": "2133257756056436775",
+   "url": "https://x.com/NASASpaceflight/status/2133257756056436775",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@colleenadastra Easily one of the best news stories of 2026! 🤠\n\n@colleenadastra: Booster 23 looks to be the first Super Heavy to get decals!\n\n@NASASpaceflight | https://t.co/tPjkWXgBZC https://t.co/WW4CL9K9t8",
+   "createdAt": "2026-12-16T17:47:37.000Z",
+   "inReplyToUserId": "854470566853660672",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133258062614221099",
+   "url": "https://x.com/NASASpaceflight/status/2133258062614221099",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@DJSnM Can I get AI to play all the boring parts of GTA 6, such as Jason building a coffee table and such? 😅\n\n@DJSnM: I'm seeing people using AI to play games for them, meanwhile I'm getting games to play other games, using the microcontrollers from Shenzhen I/O to fly a spaceship in Kerbal Space Program.\n(sorta, I had to build my own emulator for the architecture so I could hook it up to KSP) https://t.co/7qdWnI8eyc",
+   "createdAt": "2026-12-16T17:48:50.000Z",
+   "inReplyToUserId": "92356429",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
