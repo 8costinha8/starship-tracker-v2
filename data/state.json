@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-16T10:00:11.937Z",
+ "lastRunAt": "2026-12-16T10:15:09.976Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133139671651864708",
+ "sinceId": "2133141311075365237",
  "health": {
-  "lastRun": "2026-12-16T10:00:11.937Z",
-  "lastRunMs": 5406,
-  "lastSuccess": "2026-12-16T10:00:11.937Z",
+  "lastRun": "2026-12-16T10:15:09.976Z",
+  "lastRunMs": 419,
+  "lastSuccess": "2026-12-16T10:15:09.976Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -368,6 +368,54 @@
     "handle": "TRobinsonNewEra",
     "url": "https://x.com/TRobinsonNewEra/status/2133115916028137809"
    }
+  },
+  {
+   "id": "2133140803442843692",
+   "url": "https://x.com/elonmusk/status/2133140803442843692",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "🤦‍♂️ https://t.co/HbIbjTDs7j\n\n@donniccolo: I have smart, reasonable friends who think Elon Musk is a Nazi.\n\nThey'll trash him to my face, then refuse to discuss it.\n\nI wish they were as curious as they are certain. https://t.co/yC7Uf2FN2v",
+   "createdAt": "2026-12-16T10:02:54.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "donniccolo",
+    "url": "https://x.com/donniccolo/status/2132880186878418957"
+   }
+  },
+  {
+   "id": "2133141067470102670",
+   "url": "https://x.com/elonmusk/status/2133141067470102670",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Joe Rogan reveals why Elon Musk was willing to overpay for Twitter, explaining that Musk believed the future of FREE SPEECH was at stake.\n\nShatner initially suggested Musk purchased Twitter to promote himself and spread his own propaganda, a perspective Rogan described as cynical.\n\n\"He felt like we were going to lose freedom of speech if there was not a single social media platform that was run by someone who was truly free.\"\n\nRogan explained that Musk believed society needed an \"uncensored town square.\"\n\nShatner then questioned how people could know whether they were receiving uncensored information from mainstream media outlets such as CNN, ABC and The New York Times.\n\nRogan praised X's Community Notes feature for allowing users to challenge misinformation with studies and facts, while acknowledging that many people overlook these corrections.\n\nRogan later concluded by questioning whether government censorship was a better alternative, citing YouTube's restrictions on discussions surrounding the COVID-19 lab-leak theory in 2020 as an example of how censorship could suppress legitimate debate.",
+   "createdAt": "2026-12-16T10:03:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132983580489842688/img/Iex87DJw5jbxdnqZ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "HKFinalThird",
+    "url": "https://x.com/HKFinalThird/status/2132983837571342675"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133141311075365237",
+   "url": "https://x.com/elonmusk/status/2133141311075365237",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@HKFinalThird Freedom of speech really is why I bought Twitter\n\n@HKFinalThird: Joe Rogan reveals why Elon Musk was willing to overpay for Twitter, explaining that Musk believed the future of FREE SPEECH was at stake.\n\nShatner initially suggested Musk purchased Twitter to promote himself and spread his own propaganda, a perspective Rogan described as cynical.\n\n\"He felt like we were going to lose freedom of speech if there was not a single social media platform that was run by someone who was truly free.\"\n\nRogan explained that Musk believed society needed an \"uncensored town square.\"\n\nShatner then questioned how people could know whether they were receiving uncensored information from mainstream media outlets such as CNN, ABC and The New York Times.\n\nRogan praised X's Community Notes feature for allowing users to challenge misinformation with studies and facts, while acknowledging that many people overlook these corrections.\n\nRogan later concluded by questioning whether government censorship was a better alternative, citing YouTube's restrictions on discussions surrounding the COVID-19 lab-leak theory in 2020 as an example of how censorship could suppress legitimate debate.",
+   "createdAt": "2026-12-16T10:04:55.000Z",
+   "inReplyToUserId": "1428406723891580932",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
