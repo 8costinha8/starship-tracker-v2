@@ -4837,6 +4837,56 @@
     "url": "https://x.com/theshapeofstars/status/2133069758492819779"
    },
    "reposted": true
+  },
+  {
+   "id": "2133110394101379442",
+   "url": "https://x.com/Blobifie/status/2133110394101379442",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "S45: nooooo, there's a lighter near me, what should I doooo oh noooo 🥺🥺\n\nS40 subplot: https://t.co/DzWxulrLbg https://t.co/kZwA0f3HUR",
+   "createdAt": "2026-12-16T08:02:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HZpTn5Ra8AAQkv7.jpg",
+     "width": 266,
+     "height": 150,
+     "type": "animated_gif"
+    }
+   ],
+   "quoted": {
+    "handle": "Codey_T3",
+    "url": "https://x.com/Codey_T3/status/2133109333735145946"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133110721735262494",
+   "url": "https://x.com/Blobifie/status/2133110721735262494",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "https://t.co/hEYBaeq51J https://t.co/sJeXLqLBpa",
+   "createdAt": "2026-12-16T08:03:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZo29EWbsAAbzbT.jpg",
+     "width": 750,
+     "height": 412,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZo29DSbEAAglzW.jpg",
+     "width": 640,
+     "height": 462,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceBasedFox",
+    "url": "https://x.com/SpaceBasedFox/status/2133077799900758108"
+   },
+   "reposted": true
   }
  ]
 }
