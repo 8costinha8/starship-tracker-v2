@@ -155,6 +155,18 @@
    "at": "2026-12-16T14:45:10.011Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1ir0vqi",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "✈️ Airspace · Flight 16",
+   "body": "Airspace closures posted on 20 Dec for a launch",
+   "link": "#/updates",
+   "at": "2026-12-16T15:00:11.214Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

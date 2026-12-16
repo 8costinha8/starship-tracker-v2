@@ -130,6 +130,14 @@
    "vehicle": null,
    "status": "done",
    "reason": "move without a vehicle"
+  },
+  {
+   "at": "2026-12-16T15:00:11.214Z",
+   "post": "https://x.com/Flight2Starship/status/2133214191456498142",
+   "type": "move",
+   "vehicle": "B23",
+   "status": "happening",
+   "reason": "move without a destination"
   }
  ],
  "photoReview": [

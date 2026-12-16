@@ -5613,6 +5613,63 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133212589597298737",
+   "url": "https://x.com/LabPadre/status/2133212589597298737",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🐢 New road delay — Texas State Highway 4\n\nThursday, December 17th 2026 10:00 → 14:00 CST — Production to Pad\n\nhttps://t.co/EdhpP2tCps https://t.co/Vom021AfqP",
+   "createdAt": "2026-12-16T14:48:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqxi62W8AAsvOP.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133212605724398076",
+   "url": "https://x.com/LabPadre/status/2133212605724398076",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚨 New NOTAM A4637/26 — Havana FIR\nDec 20 2026, 15:00 CST – Jan 7 2027, 16:55 CST\nSFC – UNL https://t.co/BtJYnOc9hU",
+   "createdAt": "2026-12-16T14:48:13.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqxj2fXcAEsc0n.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133214191456498142",
+   "url": "https://x.com/Flight2Starship/status/2133214191456498142",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "T-102 hours until Starship Flight 16\n\nSuper Heavy Booster 23 has left Megabay 1 ahead of rollout and it has received ”B23” decals!!\n\n📸Avidspace https://t.co/oalOXenOzb https://t.co/D9HNlXK8qd\n\n@Flight2Starship: Nearing T-100 hours\n\nOne of Ship 40’s aft flaps was removed. Unfortunately this is likely the start of scrapping of the vehicle.\n\nMeanwhile the Booster Transport Stand was moved into Megabay 1.\n\n📸Avidspace https://t.co/l5pnXmITAM https://t.co/MGIQTk1PmW",
+   "createdAt": "2026-12-16T14:54:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqy_mrWsAADtz0.jpg",
+     "width": 2048,
+     "height": 1075,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2133099524847472986"
+   }
   }
  ]
 }

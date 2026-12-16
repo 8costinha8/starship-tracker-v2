@@ -5840,12 +5840,22 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2133214191456498142",
+     "postedAt": "2026-12-16T14:54:31.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133099524847472986",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T07:30:10.435Z",
-   "updatedAt": "2026-12-16T09:30:15.264Z"
+   "updatedAt": "2026-12-16T15:00:11.214Z"
   },
   {
    "id": "ev_1q5itt",
@@ -6029,7 +6039,7 @@
    "vehicleKind": null,
    "type": "road_closure",
    "status": "planned",
-   "place": null,
+   "place": "highway_4",
    "at": "2026-12-17T16:00:00.000Z",
    "atPrecision": "hour",
    "flight": null,
@@ -6049,12 +6059,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2133212589597298737",
+     "postedAt": "2026-12-16T14:48:09.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2133212589597298737",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T14:45:10.011Z",
-   "updatedAt": "2026-12-16T14:45:10.011Z",
+   "updatedAt": "2026-12-16T15:00:11.214Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:38:05.000Z",
@@ -6065,6 +6085,79 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1ir0vqi",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "airspace_notice",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T21:00:00.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2133212605724398076",
+     "postedAt": "2026-12-16T14:48:13.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2133212605724398076",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T15:00:11.214Z",
+   "updatedAt": "2026-12-16T15:00:11.214Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-16T14:48:13.000Z",
+     "post": "https://x.com/LabPadre/status/2133212605724398076",
+     "status": "planned",
+     "at": "2026-12-20T21:00:00.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_tgcaqj",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "happening",
+   "place": "mega_bay_1",
+   "at": "2026-12-16T14:54:31.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "task": "other",
+    "what": "Booster Transport Stand moved in"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2133214191456498142",
+     "postedAt": "2026-12-16T14:54:31.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133099524847472986",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T15:00:11.214Z",
+   "updatedAt": "2026-12-16T15:00:11.214Z"
   }
  ]
 }
