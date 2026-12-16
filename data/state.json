@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T12:15:11.894Z",
+ "lastRunAt": "2026-12-16T12:30:09.769Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133173400801591666",
+ "sinceId": "2133176115124637973",
  "health": {
-  "lastRun": "2026-12-16T12:15:11.894Z",
-  "lastRunMs": 4842,
-  "lastSuccess": "2026-12-16T12:15:11.894Z",
+  "lastRun": "2026-12-16T12:30:09.769Z",
+  "lastRunMs": 16681,
+  "lastSuccess": "2026-12-16T12:30:09.769Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T12:00:16.487Z",
+  "fetchedAt": "2026-12-16T12:30:09.769Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T11:45:11.928Z",
+  "fetchedAt": "2026-12-16T12:30:09.769Z",
   "articles": [
    {
     "id": 41425,
@@ -512,6 +512,18 @@
     "url": "https://x.com/grace3D/status/2133137029408117131"
    },
    "reposted": true
+  },
+  {
+   "id": "2133176115124637973",
+   "url": "https://x.com/VickiCocks15/status/2133176115124637973",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@INiallAnderson @booster_10 @LabPadre Let's face it...it's a common fault with me!\n\n@INiallAnderson: @booster_10 @VickiCocks15 @LabPadre Vix hitting send on this post https://t.co/VyXxPqvx7J",
+   "createdAt": "2026-12-16T12:23:12.000Z",
+   "inReplyToUserId": "1675781539",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-16",

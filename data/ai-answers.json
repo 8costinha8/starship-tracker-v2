@@ -8791,6 +8791,41 @@
    "v": 1,
    "at": "2026-12-16T12:15:11.894Z",
    "drafts": []
+  },
+  "2133175527045243050": {
+   "v": 1,
+   "at": "2026-12-16T12:30:09.769Z",
+   "drafts": [
+    {
+     "post": "2133175527045243050",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "test_article",
+     "status": "done",
+     "place": "production_site",
+     "from": null,
+     "at": "2026-12-16T12:20:52.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": "Cabin 1 S60.3 stacked on payload bay",
+     "notable": false,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

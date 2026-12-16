@@ -5983,6 +5983,45 @@
    "photoLock": false,
    "createdAt": "2026-12-16T11:15:09.710Z",
    "updatedAt": "2026-12-16T11:15:09.710Z"
+  },
+  {
+   "id": "ev_1crk38b",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "done",
+   "place": "production_site",
+   "at": "2026-12-16T12:20:52.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "what": "Cabin 1 S60.3 stacked on payload bay",
+    "notable": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133175527045243050",
+     "postedAt": "2026-12-16T12:20:52.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133175527045243050",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133174650418929664/img/BiTFBpR7vD4ocevI.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T12:30:09.769Z",
+   "updatedAt": "2026-12-16T12:30:09.769Z"
   }
  ]
 }
