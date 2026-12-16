@@ -6594,6 +6594,28 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133287260326174852",
+   "url": "https://x.com/elonmusk/status/2133287260326174852",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "I know I would be banned by now if Elon never bought Twitter and turned it into X. \nActually I was banned and Elon had to unban me: https://t.co/cLn6PB8PjP https://t.co/Ts6GkokK5U",
+   "createdAt": "2026-12-16T19:44:52.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqHRnZWYAABKvR.jpg",
+     "width": 1079,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Chesschick01",
+    "url": "https://x.com/Chesschick01/status/2133166114792259598"
+   },
+   "reposted": true
   }
  ]
 }
