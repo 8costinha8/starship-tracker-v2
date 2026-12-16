@@ -6077,7 +6077,6 @@
    "atPrecision": "hour",
    "flight": null,
    "detail": {
-    "forStep": "to_pad",
     "statusFrom": "post",
     "windowStart": "2026-12-17T16:00:00.000Z"
    },
@@ -6102,12 +6101,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 3
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133237832953241927",
+     "postedAt": "2026-12-16T16:28:27.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133237832953241927",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T14:45:10.011Z",
-   "updatedAt": "2026-12-16T15:00:11.214Z",
+   "updatedAt": "2026-12-16T16:30:12.426Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:38:05.000Z",
@@ -6191,6 +6200,95 @@
    "photoLock": false,
    "createdAt": "2026-12-16T15:00:11.214Z",
    "updatedAt": "2026-12-16T15:00:11.214Z"
+  },
+  {
+   "id": "ev_1tm0nma",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-16T16:25:26.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {
+    "task": "removed_from_mount"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133237074690183504",
+     "postedAt": "2026-12-16T16:25:26.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133237074690183504",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133237269595128219",
+     "postedAt": "2026-12-16T16:26:13.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133237269595128219",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T16:30:12.426Z",
+   "updatedAt": "2026-12-16T16:30:12.426Z"
+  },
+  {
+   "id": "ev_1j5xbdl",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "done",
+   "place": "ringyard",
+   "at": "2026-12-16T16:27:30.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {
+    "from": "mega_bay_1"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133237594024517986",
+     "postedAt": "2026-12-16T16:27:30.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133237594024517986",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133237318148370432/img/T2iS6I87oIVdH4yU.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T16:30:12.426Z",
+   "updatedAt": "2026-12-16T16:30:12.426Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-16T16:27:30.000Z",
+     "post": "https://x.com/VickiCocks15/status/2133237594024517986",
+     "status": "done",
+     "at": "2026-12-16T16:27:30.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

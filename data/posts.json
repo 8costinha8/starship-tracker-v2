@@ -5999,6 +5999,104 @@
     "handle": "ICannot_Enough",
     "url": "https://x.com/ICannot_Enough/status/2133212577173819653"
    }
+  },
+  {
+   "id": "2133235020135534832",
+   "url": "https://x.com/elonmusk/status/2133235020135534832",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@TheJadeWarwick Very troubling\n\n@TheJadeWarwick: They despise our existence.  https://t.co/OYpWLe0USL",
+   "createdAt": "2026-12-16T16:17:17.000Z",
+   "inReplyToUserId": "1455658366290722816",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133235475754500318",
+   "url": "https://x.com/elonmusk/status/2133235475754500318",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "About Neuralink https://t.co/mg0wwHKwlq\n\n@ashleevance: Prepare to be moved. Here's Episode Two of our series The Merge on @neuralink and its patients. \n\nThis is the incredible story of The Smiths (@ALScyborg) and the Neuralink engineers helping them to understand how a brain implant works with someone with ALS. \n\nWe followed the Smiths for two years, including time with the family before Brad Smith had his surgery. Brad was forced to live in the dark until his brain implant let him go out and interact with his family again. \n\nThis series was done in conjunction with @LIFE and presented by @figma. \n\nGet a tissue or two ready.",
+   "createdAt": "2026-12-16T16:19:05.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "ashleevance",
+    "url": "https://x.com/ashleevance/status/2133235066088378785"
+   }
+  },
+  {
+   "id": "2133237074690183504",
+   "url": "https://x.com/VickiCocks15/status/2133237074690183504",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The Service Structure has, indeed, been removed from LM-2 this morning. Next up...watching for Prod to pad Road Delay Notices...and Booster 23.\n@LabPadre https://t.co/EwRxfJIK2q",
+   "createdAt": "2026-12-16T16:25:26.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133203271477084160/img/y8xInBETqyNSrcjw.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133237269595128219",
+   "url": "https://x.com/VickiCocks15/status/2133237269595128219",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The Launch Mount Service Structure has been moved from next to LM-2 towards the D1 gate.\n@LabPadre https://t.co/TaS1ifPBeT",
+   "createdAt": "2026-12-16T16:26:13.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133237129501143040/img/0N5UlWTtPi_xcEB7.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133237594024517986",
+   "url": "https://x.com/VickiCocks15/status/2133237594024517986",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Booster 23 has left MB-1, staging in the Ring Yard...and guess what? She has become the first Booster to have decals! \n@LabPadre https://t.co/nsbD2Flqra",
+   "createdAt": "2026-12-16T16:27:30.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133237318148370432/img/T2iS6I87oIVdH4yU.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133237832953241927",
+   "url": "https://x.com/VickiCocks15/status/2133237832953241927",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "And here's our Road Delay Notice. Booster 23 to the Pad tomorrow, 17th December, between 10:00 and 14:00. https://t.co/lfyAhc2f9k",
+   "createdAt": "2026-12-16T16:28:27.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrIV5kXEAAgpmX.png",
+     "width": 520,
+     "height": 206,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

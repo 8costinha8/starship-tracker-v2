@@ -167,6 +167,18 @@
    "at": "2026-12-16T15:00:11.214Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1tm0nma",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad",
+   "body": "{task} at Pad 2",
+   "link": "#/updates",
+   "at": "2026-12-16T16:30:12.426Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }
