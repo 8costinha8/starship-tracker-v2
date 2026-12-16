@@ -5264,6 +5264,61 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133144083728322880",
+   "url": "https://x.com/Blobifie/status/2133144083728322880",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "A few days ago Booster 24 was rolled off of Marmac 31 and was moved into the Florida Gigabay!!\n\nSpaceX is expected to roll Booster 24 to LC-39A in the coming days. https://t.co/uq3WlPBflL https://t.co/fo3xy8OBgD\n\n@Blobifie: Booster 24 is being offloaded from the barge https://t.co/zCRZvcsL5Z https://t.co/4E6mnB0YmW",
+   "createdAt": "2026-12-16T10:15:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133143529300037633/img/xtMz3E1QDp8EzLBZ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2132109578255147286"
+   }
+  },
+  {
+   "id": "2133146055458128158",
+   "url": "https://x.com/elonmusk/status/2133146055458128158",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Alex used to build with his hands. Now, after suffering a spinal cord injury, he uses his Neuralink implant to build using only his thoughts. https://t.co/BzBmT085we",
+   "createdAt": "2026-12-16T10:23:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132917914084749312/img/ZfNpKXVWbJgnRjq4.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "neuralink",
+    "url": "https://x.com/neuralink/status/2132920221686169985"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133146071903994225",
+   "url": "https://x.com/elonmusk/status/2133146071903994225",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@neuralink ❤️\n\n@neuralink: Alex used to build with his hands. Now, after suffering a spinal cord injury, he uses his Neuralink implant to build using only his thoughts. https://t.co/BzBmT085we",
+   "createdAt": "2026-12-16T10:23:50.000Z",
+   "inReplyToUserId": "895332160130891776",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

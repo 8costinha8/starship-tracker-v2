@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T10:15:09.976Z",
+ "lastRunAt": "2026-12-16T10:30:23.193Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133141311075365237",
+ "sinceId": "2133146071903994225",
  "health": {
-  "lastRun": "2026-12-16T10:15:09.976Z",
-  "lastRunMs": 419,
-  "lastSuccess": "2026-12-16T10:15:09.976Z",
+  "lastRun": "2026-12-16T10:30:23.193Z",
+  "lastRunMs": 16882,
+  "lastSuccess": "2026-12-16T10:30:23.193Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T10:00:11.937Z",
+  "fetchedAt": "2026-12-16T10:30:23.193Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-16T09:45:12.243Z",
+  "fetchedAt": "2026-12-16T10:30:23.193Z",
   "articles": [
    {
     "id": 41425,
@@ -413,6 +413,40 @@
    "text": "@HKFinalThird Freedom of speech really is why I bought Twitter\n\n@HKFinalThird: Joe Rogan reveals why Elon Musk was willing to overpay for Twitter, explaining that Musk believed the future of FREE SPEECH was at stake.\n\nShatner initially suggested Musk purchased Twitter to promote himself and spread his own propaganda, a perspective Rogan described as cynical.\n\n\"He felt like we were going to lose freedom of speech if there was not a single social media platform that was run by someone who was truly free.\"\n\nRogan explained that Musk believed society needed an \"uncensored town square.\"\n\nShatner then questioned how people could know whether they were receiving uncensored information from mainstream media outlets such as CNN, ABC and The New York Times.\n\nRogan praised X's Community Notes feature for allowing users to challenge misinformation with studies and facts, while acknowledging that many people overlook these corrections.\n\nRogan later concluded by questioning whether government censorship was a better alternative, citing YouTube's restrictions on discussions surrounding the COVID-19 lab-leak theory in 2020 as an example of how censorship could suppress legitimate debate.",
    "createdAt": "2026-12-16T10:04:55.000Z",
    "inReplyToUserId": "1428406723891580932",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133146055458128158",
+   "url": "https://x.com/elonmusk/status/2133146055458128158",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Alex used to build with his hands. Now, after suffering a spinal cord injury, he uses his Neuralink implant to build using only his thoughts. https://t.co/BzBmT085we",
+   "createdAt": "2026-12-16T10:23:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132917914084749312/img/ZfNpKXVWbJgnRjq4.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "neuralink",
+    "url": "https://x.com/neuralink/status/2132920221686169985"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133146071903994225",
+   "url": "https://x.com/elonmusk/status/2133146071903994225",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@neuralink ❤️\n\n@neuralink: Alex used to build with his hands. Now, after suffering a spinal cord injury, he uses his Neuralink implant to build using only his thoughts. https://t.co/BzBmT085we",
+   "createdAt": "2026-12-16T10:23:50.000Z",
+   "inReplyToUserId": "895332160130891776",
    "media": [],
    "quoted": null,
    "replyContext": true

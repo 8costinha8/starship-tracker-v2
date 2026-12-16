@@ -107,6 +107,30 @@
    "at": "2026-12-15T18:45:11.001Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_jy1rco",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 17",
+   "body": "Booster 24 move to LC-39A today",
+   "link": "#/road/17/B24",
+   "at": "2026-12-16T10:30:23.193Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1flo46u",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad · Flight 17",
+   "body": "Booster 24 roll to LC-39A today",
+   "link": "#/road/17/B24",
+   "at": "2026-12-16T10:30:23.193Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

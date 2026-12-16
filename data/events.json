@@ -5141,12 +5141,29 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 3
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133144083728322880",
+     "postedAt": "2026-12-16T10:15:56.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2132109578255147286",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133143529300037633/img/xtMz3E1QDp8EzLBZ.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T20:49:46.163Z",
-   "updatedAt": "2026-12-14T20:49:46.163Z",
+   "updatedAt": "2026-12-16T10:30:23.193Z",
    "versions": [
     {
      "changedAt": "2026-12-13T10:09:35.000Z",
@@ -5873,6 +5890,47 @@
      "post": "https://x.com/Blobifie/status/2133104324536570196",
      "status": "done",
      "at": "2026-12-16T07:37:56.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1flo46u",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "to_pad",
+   "status": "planned",
+   "place": "lc39a",
+   "at": "2026-12-16T10:15:56.000Z",
+   "atPrecision": "by",
+   "flight": 17,
+   "detail": {
+    "from": "gigabay_florida"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133144083728322880",
+     "postedAt": "2026-12-16T10:15:56.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2132109578255147286",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-16T10:30:23.193Z",
+   "updatedAt": "2026-12-16T10:30:23.193Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-16T10:15:56.000Z",
+     "post": "https://x.com/Blobifie/status/2133144083728322880",
+     "status": "planned",
+     "at": "2026-12-16T10:15:56.000Z",
      "windowStart": null,
      "windowEnd": null
     }
