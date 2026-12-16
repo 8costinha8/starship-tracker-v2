@@ -6515,6 +6515,37 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133265213365559526",
+   "url": "https://x.com/efraser77/status/2133265213365559526",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@sparkyinfinity Not saying I made this happen but... :D https://t.co/DydgAWFKNU\n\n@sparkyinfinity: I am very excited about this!! ✨ https://t.co/MMKKDvp6BW",
+   "createdAt": "2026-12-16T18:17:15.000Z",
+   "inReplyToUserId": "1357774441019826179",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrhWshbAAAFO51.jpg",
+     "width": 1206,
+     "height": 1487,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133268043531010192",
+   "url": "https://x.com/efraser77/status/2133268043531010192",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@pythonproptech @sparkyinfinity Oh that would be cool...\n\n@pythonproptech: @efraser77 @sparkyinfinity I think you did lol. IMO they should’ve made it a cutout in the aft paint.",
+   "createdAt": "2026-12-16T18:28:30.000Z",
+   "inReplyToUserId": "2075372770846765056",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

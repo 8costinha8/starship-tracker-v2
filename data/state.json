@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T18:15:11.045Z",
+ "lastRunAt": "2026-12-16T18:30:11.297Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133264191477940488",
+ "sinceId": "2133268043531010192",
  "health": {
-  "lastRun": "2026-12-16T18:15:11.045Z",
-  "lastRunMs": 334,
-  "lastSuccess": "2026-12-16T18:15:11.045Z",
+  "lastRun": "2026-12-16T18:30:11.297Z",
+  "lastRunMs": 8196,
+  "lastSuccess": "2026-12-16T18:30:11.297Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T18:00:11.720Z",
+  "fetchedAt": "2026-12-16T18:30:11.297Z",
   "launches": [
    {
     "flight": 16,
@@ -960,6 +960,25 @@
    "createdAt": "2026-12-16T18:13:12.000Z",
    "inReplyToUserId": "14130366",
    "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133265213365559526",
+   "url": "https://x.com/efraser77/status/2133265213365559526",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@sparkyinfinity Not saying I made this happen but... :D https://t.co/DydgAWFKNU\n\n@sparkyinfinity: I am very excited about this!! ✨ https://t.co/MMKKDvp6BW",
+   "createdAt": "2026-12-16T18:17:15.000Z",
+   "inReplyToUserId": "1357774441019826179",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrhWshbAAAFO51.jpg",
+     "width": 1206,
+     "height": 1487,
+     "type": "photo"
+    }
+   ],
    "quoted": null,
    "replyContext": true
   }
