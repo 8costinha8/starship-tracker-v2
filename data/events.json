@@ -5994,12 +5994,22 @@
      "media": [],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2133254926860251263",
+     "postedAt": "2026-12-16T17:36:23.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133251222199275728",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T10:30:23.193Z",
-   "updatedAt": "2026-12-16T17:30:10.064Z",
+   "updatedAt": "2026-12-16T17:45:09.372Z",
    "versions": [
     {
      "changedAt": "2026-12-16T10:15:56.000Z",

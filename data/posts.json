@@ -6257,6 +6257,99 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2133251222199275728"
    }
+  },
+  {
+   "id": "2133254926860251263",
+   "url": "https://x.com/efraser77/status/2133254926860251263",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida. Next up, the vehicle will be transported vertically to Starship’s 39A launch pad for a series of tests, including the first propellant loading operation on the newly built pad https://t.co/Wz8Ad3wmxy",
+   "createdAt": "2026-12-16T17:36:23.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrUYVYXYAA8cw_.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUaorXQAA6-oP.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUc3GXYAAiyDF.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUe9HW0AAf-gS.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUgsyXYAALfiU.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUhuTWsAIjhxn.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133251222199275728"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133256343591231603",
+   "url": "https://x.com/elonmusk/status/2133256343591231603",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "I don’t get everything right (no one does!) but the work the team has done over the last 6-9 months to improve every aspect of 𝕏 has been amazing to see. You can really see and feel the difference. It’s a whole new app. https://t.co/sWPqXV0J1E",
+   "createdAt": "2026-12-16T17:42:00.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "benjitaylor",
+    "url": "https://x.com/benjitaylor/status/2132975846445257211"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133256359538029039",
+   "url": "https://x.com/elonmusk/status/2133256359538029039",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@benjitaylor Nice work\n\n@benjitaylor: I don’t get everything right (no one does!) but the work the team has done over the last 6-9 months to improve every aspect of 𝕏 has been amazing to see. You can really see and feel the difference. It’s a whole new app. https://t.co/sWPqXV0J1E",
+   "createdAt": "2026-12-16T17:42:04.000Z",
+   "inReplyToUserId": "2606432720",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133257002264740287",
+   "url": "https://x.com/elonmusk/status/2133257002264740287",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Grok @Bot upgrades https://t.co/UVBTBNcNwS\n\n@mattyp: What's new in Grok @Bot\n\n00:00 Bot on my wrist ⌚\n00:33 Point &amp; chat\n01:23 Reservations\n02:07 Fin-ance\n02:28 Pages 2.0\n03:06 Shopping cart\n03:47 Reply guy\n04:19 X livestreams\n04:40 Tesla voice\n05:38 Inbox cleanup\n06:12 Canada and UK calls!\n07:04 Flights\n07:25 Team Bot stuff https://t.co/SBAOz1hHrd",
+   "createdAt": "2026-12-16T17:44:37.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "mattyp",
+    "url": "https://x.com/mattyp/status/2133252259081539722"
+   }
   }
  ]
 }
