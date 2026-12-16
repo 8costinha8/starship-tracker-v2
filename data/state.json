@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T02:00:08.956Z",
+ "lastRunAt": "2026-12-16T02:15:10.423Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133017577727397974",
+ "sinceId": "2133022315164356921",
  "health": {
-  "lastRun": "2026-12-16T02:00:08.956Z",
-  "lastRunMs": 18457,
-  "lastSuccess": "2026-12-16T02:00:08.956Z",
+  "lastRun": "2026-12-16T02:15:10.423Z",
+  "lastRunMs": 4975,
+  "lastSuccess": "2026-12-16T02:15:10.423Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T02:00:08.956Z",
+  "fetchedAt": "2026-12-16T02:15:10.423Z",
   "launches": [
    {
     "flight": 16,
@@ -1393,6 +1393,18 @@
    "text": "@starship_block4 Nah they've put it out mostly\n\n@starship_block4: @Blobifie Is this bad?",
    "createdAt": "2026-12-16T01:48:11.000Z",
    "inReplyToUserId": "1929941915807690756",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133019379780735117",
+   "url": "https://x.com/Blobifie/status/2133019379780735117",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@kennerado No idea\n\n@kennerado: @Blobifie Was it actually IN the site? I saw someone say it was actually next to it in the carpark or something",
+   "createdAt": "2026-12-16T02:00:24.000Z",
+   "inReplyToUserId": "44008263",
    "media": [],
    "quoted": null,
    "replyContext": true
