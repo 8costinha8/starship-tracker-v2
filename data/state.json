@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-16T11:15:09.710Z",
+ "lastRunAt": "2026-12-16T11:30:13.328Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133158430630195582",
+ "sinceId": "2133159239879459159",
  "health": {
-  "lastRun": "2026-12-16T11:15:09.710Z",
-  "lastRunMs": 14543,
-  "lastSuccess": "2026-12-16T11:15:09.710Z",
+  "lastRun": "2026-12-16T11:30:13.328Z",
+  "lastRunMs": 1272,
+  "lastSuccess": "2026-12-16T11:30:13.328Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-16T11:00:15.902Z",
+  "fetchedAt": "2026-12-16T11:30:13.328Z",
   "launches": [
    {
     "flight": 16,
@@ -450,6 +450,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133159239879459159",
+   "url": "https://x.com/Blobifie/status/2133159239879459159",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "\"Australia Sunshine Coast is for kids\"\n\nThe Sunshine Coast: 💀💀 https://t.co/D7LZXu1N0q",
+   "createdAt": "2026-12-16T11:16:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZqA6uxbgAA1oTc.png",
+     "width": 523,
+     "height": 338,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-16",
