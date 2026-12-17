@@ -5627,9 +5627,9 @@
    "vehicle": "S45",
    "vehicleKind": "ship",
    "type": "cryo",
-   "status": "happening",
+   "status": "done",
    "place": "masseys",
-   "at": "2026-12-16T21:47:16.000Z",
+   "at": "2026-12-16T13:54:12.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {},
@@ -5690,12 +5690,22 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133561401335570456",
+     "postedAt": "2026-12-17T13:54:12.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133561401335570456",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-15T09:15:15.328Z",
-   "updatedAt": "2026-12-17T06:00:09.356Z",
+   "updatedAt": "2026-12-17T14:00:10.964Z",
    "versions": [
     {
      "changedAt": "2026-12-15T09:00:05.000Z",
@@ -5710,6 +5720,14 @@
      "post": "https://x.com/VickiCocks15/status/2133318063206346813",
      "status": "happening",
      "at": "2026-12-16T21:47:16.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-17T13:54:12.000Z",
+     "post": "https://x.com/VickiCocks15/status/2133561401335570456",
+     "status": "done",
+     "at": "2026-12-16T13:54:12.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -6398,7 +6416,8 @@
    "flight": null,
    "detail": {
     "task": "removed_from_mount",
-    "what": "full deluge launch and catch cycles"
+    "what": "full deluge launch and catch cycles",
+    "forStep": "launch"
    },
    "certainty": "reported",
    "sources": [
@@ -6455,6 +6474,16 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133562712714269000",
+     "postedAt": "2026-12-17T13:59:25.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133562712714269000",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -6468,7 +6497,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-16T16:30:12.426Z",
-   "updatedAt": "2026-12-17T04:00:22.546Z"
+   "updatedAt": "2026-12-17T14:00:10.964Z"
   },
   {
    "id": "ev_1j5xbdl",
@@ -7247,15 +7276,17 @@
   },
   {
    "id": "ev_1u7oyxp",
-   "vehicle": null,
+   "vehicle": "S45",
    "vehicleKind": "ship",
    "type": "move",
-   "status": "happening",
+   "status": "done",
    "place": "mega_bay",
-   "at": "2026-12-17T06:08:53.000Z",
+   "at": "2026-12-17T13:57:09.000Z",
    "atPrecision": "minute",
    "flight": null,
-   "detail": {},
+   "detail": {
+    "from": "masseys"
+   },
    "certainty": "reported",
    "sources": [
     {
@@ -7301,6 +7332,23 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133562142721012153",
+     "postedAt": "2026-12-17T13:57:09.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133562142721012153",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133561714415206401/img/OthXntEA67_UAgGe.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -7314,13 +7362,21 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T06:15:12.808Z",
-   "updatedAt": "2026-12-17T12:45:19.446Z",
+   "updatedAt": "2026-12-17T14:00:10.964Z",
    "versions": [
     {
      "changedAt": "2026-12-17T06:08:53.000Z",
      "post": "https://x.com/NASASpaceflight/status/2133444299857523200",
      "status": "happening",
      "at": "2026-12-17T06:08:53.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-17T13:57:09.000Z",
+     "post": "https://x.com/VickiCocks15/status/2133562142721012153",
+     "status": "done",
+     "at": "2026-12-17T13:57:09.000Z",
      "windowStart": null,
      "windowEnd": null
     }

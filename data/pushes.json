@@ -299,6 +299,18 @@
    "at": "2026-12-17T12:30:13.658Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1u7oyxp",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move",
+   "body": "Ship 45 arrived at Mega Bay",
+   "link": "#/road//S45",
+   "at": "2026-12-17T14:00:10.964Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }
