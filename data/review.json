@@ -87,6 +87,20 @@
    "vehicleKind": "ship",
    "at": "2026-12-17T00:46:53.000Z",
    "post": "https://x.com/VickiCocks15/status/2133363265744851444"
+  },
+  {
+   "eventId": "ev_pv86n1",
+   "type": "move",
+   "vehicleKind": "booster",
+   "at": "2026-12-17T03:37:02.000Z",
+   "post": "https://x.com/NASASpaceflight/status/2133406087277691204"
+  },
+  {
+   "eventId": "ev_11lidgb",
+   "type": "to_pad",
+   "vehicleKind": "booster",
+   "at": "2026-12-17T03:37:02.000Z",
+   "post": "https://x.com/NASASpaceflight/status/2133406087277691204"
   }
  ],
  "rejected": [
