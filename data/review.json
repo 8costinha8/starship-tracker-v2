@@ -87,6 +87,13 @@
    "vehicleKind": "ship",
    "at": "2026-12-17T00:46:53.000Z",
    "post": "https://x.com/VickiCocks15/status/2133363265744851444"
+  },
+  {
+   "eventId": "ev_12x28zb",
+   "type": "to_pad",
+   "vehicleKind": "ship",
+   "at": "2026-12-18T18:00:00.000Z",
+   "post": "https://x.com/VickiCocks15/status/2133662374829633967"
   }
  ],
  "rejected": [
@@ -160,6 +167,14 @@
    "type": "move",
    "vehicle": "B24",
    "status": "happening",
+   "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-17T20:45:09.435Z",
+   "post": "https://x.com/Flight2Starship/status/2133662258052116789",
+   "type": "move",
+   "vehicle": "B23",
+   "status": "done",
    "reason": "move without a destination"
   }
  ],

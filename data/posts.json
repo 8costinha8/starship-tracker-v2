@@ -10013,6 +10013,63 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133661873610313934",
+   "url": "https://x.com/LabPadre/status/2133661873610313934",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🐢 New road delay — Texas State Highway 4\n\nFriday, December 18th 2026 01:00 → 04:00 CST — Production to Pad\nFriday, December 18th 2026 12:00 → 16:00 CST — Production to Pad\n\nhttps://t.co/EdhpP2tCps https://t.co/L3RvCLEAcO",
+   "createdAt": "2026-12-17T20:33:26.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZxKKr8WwAE13V1.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133662258052116789",
+   "url": "https://x.com/Flight2Starship/status/2133662258052116789",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "T-72 hours\n\nRoad delays have been posted for rollouts of Booster 23 and Ship 43 ahead of Flight 16 on Sunday!!! https://t.co/wuuR1nQ68a https://t.co/5SMnHF30Wq\n\n@Flight2Starship: T-102 hours until Starship Flight 16\n\nSuper Heavy Booster 23 has left Megabay 1 ahead of rollout and it has received ”B23” decals!!\n\n📸Avidspace https://t.co/oalOXenOzb https://t.co/D9HNlXK8qd",
+   "createdAt": "2026-12-17T20:34:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZxKg2BWEAAvcCo.jpg",
+     "width": 1137,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2133214191456498142"
+   }
+  },
+  {
+   "id": "2133662374829633967",
+   "url": "https://x.com/VickiCocks15/status/2133662374829633967",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Choo choo! Here we go! Booster to pad between 01:00 and 04:00 tomorrow morning, with Ship following between 12:00 and 16:00 tomorrow afternoon! https://t.co/1OcSvVOx16",
+   "createdAt": "2026-12-17T20:35:26.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZxKVKfWwAA8v-s.png",
+     "width": 527,
+     "height": 297,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
