@@ -9151,6 +9151,46 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133576758804856960",
+   "url": "https://x.com/NASASpaceflight/status/2133576758804856960",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "I appreciate Chairman Cruz and Ranking Member Cantwell of the Senate Commerce, Science, and Transportation Committee and Chairman Babin and Ranking Member Lofgren of the House Science, Space, and Technology Committee for their bipartisan work in bringing the NASA Authorization Act of 2026 to the Senate.\n\nThe bill supports several of the President’s priorities, including building humankind’s first outpost on another world, a Moon Base, giving NASA the latitude to make strategic pivots away from decades-old architectures, ensuring we do not prematurely cede ground in Earth orbit and preparing for a future of deep space exploration under nuclear power.\n\nRecognizing how little time remains and how many pressing priorities there are, I ask Congress not to overlook the importance of authorizing the United States Space Academy in the NDAA, which will be so essential to preparing the next generation of American space leaders, and, most importantly, funding the White House’s $2 billion supplemental request. Having spoken personally with members on both sides of the aisle, I have no doubt that if Congress takes up the supplemental on its own merits, it will pass with overwhelming bipartisan support.\n\nNASA has put a lot of wins on the board in 2026, from the historic Artemis II mission that brought the world together to the captivating imagery of the Roman Space Telescope that has us all imagining the possibilities.\n\nWe have put the resources entrusted to us to work as responsibly, efficiently and, quite honestly, as urgently as possible. Unlike Apollo, there will be no spare Saturn V rockets or lunar landers for the museums because we have no spares. We are borrowing hardware from future missions to meet the needs of today.\n\nIf we come up short in our efforts to return to the Moon, it won’t take a lot of analysis to figure out why. Congress will certainly have other opportunities to take up this request, but while we can borrow hardware from future missions, we cannot borrow time.\n\nNASA has not been in the driver’s seat for a long time, but we are now, and I can’t imagine a moment when investing in your space agency could make a greater difference.\n\nI grew up in a country that had been to the Moon. I want our children to grow up in a country that goes to the Moon, again and again, where they can look up on any given night and know there are Americans living and working there, for all we stand to learn, for the prosperity and security of our great nation and for all the extraordinary places they will one day go from there.",
+   "createdAt": "2026-12-17T14:55:13.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZv4QzwW8AA-CIG.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZv4QQRW8AAO2TH.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZv4RhzWsAEox4L.jpg",
+     "width": 4096,
+     "height": 2851,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZv4S7yWoAAGMcI.jpg",
+     "width": 4096,
+     "height": 2547,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "NASAAdmin",
+    "url": "https://x.com/NASAAdmin/status/2133572343251226841"
+   },
+   "reposted": true
   }
  ]
 }
