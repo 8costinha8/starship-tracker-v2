@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T04:30:09.535Z",
+ "lastRunAt": "2026-12-17T04:45:10.377Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133418613424238970",
+ "sinceId": "2133421574514671776",
  "health": {
-  "lastRun": "2026-12-17T04:30:09.535Z",
-  "lastRunMs": 331,
-  "lastSuccess": "2026-12-17T04:30:09.535Z",
+  "lastRun": "2026-12-17T04:45:10.377Z",
+  "lastRunMs": 2899,
+  "lastSuccess": "2026-12-17T04:45:10.377Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T04:15:14.240Z",
+  "fetchedAt": "2026-12-17T04:45:10.377Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T04:00:22.546Z",
+  "fetchedAt": "2026-12-17T04:45:10.377Z",
   "articles": [
    {
     "id": 41425,
@@ -1227,6 +1227,71 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133419931211632882",
+   "url": "https://x.com/elonmusk/status/2133419931211632882",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "ALS took Brad's voice, but with Neuralink, he's gotten it back. I was honored to join Brad in his home with his family to learn more about @neuralink and how it's completely changed his quality of life. https://t.co/FH2padzMVJ",
+   "createdAt": "2026-12-17T04:32:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2041905307878879232/img/CAnGbXI0-cNGiXbq.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "esherifftv",
+    "url": "https://x.com/esherifftv/status/2041906096013516867"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133420759271997677",
+   "url": "https://x.com/elonmusk/status/2133420759271997677",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Looks like @USTreasury will most likely distribute the shares on Tuesday https://t.co/tXDLIbIihi\n\n@elonmusk: Hoping to start distributing @SpaceX shares to kids in America this week. \n\nMake sure to sign up your child as soon as possible!\n\nhttps://t.co/imnop8x2Mr",
+   "createdAt": "2026-12-17T04:35:20.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2132973758302548014"
+   }
+  },
+  {
+   "id": "2133421375905992822",
+   "url": "https://x.com/elonmusk/status/2133421375905992822",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "💯 https://t.co/woclqTRl15\n\n@XFreeze: A country’s economic growth is directly linked to its ability to scale electricity production\n\nIf you look at what happened between 2000 and 2025, global electricity generation and economic output both more than DOUBLED, growing at nearly very identical rates\n\n• Global electricity generation increased by 108%, from 15,279 TWh to 31,772 TWh\n\n• Global GDP increased by 105%, from $48.55 TRILLION to $99.66 TRILLION, adjusted for inflation in constant 2015 dollars\n\nWhat's remarkable is how closely these two lines follow each other over 25 YEARS\n\nAnd then there's China\n\nOver the same period, the increase in annual electricity generation was\n\n• China — 9,228 TWh\n• Rest of the world COMBINED — 7,266 TWh\n\nChina alone accounted for 56% of the entire world's increase in electricity generation\n\nNow imagine how much more important energy abundance will become in the age of digital superintelligence, robotics and autonomous manufacturing\n\nEnergy abundance is the foundation of economic abundance",
+   "createdAt": "2026-12-17T04:37:47.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "XFreeze",
+    "url": "https://x.com/XFreeze/status/2133190756101976573"
+   }
+  },
+  {
+   "id": "2133421574514671776",
+   "url": "https://x.com/elonmusk/status/2133421574514671776",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "What @elonmusk has done for Texas by the numbers:\n\n- Invested over $11.6 billion\n- Created over 50,000 direct and indirect jobs at SpaceX and Tesla\n- SpaceX generates over $13 billion in economic activity in South Texas\n- Tesla has paid $19 million in Travis County property taxes since 2021\n- SpaceX will pay $38.5 million in taxes this year",
+   "createdAt": "2026-12-17T04:38:35.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "KatieMiller",
+    "url": "https://x.com/KatieMiller/status/2133325420330160549"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
