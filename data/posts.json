@@ -6973,6 +6973,40 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133361840352825719",
+   "url": "https://x.com/elonmusk/status/2133361840352825719",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "From $920 to $93 on his monthly electricity bill – thanks to solar &amp; Powerwall https://t.co/4w6B2KWtCu",
+   "createdAt": "2026-12-17T00:41:13.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133338713598070784/img/jSC9Nb4XRtPht9W6.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "teslaenergy",
+    "url": "https://x.com/teslaenergy/status/2133338789343035612"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133362111225147890",
+   "url": "https://x.com/elonmusk/status/2133362111225147890",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@rob2628 Duelist far too squishy for hardcore\n\n@rob2628: Love to see it! Duelist Spin2Win QoL &amp; Damage Buffs ⚔️ https://t.co/SsW1MpPNTp https://t.co/aEWGlWOia2",
+   "createdAt": "2026-12-17T00:42:17.000Z",
+   "inReplyToUserId": "226986867",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
