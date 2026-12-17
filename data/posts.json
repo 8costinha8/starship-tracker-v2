@@ -9643,6 +9643,76 @@
     "url": "https://x.com/ENNEPS/status/2133622049373409392"
    },
    "reposted": true
+  },
+  {
+   "id": "2133623518642516061",
+   "url": "https://x.com/efraser77/status/2133623518642516061",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Transporting Super Heavy Booster 24 to Launch Complex 39A (LC-39A) at NASA’s Kennedy Space Center in Florida. The booster will undergo initial checkouts today before the first propellant loading operation, which is targeted to take place on Friday https://t.co/RDhgnbTM4C",
+   "createdAt": "2026-12-17T18:01:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwj4ZhWQAApMq2.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkA3ZWoAEiMam.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkCSQWAAAx6p3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkF4TWMAA2Iqh.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkJpdW4AEibv3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkKu6W8AADY2b.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkL6rXMAAbrou.jpg",
+     "width": 4096,
+     "height": 2306,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133620207138586924"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133626355418005621",
+   "url": "https://x.com/CSI_Starbase/status/2133626355418005621",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@RyanHansenSpace These might actually be set up to drain to the retention ponds in the background.  It’s possible it’s not intended to be recovered.\n\n@RyanHansenSpace: Good look at the excess deluge capture ponds at the LC-39A Starship laund pad. These should collect water that is not turned into steam and pumped back into the deluge tanks for reuse if its setup like the Starbase launch pads. https://t.co/gCFOUzKfx8",
+   "createdAt": "2026-12-17T18:12:18.000Z",
+   "inReplyToUserId": "1339433831183618050",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
