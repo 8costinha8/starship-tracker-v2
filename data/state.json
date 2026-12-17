@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T21:00:15.959Z",
+ "lastRunAt": "2026-12-17T21:15:35.378Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133666637178179691",
+ "sinceId": "2133671888144695407",
  "health": {
-  "lastRun": "2026-12-17T21:00:15.959Z",
-  "lastRunMs": 26964,
-  "lastSuccess": "2026-12-17T21:00:15.959Z",
+  "lastRun": "2026-12-17T21:15:35.378Z",
+  "lastRunMs": 1276,
+  "lastSuccess": "2026-12-17T21:15:35.378Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T21:00:15.959Z",
+  "fetchedAt": "2026-12-17T21:15:35.378Z",
   "launches": [
    {
     "flight": 16,
@@ -624,6 +624,49 @@
    "text": "@Lacitttt @skylynyan Whats wrong? Its a cool idea 😢\n\n@Lacitttt: @Blobifie @skylynyan What the fuck?",
    "createdAt": "2026-12-17T20:49:59.000Z",
    "inReplyToUserId": "2048334041536155648",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133669242105159848",
+   "url": "https://x.com/Blobifie/status/2133669242105159848",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@noinconsistency https://t.co/nAOWrQdTK3\n\n@noinconsistency: sometimes i wonder if humanity was a mistake https://t.co/6EAnokKXLh",
+   "createdAt": "2026-12-17T21:02:43.000Z",
+   "inReplyToUserId": "1770155364392030208",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HZxQ0tvaEAAwDMi.jpg",
+     "width": 292,
+     "height": 270,
+     "type": "animated_gif"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133671303173620213",
+   "url": "https://x.com/Blobifie/status/2133671303173620213",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Tygget Orange it/its kris knight Theory\n\n@Tygget: @Blobifie krisp gender swap https://t.co/9vIDvIyfzd",
+   "createdAt": "2026-12-17T21:10:55.000Z",
+   "inReplyToUserId": "1311315911425568770",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133671888144695407",
+   "url": "https://x.com/Blobifie/status/2133671888144695407",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Tygget Holy shit...\n\n@Tygget: @Blobifie Ralsei refers to the Knight using it/its pronouns throughout chapter 4...\n\nTricky Tony, it was right in plain sight...",
+   "createdAt": "2026-12-17T21:13:14.000Z",
+   "inReplyToUserId": "1311315911425568770",
    "media": [],
    "quoted": null,
    "replyContext": true
