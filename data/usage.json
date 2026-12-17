@@ -6841,6 +6841,27 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 8801
+  },
+  {
+   "at": "2026-12-17T22:30:26.042Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 6,
+   "xRepostReads": 3,
+   "aiCalls": 1,
+   "inputTokens": 3343,
+   "outputTokens": 1665,
+   "reasoningTokens": 1444,
+   "ll2Calls": 1,
+   "newsCalls": 1,
+   "posts": 6,
+   "passed": 4,
+   "drafts": 1,
+   "merged": 1,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 28641
   }
  ],
  "days": {
@@ -6881,16 +6902,16 @@
    "newsCalls": 37
   },
   "2026-12-17": {
-   "runs": 90,
-   "xCalls": 90,
-   "xPosts": 176,
-   "xRepostReads": 53,
-   "aiCalls": 58,
-   "inputTokens": 183782,
-   "outputTokens": 64849,
-   "reasoningTokens": 43540,
-   "ll2Calls": 59,
-   "newsCalls": 34
+   "runs": 91,
+   "xCalls": 91,
+   "xPosts": 182,
+   "xRepostReads": 56,
+   "aiCalls": 59,
+   "inputTokens": 187125,
+   "outputTokens": 66514,
+   "reasoningTokens": 44984,
+   "ll2Calls": 60,
+   "newsCalls": 35
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -7591,6 +7612,30 @@
     "original": "https://x.com/SpaceX/status/2133620207138586924",
     "postedAt": "2026-12-17T20:52:22.000Z",
     "event": "ev_1flo46u",
+    "first": false
+   },
+   {
+    "at": "2026-12-17T22:30:26.042Z",
+    "post": "https://x.com/NASASpaceflight/status/2133689481391722766",
+    "original": "https://x.com/efraser77/status/2133680362744389799",
+    "postedAt": "2026-12-17T22:23:09.000Z",
+    "event": "ev_130ea8w",
+    "first": false
+   },
+   {
+    "at": "2026-12-17T22:30:26.042Z",
+    "post": "https://x.com/NASASpaceflight/status/2133687707973120367",
+    "original": "https://x.com/Thom_astro/status/2133283545636360345",
+    "postedAt": "2026-12-17T22:16:06.000Z",
+    "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-17T22:30:26.042Z",
+    "post": "https://x.com/NASASpaceflight/status/2133690798764150973",
+    "original": "https://x.com/lewisknaggs42/status/2133651441512272208",
+    "postedAt": "2026-12-17T22:28:23.000Z",
+    "event": null,
     "first": false
    }
   ]
