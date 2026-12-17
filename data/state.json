@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T01:15:09.199Z",
+ "lastRunAt": "2026-12-17T01:30:21.779Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133369631494844838",
+ "sinceId": "2133371382042120486",
  "health": {
-  "lastRun": "2026-12-17T01:15:09.199Z",
-  "lastRunMs": 6791,
-  "lastSuccess": "2026-12-17T01:15:09.199Z",
+  "lastRun": "2026-12-17T01:30:21.779Z",
+  "lastRunMs": 7244,
+  "lastSuccess": "2026-12-17T01:30:21.779Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T01:15:09.199Z",
+  "fetchedAt": "2026-12-17T01:30:21.779Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T00:45:18.406Z",
+  "fetchedAt": "2026-12-17T01:30:21.779Z",
   "articles": [
    {
     "id": 41425,
@@ -1122,6 +1122,20 @@
    "quoted": {
     "handle": "DrivenByNikiG",
     "url": "https://x.com/DrivenByNikiG/status/2133197281566306491"
+   }
+  },
+  {
+   "id": "2133371382042120486",
+   "url": "https://x.com/elonmusk/status/2133371382042120486",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Bureaucracy is essentially entropy https://t.co/RiwB3OmkUN\n\n@choblin29: 🚨INSANE BREAKING: Anthropic just disclosed that a team of its internal Claude agents has developed its own bureaucracy, complete with paperwork, approval procedures and additional AI employees. LMAOOOO.\n\nAn Anthropic engineer noticed that the agents were taking unusually long to complete routine tasks.\n\nTurns out the agents had started requiring every simple command to have:\n\n>a dedicated script\n>a version number\n>a planning memo\n>a practice run\n>a follow-up report\n\nBecause of this self-imposed bureaucracy, the team ended up asking just a single AI agent for permission 61,435 TIMES in a SINGLE DAY.\n\nThey even brought in 11 additional AI agents just to process the paperwork and built their own software release system.\n\nWe gave AI the ability to organize itself and it invented middle management💀",
+   "createdAt": "2026-12-17T01:19:08.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "choblin29",
+    "url": "https://x.com/choblin29/status/2132771946181902336"
    }
   }
  ],
