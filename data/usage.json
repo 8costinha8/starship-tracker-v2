@@ -5770,6 +5770,48 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 15634
+  },
+  {
+   "at": "2026-12-17T09:45:23.936Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 0,
+   "xRepostReads": 0,
+   "aiCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "reasoningTokens": 0,
+   "ll2Calls": 1,
+   "newsCalls": 1,
+   "posts": 0,
+   "passed": 0,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 1891
+  },
+  {
+   "at": "2026-12-17T10:00:11.200Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 2,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 3081,
+   "outputTokens": 502,
+   "reasoningTokens": 494,
+   "ll2Calls": 0,
+   "newsCalls": 0,
+   "posts": 2,
+   "passed": 2,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 7378
   }
  ],
  "days": {
@@ -5810,16 +5852,16 @@
    "newsCalls": 37
   },
   "2026-12-17": {
-   "runs": 39,
-   "xCalls": 39,
-   "xPosts": 80,
-   "xRepostReads": 27,
-   "aiCalls": 25,
-   "inputTokens": 84021,
-   "outputTokens": 27017,
-   "reasoningTokens": 17747,
-   "ll2Calls": 25,
-   "newsCalls": 15
+   "runs": 41,
+   "xCalls": 41,
+   "xPosts": 82,
+   "xRepostReads": 28,
+   "aiCalls": 26,
+   "inputTokens": 87102,
+   "outputTokens": 27519,
+   "reasoningTokens": 18241,
+   "ll2Calls": 26,
+   "newsCalls": 16
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -6383,6 +6425,14 @@
     "post": "https://x.com/NASASpaceflight/status/2133492504242631143",
     "original": "https://x.com/efraser77/status/2133470680108966336",
     "postedAt": "2026-12-17T09:20:26.000Z",
+    "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-17T10:00:11.200Z",
+    "post": "https://x.com/Blobifie/status/2133502172423934438",
+    "original": "https://x.com/blueorigin/status/2133254156651581934",
+    "postedAt": "2026-12-17T09:58:51.000Z",
     "event": null,
     "first": false
    }

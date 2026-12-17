@@ -8441,6 +8441,49 @@
     "url": "https://x.com/ENNEPS/status/2133490418784358638"
    },
    "reposted": true
+  },
+  {
+   "id": "2133501943339438377",
+   "url": "https://x.com/Blobifie/status/2133501943339438377",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Both of Ship 40's aft flaps were removed last night along with the hinges that attached them to S40 and were driven away. https://t.co/L2lPMnYeeS https://t.co/0dkEstgNoz\n\n@Blobifie: 3,463 hours (144 days) after Ship 40 made history as the first starship to survive tip over in the indian ocean and became the first 2nd stage of a rocket to be recovered, Workers have begun removing its aft flaps. \n\nThis could signal the end of Ship 40 😥 https://t.co/M9IfsyLTnM https://t.co/0oRkk9JPmq",
+   "createdAt": "2026-12-17T09:57:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133501670835576832/img/fSusQd1uDmfjmPqU.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133104324536570196"
+   }
+  },
+  {
+   "id": "2133502172423934438",
+   "url": "https://x.com/Blobifie/status/2133502172423934438",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Our BT-7 attitude control thruster kicked off its next development testing campaign at the NASA White Sands Test Facility to demonstrate performance and life in vacuum. The first in-house hypergolic thruster produces 356 N (80 lbf) of thrust and will support the Artemis III mission and future lunar vehicles. 🌕",
+   "createdAt": "2026-12-17T09:58:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrXWYIW4AA6eOU.jpg",
+     "width": 1467,
+     "height": 838,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "blueorigin",
+    "url": "https://x.com/blueorigin/status/2133254156651581934"
+   },
+   "reposted": true
   }
  ]
 }
