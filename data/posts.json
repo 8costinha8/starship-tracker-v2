@@ -7039,6 +7039,58 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133367471881224416",
+   "url": "https://x.com/NASASpaceflight/status/2133367471881224416",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "The \"tennis racket effect\" seen through my spinning camera! An object in microgravity rotating around its intermediate axis will cyclically flip by 180 degrees. I do not recommended watching this after lunch! https://t.co/g9rhMRYxIK",
+   "createdAt": "2026-12-17T01:03:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133356918806593536/img/dhfcEj878l3pKOcs.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "astro_Pettit",
+    "url": "https://x.com/astro_Pettit/status/2133366803384693195"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133368396679184818",
+   "url": "https://x.com/NASASpaceflight/status/2133368396679184818",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@astro_Pettit C'mon TARS! https://t.co/1cPfGQx0m6\n\n@astro_Pettit: The \"tennis racket effect\" seen through my spinning camera! An object in microgravity rotating around its intermediate axis will cyclically flip by 180 degrees. I do not recommended watching this after lunch! https://t.co/g9rhMRYxIK",
+   "createdAt": "2026-12-17T01:07:16.000Z",
+   "inReplyToUserId": "310804819",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133368310267822080/img/2v0mZ-12BDSQTSoq.jpg",
+     "width": 1776,
+     "height": 996,
+     "type": "video"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133369631494844838",
+   "url": "https://x.com/NASASpaceflight/status/2133369631494844838",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "ESA now has the go-ahead to start work on flying European astronauts on its own spacecraft. IMM26 also funds two more Orion service modules and asks ESA to find a new use for Gateway's I-Hab module.\n\nMartijn Luinstra (@martijnluinstra ) reports:\n\nhttps://t.co/0bWi641uic",
+   "createdAt": "2026-12-17T01:12:10.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
