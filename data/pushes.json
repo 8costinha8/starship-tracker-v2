@@ -359,6 +359,18 @@
    "at": "2026-12-17T20:45:09.435Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1gaea3z",
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🛰️ Update · Flight 16",
+   "body": "Ship 43 payload loading at Mega Bay 2",
+   "link": "#/road/16/S43",
+   "at": "2026-12-17T21:45:11.782Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

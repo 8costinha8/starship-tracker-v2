@@ -8294,6 +8294,44 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1gaea3z",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "payload_loading",
+   "status": "happening",
+   "place": "mega_bay_2",
+   "at": "2026-12-17T21:42:49.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "from": "production_site"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133679332790788130",
+     "postedAt": "2026-12-17T21:42:49.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133679332790788130",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133678791905939456/img/w9Nh-LqU78R04Vab.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-17T21:45:11.782Z",
+   "updatedAt": "2026-12-17T21:45:11.782Z"
   }
  ]
 }

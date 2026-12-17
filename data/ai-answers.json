@@ -13312,6 +13312,46 @@
    "v": 1,
    "at": "2026-12-17T21:30:14.189Z",
    "drafts": []
+  },
+  "2133677673075401077": {
+   "v": 1,
+   "at": "2026-12-17T21:45:11.782Z",
+   "drafts": []
+  },
+  "2133679332790788130": {
+   "v": 1,
+   "at": "2026-12-17T21:45:11.782Z",
+   "drafts": [
+    {
+     "post": "2133679332790788130",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "payload_loading",
+     "status": "happening",
+     "place": "mega_bay_2",
+     "from": "production_site",
+     "at": "2026-12-17T21:42:49.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

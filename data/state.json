@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T21:30:14.189Z",
+ "lastRunAt": "2026-12-17T21:45:11.782Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133674627079823768",
+ "sinceId": "2133679636995584336",
  "health": {
-  "lastRun": "2026-12-17T21:30:14.189Z",
-  "lastRunMs": 4980,
-  "lastSuccess": "2026-12-17T21:30:14.189Z",
+  "lastRun": "2026-12-17T21:45:11.782Z",
+  "lastRunMs": 17872,
+  "lastSuccess": "2026-12-17T21:45:11.782Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T21:15:35.378Z",
+  "fetchedAt": "2026-12-17T21:45:11.782Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T21:00:15.959Z",
+  "fetchedAt": "2026-12-17T21:45:11.782Z",
   "articles": [
    {
     "id": 41425,
@@ -670,6 +670,21 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133679636995584336",
+   "url": "https://x.com/Blobifie/status/2133679636995584336",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Opting for the white supremacy master race bullshit when you look and sound like this dropped pie is astoundingly lacking in self-awareness. https://t.co/QVSk5Bal25",
+   "createdAt": "2026-12-17T21:44:01.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "UnDiluted7",
+    "url": "https://x.com/UnDiluted7/status/2133423194153574897"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-17",
