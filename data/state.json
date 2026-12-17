@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T12:45:19.446Z",
+ "lastRunAt": "2026-12-17T13:00:09.466Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133543245590524403",
+ "sinceId": "2133547135820038410",
  "health": {
-  "lastRun": "2026-12-17T12:45:19.446Z",
-  "lastRunMs": 28968,
-  "lastSuccess": "2026-12-17T12:45:19.446Z",
+  "lastRun": "2026-12-17T13:00:09.466Z",
+  "lastRunMs": 281,
+  "lastSuccess": "2026-12-17T13:00:09.466Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -315,6 +315,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133547135820038410",
+   "url": "https://x.com/Blobifie/status/2133547135820038410",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The evil button that erases years of bookmarks in a single missclick https://t.co/i60BjHKJZR",
+   "createdAt": "2026-12-17T12:57:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvhtusa4AAAwPw.png",
+     "width": 284,
+     "height": 115,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-17",

@@ -8876,6 +8876,24 @@
     "url": "https://x.com/ENNEPS/status/2133542488040145081"
    },
    "reposted": true
+  },
+  {
+   "id": "2133547135820038410",
+   "url": "https://x.com/Blobifie/status/2133547135820038410",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The evil button that erases years of bookmarks in a single missclick https://t.co/i60BjHKJZR",
+   "createdAt": "2026-12-17T12:57:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvhtusa4AAAwPw.png",
+     "width": 284,
+     "height": 115,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
