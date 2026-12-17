@@ -275,6 +275,18 @@
    "at": "2026-12-17T06:15:12.808Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_11lidgb",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad",
+   "body": "Booster 24: Rolled out to LC-39A for its loading test",
+   "link": "#/road//B24",
+   "at": "2026-12-17T10:45:09.831Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

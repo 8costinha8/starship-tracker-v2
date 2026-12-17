@@ -6796,9 +6796,9 @@
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "to_pad",
-   "status": "happening",
+   "status": "done",
    "place": "lc39a",
-   "at": "2026-12-17T03:37:02.000Z",
+   "at": "2026-12-17T10:44:51.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -7132,6 +7132,23 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2133513749981978824",
+     "postedAt": "2026-12-17T10:44:51.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2133513749981978824",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/ext_tw_video_thumb/2133513743631872000/pu/img/jN3qJcYcpBvIDhrs.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3
     }
    ],
    "photo": {
@@ -7145,13 +7162,21 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T03:45:34.515Z",
-   "updatedAt": "2026-12-17T10:15:08.187Z",
+   "updatedAt": "2026-12-17T10:45:09.831Z",
    "versions": [
     {
      "changedAt": "2026-12-17T03:37:02.000Z",
      "post": "https://x.com/NASASpaceflight/status/2133406087277691204",
      "status": "happening",
      "at": "2026-12-17T03:37:02.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-17T10:44:51.000Z",
+     "post": "https://x.com/LabPadre/status/2133513749981978824",
+     "status": "done",
+     "at": "2026-12-17T10:44:51.000Z",
      "windowStart": null,
      "windowEnd": null
     }

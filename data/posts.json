@@ -8569,6 +8569,54 @@
     "url": "https://x.com/JessePeltan/status/2133488583227117953"
    },
    "reposted": true
+  },
+  {
+   "id": "2133512080045343025",
+   "url": "https://x.com/elonmusk/status/2133512080045343025",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "All the smartest people I know have LLM psychosis now",
+   "createdAt": "2026-12-17T10:38:13.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "venturetwins",
+    "url": "https://x.com/venturetwins/status/2039719701178401192"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133512167748169875",
+   "url": "https://x.com/elonmusk/status/2133512167748169875",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "The number of use cases I have for Grok bot is insane. I can do things that previously weren’t possible and get work done while working on other things.",
+   "createdAt": "2026-12-17T10:38:34.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "teslaownersSV",
+    "url": "https://x.com/teslaownersSV/status/2133483411146985598"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133513749981978824",
+   "url": "https://x.com/LabPadre/status/2133513749981978824",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "Super Heavy Booster 24 has arrived at 39A. https://t.co/Fs1M6WZpHS",
+   "createdAt": "2026-12-17T10:44:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/ext_tw_video_thumb/2133513743631872000/pu/img/jN3qJcYcpBvIDhrs.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

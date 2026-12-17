@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T10:30:13.022Z",
+ "lastRunAt": "2026-12-17T10:45:09.831Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133509053880086831",
+ "sinceId": "2133513749981978824",
  "health": {
-  "lastRun": "2026-12-17T10:30:13.022Z",
-  "lastRunMs": 7284,
-  "lastSuccess": "2026-12-17T10:30:13.022Z",
+  "lastRun": "2026-12-17T10:45:09.831Z",
+  "lastRunMs": 11742,
+  "lastSuccess": "2026-12-17T10:45:09.831Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -217,6 +217,36 @@
    "quoted": {
     "handle": "JessePeltan",
     "url": "https://x.com/JessePeltan/status/2133488583227117953"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133512080045343025",
+   "url": "https://x.com/elonmusk/status/2133512080045343025",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "All the smartest people I know have LLM psychosis now",
+   "createdAt": "2026-12-17T10:38:13.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "venturetwins",
+    "url": "https://x.com/venturetwins/status/2039719701178401192"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133512167748169875",
+   "url": "https://x.com/elonmusk/status/2133512167748169875",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "The number of use cases I have for Grok bot is insane. I can do things that previously weren’t possible and get work done while working on other things.",
+   "createdAt": "2026-12-17T10:38:34.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "teslaownersSV",
+    "url": "https://x.com/teslaownersSV/status/2133483411146985598"
    },
    "reposted": true
   }
