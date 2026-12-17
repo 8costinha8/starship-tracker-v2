@@ -8683,6 +8683,57 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133529061037351291",
+   "url": "https://x.com/Blobifie/status/2133529061037351291",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 24 has arrived at LC-39A and has been positioned beside the pad ahead of its tanking test tomorrow! https://t.co/FXvOFS1201 https://t.co/Rmw9Aik4Xc\n\n@Blobifie: Booster 24 is now rolling past NASA's VAB, The home of what was once the largest american rocket ever build and what is still the largest, most powerfull rocket to ever launch out of florida. \n\nBut in a few short months, that record will finally be broken by this very booster. https://t.co/SRggkCwdcx https://t.co/PV4YPMxJmC",
+   "createdAt": "2026-12-17T11:45:41.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133528744858128384/img/WB5O74dYYiCmmln8.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133472882248605892"
+   }
+  },
+  {
+   "id": "2133529829811114051",
+   "url": "https://x.com/LabPadre/status/2133529829811114051",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "B24 parked near the launch mount at 39-A https://t.co/VZsEwOuZH9",
+   "createdAt": "2026-12-17T11:48:45.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvSEslXEAAxRBc.jpg",
+     "width": 3838,
+     "height": 2158,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133530890445946920",
+   "url": "https://x.com/Blobifie/status/2133530890445946920",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@CyberWiz_YT yo idfk\n\n@CyberWiz_YT: @Blobifie Wasn’t it supposed to be today?",
+   "createdAt": "2026-12-17T11:52:58.000Z",
+   "inReplyToUserId": "1007677035622338560",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

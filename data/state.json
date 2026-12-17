@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T11:45:14.492Z",
+ "lastRunAt": "2026-12-17T12:00:10.342Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133528371942547618",
+ "sinceId": "2133530890445946920",
  "health": {
-  "lastRun": "2026-12-17T11:45:14.492Z",
-  "lastRunMs": 2298,
-  "lastSuccess": "2026-12-17T11:45:14.492Z",
+  "lastRun": "2026-12-17T12:00:10.342Z",
+  "lastRunMs": 20033,
+  "lastSuccess": "2026-12-17T12:00:10.342Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -300,6 +300,18 @@
    "text": "@hunterhartsoe @interstellargw Because republicans hate fun and happiness and sugar and spice and everything nice\n\n@hunterhartsoe: @interstellargw @Blobifie Why would 10 people say no",
    "createdAt": "2026-12-17T11:42:57.000Z",
    "inReplyToUserId": "1463271990190501888",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133530890445946920",
+   "url": "https://x.com/Blobifie/status/2133530890445946920",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@CyberWiz_YT yo idfk\n\n@CyberWiz_YT: @Blobifie Wasn’t it supposed to be today?",
+   "createdAt": "2026-12-17T11:52:58.000Z",
+   "inReplyToUserId": "1007677035622338560",
    "media": [],
    "quoted": null,
    "replyContext": true
