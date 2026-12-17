@@ -263,6 +263,18 @@
    "at": "2026-12-17T03:45:34.515Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1u7oyxp",
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move",
+   "body": " is on the move to Mega Bay",
+   "link": "#/updates",
+   "at": "2026-12-17T06:15:12.808Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

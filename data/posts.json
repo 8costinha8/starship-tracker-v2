@@ -7653,6 +7653,75 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2133144083728322880"
    }
+  },
+  {
+   "id": "2133442521389006901",
+   "url": "https://x.com/efraser77/status/2133442521389006901",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Booster 24 has emerged from @SpaceX's Florida Gigabay to begin its journey to LC-39A at Kennedy Space Center tonight!\n\n@NASASpaceflight is live with commentary: https://t.co/Sw5vnXBDSK https://t.co/QnqFg0H0YQ",
+   "createdAt": "2026-12-17T06:01:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133442050830090240/img/Q1BuipJ3XaiMuNxQ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133443806246978029",
+   "url": "https://x.com/SpaceX/status/2133443806246978029",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Watch Falcon 9 launch the USSF-491 mission from pad 4E in California https://t.co/jkX3paAcAU",
+   "createdAt": "2026-12-17T06:06:55.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2133444299857523200",
+   "url": "https://x.com/NASASpaceflight/status/2133444299857523200",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SpaceX right now:\n\nRolling Booster 24 at KSC.\nRolling Ship 45 at Starbase.\nAbout to launch Falcon 9 from Vandenberg. https://t.co/61IgPb1K1n",
+   "createdAt": "2026-12-17T06:08:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuEFcbW0AAIBVL.jpg",
+     "width": 1167,
+     "height": 653,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133444641710284912",
+   "url": "https://x.com/efraser77/status/2133444641710284912",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "SpaceX right now:\n\nRolling Booster 24 at KSC.\nRolling Ship 45 at Starbase.\nAbout to launch Falcon 9 from Vandenberg. https://t.co/61IgPb1K1n",
+   "createdAt": "2026-12-17T06:10:14.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuEFcbW0AAIBVL.jpg",
+     "width": 1167,
+     "height": 653,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2133444299857523200"
+   },
+   "reposted": true
   }
  ]
 }

@@ -94,6 +94,13 @@
    "vehicleKind": "booster",
    "at": "2026-12-17T03:37:02.000Z",
    "post": "https://x.com/NASASpaceflight/status/2133406087277691204"
+  },
+  {
+   "eventId": "ev_1u7oyxp",
+   "type": "move",
+   "vehicleKind": "ship",
+   "at": "2026-12-17T06:08:53.000Z",
+   "post": "https://x.com/NASASpaceflight/status/2133444299857523200"
   }
  ],
  "rejected": [
