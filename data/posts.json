@@ -7722,6 +7722,104 @@
     "url": "https://x.com/NASASpaceflight/status/2133444299857523200"
    },
    "reposted": true
+  },
+  {
+   "id": "2133447168891502808",
+   "url": "https://x.com/SpaceX/status/2133447168891502808",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Liftoff! https://t.co/h1XAGNi29R",
+   "createdAt": "2026-12-17T06:20:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133447091250745344/img/YwYUilDy9ok64vf7.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133447219881689205",
+   "url": "https://x.com/NASASpaceflight/status/2133447219881689205",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "LAUNCH! SpaceX Falcon 9 B1093-19 launches USSF-491 from SLC-4E, Vandenberg.\n\nhttps://t.co/0jM1czbNFB https://t.co/4RLcmCI7ec",
+   "createdAt": "2026-12-17T06:20:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133447191289090048/img/4P7sqmhn9v1Va6k4.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133449393978454308",
+   "url": "https://x.com/NASASpaceflight/status/2133449393978454308",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And booster touchdown. https://t.co/XWRavv2NpK",
+   "createdAt": "2026-12-17T06:29:07.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133449359450677248/img/9j0Pt-t0Mn_QI6PQ.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133449679153291315",
+   "url": "https://x.com/Blobifie/status/2133449679153291315",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The United States' House of Representatives has passed the NASA Authorization Act at a nearly-unanimous, bipartisan vote of 413-10.\n\nThe Act now moves to the Senate, then the president, for final approval.\n\nIf enacted, this policy would allow NASA a budget of $26 billion. https://t.co/ZlK8c7v5k0",
+   "createdAt": "2026-12-17T06:30:15.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuGllKaEAA404A.jpg",
+     "width": 794,
+     "height": 443,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "interstellargw",
+    "url": "https://x.com/interstellargw/status/2133447227377160493"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133449706529595814",
+   "url": "https://x.com/Blobifie/status/2133449706529595814",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Just a few last photos with #MMS2...📸🛰️\n\nOur second #ElaraSat satellite is off to the US for a rideshare launch early 2027, carrying cool technologies from @CSIRO, @trans_celestial , @AAOMacquarie, @Halocell_Ltd, @FrondSpaceSys and University of Melbourne.\n\nWell done, team! https://t.co/hOLNERuYIe",
+   "createdAt": "2026-12-17T06:30:22.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuBFTDbUAAPc39.jpg",
+     "width": 1080,
+     "height": 1350,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "GilmourSpace",
+    "url": "https://x.com/GilmourSpace/status/2133441757253943599"
+   },
+   "reposted": true
   }
  ]
 }
