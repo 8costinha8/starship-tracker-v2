@@ -6715,6 +6715,27 @@
    "pushesRecorded": 2,
    "ok": true,
    "ms": 31122
+  },
+  {
+   "at": "2026-12-17T21:00:15.959Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 7,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 3132,
+   "outputTokens": 1490,
+   "reasoningTokens": 1057,
+   "ll2Calls": 1,
+   "newsCalls": 1,
+   "posts": 7,
+   "passed": 3,
+   "drafts": 2,
+   "merged": 2,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 26964
   }
  ],
  "days": {
@@ -6755,16 +6776,16 @@
    "newsCalls": 37
   },
   "2026-12-17": {
-   "runs": 84,
-   "xCalls": 84,
-   "xPosts": 158,
-   "xRepostReads": 51,
-   "aiCalls": 53,
-   "inputTokens": 168713,
-   "outputTokens": 60605,
-   "reasoningTokens": 40188,
-   "ll2Calls": 55,
-   "newsCalls": 32
+   "runs": 85,
+   "xCalls": 85,
+   "xPosts": 165,
+   "xRepostReads": 52,
+   "aiCalls": 54,
+   "inputTokens": 171845,
+   "outputTokens": 62095,
+   "reasoningTokens": 41245,
+   "ll2Calls": 56,
+   "newsCalls": 33
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -7457,6 +7478,14 @@
     "original": "https://x.com/julia_bergeron/status/2133646523917312479",
     "postedAt": "2026-12-17T19:48:14.000Z",
     "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-17T21:00:15.959Z",
+    "post": "https://x.com/Blobifie/status/2133666637178179691",
+    "original": "https://x.com/SpaceX/status/2133620207138586924",
+    "postedAt": "2026-12-17T20:52:22.000Z",
+    "event": "ev_1flo46u",
     "first": false
    }
   ]

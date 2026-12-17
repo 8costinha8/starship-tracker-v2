@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T20:45:09.435Z",
+ "lastRunAt": "2026-12-17T21:00:15.959Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133662374829633967",
+ "sinceId": "2133666637178179691",
  "health": {
-  "lastRun": "2026-12-17T20:45:09.435Z",
-  "lastRunMs": 31122,
-  "lastSuccess": "2026-12-17T20:45:09.435Z",
+  "lastRun": "2026-12-17T21:00:15.959Z",
+  "lastRunMs": 26964,
+  "lastSuccess": "2026-12-17T21:00:15.959Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T20:30:32.101Z",
+  "fetchedAt": "2026-12-17T21:00:15.959Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T20:15:19.826Z",
+  "fetchedAt": "2026-12-17T21:00:15.959Z",
   "articles": [
    {
     "id": 41425,
@@ -579,6 +579,54 @@
     "url": "https://x.com/JohnCleese/status/2133623503815426529"
    },
    "reposted": true
+  },
+  {
+   "id": "2133665153090715982",
+   "url": "https://x.com/Blobifie/status/2133665153090715982",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@otherside_nyk @tibininin I make ONE (1) SINGULAR risky bet and suddenly im the \"guy who ALWAYS puts their account on the line\" \n\nLike that was a one time thing im not looking for excuses to delete my account 😭😭😭\n\n@otherside_nyk: @Blobifie @tibininin you're running out of accounts to delete my friend",
+   "createdAt": "2026-12-17T20:46:28.000Z",
+   "inReplyToUserId": "1912637726433898498",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133665798514458876",
+   "url": "https://x.com/Blobifie/status/2133665798514458876",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@_Nauka_ @tibininin IM NOT BETTING MY ACCOUNT OMG\n\n@_Nauka_: @Blobifie @tibininin https://t.co/1vHSKYFkYp https://t.co/aXSKUpha74",
+   "createdAt": "2026-12-17T20:49:02.000Z",
+   "inReplyToUserId": "1546309756406595584",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133665957147181264",
+   "url": "https://x.com/Blobifie/status/2133665957147181264",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@skylynyan Thank you! I put alot of effort into making it as smooth and shiny as a well polished rock\n\n@skylynyan: @Blobifie Your brain is beautiful",
+   "createdAt": "2026-12-17T20:49:40.000Z",
+   "inReplyToUserId": "1996343166107262976",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133666037388530041",
+   "url": "https://x.com/Blobifie/status/2133666037388530041",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Lacitttt @skylynyan Whats wrong? Its a cool idea 😢\n\n@Lacitttt: @Blobifie @skylynyan What the fuck?",
+   "createdAt": "2026-12-17T20:49:59.000Z",
+   "inReplyToUserId": "2048334041536155648",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-17",

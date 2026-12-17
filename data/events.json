@@ -6418,6 +6418,59 @@
      ],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133666637178179691",
+     "postedAt": "2026-12-17T20:52:22.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133620207138586924",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZwj4ZhWQAApMq2.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZwkA3ZWoAEiMam.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZwkCSQWAAAx6p3.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZwkF4TWMAA2Iqh.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZwkJpdW4AEibv3.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZwkKu6W8AADY2b.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZwkL6rXMAAbrou.jpg",
+       "width": 4096,
+       "height": 2306,
+       "type": "photo"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": {
@@ -6431,7 +6484,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-16T10:30:23.193Z",
-   "updatedAt": "2026-12-17T18:45:19.358Z",
+   "updatedAt": "2026-12-17T21:00:15.959Z",
    "versions": [
     {
      "changedAt": "2026-12-16T10:15:56.000Z",
