@@ -8535,6 +8535,40 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133507569503424602",
+   "url": "https://x.com/Blobifie/status/2133507569503424602",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@tibininin First reused ship is 100% going into the ocean\n\n@tibininin: It won't be gone long https://t.co/5tY7CBA1jg",
+   "createdAt": "2026-12-17T10:20:17.000Z",
+   "inReplyToUserId": "1699240674372063232",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133509053880086831",
+   "url": "https://x.com/elonmusk/status/2133509053880086831",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Batteries make electricity cheaper. https://t.co/jARv9dKfGi https://t.co/AtlXsfrMO6",
+   "createdAt": "2026-12-17T10:26:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZusjpbXkAA9u5O.jpg",
+     "width": 2048,
+     "height": 1137,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2133488583227117953"
+   },
+   "reposted": true
   }
  ]
 }
