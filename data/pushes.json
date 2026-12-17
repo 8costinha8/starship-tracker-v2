@@ -311,6 +311,18 @@
    "at": "2026-12-17T14:00:10.964Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_ku0o2u",
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking · Flight 17",
+   "body": "Stacking under way at LC-39A",
+   "link": "#/road/17/B24",
+   "at": "2026-12-17T15:45:34.883Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

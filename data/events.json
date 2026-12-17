@@ -7514,6 +7514,104 @@
    "photoLock": false,
    "createdAt": "2026-12-17T12:45:19.446Z",
    "updatedAt": "2026-12-17T12:45:19.446Z"
+  },
+  {
+   "id": "ev_ku0o2u",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "stacked",
+   "status": "happening",
+   "place": "lc39a",
+   "at": "2026-12-17T15:37:37.000Z",
+   "atPrecision": "minute",
+   "flight": 17,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133587425553195128",
+     "postedAt": "2026-12-17T15:37:37.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2133587425553195128",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133587361703366656/img/HN86tPEcyFO78U-z.jpg",
+       "width": 1160,
+       "height": 652,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133588289047114098",
+     "postedAt": "2026-12-17T15:41:02.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2133588289047114098",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133588267798814720/img/fs_Pr5opanQlBBdh.jpg",
+       "width": 1160,
+       "height": 652,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2133588616852963695",
+     "postedAt": "2026-12-17T15:42:21.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2133588616852963695",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZwHimxXMAAw-ln.jpg",
+       "width": 2136,
+       "height": 1206,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133588901768184310",
+     "postedAt": "2026-12-17T15:43:29.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133588901768184310",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2133588267798814720/img/fs_Pr5opanQlBBdh.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-17T15:41:02.000Z",
+    "credit": "NASASpaceflight",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2133588289047114098",
+    "width": 1160,
+    "height": 652
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-17T15:45:34.883Z",
+   "updatedAt": "2026-12-17T15:45:34.883Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-17T15:37:37.000Z",
+     "post": "https://x.com/NASASpaceflight/status/2133587425553195128",
+     "status": "happening",
+     "at": "2026-12-17T15:37:37.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

@@ -9191,6 +9191,78 @@
     "url": "https://x.com/NASAAdmin/status/2133572343251226841"
    },
    "reposted": true
+  },
+  {
+   "id": "2133587425553195128",
+   "url": "https://x.com/NASASpaceflight/status/2133587425553195128",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 24 is being lifted atop 39A's Orbital Launch Mount.\n\nhttps://t.co/HSumkyMfYU https://t.co/tiXD0sZ9Hj",
+   "createdAt": "2026-12-17T15:37:37.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133587361703366656/img/HN86tPEcyFO78U-z.jpg",
+     "width": 1160,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133588289047114098",
+   "url": "https://x.com/NASASpaceflight/status/2133588289047114098",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Lowering. Looks like this first-time op is going very smoothly. https://t.co/fwU5VoFauy",
+   "createdAt": "2026-12-17T15:41:02.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133588267798814720/img/fs_Pr5opanQlBBdh.jpg",
+     "width": 1160,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133588616852963695",
+   "url": "https://x.com/LabPadre/status/2133588616852963695",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "The lift of B24 onto the 39A starship launch mount is in progress on our Cape Cam. https://t.co/j43WkOJhWZ",
+   "createdAt": "2026-12-17T15:42:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwHimxXMAAw-ln.jpg",
+     "width": 2136,
+     "height": 1206,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133588901768184310",
+   "url": "https://x.com/VickiCocks15/status/2133588901768184310",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The Starship Launch Mount at historic Pad 39-A is about to be occupied for the first time ever...by Booster 24, with all 3 grid fins now installed. \nFrom Apollo to Starship...and on to Mars.\n@LabPadre https://t.co/w7jD1K39MU",
+   "createdAt": "2026-12-17T15:43:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133587689454669824/img/UdrzR8gq25_s9q-o.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
