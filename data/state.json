@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T02:15:10.245Z",
+ "lastRunAt": "2026-12-17T02:45:10.506Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133384787662622885",
+ "sinceId": "2133391288448033127",
  "health": {
-  "lastRun": "2026-12-17T02:15:10.245Z",
-  "lastRunMs": 896,
-  "lastSuccess": "2026-12-17T02:15:10.245Z",
+  "lastRun": "2026-12-17T02:45:10.506Z",
+  "lastRunMs": 8567,
+  "lastSuccess": "2026-12-17T02:45:10.506Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T02:00:11.054Z",
+  "fetchedAt": "2026-12-17T02:45:10.506Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T02:15:10.245Z",
+  "fetchedAt": "2026-12-17T02:45:10.506Z",
   "articles": [
    {
     "id": 41425,
@@ -1161,6 +1161,48 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133389870076936305",
+   "url": "https://x.com/elonmusk/status/2133389870076936305",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@WOLF_Financial Not true\n\n@WOLF_Financial: SPACEX IS BUILDING ITS OWN AI CHIP WITH BROADCOM: REUTERS\n\nSpaceX $SPCX is developing an in-house AI chip with Broadcom, Reuters reports in an exclusive, citing sources.\n\nSpaceX aims to complete the design as early as 2028, the sources said.\n\nOne source said SpaceX plans to use TSMC to manufacture the chip.",
+   "createdAt": "2026-12-17T02:32:36.000Z",
+   "inReplyToUserId": "1306359926164516864",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133390191729807673",
+   "url": "https://x.com/elonmusk/status/2133390191729807673",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@PATCHnHrd Solar is 13% for last 12 months btw. https://t.co/JDUiY03yh1",
+   "createdAt": "2026-12-17T02:33:52.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JessePeltan",
+    "url": "https://x.com/JessePeltan/status/2133374525811352046"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133391288448033127",
+   "url": "https://x.com/elonmusk/status/2133391288448033127",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@WOLF_Financial Not true",
+   "createdAt": "2026-12-17T02:38:14.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2133389870076936305"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-16",

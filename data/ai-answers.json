@@ -10023,6 +10023,41 @@
    "v": 1,
    "at": "2026-12-17T02:00:11.054Z",
    "drafts": []
+  },
+  "2133389499774509545": {
+   "v": 1,
+   "at": "2026-12-17T02:45:10.506Z",
+   "drafts": [
+    {
+     "post": "2133389499774509545",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-17T02:31:07.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "deluge_test",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
