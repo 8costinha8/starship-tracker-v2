@@ -6768,7 +6768,7 @@
   },
   {
    "id": "ev_pv86n1",
-   "vehicle": null,
+   "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
    "status": "happening",
@@ -6798,12 +6798,29 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2133464187888402680",
+     "postedAt": "2026-12-17T07:27:54.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2133464187888402680",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133463983776727040/img/3yVne9nKpwFT1RAt.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-17T03:45:34.515Z",
-   "updatedAt": "2026-12-17T03:45:34.515Z",
+   "updatedAt": "2026-12-17T07:30:10.911Z",
    "versions": [
     {
      "changedAt": "2026-12-17T03:37:02.000Z",

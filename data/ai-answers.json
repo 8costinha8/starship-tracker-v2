@@ -10948,6 +10948,41 @@
      "phase": null
     }
    ]
+  },
+  "2133464187888402680": {
+   "v": 1,
+   "at": "2026-12-17T07:30:10.911Z",
+   "drafts": [
+    {
+     "post": "2133464187888402680",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "happening",
+     "place": "ksc",
+     "from": null,
+     "at": "2026-12-17T07:27:54.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
