@@ -7007,6 +7007,38 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133363037746966872",
+   "url": "https://x.com/elonmusk/status/2133363037746966872",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Interesting analysis. \n\nBut one should always assume failure is the default outcome, in order to avoid complacency and entitlement. https://t.co/gft1CWUAvu\n\n@DrivenByNikiG: ARK ran 81 simulations of the AI race out to 2036, OpenAI vs Anthropic vs Google vs SpaceX. SpaceX wins 80 of them, usually taking the lead around 2033 or 2034.\n\nThe interesting part is how. For the first few years SpaceX mostly rents its compute to the labs, and even in 2028 most of its AI revenue comes from that. By 2036 it has 86% of the four labs' compute and only leases out 4% of it, down from 25% in 2031. It keeps almost all of it to train its own models, and orbital compute is a big reason it can build that much.\n\nIt's ARK's model with ARK's assumptions, and ARK is always bullish. Even in their own numbers OpenAI still earns the most in 2031. I still think the direction is right though, the company with the most compute is going to end up with the best models.",
+   "createdAt": "2026-12-17T00:45:58.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "DrivenByNikiG",
+    "url": "https://x.com/DrivenByNikiG/status/2133197281566306491"
+   }
+  },
+  {
+   "id": "2133363265744851444",
+   "url": "https://x.com/VickiCocks15/status/2133363265744851444",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Not completely sure this counts as a full cryo test...though there was a hint of some frost, I think, and there was definitely some ship venting. \n@LabPadre https://t.co/WvcPyf86rW",
+   "createdAt": "2026-12-17T00:46:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133362711001960448/img/34itt85bxgn5KbEa.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

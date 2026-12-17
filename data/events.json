@@ -6580,6 +6580,52 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_cujeh0",
+   "vehicle": null,
+   "vehicleKind": "ship",
+   "type": "cryo",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-17T00:46:53.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133363265744851444",
+     "postedAt": "2026-12-17T00:46:53.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133363265744851444",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133362711001960448/img/34itt85bxgn5KbEa.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-17T01:00:16.874Z",
+   "updatedAt": "2026-12-17T01:00:16.874Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-17T00:46:53.000Z",
+     "post": "https://x.com/VickiCocks15/status/2133363265744851444",
+     "status": "done",
+     "at": "2026-12-17T00:46:53.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

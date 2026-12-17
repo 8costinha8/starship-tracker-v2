@@ -9899,6 +9899,41 @@
    "v": 1,
    "at": "2026-12-17T00:30:09.833Z",
    "drafts": []
+  },
+  "2133363265744851444": {
+   "v": 1,
+   "at": "2026-12-17T01:00:16.874Z",
+   "drafts": [
+    {
+     "post": "2133363265744851444",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "ship",
+     "type": "cryo",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-17T00:46:53.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

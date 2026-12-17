@@ -227,6 +227,18 @@
    "at": "2026-12-16T23:15:23.051Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_cujeh0",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests",
+   "body": "Cryo tested by 17 Dec",
+   "link": "#/updates",
+   "at": "2026-12-17T01:00:16.874Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

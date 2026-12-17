@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T00:45:18.406Z",
+ "lastRunAt": "2026-12-17T01:00:16.874Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133362111225147890",
+ "sinceId": "2133363265744851444",
  "health": {
-  "lastRun": "2026-12-17T00:45:18.406Z",
-  "lastRunMs": 5941,
-  "lastSuccess": "2026-12-17T00:45:18.406Z",
+  "lastRun": "2026-12-17T01:00:16.874Z",
+  "lastRunMs": 10309,
+  "lastSuccess": "2026-12-17T01:00:16.874Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -1109,6 +1109,20 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133363037746966872",
+   "url": "https://x.com/elonmusk/status/2133363037746966872",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Interesting analysis. \n\nBut one should always assume failure is the default outcome, in order to avoid complacency and entitlement. https://t.co/gft1CWUAvu\n\n@DrivenByNikiG: ARK ran 81 simulations of the AI race out to 2036, OpenAI vs Anthropic vs Google vs SpaceX. SpaceX wins 80 of them, usually taking the lead around 2033 or 2034.\n\nThe interesting part is how. For the first few years SpaceX mostly rents its compute to the labs, and even in 2028 most of its AI revenue comes from that. By 2036 it has 86% of the four labs' compute and only leases out 4% of it, down from 25% in 2031. It keeps almost all of it to train its own models, and orbital compute is a big reason it can build that much.\n\nIt's ARK's model with ARK's assumptions, and ARK is always bullish. Even in their own numbers OpenAI still earns the most in 2031. I still think the direction is right though, the company with the most compute is going to end up with the best models.",
+   "createdAt": "2026-12-17T00:45:58.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "DrivenByNikiG",
+    "url": "https://x.com/DrivenByNikiG/status/2133197281566306491"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-16",
