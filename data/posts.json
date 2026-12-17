@@ -9795,6 +9795,34 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133649040495857735",
+   "url": "https://x.com/efraser77/status/2133649040495857735",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "I promised chat during rollout that I would see what the public can see of Booster 24 on the 39-A Starship pad from the Canaveral National Seashore. I had Vista 5 all to myself and this was my view. If you're not in the area you can turn on the @NASASpaceflight SCL views and join the chat!\n\nhttps://t.co/6KAhBCL7eM",
+   "createdAt": "2026-12-17T19:42:27.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZw7IcQXkAAW48X.jpg",
+     "width": 2204,
+     "height": 3306,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZw7IcOWEAAaB03.jpg",
+     "width": 2731,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "julia_bergeron",
+    "url": "https://x.com/julia_bergeron/status/2133646523917312479"
+   },
+   "reposted": true
   }
  ]
 }
