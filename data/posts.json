@@ -8484,6 +8484,57 @@
     "url": "https://x.com/blueorigin/status/2133254156651581934"
    },
    "reposted": true
+  },
+  {
+   "id": "2133503340764070207",
+   "url": "https://x.com/Blobifie/status/2133503340764070207",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 24 will perform a tanking test with no engines installed at the LC-39A pad in the coming days https://t.co/QXjSXFFV40 https://t.co/Rmw9Aik4Xc\n\n@Blobifie: Booster 24 is now rolling past NASA's VAB, The home of what was once the largest american rocket ever build and what is still the largest, most powerfull rocket to ever launch out of florida. \n\nBut in a few short months, that record will finally be broken by this very booster. https://t.co/SRggkCwdcx https://t.co/PV4YPMxJmC",
+   "createdAt": "2026-12-17T10:03:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZu50sMbwAAJhVG.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133472882248605892"
+   }
+  },
+  {
+   "id": "2133504926366241172",
+   "url": "https://x.com/NASASpaceflight/status/2133504926366241172",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 24 passing the VAB at KSC. \n\nhttps://t.co/0jM1czclv9 https://t.co/NTAEuqnp7q",
+   "createdAt": "2026-12-17T10:09:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133504767036887040/img/BHbR589wHc-irBOC.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133505436834058482",
+   "url": "https://x.com/elonmusk/status/2133505436834058482",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@jk_rowling Yes\n\n@jk_rowling: Orwellian insanity. https://t.co/114gjIkE60",
+   "createdAt": "2026-12-17T10:11:49.000Z",
+   "inReplyToUserId": "62513246",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

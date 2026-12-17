@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T10:00:11.200Z",
+ "lastRunAt": "2026-12-17T10:15:08.187Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133502172423934438",
+ "sinceId": "2133505436834058482",
  "health": {
-  "lastRun": "2026-12-17T10:00:11.200Z",
-  "lastRunMs": 7378,
-  "lastSuccess": "2026-12-17T10:00:11.200Z",
+  "lastRun": "2026-12-17T10:15:08.187Z",
+  "lastRunMs": 21166,
+  "lastSuccess": "2026-12-17T10:15:08.187Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T09:45:23.936Z",
+  "fetchedAt": "2026-12-17T10:15:08.187Z",
   "launches": [
    {
     "flight": 16,
@@ -185,6 +185,18 @@
     "url": "https://x.com/cb_doge/status/2133318669015101440"
    },
    "reposted": true
+  },
+  {
+   "id": "2133505436834058482",
+   "url": "https://x.com/elonmusk/status/2133505436834058482",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@jk_rowling Yes\n\n@jk_rowling: Orwellian insanity. https://t.co/114gjIkE60",
+   "createdAt": "2026-12-17T10:11:49.000Z",
+   "inReplyToUserId": "62513246",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-17",
