@@ -8820,6 +8820,62 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133542444029640717",
+   "url": "https://x.com/Blobifie/status/2133542444029640717",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@neo_otoro Elon talking about \"you can go right up to the rocket garden and see SN15\" like they hadnt ripped it to shreds 3 years prior\n\n@neo_otoro: @Blobifie Istg if an engineer says in a docu series in the future \"you can actually see ship 40 in the new rocket garden\" 😭😭",
+   "createdAt": "2026-12-17T12:38:52.000Z",
+   "inReplyToUserId": "2122051636310806528",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133543220088889765",
+   "url": "https://x.com/NASASpaceflight/status/2133543220088889765",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 24 has entered the chopsticks at LC-39A ahead of lift operations. This will mark the first time a Starship vehicle is lifted by the chopsticks at LC-39A, and on the Space Coast as a whole.\n\nLive views: https://t.co/c6Z9hWHV1Q\n\n@NASASpaceflight https://t.co/8QwABL15yI https://t.co/dzPQfE2YHa",
+   "createdAt": "2026-12-17T12:41:57.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvZkS4XIAAMha1.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "_jaykeegan_",
+    "url": "https://x.com/_jaykeegan_/status/2133538534346633644"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133543245590524403",
+   "url": "https://x.com/NASASpaceflight/status/2133543245590524403",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Overnight at Starbase, Starship Ship 45 returned home to Mega Bay 2, after a eventful trip to Massey's test site, that included multiple cryo tests, and a small fire at the test site. With Starship operations now on two coasts, it remains to be seen what flight S45 will fly on, and from where.\n@NASASpaceflight | https://t.co/RxPTBtuyLj",
+   "createdAt": "2026-12-17T12:42:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133541987798188032/img/XU2LjyR1-E3iblxc.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "ENNEPS",
+    "url": "https://x.com/ENNEPS/status/2133542488040145081"
+   },
+   "reposted": true
   }
  ]
 }

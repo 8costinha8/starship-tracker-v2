@@ -11868,6 +11868,81 @@
      "phase": null
     }
    ]
+  },
+  "2133542444029640717": {
+   "v": 1,
+   "at": "2026-12-17T12:45:19.446Z",
+   "drafts": []
+  },
+  "2133543220088889765": {
+   "v": 1,
+   "at": "2026-12-17T12:45:19.446Z",
+   "drafts": [
+    {
+     "post": "2133543220088889765",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "pad_work",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-17T12:41:57.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "tower_work",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2133543245590524403": {
+   "v": 1,
+   "at": "2026-12-17T12:45:19.446Z",
+   "drafts": [
+    {
+     "post": "2133543245590524403",
+     "photoOfThis": true,
+     "vehicle": "S45",
+     "vehicleKind": "ship",
+     "type": "move",
+     "status": "done",
+     "place": "mega_bay_2",
+     "from": "masseys",
+     "at": "2026-12-17T12:42:03.000Z",
+     "atPrecision": "day",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": true,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

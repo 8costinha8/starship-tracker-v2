@@ -7291,6 +7291,16 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133543245590524403",
+     "postedAt": "2026-12-17T12:42:03.000Z",
+     "credit": "ENNEPS",
+     "creditUrl": "https://x.com/ENNEPS/status/2133542488040145081",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
     }
    ],
    "photo": {
@@ -7304,7 +7314,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T06:15:12.808Z",
-   "updatedAt": "2026-12-17T06:15:12.808Z",
+   "updatedAt": "2026-12-17T12:45:19.446Z",
    "versions": [
     {
      "changedAt": "2026-12-17T06:08:53.000Z",
@@ -7402,6 +7412,52 @@
    "photoLock": false,
    "createdAt": "2026-12-17T12:30:13.658Z",
    "updatedAt": "2026-12-17T12:30:13.658Z"
+  },
+  {
+   "id": "ev_11mwtb",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "pad_work",
+   "status": "happening",
+   "place": "lc39a",
+   "at": "2026-12-17T12:41:57.000Z",
+   "atPrecision": "minute",
+   "flight": 17,
+   "detail": {
+    "task": "tower_work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133543220088889765",
+     "postedAt": "2026-12-17T12:41:57.000Z",
+     "credit": "_jaykeegan_",
+     "creditUrl": "https://x.com/_jaykeegan_/status/2133538534346633644",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZvZkS4XIAAMha1.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HZvZkS4XIAAMha1.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-17T12:41:57.000Z",
+    "credit": "_jaykeegan_",
+    "creditUrl": "https://x.com/_jaykeegan_/status/2133538534346633644",
+    "width": 1280,
+    "height": 720
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-17T12:45:19.446Z",
+   "updatedAt": "2026-12-17T12:45:19.446Z"
   }
  ]
 }
