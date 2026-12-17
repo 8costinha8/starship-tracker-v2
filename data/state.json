@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T10:45:09.831Z",
+ "lastRunAt": "2026-12-17T11:00:09.865Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133513749981978824",
+ "sinceId": "2133517351224324379",
  "health": {
-  "lastRun": "2026-12-17T10:45:09.831Z",
-  "lastRunMs": 11742,
-  "lastSuccess": "2026-12-17T10:45:09.831Z",
+  "lastRun": "2026-12-17T11:00:09.865Z",
+  "lastRunMs": 7508,
+  "lastSuccess": "2026-12-17T11:00:09.865Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T10:30:13.022Z",
+  "fetchedAt": "2026-12-17T11:00:09.865Z",
   "launches": [
    {
     "flight": 16,
@@ -247,6 +247,36 @@
    "quoted": {
     "handle": "teslaownersSV",
     "url": "https://x.com/teslaownersSV/status/2133483411146985598"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133513983227568544",
+   "url": "https://x.com/elonmusk/status/2133513983227568544",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "One of the red pills of personal injury law is how significant the repeat client rate is. https://t.co/3eTYtLBH3G",
+   "createdAt": "2026-12-17T10:45:47.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "petersellis",
+    "url": "https://x.com/petersellis/status/2133281953650741399"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133514325751189811",
+   "url": "https://x.com/elonmusk/status/2133514325751189811",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Their argument, echoed by Byline Times, is that if we hush up\nrape-gang atrocities, people will not be so angry about the rape gangs https://t.co/XNmYOmDd68",
+   "createdAt": "2026-12-17T10:47:08.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JohnCleese",
+    "url": "https://x.com/JohnCleese/status/2133360646632980767"
    },
    "reposted": true
   }
