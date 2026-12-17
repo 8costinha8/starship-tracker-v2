@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T11:30:11.726Z",
+ "lastRunAt": "2026-12-17T11:45:14.492Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133525036430774595",
+ "sinceId": "2133528371942547618",
  "health": {
-  "lastRun": "2026-12-17T11:30:11.726Z",
-  "lastRunMs": 3466,
-  "lastSuccess": "2026-12-17T11:30:11.726Z",
+  "lastRun": "2026-12-17T11:45:14.492Z",
+  "lastRunMs": 2298,
+  "lastSuccess": "2026-12-17T11:45:14.492Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T11:30:11.726Z",
+  "fetchedAt": "2026-12-17T11:45:14.492Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T11:15:09.927Z",
+  "fetchedAt": "2026-12-17T11:45:14.492Z",
   "articles": [
    {
     "id": 41425,
@@ -288,6 +288,18 @@
    "text": "@stilljello Ai generated model\n\n@stilljello: why does it look like that https://t.co/9ZqExmXPem https://t.co/zd8DKfjUuJ",
    "createdAt": "2026-12-17T11:29:42.000Z",
    "inReplyToUserId": "1775727594551320576",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133528371942547618",
+   "url": "https://x.com/Blobifie/status/2133528371942547618",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hunterhartsoe @interstellargw Because republicans hate fun and happiness and sugar and spice and everything nice\n\n@hunterhartsoe: @interstellargw @Blobifie Why would 10 people say no",
+   "createdAt": "2026-12-17T11:42:57.000Z",
+   "inReplyToUserId": "1463271990190501888",
    "media": [],
    "quoted": null,
    "replyContext": true
