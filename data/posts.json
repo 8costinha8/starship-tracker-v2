@@ -9380,6 +9380,56 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133614021177643317",
+   "url": "https://x.com/LabPadre/status/2133614021177643317",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚨 New NOTAM A0586/26 — Kingston FIR\nDec 20, 15:00 CST – Dec 20, 16:55 CST\nSFC – UNL https://t.co/q3ppfinppF",
+   "createdAt": "2026-12-17T17:23:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwepS3XAAAz-PV.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133614105659424803",
+   "url": "https://x.com/LabPadre/status/2133614105659424803",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚀 New launch advisory for SPACEX STARSHIP FLIGHT-16 — STARBASE, TX\nDec 20, 15:00 CST – Dec 20, 16:55 CST\nhttps://t.co/S6x5XDOuLt https://t.co/WTZZE4Ns06",
+   "createdAt": "2026-12-17T17:23:38.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZweuPJWwAAqT7W.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133615246980035022",
+   "url": "https://x.com/NASASpaceflight/status/2133615246980035022",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "New Glenn's return to flight is now mid-Feb. https://t.co/Fg5PAafNGE\n\n@SpaceNotices: Per a new CADENA presentation, New Glenn's return to flight (NG-4.1) was delayed to NET February 10 and NG-5 has been delayed to NET March 8.\nStarship Flight 16 remains targeted for December 20\n\nhttps://t.co/Xn8NDAOUuP https://t.co/1eiBwclVku",
+   "createdAt": "2026-12-17T17:28:10.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceNotices",
+    "url": "https://x.com/SpaceNotices/status/2133609222961082564"
+   }
   }
  ]
 }
