@@ -9263,6 +9263,83 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133591541772091679",
+   "url": "https://x.com/NASASpaceflight/status/2133591541772091679",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Booster 24's full journey from SpaceX's Roberts Road Giga Bay, past Kennedy Space Center's Vehicle Assembly Building and You'll Thank Me Later, that brought it to Florida a few days ago, before making the trip to Launch Complex 39A for the first time, and getting a \"hug\" from the chopsticks as the sun rose on a new day.\n@NASASpaceflight | https://t.co/YoSiogxMhX",
+   "createdAt": "2026-12-17T15:53:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133588969757593601/img/3iK1GmZ32sAnuAOs.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "ENNEPS",
+    "url": "https://x.com/ENNEPS/status/2133589148015468767"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133592187376136210",
+   "url": "https://x.com/NASASpaceflight/status/2133592187376136210",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And for the first time, a flight booster is sitting on Starship's 39A pad.\n\nhttps://t.co/2y8guyWyeQ https://t.co/GsvlQB34Jt https://t.co/0ExoQK0JmT\n\n@NASASpaceflight: Booster 24 is being lifted atop 39A's Orbital Launch Mount.\n\nhttps://t.co/HSumkyMfYU https://t.co/tiXD0sZ9Hj",
+   "createdAt": "2026-12-17T15:56:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwKsQxWwAEO-61.jpg",
+     "width": 1166,
+     "height": 653,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2133587425553195128"
+   }
+  },
+  {
+   "id": "2133592321635561744",
+   "url": "https://x.com/NASASpaceflight/status/2133592321635561744",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@mini_rocketry Been a long week ;)\n\n@mini_rocketry: @NASASpaceflight Wrong link buddy",
+   "createdAt": "2026-12-17T15:57:04.000Z",
+   "inReplyToUserId": "1547349557155086337",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133593079621746716",
+   "url": "https://x.com/TrackingTheSB/status/2133593079621746716",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 24 is being lifted atop 39A's Orbital Launch Mount.\n\nhttps://t.co/HSumkyMfYU https://t.co/tiXD0sZ9Hj",
+   "createdAt": "2026-12-17T16:00:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133587361703366656/img/HN86tPEcyFO78U-z.jpg",
+     "width": 1160,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2133587425553195128"
+   },
+   "reposted": true
   }
  ]
 }

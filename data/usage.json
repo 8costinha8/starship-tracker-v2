@@ -6295,6 +6295,27 @@
    "pushesRecorded": 1,
    "ok": true,
    "ms": 21934
+  },
+  {
+   "at": "2026-12-17T16:00:14.734Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 4,
+   "xRepostReads": 2,
+   "aiCalls": 1,
+   "inputTokens": 3160,
+   "outputTokens": 1910,
+   "reasoningTokens": 1257,
+   "ll2Calls": 0,
+   "newsCalls": 1,
+   "posts": 4,
+   "passed": 3,
+   "drafts": 3,
+   "merged": 3,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 23489
   }
  ],
  "days": {
@@ -6335,16 +6356,16 @@
    "newsCalls": 37
   },
   "2026-12-17": {
-   "runs": 64,
-   "xCalls": 64,
-   "xPosts": 124,
-   "xRepostReads": 38,
-   "aiCalls": 40,
-   "inputTokens": 129243,
-   "outputTokens": 42909,
-   "reasoningTokens": 28654,
+   "runs": 65,
+   "xCalls": 65,
+   "xPosts": 128,
+   "xRepostReads": 40,
+   "aiCalls": 41,
+   "inputTokens": 132403,
+   "outputTokens": 44819,
+   "reasoningTokens": 29911,
    "ll2Calls": 43,
-   "newsCalls": 24
+   "newsCalls": 25
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -6957,6 +6978,22 @@
     "original": "https://x.com/NASAAdmin/status/2133572343251226841",
     "postedAt": "2026-12-17T14:55:13.000Z",
     "event": null,
+    "first": false
+   },
+   {
+    "at": "2026-12-17T16:00:14.734Z",
+    "post": "https://x.com/NASASpaceflight/status/2133591541772091679",
+    "original": "https://x.com/ENNEPS/status/2133589148015468767",
+    "postedAt": "2026-12-17T15:53:58.000Z",
+    "event": "ev_ohkkni",
+    "first": false
+   },
+   {
+    "at": "2026-12-17T16:00:14.734Z",
+    "post": "https://x.com/TrackingTheSB/status/2133593079621746716",
+    "original": "https://x.com/NASASpaceflight/status/2133587425553195128",
+    "postedAt": "2026-12-17T16:00:05.000Z",
+    "event": "ev_ku0o2u",
     "first": false
    }
   ]

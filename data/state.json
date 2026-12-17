@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T15:45:34.883Z",
+ "lastRunAt": "2026-12-17T16:00:14.734Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133588901768184310",
+ "sinceId": "2133593079621746716",
  "health": {
-  "lastRun": "2026-12-17T15:45:34.883Z",
-  "lastRunMs": 21934,
-  "lastSuccess": "2026-12-17T15:45:34.883Z",
+  "lastRun": "2026-12-17T16:00:14.734Z",
+  "lastRunMs": 23489,
+  "lastSuccess": "2026-12-17T16:00:14.734Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T15:30:10.399Z",
+  "fetchedAt": "2026-12-17T16:00:14.734Z",
   "articles": [
    {
     "id": 41425,
@@ -449,6 +449,18 @@
    "text": "@hazemelodyy my bad 🙏\n\n@hazemelodyy: @Blobifie bro what the FUCK",
    "createdAt": "2026-12-17T13:44:40.000Z",
    "inReplyToUserId": "1306853836112363520",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133592321635561744",
+   "url": "https://x.com/NASASpaceflight/status/2133592321635561744",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@mini_rocketry Been a long week ;)\n\n@mini_rocketry: @NASASpaceflight Wrong link buddy",
+   "createdAt": "2026-12-17T15:57:04.000Z",
+   "inReplyToUserId": "1547349557155086337",
    "media": [],
    "quoted": null,
    "replyContext": true

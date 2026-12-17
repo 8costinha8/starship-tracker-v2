@@ -12242,6 +12242,111 @@
      "phase": null
     }
    ]
+  },
+  "2133591541772091679": {
+   "v": 1,
+   "at": "2026-12-17T16:00:14.734Z",
+   "drafts": [
+    {
+     "post": "2133591541772091679",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "done",
+     "place": "lc39a",
+     "from": "gigabay_florida",
+     "at": "2026-12-17T15:53:58.000Z",
+     "atPrecision": "day",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": true,
+     "vessel": "You'll Thank Me Later",
+     "phase": null
+    }
+   ]
+  },
+  "2133592187376136210": {
+   "v": 1,
+   "at": "2026-12-17T16:00:14.734Z",
+   "drafts": [
+    {
+     "post": "2133592187376136210",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "stacked",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-17T15:56:32.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2133593079621746716": {
+   "v": 1,
+   "at": "2026-12-17T16:00:14.734Z",
+   "drafts": [
+    {
+     "post": "2133593079621746716",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "stacked",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-17T16:00:05.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
