@@ -8734,6 +8734,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133532693572755676",
+   "url": "https://x.com/StarbaseInfos/status/2133532693572755676",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "📋 Starbase today · Thu, Dec 17\n🏖️ Beach: no closure listed\n🚧 Road: no delays listed\n✈️ Space-ops TFR: none\n⚓ Marine hazard area: none\n🚀 Next launch: Starship Flight 16 NET Dec 20, 21:00 UTC (3:00 PM CT), T-3d 8h\n#Starbase #Starship https://t.co/CcZzs62Aae",
+   "createdAt": "2026-12-17T12:00:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvUraYWMAAvl0L.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
