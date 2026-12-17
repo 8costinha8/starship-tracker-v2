@@ -5285,6 +5285,27 @@
    "pushesRecorded": 2,
    "ok": true,
    "ms": 20871
+  },
+  {
+   "at": "2026-12-17T04:00:22.546Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 1,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 2916,
+   "outputTokens": 839,
+   "reasoningTokens": 612,
+   "ll2Calls": 0,
+   "newsCalls": 1,
+   "posts": 1,
+   "passed": 1,
+   "drafts": 1,
+   "merged": 1,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 11977
   }
  ],
  "days": {
@@ -5325,16 +5346,16 @@
    "newsCalls": 37
   },
   "2026-12-17": {
-   "runs": 16,
-   "xCalls": 16,
-   "xPosts": 26,
-   "xRepostReads": 5,
-   "aiCalls": 9,
-   "inputTokens": 26663,
-   "outputTokens": 6893,
-   "reasoningTokens": 5211,
+   "runs": 17,
+   "xCalls": 17,
+   "xPosts": 27,
+   "xRepostReads": 6,
+   "aiCalls": 10,
+   "inputTokens": 29579,
+   "outputTokens": 7732,
+   "reasoningTokens": 5823,
    "ll2Calls": 11,
-   "newsCalls": 6
+   "newsCalls": 7
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -5811,6 +5832,14 @@
     "original": "https://x.com/SpaceX/status/2133251222199275728",
     "postedAt": "2026-12-17T01:41:15.000Z",
     "event": "ev_1flo46u",
+    "first": false
+   },
+   {
+    "at": "2026-12-17T04:00:22.546Z",
+    "post": "https://x.com/NASASpaceflight/status/2133410751008166310",
+    "original": "https://x.com/efraser77/status/2133389499774509545",
+    "postedAt": "2026-12-17T03:55:34.000Z",
+    "event": "ev_1tm0nma",
     "first": false
    }
   ]

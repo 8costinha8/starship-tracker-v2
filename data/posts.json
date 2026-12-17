@@ -7335,6 +7335,28 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2133410751008166310",
+   "url": "https://x.com/NASASpaceflight/status/2133410751008166310",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "After a trench-only deluge the other day (the first since it was fixed), @SpaceX performed a full deluge at Starbase's Pad 2 this evening, which included both launch and catch cycles. Here's a 4box of replays.\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/wsYlV842Xc",
+   "createdAt": "2026-12-17T03:55:34.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133389051105533952/img/aWlOlm40B-nYSqG-.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "efraser77",
+    "url": "https://x.com/efraser77/status/2133389499774509545"
+   },
+   "reposted": true
   }
  ]
 }
