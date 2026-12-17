@@ -323,6 +323,18 @@
    "at": "2026-12-17T15:45:34.883Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1flo46u",
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad · Flight 17",
+   "body": "Booster 24 is on the move to LC-39A",
+   "link": "#/road/17/B24",
+   "at": "2026-12-17T18:00:09.795Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

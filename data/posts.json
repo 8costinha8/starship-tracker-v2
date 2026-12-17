@@ -9430,6 +9430,219 @@
     "handle": "SpaceNotices",
     "url": "https://x.com/SpaceNotices/status/2133609222961082564"
    }
+  },
+  {
+   "id": "2133620207138586924",
+   "url": "https://x.com/SpaceX/status/2133620207138586924",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Transporting Super Heavy Booster 24 to Launch Complex 39A (LC-39A) at NASA’s Kennedy Space Center in Florida. The booster will undergo initial checkouts today before the first propellant loading operation, which is targeted to take place on Friday https://t.co/RDhgnbTM4C",
+   "createdAt": "2026-12-17T17:47:52.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwj4ZhWQAApMq2.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkA3ZWoAEiMam.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkCSQWAAAx6p3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkF4TWMAA2Iqh.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkJpdW4AEibv3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkKu6W8AADY2b.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkL6rXMAAbrou.jpg",
+     "width": 4096,
+     "height": 2306,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133620530800463982",
+   "url": "https://x.com/TrackingTheSB/status/2133620530800463982",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Transporting Super Heavy Booster 24 to Launch Complex 39A (LC-39A) at NASA’s Kennedy Space Center in Florida. The booster will undergo initial checkouts today before the first propellant loading operation, which is targeted to take place on Friday https://t.co/RDhgnbTM4C",
+   "createdAt": "2026-12-17T17:49:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwj4ZhWQAApMq2.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkA3ZWoAEiMam.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkCSQWAAAx6p3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkF4TWMAA2Iqh.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkJpdW4AEibv3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkKu6W8AADY2b.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkL6rXMAAbrou.jpg",
+     "width": 4096,
+     "height": 2306,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133620207138586924"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133620781800366575",
+   "url": "https://x.com/NASASpaceflight/status/2133620781800366575",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Transporting Super Heavy Booster 24 to Launch Complex 39A (LC-39A) at NASA’s Kennedy Space Center in Florida. The booster will undergo initial checkouts today before the first propellant loading operation, which is targeted to take place on Friday https://t.co/RDhgnbTM4C",
+   "createdAt": "2026-12-17T17:50:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwj4ZhWQAApMq2.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkA3ZWoAEiMam.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkCSQWAAAx6p3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkF4TWMAA2Iqh.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkJpdW4AEibv3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkKu6W8AADY2b.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkL6rXMAAbrou.jpg",
+     "width": 4096,
+     "height": 2306,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133620207138586924"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133621700361351345",
+   "url": "https://x.com/CSI_Starbase/status/2133621700361351345",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "It’s wild that this is technically 4-5 years in the making! It’s awesome to finally see Starship operations beginning at the Cape. \n\nBooster 24 will be used to certify all of the launch site systems before receiving its engines and continuing its pre-flight testing campaign. https://t.co/XcRzGS8nT4 https://t.co/UH9GQuMdfR\n\n@SpaceX: Transporting Super Heavy Booster 24 to Launch Complex 39A (LC-39A) at NASA’s Kennedy Space Center in Florida. The booster will undergo initial checkouts today before the first propellant loading operation, which is targeted to take place on Friday https://t.co/RDhgnbTM4C",
+   "createdAt": "2026-12-17T17:53:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwloPbbgAAWHUz.jpg",
+     "width": 2048,
+     "height": 1365,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133620207138586924"
+   }
+  },
+  {
+   "id": "2133622353192001832",
+   "url": "https://x.com/NASASpaceflight/status/2133622353192001832",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Join us 🔴LIVE🔴 today, December 17th,  from 2:00 p.m. CST / 20:00 UTC on @NASASpaceflight  Starbase Live stream for another Raptorside Chat.\nWe’ll discuss all the latest developments at Starbase, Kennedy Space Center and beyond and try to answer any questions you may have!\nhttps://t.co/RxPTBtuyLj",
+   "createdAt": "2026-12-17T17:56:24.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwl5xVWMAAxJ2p.jpg",
+     "width": 935,
+     "height": 926,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "ENNEPS",
+    "url": "https://x.com/ENNEPS/status/2133622049373409392"
+   },
+   "reposted": true
   }
  ]
 }
