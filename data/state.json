@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T06:30:33.889Z",
+ "lastRunAt": "2026-12-17T06:45:09.600Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133449706529595814",
+ "sinceId": "2133451496339525647",
  "health": {
-  "lastRun": "2026-12-17T06:30:33.889Z",
-  "lastRunMs": 7898,
-  "lastSuccess": "2026-12-17T06:30:33.889Z",
+  "lastRun": "2026-12-17T06:45:09.600Z",
+  "lastRunMs": 18515,
+  "lastSuccess": "2026-12-17T06:45:09.600Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -1314,6 +1314,18 @@
     "url": "https://x.com/NoLifeJordan69/status/2133420039219106128"
    },
    "reposted": true
+  },
+  {
+   "id": "2133450020494213168",
+   "url": "https://x.com/Blobifie/status/2133450020494213168",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@IFuckClankers With no past to look back on you will never know how far you've come\n\n@IFuckClankers: @Blobifie The faster you want to change the world, the less sentimental you have to be about prototypes",
+   "createdAt": "2026-12-17T06:31:37.000Z",
+   "inReplyToUserId": "2021466331602878478",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-16",

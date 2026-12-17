@@ -159,6 +159,22 @@
    "vehicle": "B23",
    "status": "happening",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-17T06:45:09.600Z",
+   "post": "https://x.com/RGVaerialphotos/status/2133450546455654812",
+   "type": "move",
+   "vehicle": "S45",
+   "status": "happening",
+   "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-17T06:45:09.600Z",
+   "post": "https://x.com/NASASpaceflight/status/2133451496339525647",
+   "type": "move",
+   "vehicle": "B24",
+   "status": "happening",
+   "reason": "move without a destination"
   }
  ],
  "photoReview": [
@@ -326,6 +342,20 @@
      "postedAt": "2026-12-12T16:05:30.000Z",
      "credit": "VickiCocks15",
      "creditUrl": "https://x.com/VickiCocks15/status/2131782505586216966",
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "eventId": "ev_9st93w",
+   "candidates": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2132649917910769664/img/WmZHEQb8OrSPCJNg.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-15T01:32:50.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2132650056482443513",
      "width": 1280,
      "height": 720
     }

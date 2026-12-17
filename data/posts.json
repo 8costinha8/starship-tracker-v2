@@ -7820,6 +7820,96 @@
     "url": "https://x.com/GilmourSpace/status/2133441757253943599"
    },
    "reposted": true
+  },
+  {
+   "id": "2133449748875252131",
+   "url": "https://x.com/Blobifie/status/2133449748875252131",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@GilmourSpace @CSIRO @trans_celestial @AAOMacquarie @Halocell_Ltd Yippee!!\n\n@GilmourSpace: Just a few last photos with #MMS2...📸🛰️\n\nOur second #ElaraSat satellite is off to the US for a rideshare launch early 2027, carrying cool technologies from @CSIRO, @trans_celestial , @AAOMacquarie, @Halocell_Ltd, @FrondSpaceSys and University of Melbourne.\n\nWell done, team! https://t.co/hOLNERuYIe",
+   "createdAt": "2026-12-17T06:30:32.000Z",
+   "inReplyToUserId": "881676096831242240",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133449841317744969",
+   "url": "https://x.com/Blobifie/status/2133449841317744969",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@alexckshen Worst reaction image ive ever seen\n\n@alexckshen: @Blobifie \"Megabay 3\" https://t.co/qHfOqn8Kh8",
+   "createdAt": "2026-12-17T06:30:54.000Z",
+   "inReplyToUserId": "1867005597264289792",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133450016438018557",
+   "url": "https://x.com/SpaceX/status/2133450016438018557",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Falcon 9’s first stage lands on the Of Course I Still Love You droneship https://t.co/1VTffVPUtu",
+   "createdAt": "2026-12-17T06:31:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133449858040336384/img/DRXNHxAbpCzXefX-.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133450020494213168",
+   "url": "https://x.com/Blobifie/status/2133450020494213168",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@IFuckClankers With no past to look back on you will never know how far you've come\n\n@IFuckClankers: @Blobifie The faster you want to change the world, the less sentimental you have to be about prototypes",
+   "createdAt": "2026-12-17T06:31:37.000Z",
+   "inReplyToUserId": "2021466331602878478",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133450546455654812",
+   "url": "https://x.com/RGVaerialphotos/status/2133450546455654812",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Ship 45 is leaving Massey's after its cryogenic testing campaign. https://t.co/G7aUfPUgLa",
+   "createdAt": "2026-12-17T06:33:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuJ9jRacAAzi0B.jpg",
+     "width": 3838,
+     "height": 2158,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133451496339525647",
+   "url": "https://x.com/NASASpaceflight/status/2133451496339525647",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 24 is making good speed out of Roberts Road.\n\nhttps://t.co/0jM1czbNFB https://t.co/CiApiVLlkt",
+   "createdAt": "2026-12-17T06:37:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133451366047662080/img/J4LVVanSRJ-OGsRw.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
