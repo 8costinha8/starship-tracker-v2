@@ -6058,12 +6058,22 @@
      "media": [],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133376948026105919",
+     "postedAt": "2026-12-17T01:41:15.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133251222199275728",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T10:30:23.193Z",
-   "updatedAt": "2026-12-16T17:45:09.372Z",
+   "updatedAt": "2026-12-17T01:45:10.379Z",
    "versions": [
     {
      "changedAt": "2026-12-16T10:15:56.000Z",

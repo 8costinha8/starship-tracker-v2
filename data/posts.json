@@ -7105,6 +7105,82 @@
     "handle": "choblin29",
     "url": "https://x.com/choblin29/status/2132771946181902336"
    }
+  },
+  {
+   "id": "2133376948026105919",
+   "url": "https://x.com/Blobifie/status/2133376948026105919",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida. Next up, the vehicle will be transported vertically to Starship’s 39A launch pad for a series of tests, including the first propellant loading operation on the newly built pad https://t.co/Wz8Ad3wmxy",
+   "createdAt": "2026-12-17T01:41:15.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrUYVYXYAA8cw_.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUaorXQAA6-oP.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUc3GXYAAiyDF.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUe9HW0AAf-gS.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUgsyXYAALfiU.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUhuTWsAIjhxn.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133251222199275728"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133377352470278613",
+   "url": "https://x.com/Blobifie/status/2133377352470278613",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@adamlje Yea and its still a navigation issue\n\n@adamlje: @Blobifie dont they still have a booster literally on an ocean floor?",
+   "createdAt": "2026-12-17T01:42:51.000Z",
+   "inReplyToUserId": "1209641563",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133377735024366053",
+   "url": "https://x.com/Blobifie/status/2133377735024366053",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@mcrs987 @megagoose11 I had to say you were slop for the bit but i couldnt bring myself to fully call you slop 😓\n\n@mcrs987: @Blobifie @megagoose11 😔",
+   "createdAt": "2026-12-17T01:44:22.000Z",
+   "inReplyToUserId": "1310952462124306439",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

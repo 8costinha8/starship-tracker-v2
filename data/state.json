@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T01:30:21.779Z",
+ "lastRunAt": "2026-12-17T01:45:10.379Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133371382042120486",
+ "sinceId": "2133377735024366053",
  "health": {
-  "lastRun": "2026-12-17T01:30:21.779Z",
-  "lastRunMs": 7244,
-  "lastSuccess": "2026-12-17T01:30:21.779Z",
+  "lastRun": "2026-12-17T01:45:10.379Z",
+  "lastRunMs": 14878,
+  "lastSuccess": "2026-12-17T01:45:10.379Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -1137,6 +1137,18 @@
     "handle": "choblin29",
     "url": "https://x.com/choblin29/status/2132771946181902336"
    }
+  },
+  {
+   "id": "2133377735024366053",
+   "url": "https://x.com/Blobifie/status/2133377735024366053",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@mcrs987 @megagoose11 I had to say you were slop for the bit but i couldnt bring myself to fully call you slop 😓\n\n@mcrs987: @Blobifie @megagoose11 😔",
+   "createdAt": "2026-12-17T01:44:22.000Z",
+   "inReplyToUserId": "1310952462124306439",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
