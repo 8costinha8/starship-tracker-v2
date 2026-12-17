@@ -7486,6 +7486,24 @@
     "url": "https://x.com/SpaceX/status/2133251222199275728"
    },
    "reposted": true
+  },
+  {
+   "id": "2133436987407470935",
+   "url": "https://x.com/SpaceX/status/2133436987407470935",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Propellant load is about to begin for tonight’s Falcon 9 launch of the USSF-491 mission from California → https://t.co/8g3Y5oQgMg https://t.co/D3jH5ndEWO",
+   "createdAt": "2026-12-17T05:39:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZt3UPaXEAAoO2K.jpg",
+     "width": 3800,
+     "height": 2534,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
