@@ -9977,6 +9977,42 @@
     "url": "https://x.com/JohnCleese/status/2133623503815426529"
    },
    "reposted": true
+  },
+  {
+   "id": "2133660528681586783",
+   "url": "https://x.com/StarbaseInfos/status/2133660528681586783",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Pad\n🕒 Dec 18, 12:00 PM → 4:00 PM CT\n🌐 Dec 18, 18:00 → 22:00 UTC\n⏳ Starts in 21h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/NaQTBjcneQ",
+   "createdAt": "2026-12-17T20:28:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZxI8Z5XcAAzOmU.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133661032530784751",
+   "url": "https://x.com/StarbaseInfos/status/2133661032530784751",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Pad\n🕒 Dec 18, 1:00 AM → 4:00 AM CT\n🌐 Dec 18, 07:00 → 10:00 UTC\n⏳ Starts in 10h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/dGccd239TD",
+   "createdAt": "2026-12-17T20:30:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZxJZvbXMAAsfG8.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
