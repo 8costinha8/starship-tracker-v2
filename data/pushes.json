@@ -287,6 +287,18 @@
    "at": "2026-12-17T10:45:09.831Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1a82tc3",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad · Flight 17",
+   "body": "{task} at LC-39A",
+   "link": "#/road/17/B24",
+   "at": "2026-12-17T12:30:13.658Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }

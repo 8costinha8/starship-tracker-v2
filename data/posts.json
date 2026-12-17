@@ -8752,6 +8752,74 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133537156585136578",
+   "url": "https://x.com/NASASpaceflight/status/2133537156585136578",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 24 has arrived at historic Launch Complex 39A following its 4.75h journey from the Gigabay at Roberts Road.\n\nFull replay: https://t.co/c6Z9hWIsRo\n\n@NASASpaceflight https://t.co/uiYGuCGYTt",
+   "createdAt": "2026-12-17T12:17:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvA5DTXYAA__LA.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "_jaykeegan_",
+    "url": "https://x.com/_jaykeegan_/status/2133511584215646701"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133537292866539993",
+   "url": "https://x.com/NASASpaceflight/status/2133537292866539993",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Stuck in a bit of traffic!\n\nWe saw 2 R3 SL's head past at McGregor yesterday, R3.316 a new R3 record and another one of S42's engines, R3.251, bumping into a F9 S2!\n\n📷: @NASASpaceflight https://t.co/4WWVfuqIpQ https://t.co/1GjGBWZRuv",
+   "createdAt": "2026-12-17T12:18:24.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133499513050365952/img/PUA6KEdwB_DMLPCD.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133499528393166848/img/0qrSQfjKOMOayOGa.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceRhin0",
+    "url": "https://x.com/SpaceRhin0/status/2133499612803563673"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133539573514854774",
+   "url": "https://x.com/LabPadre/status/2133539573514854774",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "B24 has been moved between the chopsticks to prepare for the first ever vehicle lift at LC-39A. https://t.co/7I3vftywBy",
+   "createdAt": "2026-12-17T12:27:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZva76sW8AAH8kW.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
