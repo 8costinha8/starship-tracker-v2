@@ -12881,6 +12881,41 @@
    "v": 1,
    "at": "2026-12-17T18:15:09.324Z",
    "drafts": []
+  },
+  "2133629726896124358": {
+   "v": 1,
+   "at": "2026-12-17T18:30:20.875Z",
+   "drafts": [
+    {
+     "post": "2133629726896124358",
+     "photoOfThis": false,
+     "vehicle": "B23",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "done",
+     "place": "mega_bay",
+     "from": null,
+     "at": "2026-12-17T18:25:42.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
