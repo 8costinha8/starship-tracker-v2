@@ -8894,6 +8894,93 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133548087310533031",
+   "url": "https://x.com/Blobifie/status/2133548087310533031",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Repressed Trans-fruit kris theory https://t.co/BKGTZRULko https://t.co/oJhhdq3UdO\n\n@Blobifie: Stop doing that Kris you freaky bastard. You'll hurt yourself 😥 https://t.co/tQdLNE5mxm https://t.co/HtRklRPwjW",
+   "createdAt": "2026-12-17T13:01:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvij7dbgAAjnI5.png",
+     "width": 1718,
+     "height": 1178,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2131020214422950213"
+   }
+  },
+  {
+   "id": "2133548250372493533",
+   "url": "https://x.com/Blobifie/status/2133548250372493533",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "oh my god that is the cutest thing ever https://t.co/uUuzbm6R3t",
+   "createdAt": "2026-12-17T13:01:56.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvizGhbAAAh89T.png",
+     "width": 488,
+     "height": 405,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133549508604907860",
+   "url": "https://x.com/Blobifie/status/2133549508604907860",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "A small bug https://t.co/V9YkOSCDmP",
+   "createdAt": "2026-12-17T13:06:56.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvjXHbbcAADGb9.png",
+     "width": 460,
+     "height": 333,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZvjrqkboAAyTFQ.png",
+     "width": 493,
+     "height": 377,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZvj0pha0AAqMLQ.png",
+     "width": 505,
+     "height": 380,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133551091476320501",
+   "url": "https://x.com/FAANews/status/2133551091476320501",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "✈️Traffic Report: ⛈️ delays possible at @iflymia  and @FLLFlyer. Morning ❄️ may affect flights at @fly2midway, @fly2ohare and @DTWeetin. 🌬️ forecast at @BostonLogan. Low ☁️ at @flySEA and @flySFO. https://t.co/teUeDe1gXx https://t.co/ftnpJxO96K",
+   "createdAt": "2026-12-17T13:13:14.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvlaVMWIAAdnS8.jpg",
+     "width": 725,
+     "height": 482,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

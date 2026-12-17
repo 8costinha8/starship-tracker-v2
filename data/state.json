@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T13:00:09.466Z",
+ "lastRunAt": "2026-12-17T13:15:20.882Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133547135820038410",
+ "sinceId": "2133551091476320501",
  "health": {
-  "lastRun": "2026-12-17T13:00:09.466Z",
-  "lastRunMs": 281,
-  "lastSuccess": "2026-12-17T13:00:09.466Z",
+  "lastRun": "2026-12-17T13:15:20.882Z",
+  "lastRunMs": 8120,
+  "lastSuccess": "2026-12-17T13:15:20.882Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T12:45:19.446Z",
+  "fetchedAt": "2026-12-17T13:15:20.882Z",
   "launches": [
    {
     "flight": 16,
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T12:30:13.658Z",
+  "fetchedAt": "2026-12-17T13:15:20.882Z",
   "articles": [
    {
     "id": 41425,
@@ -329,6 +329,75 @@
      "url": "https://pbs.twimg.com/media/HZvhtusa4AAAwPw.png",
      "width": 284,
      "height": 115,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133548087310533031",
+   "url": "https://x.com/Blobifie/status/2133548087310533031",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Repressed Trans-fruit kris theory https://t.co/BKGTZRULko https://t.co/oJhhdq3UdO\n\n@Blobifie: Stop doing that Kris you freaky bastard. You'll hurt yourself 😥 https://t.co/tQdLNE5mxm https://t.co/HtRklRPwjW",
+   "createdAt": "2026-12-17T13:01:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvij7dbgAAjnI5.png",
+     "width": 1718,
+     "height": 1178,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2131020214422950213"
+   }
+  },
+  {
+   "id": "2133548250372493533",
+   "url": "https://x.com/Blobifie/status/2133548250372493533",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "oh my god that is the cutest thing ever https://t.co/uUuzbm6R3t",
+   "createdAt": "2026-12-17T13:01:56.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvizGhbAAAh89T.png",
+     "width": 488,
+     "height": 405,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133549508604907860",
+   "url": "https://x.com/Blobifie/status/2133549508604907860",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "A small bug https://t.co/V9YkOSCDmP",
+   "createdAt": "2026-12-17T13:06:56.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvjXHbbcAADGb9.png",
+     "width": 460,
+     "height": 333,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZvjrqkboAAyTFQ.png",
+     "width": 493,
+     "height": 377,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZvj0pha0AAqMLQ.png",
+     "width": 505,
+     "height": 380,
      "type": "photo"
     }
    ],
