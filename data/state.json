@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T02:00:11.054Z",
+ "lastRunAt": "2026-12-17T02:15:10.245Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133378593749344733",
+ "sinceId": "2133384787662622885",
  "health": {
-  "lastRun": "2026-12-17T02:00:11.054Z",
-  "lastRunMs": 12219,
-  "lastSuccess": "2026-12-17T02:00:11.054Z",
+  "lastRun": "2026-12-17T02:15:10.245Z",
+  "lastRunMs": 896,
+  "lastSuccess": "2026-12-17T02:15:10.245Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -36,7 +36,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-17T01:30:21.779Z",
+  "fetchedAt": "2026-12-17T02:15:10.245Z",
   "articles": [
    {
     "id": 41425,
@@ -1146,6 +1146,18 @@
    "text": "@mcrs987 @megagoose11 I had to say you were slop for the bit but i couldnt bring myself to fully call you slop 😓\n\n@mcrs987: @Blobifie @megagoose11 😔",
    "createdAt": "2026-12-17T01:44:22.000Z",
    "inReplyToUserId": "1310952462124306439",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133384787662622885",
+   "url": "https://x.com/Blobifie/status/2133384787662622885",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@infinitytec3 @SpaceBasedFox Australia is an island\n\n@infinitytec3: @SpaceBasedFox @Blobifie I thought it was on an island",
+   "createdAt": "2026-12-17T02:12:24.000Z",
+   "inReplyToUserId": "1213999250775822339",
    "media": [],
    "quoted": null,
    "replyContext": true
