@@ -6526,6 +6526,27 @@
    "pushesRecorded": 0,
    "ok": true,
    "ms": 40890
+  },
+  {
+   "at": "2026-12-17T18:45:19.358Z",
+   "mode": "run",
+   "xCalls": 1,
+   "xPosts": 1,
+   "xRepostReads": 1,
+   "aiCalls": 1,
+   "inputTokens": 2896,
+   "outputTokens": 1384,
+   "reasoningTokens": 951,
+   "ll2Calls": 0,
+   "newsCalls": 1,
+   "posts": 1,
+   "passed": 1,
+   "drafts": 2,
+   "merged": 2,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "ok": true,
+   "ms": 12784
   }
  ],
  "days": {
@@ -6566,16 +6587,16 @@
    "newsCalls": 37
   },
   "2026-12-17": {
-   "runs": 75,
-   "xCalls": 75,
-   "xPosts": 141,
-   "xRepostReads": 45,
-   "aiCalls": 47,
-   "inputTokens": 150670,
-   "outputTokens": 53914,
-   "reasoningTokens": 35435,
+   "runs": 76,
+   "xCalls": 76,
+   "xPosts": 142,
+   "xRepostReads": 46,
+   "aiCalls": 48,
+   "inputTokens": 153566,
+   "outputTokens": 55298,
+   "reasoningTokens": 36386,
    "ll2Calls": 49,
-   "newsCalls": 29
+   "newsCalls": 30
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
@@ -7243,6 +7264,14 @@
     "post": "https://x.com/efraser77/status/2133623518642516061",
     "original": "https://x.com/SpaceX/status/2133620207138586924",
     "postedAt": "2026-12-17T18:01:02.000Z",
+    "event": "ev_1flo46u",
+    "first": false
+   },
+   {
+    "at": "2026-12-17T18:45:19.358Z",
+    "post": "https://x.com/Flight2Starship/status/2133632924960350501",
+    "original": "https://x.com/SpaceX/status/2133620207138586924",
+    "postedAt": "2026-12-17T18:38:24.000Z",
     "event": "ev_1flo46u",
     "first": false
    }

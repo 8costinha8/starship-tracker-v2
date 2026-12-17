@@ -12916,6 +12916,70 @@
      "phase": null
     }
    ]
+  },
+  "2133632924960350501": {
+   "v": 1,
+   "at": "2026-12-17T18:45:19.358Z",
+   "drafts": [
+    {
+     "post": "2133632924960350501",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-17T18:38:24.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2133632924960350501",
+     "photoOfThis": false,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "to_pad",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-17T18:38:24.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

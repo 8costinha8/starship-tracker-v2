@@ -9725,6 +9725,64 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133632924960350501",
+   "url": "https://x.com/Flight2Starship/status/2133632924960350501",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Transporting Super Heavy Booster 24 to Launch Complex 39A (LC-39A) at NASA’s Kennedy Space Center in Florida. The booster will undergo initial checkouts today before the first propellant loading operation, which is targeted to take place on Friday https://t.co/RDhgnbTM4C",
+   "createdAt": "2026-12-17T18:38:24.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZwj4ZhWQAApMq2.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkA3ZWoAEiMam.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkCSQWAAAx6p3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkF4TWMAA2Iqh.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkJpdW4AEibv3.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkKu6W8AADY2b.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZwkL6rXMAAbrou.jpg",
+     "width": 4096,
+     "height": 2306,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133620207138586924"
+   },
+   "reposted": true
   }
  ]
 }
