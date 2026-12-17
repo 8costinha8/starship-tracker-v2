@@ -9340,6 +9340,28 @@
     "url": "https://x.com/NASASpaceflight/status/2133587425553195128"
    },
    "reposted": true
+  },
+  {
+   "id": "2133603498675654793",
+   "url": "https://x.com/NASASpaceflight/status/2133603498675654793",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship, Welcome to Launch Complex 39A\nAfter arriving earlier this morning, Starship Booster 24 has been lifted onto the Orbital Launch Mount for the first time at the brand new Starship pad, ushering a new era for the historic Florida launch site. \n@NASASpaceflight | https://t.co/6YFwRq37EZ",
+   "createdAt": "2026-12-17T16:41:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133601801169453056/img/MT9kdFGkaIin7nGz.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "ENNEPS",
+    "url": "https://x.com/ENNEPS/status/2133602720347042024"
+   },
+   "reposted": true
   }
  ]
 }
