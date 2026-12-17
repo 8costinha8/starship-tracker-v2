@@ -9896,6 +9896,87 @@
     "url": "https://x.com/BasilTheGreat/status/2133533305861500929"
    },
    "reposted": true
+  },
+  {
+   "id": "2133653537037099196",
+   "url": "https://x.com/elonmusk/status/2133653537037099196",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "SpaceX shares will be distributed a few days before Christmas https://t.co/fJQVaTIPTn\n\n@jgebbia: Parents can claim their kid's account now, to receive one of @elonmusk's shares in SpaceX as soon as next week. \n\nDownload the app, or visit the website. Reply to this thread with any issues. \n\niOS: https://t.co/VXv7lL8nRm\n\nAndroid: https://t.co/dENWu3fiJn\n\nWeb: https://t.co/jpwlbGnLg8",
+   "createdAt": "2026-12-17T20:00:19.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "jgebbia",
+    "url": "https://x.com/jgebbia/status/2133597890027106697"
+   }
+  },
+  {
+   "id": "2133653627566989389",
+   "url": "https://x.com/elonmusk/status/2133653627566989389",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Grok Bot made this call for real. It got through the menu, turned down three upsells, and when it was asked about the weather it said it doesn't have eyes on the sky. The bill went from $84 to $45 a month on a faster plan. It took about 25 minutes. https://t.co/C5jvDzoBnS",
+   "createdAt": "2026-12-17T20:00:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133579576819552257/img/cnwm4oQpvHgolmug.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "tetsuoai",
+    "url": "https://x.com/tetsuoai/status/2133579685892342272"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133655154817986775",
+   "url": "https://x.com/elonmusk/status/2133655154817986775",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@JohnCleese There are 12 times more deliberate burnings of churches than mosques https://t.co/AqtuS0IK6q\n\n@JohnCleese: How many of them are going up in flames, compared with churches ? https://t.co/MVQrenJHnp",
+   "createdAt": "2026-12-17T20:06:44.000Z",
+   "inReplyToUserId": "10810102",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZxEDkFaUAAk6hM.jpg",
+     "width": 1023,
+     "height": 1450,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133655231875715523",
+   "url": "https://x.com/elonmusk/status/2133655231875715523",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@JohnCleese https://t.co/D5GoTQrLzj",
+   "createdAt": "2026-12-17T20:07:03.000Z",
+   "inReplyToUserId": "44196397",
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2133655272992411816",
+   "url": "https://x.com/elonmusk/status/2133655272992411816",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "How many of them are going up in flames, compared with churches ? https://t.co/MVQrenJHnp",
+   "createdAt": "2026-12-17T20:07:13.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "JohnCleese",
+    "url": "https://x.com/JohnCleese/status/2133623503815426529"
+   },
+   "reposted": true
   }
  ]
 }
