@@ -9121,6 +9121,36 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133572594754552131",
+   "url": "https://x.com/SpaceX/status/2133572594754552131",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Falcon 9 launches USSF-491 to orbit from California https://t.co/qVgCE0CpXD",
+   "createdAt": "2026-12-17T14:38:41.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZv4z4AWUAAYmUr.jpg",
+     "width": 4096,
+     "height": 2730,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZv4191XwAAtRcH.jpg",
+     "width": 1201,
+     "height": 1801,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZv42yOXQAAA2YC.jpg",
+     "width": 4096,
+     "height": 2730,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
