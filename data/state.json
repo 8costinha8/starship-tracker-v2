@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T05:45:13.662Z",
+ "lastRunAt": "2026-12-17T06:00:09.356Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133436987407470935",
+ "sinceId": "2133441486083805438",
  "health": {
-  "lastRun": "2026-12-17T05:45:13.662Z",
-  "lastRunMs": 4122,
-  "lastSuccess": "2026-12-17T05:45:13.662Z",
+  "lastRun": "2026-12-17T06:00:09.356Z",
+  "lastRunMs": 50358,
+  "lastSuccess": "2026-12-17T06:00:09.356Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T05:30:25.089Z",
+  "fetchedAt": "2026-12-17T06:00:09.356Z",
   "launches": [
    {
     "flight": 16,
@@ -1290,6 +1290,28 @@
    "quoted": {
     "handle": "KatieMiller",
     "url": "https://x.com/KatieMiller/status/2133325420330160549"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133439963324989618",
+   "url": "https://x.com/Blobifie/status/2133439963324989618",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "I don’t even dislike Jared isaacman, but every time I see him do some “epic owns” against the haters, everybody here just posts absolute coal that just makes me not want to ever touch any of this discussion https://t.co/LSR2fmxoP8",
+   "createdAt": "2026-12-17T05:51:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133420022966136832/img/yuHSCbzOL-keGSQe.jpg",
+     "width": 590,
+     "height": 1280,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "NoLifeJordan69",
+    "url": "https://x.com/NoLifeJordan69/status/2133420039219106128"
    },
    "reposted": true
   }
