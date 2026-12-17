@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T13:15:20.882Z",
+ "lastRunAt": "2026-12-17T13:45:08.804Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133551091476320501",
+ "sinceId": "2133559002370093177",
  "health": {
-  "lastRun": "2026-12-17T13:15:20.882Z",
-  "lastRunMs": 8120,
-  "lastSuccess": "2026-12-17T13:15:20.882Z",
+  "lastRun": "2026-12-17T13:45:08.804Z",
+  "lastRunMs": 4978,
+  "lastSuccess": "2026-12-17T13:45:08.804Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T13:15:20.882Z",
+  "fetchedAt": "2026-12-17T13:45:08.804Z",
   "launches": [
    {
     "flight": 16,
@@ -402,6 +402,56 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133557219631456626",
+   "url": "https://x.com/Blobifie/status/2133557219631456626",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy https://t.co/MWLnFrJ4y6\n\n@hazemelodyy: @Blobifie https://t.co/gyQ01GsUr7",
+   "createdAt": "2026-12-17T13:37:35.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvq-ndbAAEnQ7y.png",
+     "width": 546,
+     "height": 557,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133558336859857040",
+   "url": "https://x.com/Blobifie/status/2133558336859857040",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy https://t.co/98nVzzM2Iu\n\n@hazemelodyy: @Blobifie https://t.co/00nnbx0RTP",
+   "createdAt": "2026-12-17T13:42:01.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvr_eXaMAAJlkO.jpg",
+     "width": 736,
+     "height": 901,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133559002370093177",
+   "url": "https://x.com/Blobifie/status/2133559002370093177",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy my bad 🙏\n\n@hazemelodyy: @Blobifie bro what the FUCK",
+   "createdAt": "2026-12-17T13:44:40.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-17",

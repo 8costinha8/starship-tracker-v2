@@ -8981,6 +8981,68 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133556150444704026",
+   "url": "https://x.com/Blobifie/status/2133556150444704026",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy You're all the yams i need 💖\n\n@hazemelodyy: @Blobifie no more yams",
+   "createdAt": "2026-12-17T13:33:20.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133557219631456626",
+   "url": "https://x.com/Blobifie/status/2133557219631456626",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy https://t.co/MWLnFrJ4y6\n\n@hazemelodyy: @Blobifie https://t.co/gyQ01GsUr7",
+   "createdAt": "2026-12-17T13:37:35.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvq-ndbAAEnQ7y.png",
+     "width": 546,
+     "height": 557,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133558336859857040",
+   "url": "https://x.com/Blobifie/status/2133558336859857040",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy https://t.co/98nVzzM2Iu\n\n@hazemelodyy: @Blobifie https://t.co/00nnbx0RTP",
+   "createdAt": "2026-12-17T13:42:01.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZvr_eXaMAAJlkO.jpg",
+     "width": 736,
+     "height": 901,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133559002370093177",
+   "url": "https://x.com/Blobifie/status/2133559002370093177",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@hazemelodyy my bad 🙏\n\n@hazemelodyy: @Blobifie bro what the FUCK",
+   "createdAt": "2026-12-17T13:44:40.000Z",
+   "inReplyToUserId": "1306853836112363520",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
