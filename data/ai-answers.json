@@ -10236,6 +10236,70 @@
      "phase": null
     }
    ]
+  },
+  "2133425944480387374": {
+   "v": 1,
+   "at": "2026-12-17T05:00:13.131Z",
+   "drafts": [
+    {
+     "post": "2133425944480387374",
+     "photoOfThis": false,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "planned",
+     "place": "lc39a",
+     "from": "gigabay_florida",
+     "at": "2026-12-17T04:55:56.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2133425944480387374",
+     "photoOfThis": false,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "to_pad",
+     "status": "planned",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-17T04:55:56.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

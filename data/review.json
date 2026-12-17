@@ -94,13 +94,6 @@
    "vehicleKind": "booster",
    "at": "2026-12-17T03:37:02.000Z",
    "post": "https://x.com/NASASpaceflight/status/2133406087277691204"
-  },
-  {
-   "eventId": "ev_11lidgb",
-   "type": "to_pad",
-   "vehicleKind": "booster",
-   "at": "2026-12-17T03:37:02.000Z",
-   "post": "https://x.com/NASASpaceflight/status/2133406087277691204"
   }
  ],
  "rejected": [

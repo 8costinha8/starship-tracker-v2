@@ -6068,12 +6068,22 @@
      "media": [],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2133425944480387374",
+     "postedAt": "2026-12-17T04:55:56.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133251222199275728",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T10:30:23.193Z",
-   "updatedAt": "2026-12-17T01:45:10.379Z",
+   "updatedAt": "2026-12-17T05:00:13.131Z",
    "versions": [
     {
      "changedAt": "2026-12-16T10:15:56.000Z",
@@ -6731,7 +6741,7 @@
   },
   {
    "id": "ev_11lidgb",
-   "vehicle": null,
+   "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "to_pad",
    "status": "happening",
@@ -6740,7 +6750,7 @@
    "atPrecision": "minute",
    "flight": null,
    "detail": {},
-   "certainty": "reported",
+   "certainty": "confirmed",
    "sources": [
     {
      "handle": "NASASpaceflight",
@@ -6761,12 +6771,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2133425944480387374",
+     "postedAt": "2026-12-17T04:55:56.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133251222199275728",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-17T03:45:34.515Z",
-   "updatedAt": "2026-12-17T03:45:34.515Z",
+   "updatedAt": "2026-12-17T05:00:13.131Z",
    "versions": [
     {
      "changedAt": "2026-12-17T03:37:02.000Z",
