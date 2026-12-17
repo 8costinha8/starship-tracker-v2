@@ -8131,6 +8131,57 @@
     "handle": "efraser77",
     "url": "https://x.com/efraser77/status/2133464187888402680"
    }
+  },
+  {
+   "id": "2133472882248605892",
+   "url": "https://x.com/Blobifie/status/2133472882248605892",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 24 is now rolling past NASA's VAB, The home of what was once the largest american rocket ever build and what is still the largest, most powerfull rocket to ever launch out of florida. \n\nBut in a few short months, that record will finally be broken by this very booster. https://t.co/SRggkCwdcx https://t.co/PV4YPMxJmC\n\n@Blobifie: Booster 24 was raised vertical inside the Gigabay and has since begun its roll out to LC-39A for a tanking test! https://t.co/EPzyUE37IH https://t.co/4TYs2WNpQX",
+   "createdAt": "2026-12-17T08:02:27.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZudab1bAAEU1zV.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZueJOGbAAAzFsL.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZueNGnbMAA8yRl.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133441486083805438"
+   }
+  },
+  {
+   "id": "2133474299461976431",
+   "url": "https://x.com/LabPadre/status/2133474299461976431",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "Booster 24 is upright and rolling through Kennedy Space Center on its way to LC-39A ahead of testing. https://t.co/1IduHufdRu",
+   "createdAt": "2026-12-17T08:08:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZufDAbXwAAUGLy.jpg",
+     "width": 2554,
+     "height": 1592,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
