@@ -8048,6 +8048,46 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133467137859879239",
+   "url": "https://x.com/elonmusk/status/2133467137859879239",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Every parent who claims their kid’s 530A stock accounts (https://t.co/SxTlwzYnBd) will be a a direct stockholder in @SpaceX before Christmas!  Frame it &amp; wrap it for your kids!🎄🎁🚀 https://t.co/HBzm83VOV8 https://t.co/Ul2VKl6LaT",
+   "createdAt": "2026-12-17T07:39:38.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZt2xCnaEAAs-Wu.jpg",
+     "width": 906,
+     "height": 721,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "altcap",
+    "url": "https://x.com/altcap/status/2133430230841016451"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133467204968669661",
+   "url": "https://x.com/elonmusk/status/2133467204968669661",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "https://t.co/4R5w2el9vl",
+   "createdAt": "2026-12-17T07:39:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuZHV5aAAEwfro.jpg",
+     "width": 1152,
+     "height": 917,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
