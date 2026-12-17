@@ -10300,6 +10300,24 @@
     "url": "https://x.com/UnDiluted7/status/2133423194153574897"
    },
    "reposted": true
+  },
+  {
+   "id": "2133680362744389799",
+   "url": "https://x.com/efraser77/status/2133680362744389799",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "At Kennedy Space Center, a PA announcement confirms that SpaceX plans to test B24 Friday.\n\n\"Wet dress rehearsal of Starship Super Heavy booster is scheduled for tomorrow at Launch Complex 39a, 0700 hours to 1900 hours local.\"\n\n🎥: https://t.co/MzeTxmvuth | @NASASpaceflight https://t.co/oOQeIauqbB",
+   "createdAt": "2026-12-17T21:46:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133679801173241856/img/flrWya14iHqNOO0b.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

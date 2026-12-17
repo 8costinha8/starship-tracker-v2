@@ -6941,12 +6941,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2133680362744389799",
+     "postedAt": "2026-12-17T21:46:54.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2133680362744389799",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T17:30:10.064Z",
-   "updatedAt": "2026-12-16T17:30:10.064Z",
+   "updatedAt": "2026-12-17T22:00:10.244Z",
    "versions": [
     {
      "changedAt": "2026-12-16T17:21:18.000Z",
