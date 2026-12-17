@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-17T19:45:15.258Z",
+ "lastRunAt": "2026-12-17T20:00:09.140Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133649040495857735",
+ "sinceId": "2133653205502562457",
  "health": {
-  "lastRun": "2026-12-17T19:45:15.258Z",
-  "lastRunMs": 9015,
-  "lastSuccess": "2026-12-17T19:45:15.258Z",
+  "lastRun": "2026-12-17T20:00:09.140Z",
+  "lastRunMs": 10461,
+  "lastSuccess": "2026-12-17T20:00:09.140Z",
   "failuresInRow": 0
  },
  "ll2": {
@@ -464,6 +464,40 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133652683496231107",
+   "url": "https://x.com/CSI_Starbase/status/2133652683496231107",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@Chetaul if not for the mass penalty, it would be really cool to see that one day\n\n@Chetaul: https://t.co/5loitLEllT https://t.co/M56KZZ0bgS",
+   "createdAt": "2026-12-17T19:56:55.000Z",
+   "inReplyToUserId": "1763340289240924161",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133653205502562457",
+   "url": "https://x.com/elonmusk/status/2133653205502562457",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "A migrant boy named Omar Badreddin was part of a gang who tortured, repeatedly raped and threatened to murder a 13-year-old girl\n\nThe BBC produced a completely biased documentary which painted the girl as a racist and the migrant gang rapists as potential victims\n\nThe BBC editor didn't challenge any of the smears the gang made up about the girl, they simply published them\n\nA member of parliament described the documentary as \"Fawning\" over the migrant gang\n\nShe was just 13 years old\n\nNot only did she endure this brutality, she then had to watch as the BBC claimed she was more \"Sexually Experienced\" than the boys who raped her live on national television\n\nThis is just one more example of how evil the BBC are\n\nI cannot wait for the day they are defunded entirely",
+   "createdAt": "2026-12-17T19:59:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133531464264208384/img/vDvKLB2JYnbQQ_B8.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "BasilTheGreat",
+    "url": "https://x.com/BasilTheGreat/status/2133533305861500929"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-17",

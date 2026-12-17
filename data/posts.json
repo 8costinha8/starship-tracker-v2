@@ -9823,6 +9823,79 @@
     "url": "https://x.com/julia_bergeron/status/2133646523917312479"
    },
    "reposted": true
+  },
+  {
+   "id": "2133650497861214306",
+   "url": "https://x.com/NASASpaceflight/status/2133650497861214306",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "I promised chat during rollout that I would see what the public can see of Booster 24 on the 39-A Starship pad from the Canaveral National Seashore. I had Vista 5 all to myself and this was my view. If you're not in the area you can turn on the @NASASpaceflight SCL views and join the chat!\n\nhttps://t.co/6KAhBCL7eM",
+   "createdAt": "2026-12-17T19:48:14.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZw7IcQXkAAW48X.jpg",
+     "width": 2204,
+     "height": 3306,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZw7IcOWEAAaB03.jpg",
+     "width": 2731,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "julia_bergeron",
+    "url": "https://x.com/julia_bergeron/status/2133646523917312479"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133651809944457726",
+   "url": "https://x.com/NASASpaceflight/status/2133651809944457726",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Relativity Space has installed LC-16's 544-metric-ton launch mount and deluge ring at Cape Canaveral, while moving ahead with plans for a second pad, LC-16B, and new KSC facilities.\n\nOverview by Eleanor Day (@elliedayxo).\n\nhttps://t.co/JF6EMNEDY4",
+   "createdAt": "2026-12-17T19:53:27.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2133652683496231107",
+   "url": "https://x.com/CSI_Starbase/status/2133652683496231107",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@Chetaul if not for the mass penalty, it would be really cool to see that one day\n\n@Chetaul: https://t.co/5loitLEllT https://t.co/M56KZZ0bgS",
+   "createdAt": "2026-12-17T19:56:55.000Z",
+   "inReplyToUserId": "1763340289240924161",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133653205502562457",
+   "url": "https://x.com/elonmusk/status/2133653205502562457",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "A migrant boy named Omar Badreddin was part of a gang who tortured, repeatedly raped and threatened to murder a 13-year-old girl\n\nThe BBC produced a completely biased documentary which painted the girl as a racist and the migrant gang rapists as potential victims\n\nThe BBC editor didn't challenge any of the smears the gang made up about the girl, they simply published them\n\nA member of parliament described the documentary as \"Fawning\" over the migrant gang\n\nShe was just 13 years old\n\nNot only did she endure this brutality, she then had to watch as the BBC claimed she was more \"Sexually Experienced\" than the boys who raped her live on national television\n\nThis is just one more example of how evil the BBC are\n\nI cannot wait for the day they are defunded entirely",
+   "createdAt": "2026-12-17T19:59:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133531464264208384/img/vDvKLB2JYnbQQ_B8.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "BasilTheGreat",
+    "url": "https://x.com/BasilTheGreat/status/2133533305861500929"
+   },
+   "reposted": true
   }
  ]
 }
