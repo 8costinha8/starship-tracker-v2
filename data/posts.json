@@ -7940,6 +7940,96 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133457316251136052",
+   "url": "https://x.com/Blobifie/status/2133457316251136052",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "same key and bpm https://t.co/oiHHPYi4cZ",
+   "createdAt": "2026-12-17T07:00:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133222583420018688/img/txtCn79Z7lcxrKvS.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "MaimyMayo",
+    "url": "https://x.com/MaimyMayo/status/2133222769844171159"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133458212024418787",
+   "url": "https://x.com/Blobifie/status/2133458212024418787",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "OH MY GOD WHO IS SHE!!!???!\nWell her name is MK1\nand she is SUPER HAWT!!!11!1!1\n\nSERIOUSLY!!!! NEW SPACEFLIGHT CRUSH UNLOCKED!!!!! https://t.co/Y7juJGhwbq",
+   "createdAt": "2026-12-17T07:04:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZtNy52bUAAwWc8.jpg",
+     "width": 900,
+     "height": 1200,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZtNy5zaUAAETc4.jpg",
+     "width": 991,
+     "height": 1200,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "MCPro24",
+    "url": "https://x.com/MCPro24/status/2133384503469236455"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133458252105159163",
+   "url": "https://x.com/Blobifie/status/2133458252105159163",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "OMG.. \n\nThe LGBTQ crowd is mad because angry beetle that says \"ants\" is stealing their attention during Pride Month. \n\n😂💀 https://t.co/iTxpD9yXIO",
+   "createdAt": "2026-12-17T07:04:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133233331818901505/img/SCjpYq6kPYGLoQH4.jpg",
+     "width": 720,
+     "height": 1280,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Leptonychotes",
+    "url": "https://x.com/Leptonychotes/status/2133233359497158799"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133460711636447320",
+   "url": "https://x.com/StarbaseInfos/status/2133460711636447320",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nMasseys to Production\n🕒 Dec 16, 11:59 PM → Dec 17, 4:00 AM CT\n🌐 Dec 17, 05:59 → 10:00 UTC\n⏳ In progress, ends in 2h 45\nLikely vehicle transport to/from the Massey's test site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/n0UKJTXjYt",
+   "createdAt": "2026-12-17T07:14:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZuTNfUXQAAkfQW.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

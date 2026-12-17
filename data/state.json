@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T07:00:10.858Z",
+ "lastRunAt": "2026-12-17T07:15:11.176Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133454170237624684",
+ "sinceId": "2133460711636447320",
  "health": {
-  "lastRun": "2026-12-17T07:00:10.858Z",
-  "lastRunMs": 25615,
-  "lastSuccess": "2026-12-17T07:00:10.858Z",
+  "lastRun": "2026-12-17T07:15:11.176Z",
+  "lastRunMs": 11715,
+  "lastSuccess": "2026-12-17T07:15:11.176Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T07:00:10.858Z",
+  "fetchedAt": "2026-12-17T07:15:11.176Z",
   "launches": [
    {
     "flight": 16,
@@ -1326,6 +1326,78 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133457316251136052",
+   "url": "https://x.com/Blobifie/status/2133457316251136052",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "same key and bpm https://t.co/oiHHPYi4cZ",
+   "createdAt": "2026-12-17T07:00:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133222583420018688/img/txtCn79Z7lcxrKvS.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "MaimyMayo",
+    "url": "https://x.com/MaimyMayo/status/2133222769844171159"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133458212024418787",
+   "url": "https://x.com/Blobifie/status/2133458212024418787",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "OH MY GOD WHO IS SHE!!!???!\nWell her name is MK1\nand she is SUPER HAWT!!!11!1!1\n\nSERIOUSLY!!!! NEW SPACEFLIGHT CRUSH UNLOCKED!!!!! https://t.co/Y7juJGhwbq",
+   "createdAt": "2026-12-17T07:04:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZtNy52bUAAwWc8.jpg",
+     "width": 900,
+     "height": 1200,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZtNy5zaUAAETc4.jpg",
+     "width": 991,
+     "height": 1200,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "MCPro24",
+    "url": "https://x.com/MCPro24/status/2133384503469236455"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133458252105159163",
+   "url": "https://x.com/Blobifie/status/2133458252105159163",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "OMG.. \n\nThe LGBTQ crowd is mad because angry beetle that says \"ants\" is stealing their attention during Pride Month. \n\n😂💀 https://t.co/iTxpD9yXIO",
+   "createdAt": "2026-12-17T07:04:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2133233331818901505/img/SCjpYq6kPYGLoQH4.jpg",
+     "width": 720,
+     "height": 1280,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Leptonychotes",
+    "url": "https://x.com/Leptonychotes/status/2133233359497158799"
+   },
+   "reposted": true
   }
  ],
  "droppedCheckDay": "2026-12-16",
