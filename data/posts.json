@@ -8218,6 +8218,163 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2133487413473481063",
+   "url": "https://x.com/Blobifie/status/2133487413473481063",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Why is it so frustrating to look at images on X? I don't want to swipe to a different image. I don't want to close the image. I want to zoom in and translate around within the image I am inspecting without it changing or closing the current image. The gesture detection is way too sensitive. I don't know if its like this on both iOS and Android but its unbelievably frustrating in my experience.",
+   "createdAt": "2026-12-17T09:00:12.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "RyanHansenSpace",
+    "url": "https://x.com/RyanHansenSpace/status/2133255778660209141"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133487650690740288",
+   "url": "https://x.com/Blobifie/status/2133487650690740288",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "https://t.co/IvO2ylfoFi",
+   "createdAt": "2026-12-17T09:01:08.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZupcD7akAE-uo9.jpg",
+     "width": 1276,
+     "height": 801,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZupeXyb0AAYemb.png",
+     "width": 416,
+     "height": 480,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceBasedFox",
+    "url": "https://x.com/SpaceBasedFox/status/2133485191637463235"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133488404042334493",
+   "url": "https://x.com/elonmusk/status/2133488404042334493",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida. Next up, the vehicle will be transported vertically to Starship’s 39A launch pad for a series of tests, including the first propellant loading operation on the newly built pad https://t.co/Wz8Ad3wmxy",
+   "createdAt": "2026-12-17T09:04:08.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZrUYVYXYAA8cw_.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUaorXQAA6-oP.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUc3GXYAAiyDF.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUe9HW0AAf-gS.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUgsyXYAALfiU.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZrUhuTWsAIjhxn.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2133251222199275728"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133488543544873095",
+   "url": "https://x.com/elonmusk/status/2133488543544873095",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "BREAKING: Grok Bot is now the #1 search result for “bot” on the US App Store. 🇺🇸 https://t.co/ZALeOyWnIB",
+   "createdAt": "2026-12-17T09:04:41.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZsSBgpaoAEwb7H.jpg",
+     "width": 1125,
+     "height": 1125,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "cb_doge",
+    "url": "https://x.com/cb_doge/status/2133318669015101440"
+   },
+   "reposted": true
+  },
+  {
+   "id": "2133489903916679181",
+   "url": "https://x.com/StarbaseInfos/status/2133489903916679181",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Starbase road delay\nMasseys to Production\nWas: Dec 16, 11:59 PM → Dec 17, 4:00 AM CT\nRemoved from the city's list 49 min before the scheduled end.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/CjYQXsXaoA",
+   "createdAt": "2026-12-17T09:10:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZutwwpXsAAZf75.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133491052656951310",
+   "url": "https://x.com/NASASpaceflight/status/2133491052656951310",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 24 passes by the Vehicle Assembly Building on its way to Pad 39A. https://t.co/MsGAMh1bBL",
+   "createdAt": "2026-12-17T09:14:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZutMleXoAA8cgM.jpg",
+     "width": 3072,
+     "height": 4096,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "JerryPikePhoto",
+    "url": "https://x.com/JerryPikePhoto/status/2133490257450369311"
+   },
+   "reposted": true
   }
  ]
 }
