@@ -1,19 +1,19 @@
 {
- "lastRunAt": "2026-12-17T08:30:19.595Z",
+ "lastRunAt": "2026-12-17T09:00:09.291Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133474299461976431",
+ "sinceId": "2133486284048122109",
  "health": {
-  "lastRun": "2026-12-17T08:30:19.595Z",
-  "lastRunMs": 14018,
-  "lastSuccess": "2026-12-17T08:30:19.595Z",
+  "lastRun": "2026-12-17T09:00:09.291Z",
+  "lastRunMs": 13772,
+  "lastSuccess": "2026-12-17T09:00:09.291Z",
   "failuresInRow": 0
  },
  "ll2": {
-  "fetchedAt": "2026-12-17T08:30:19.595Z",
+  "fetchedAt": "2026-12-17T09:00:09.291Z",
   "launches": [
    {
     "flight": 16,
@@ -96,7 +96,32 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2133484820789665829",
+   "url": "https://x.com/Blobifie/status/2133484820789665829",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@SarahStarberry yea\n\n@SarahStarberry: silly caption aside like this is just the sexiest plane ever, right? https://t.co/wTjPY3JP90",
+   "createdAt": "2026-12-17T08:49:54.000Z",
+   "inReplyToUserId": "1221190718888103936",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133486284048122109",
+   "url": "https://x.com/elonmusk/status/2133486284048122109",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@BGatesIsaPyscho Yes\n\n@BGatesIsaPyscho: Elon Musk talking about a Father who tried to save his little Girl from Pakistani Rapists and was arrested by UK Police for doing so\n\nRead that again - this actually happened https://t.co/QGgkokE2vw",
+   "createdAt": "2026-12-17T08:55:43.000Z",
+   "inReplyToUserId": "629698642",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  }
+ ],
  "droppedCheckDay": "2026-12-17",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
