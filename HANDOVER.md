@@ -30,7 +30,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 - **14 Dec:** Phases 0 to 4 were built in one day, followed by about eight fix batches (b38 to b42) after Bernardo reviewed the live app. Most of the product decisions in section 7 were made that day. By the evening Bernardo was happy with the screens. The last commit is `1860504` (b42: stored AI answers).
 - **15 to 18 Dec:** no code changes. Three tasks were written for Scripto but never done; they are now yours (section 5).
 
-## 4. Current state (18 Dec, morning)
+## 4. Current state (18 Dec, 14:10 UK)
 
 **Working**
 - The Flight Log, with the upcoming Flight 16 card, the Road pill and past flights 1 to 15 copied from v1.
@@ -39,14 +39,14 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 - 183 tests are passing (`npm test`, checked 18 Dec).
 
 **Broken or not right**
-1. **The checker was blind from 17 Dec 22:30** (Bernardo topped up X credits on 18 Dec, about 13:54 UK). X returns HTTP 402 "credits depleted", and v1 is hit the same way because the credit balance is shared across Bernardo's X account. Only Bernardo can fix this by topping up. The v2 health alert is recorded with `sent: false`, because alerts only go out from Phase 5, so nobody was told. **Flight 16 is NET 20 Dec, 21:00 UTC** (Launch Library status Go as of 18 Dec), so this matters now.
+1. ~~The checker was blind from 17 Dec 22:30.~~ **Fixed 18 Dec:** Bernardo topped up X credits; the 14:00 run read the 148 missed posts and merged 42 events. Alerts still don't reach him until Phase 5. X returns HTTP 402 "credits depleted", and v1 is hit the same way because the credit balance is shared across Bernardo's X account. Only Bernardo can fix this by topping up. The v2 health alert is recorded with `sent: false`, because alerts only go out from Phase 5, so nobody was told. **Flight 16 is NET 20 Dec, 21:00 UTC** (Launch Library status Go as of 18 Dec), so this matters now.
 2. ~~The countdown rule is too strict.~~ **Fixed 18 Dec (PR #1):** the chip counts down on Go or TBC at hour precision or better within 7 days; Confirmed still needs Go.
 3. **Photos on Road cards are not reliable.** Some are livestream stills or the wrong event. Bernardo wants placeholders for now (Part 2).
 4. Some small wording issues (Part 3).
 
 ## 5. What to do next, in order
 
-**P0, Bernardo (not you):** top up X credits. Until then the checker can't read posts.
+**Next:** Phase 5 to Bernardo's phone only, once he has created the v2 Firebase project (B1) and added its key to GitHub (B2). Then Flight 16 watch (NET 20 Dec, 21:00 UK). Work runs as one short thread per task in the Claude "Starship Project".
 
 **Launch plan (Bernardo, 18 Dec: "I like the plan").** Flight 16 (NET 20 Dec) is v2's live test. v1 keeps running for its users throughout.
 - Before the launch, in this order: Part 1 (countdown), Part 1b (X filter), then Phase 5 live to **Bernardo's phone only**. `PUBLIC_PUSHES` stays off. Firebase (B1) has to exist first. Shadow mode can be cut down to a dry run on stored data.
@@ -81,7 +81,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
   - The dashed "next" card on the Road page must use the same words as the tile ("Roll to the pad for stacking / testing").
   - B24's journey card headline must not repeat its newest earlier update.
 
-**Part 1b: X read filter and reposts: PR #2 (18 Dec).** Bernardo said yes on 18 Dec ("Okay. Yes. Yeah. Makes sense."). Do it after Part 1, inside the freeze if there's time, because launch days read the most posts.
+**Part 1b: X read filter and reposts: DONE 18 Dec (PR #2).** Reposts off; elonmusk and Blobifie have keyword searches (`sources.json > x.filteredSearches`), each search keeps its own since_id (`state.sinceIds`). Watch the next days' usage to confirm the drop. Bernardo said yes on 18 Dec ("Okay. Yes. Yeah. Makes sense."). Do it after Part 1, inside the freeze if there's time, because launch days read the most posts.
 - **Reposts off:** go back to quotes and replies only (`-is:retweet`). Reposts cost 55 to 70 reads a day, and only 5 of 90 brought the news first.
 - **elonmusk and Blobifie get their own keyword searches,** so X only returns, and bills, their Starship posts. The other 12 accounts stay unfiltered, and they also relay what Elon says, which works as a safety net.
 - **Tested on 18 Dec against every stored post:** all 58 known-useful posts from these two accounts are still caught (56 Blobifie, 2 Elon, from v2's events and v1's review-sources). Posts paid for but never used drop from 331 to 41: Elon from 187 to 7, Blobifie from 144 to 34.
