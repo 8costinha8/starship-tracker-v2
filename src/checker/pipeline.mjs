@@ -73,7 +73,7 @@ export async function processPosts(d, posts, ctx) {
   for (const p of passed) if (p.reposted && !fed.has(p.id)) noteRepost(d.usage, p, null, now, cfg); // read, but no news from it
   for (const [id, ev] of touched) {
     const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding });
-    if (p) { d.pushes.pushes.push({ eventId: id, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "Phase 3: recorded, not sent" }); s.pushesRecorded++; }
+    if (p) { d.pushes.pushes.push({ eventId: id, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "recorded" }); s.pushesRecorded++; }
     const item = photoReviewItem(ev, cfg, now);
     d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);
     if (item) d.review.photoReview.push(item);

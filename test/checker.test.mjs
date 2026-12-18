@@ -229,9 +229,9 @@ test("backfill: seeds, merges with seeding on, and the first live run starts aft
   assert.equal(s.commits[0].startsWith("backfill"), true);
 });
 
-test("safety: the checker has no push sender in Phase 3 (no FCM, no Firebase)", () => {
+test("safety: the checker only ever asks for admin phones (Phase 5, public pushes off)", () => {
   const dir = join(import.meta.dirname, "..", "src", "checker");
-  for (const f of readdirSync(dir)) assert.doesNotMatch(readFileSync(join(dir, f), "utf8"), /fcm|firebase|messaging/i, f);
+  for (const f of readdirSync(dir)) for (const m of readFileSync(join(dir, f), "utf8").matchAll(/tokensFor\(([^,]+),/g)) if (!m[1].startsWith("role")) assert.equal(m[1], '"admin"', f);
 });
 
 test("backfill: roundup post adds no event, Gigabay in Florida is mapped, and a re-run rebuilds instead of doubling", async () => {

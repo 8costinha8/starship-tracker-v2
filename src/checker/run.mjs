@@ -1,4 +1,4 @@
-// One checker run (guide section 12). Writes only the data branch checkout in DATA_DIR. Phase 3: no pushes are sent.
+// One checker run (guide section 12). Writes only the data branch checkout in DATA_DIR. Phase 5: pushes go to admin phones only (deliver.mjs).
 // Order: cadence -> Launch Library / news (cached) -> X (since_id) -> filter -> AI -> resolve -> guards -> merge
 // -> push decisions (recorded) -> daily dropped check -> archive flown flights -> write -> commit only if something changed.
 import { readdirSync, appendFileSync } from "node:fs";
@@ -16,6 +16,7 @@ import { processPosts } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
 import { adminAlert } from "./alert.mjs";
+import { deliver } from "./deliver.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
 import { seedAnswers, visibleLines, diffVisible } from "./answers.mjs";
@@ -106,6 +107,10 @@ export async function runChecker(o) {
     }
     notes.push("reading rules: " + changes.status + ", " + visible.length + " visible differences");
   } else if (ok && d.aiAnswers.rulesVersion == null) d.aiAnswers.rulesVersion = RR.version;
+  if (!dryRun && !seeding && mode === "run") {
+    try { const r = await deliver(d, { cfg, env, fetch, now, notes }); usage.pushesSent = r.sent; }
+    catch (e) { notes.push("pushes: " + String(e.message || e).slice(0, 200)); }
+  }
   const h = (st.health = st.health || {});
   h.lastRun = now; h.lastRunMs = Date.now() - started;
   if (ok) { h.lastSuccess = now; h.failuresInRow = 0; } else { h.failuresInRow = (h.failuresInRow || 0) + 1; h.lastError = error; h.lastErrorAt = now; }
@@ -120,7 +125,7 @@ export async function runChecker(o) {
     flushUsage(d.usage, cache.pending, cfg);
     cache.pending = [];
     writeData(dataDir, d);
-    const what = changed ? [usage.merged + " drafts merged", usage.pushesRecorded + " pushes recorded (not sent)", ok ? null : "failed"].filter(Boolean).join(", ") : "usage";
+    const what = changed ? [usage.merged + " drafts merged", usage.pushesRecorded + " pushes recorded", usage.pushesSent ? usage.pushesSent + " sent" : null, ok ? null : "failed"].filter(Boolean).join(", ") : "usage";
     committed = await commit((mode === "backfill" ? "backfill: " : "checker: ") + what);
   }
   cache.lastRunAt = now; cache.ll2 = st.ll2 || null; cache.news = st.news || null;

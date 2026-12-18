@@ -25,7 +25,9 @@ export function pushDecision(prev, ev, cfg, ctx) {
   let level = configuredPushLevel(cfg, ev.type, ev.status);
   level = applyRules(level, prev, ev, cfg, ctx, sentForEvent);
   if (!level || level === "silent") return null;
-  return { level, rev, ...pushText(ev, cfg, ctx.now) };
+  const text = pushText(ev, cfg, ctx.now);
+  if (!complete(text.body)) return null; // a missing name or place: say less, never send a broken sentence
+  return { level, rev, ...text };
 }
 
 function applyRules(level, prev, ev, cfg, ctx, sentForEvent) {
@@ -55,6 +57,12 @@ function applyRules(level, prev, ev, cfg, ctx, sentForEvent) {
     default:
       return level;
   }
+}
+
+/** A push body is sendable only when every slot was filled: no '{task}' left, no blank where a name or place goes. */
+export function complete(body) {
+  const b = String(body || "");
+  return b.trim().length > 0 && !/\{\w+\}/.test(b) && !/\s{2}/.test(b) && b === b.trim() && !/^:/.test(b);
 }
 
 /** Title like v1: '💥 Static fires · Flight 16'. Body is a fixed wording pattern. */
