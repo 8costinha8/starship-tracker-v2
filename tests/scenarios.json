@@ -10355,6 +10355,68 @@
       }
     },
     {
+      "name": "cadence: three 1-minute windows on launch night from the mission timeline (else typical times); each waits for its result, a reported deorbit burn opens the ship window at once (Bernardo, 18 Dec)",
+      "fn": "fastWindowCases",
+      "input": {
+        "cases": [
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z"
+            }
+          },
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z"
+            },
+            "timeline": [
+              {
+                "what": "Booster Landing | Booster catch",
+                "minutes": 6.5
+              },
+              {
+                "what": "Deorbit Burn",
+                "minutes": 49
+              },
+              {
+                "what": "Starship Landing | Splashdown",
+                "minutes": 66
+              }
+            ]
+          },
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z",
+              "liftoffAt": "2026-12-20T21:02:00Z",
+              "boosterHomeAt": "2026-12-20T21:09:00Z",
+              "shipComingAt": "2026-12-20T21:40:00Z",
+              "shipHomeAt": "2026-12-20T22:10:00Z"
+            }
+          },
+          {
+            "live": {}
+          }
+        ]
+      },
+      "expect": [
+        [
+          "launch 20:55-21:37",
+          "deorbit 21:42-22:17",
+          "shipLanding 21:55-23:05"
+        ],
+        [
+          "launch 20:55-21:36",
+          "deorbit 21:44-22:19",
+          "shipLanding 21:56-23:06"
+        ],
+        [
+          "launch 20:57-21:09",
+          "shipLanding 21:57-22:10",
+          "shipComing 21:40-22:10"
+        ],
+        []
+      ]
+    },
+    {
       "name": "cadence: a liftoff from a post or Launch Library and both stage results are read from the record",
       "fn": "cadenceInputsCase",
       "now": "2026-12-21T19:30:00Z",

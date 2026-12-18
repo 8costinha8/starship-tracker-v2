@@ -45,3 +45,49 @@ export function cadenceInputs(events, ll2Launches, flight, now, cfg) {
   const homeAt = home.every(Boolean) ? home.map((e) => e.at).sort().pop() : null;
   return { t0, holdActive, liftoffAt: lift ? lift.at : null, homeAt };
 }
+
+/**
+ * Bernardo, 18 Dec: the three 1-minute windows of a launch night ([{ id, from, to }], ISO times), from the mission's
+ * timeline (Launch Library: [{ what, minutes }] after T-0) or config's typical minutes. Pure.
+ * live = { t0, liftoffAt, boosterHomeAt, shipHomeAt, shipComingAt }.
+ */
+export function fastWindows(live = {}, timeline, cfg) {
+  const F = cfg.checker.cadence.fast;
+  if (!F) return [];
+  const base = ms(live.liftoffAt) || ms(live.t0);
+  if (!Number.isFinite(base)) return [];
+  const at = (key) => {
+    const re = new RegExp(F.timelineMatch[key], "i");
+    const hit = (timeline || []).filter((x) => Number.isFinite(x.minutes) && x.minutes > 0 && re.test(x.what || "")).sort((a, b) => a.minutes - b.minutes);
+    const m = key === "boosterLanding" ? (hit[0] && hit[0].minutes) : (hit.length ? hit[hit.length - 1].minutes : null);
+    return base + (m != null ? m : F.typicalMinutes[key]) * MIN;
+  };
+  const iso = (t) => new Date(t).toISOString().replace(".000Z", "Z");
+  const doneOr = (t, cap) => (Number.isFinite(ms(t)) ? Math.min(ms(t), cap) : cap);
+  const b = at("boosterLanding"), d = at("deorbit"), s = at("shipLanding");
+  const w = [
+    { id: "launch", from: base - F.launch.beforeMinutes * MIN, to: doneOr(live.boosterHomeAt, b + F.launch.maxAfterMinutes * MIN) },
+    { id: "deorbit", from: d - F.deorbit.beforeMinutes * MIN, to: doneOr(live.shipComingAt, d + F.deorbit.maxAfterMinutes * MIN) },
+    { id: "shipLanding", from: s - F.shipLanding.beforeMinutes * MIN, to: doneOr(live.shipHomeAt, s + F.shipLanding.maxAfterMinutes * MIN) },
+  ];
+  const c = ms(live.shipComingAt);
+  if (Number.isFinite(c)) w.push({ id: "shipComing", from: c, to: doneOr(live.shipHomeAt, c + F.shipLanding.reportedMaxMinutes * MIN) });
+  return w.filter((x) => x.to > x.from).map((x) => ({ id: x.id, from: iso(x.from), to: iso(x.to) }));
+}
+
+/** The latest "heading home" report (an early one can come an hour before the deorbit burn). */
+const comingAt = (e) => (!e ? null : (e.sources || []).filter((x) => x.status === "happening" && x.postedAt).map((x) => x.postedAt).sort().pop() || e.at);
+
+/** Launch-night inputs for fastWindows from the record. */
+export function fastInputs(events, ll2Launches, flight) {
+  const l = (ll2Launches || []).find((x) => x.flight === flight);
+  const mine = events.filter((e) => e.flight === flight);
+  const first = (pred) => mine.filter(pred).map((e) => e.at).sort()[0] || null;
+  return {
+    t0: l && ["hour", "minute", "second"].includes(l.precision) ? l.net : null,
+    liftoffAt: first((e) => e.type === "launch" && (e.status === "done" || e.status === "happening")),
+    boosterHomeAt: first((e) => e.type === "landing" && e.status === "done" && e.vehicleKind === "booster"),
+    shipHomeAt: first((e) => e.type === "landing" && e.status === "done" && e.vehicleKind === "ship"),
+    shipComingAt: comingAt(mine.find((e) => e.type === "landing" && e.status === "happening" && e.vehicleKind === "ship")),
+  };
+}

@@ -171,6 +171,7 @@ const RUN = {
     assert.deepEqual(got.map((g) => g.confirmed), sc.expect.confirmed);
   },
   cadenceCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.cadenceMinutes(c, cfg)), sc.expect.minutes),
+  fastWindowCases: (sc) => sc.input.cases.forEach((c, i) => assert.deepEqual(core.fastWindows(c.live, c.timeline, cfg).map((w) => w.id + " " + w.from.slice(11, 16) + "-" + w.to.slice(11, 16)), sc.expect[i], "case " + i)),
   tickCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.shouldRunTick(c, cfg).run), sc.expect.run),
   cadenceInputsCase: (sc, ev) => {
     const got = core.cadenceInputs(ev, sc.input.ll2, sc.input.flight, sc.now, cfg);

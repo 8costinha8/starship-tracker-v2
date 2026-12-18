@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 358
     steps:
-      - name: Loop (dispatch the checker every 5 min, then hand over to a new keeper)
+      - name: Loop (dispatch the checker every 5 min, every minute in a launch-night window, then hand over to a new keeper)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -37,11 +37,18 @@ jobs:
                          "https://api.github.com/repos/$REPO/actions/workflows/$1/dispatches" -d '{"ref":"main"}'); echo "$(date -u '+%F %T') UTC dispatch $1 -> HTTP $code $(cat /tmp/out)"; [ "$code" = "204" ]; }
           if [ "$EVENT" = "schedule" ] && [ "$(others)" != "0" ]; then echo "Another keeper is running - revival not needed."; exit 0; fi
           start=$(date +%s); end=$((start + 345*60))
+          # Launch night (Bernardo, 18 Dec): inside a window in data/fast.json (written by the checker) it ticks every minute.
+          fast() { api -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$REPO/contents/data/fast.json?ref=data" 2>/dev/null \
+                   | jq -e --arg now "$(date -u +%FT%TZ)" '[.windows[]? | select(.from <= $now and $now <= .to)] | length > 0' >/dev/null 2>&1; }
           while :; do
             dispatch checker.yml || { sleep 20; dispatch checker.yml || true; }
-            next=$(( ( $(date +%s) / 300 + 1 ) * 300 ))   # next 5-minute slot
-            [ $next -ge $end ] && break
-            sleep $(( next - $(date +%s) ))
+            while :; do
+              next=$(( ( $(date +%s) / 60 + 1 ) * 60 ))   # next minute
+              [ $next -ge $end ] && break 2
+              sleep $(( next - $(date +%s) ))
+              [ $(( next % 300 )) -eq 0 ] && break         # 5-minute slot: always
+              fast && { echo "$(date -u '+%F %T') UTC launch-night window"; break; }
+            done
           done
           for i in 1 2 3 4 5; do dispatch keeper.yml && exit 0; sleep 30; done
           echo "::error::could not dispatch the next keeper - the hourly schedule will revive it"; exit 1

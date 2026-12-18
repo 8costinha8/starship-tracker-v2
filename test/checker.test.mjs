@@ -454,3 +454,28 @@ test("b42 seed: an empty store is seeded from the stored AI log of the configure
   const ev = s.read("events.json").events;
   assert.ok(ev.some((e) => e.vehicle === "B24" && e.type === "move"));
 });
+
+test("launch night: Launch Library's timeline is read (relative times), kept when a later answer has none, and the checker writes the 1-minute windows to fast.json", async () => {
+  const { isoMinutes, timelineOf } = await import("../src/checker/feeds.mjs");
+  assert.equal(isoMinutes("PT1H5M30S"), 65.5); assert.equal(isoMinutes("-PT10M"), -10); assert.equal(isoMinutes("P1DT2H"), 1560); assert.equal(isoMinutes("soon"), null);
+  assert.deepEqual(timelineOf({ timeline: [{ type: { abbrev: "Deorbit Burn" }, relative_time: "PT49M" }] }), [{ what: "Deorbit Burn", minutes: 49 }]);
+  assert.equal(timelineOf({}), null);
+  const w = world(), s = setup();
+  w.ll2 = [{ id: "abc", name: "Starship | Flight 16", net: "2026-12-20T21:00:00Z", net_precision: { name: "Minute" }, status: { abbrev: "Go" } }];
+  const base = w.fetch, detail = [];
+  w.fetch = async (url, o) => { if (String(url).includes("/launches/abc/")) { detail.push(url); return { ok: true, status: 200, json: async () => ({ timeline: [{ type: { abbrev: "Booster Landing" }, relative_time: "PT6M" }, { type: { abbrev: "Deorbit Burn" }, relative_time: "PT49M" }, { type: { abbrev: "Starship Landing" }, relative_time: "PT66M" }] }) }; } return base(url, o); };
+  w.tweets.push(tw("100", "1", "Flight 16 vehicles at the pad", "2026-12-20T15:00:00Z")); w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T16:00:00Z" });
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T16:05:00Z" });
+  assert.equal(detail.length, 1, "the detailed record once, then the timeline is kept");
+  const f = s.read("fast.json");
+  assert.equal(f.timeline, "Launch Library");
+  assert.deepEqual(f.windows.map((x) => x.id + " " + x.from.slice(11, 16)), ["launch 20:55", "deorbit 21:44", "shipLanding 21:56"]);
+});
+
+test("launch night: the ship window opens from the latest heading-home report, not an early one", async () => {
+  const { fastInputs } = await import("../src/core/cadence.mjs");
+  const ev = { type: "landing", status: "happening", vehicleKind: "ship", flight: 16, at: "2026-12-21T19:22:00Z", sources: [{ status: "planned", postedAt: "2026-12-21T19:30:00Z" }, { status: "happening", postedAt: "2026-12-21T19:22:00Z" }, { status: "happening", postedAt: "2026-12-21T20:26:00Z" }] };
+  assert.equal(fastInputs([ev], [], 16).shipComingAt, "2026-12-21T20:26:00Z");
+  assert.equal(fastInputs([{ ...ev, sources: [] }], [], 16).shipComingAt, "2026-12-21T19:22:00Z");
+});
