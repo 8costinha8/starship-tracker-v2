@@ -5,6 +5,7 @@ import { toMergeDraft } from "../core/extract.mjs";
 import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays } from "../core/readers.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
 import { pushDecision } from "../core/push.mjs";
+import { liftoffDrafts } from "../core/live.mjs";
 import { photoReviewItem, needsFill } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
 import { activeVehicles } from "../core/fleet.mjs";
@@ -50,7 +51,7 @@ export async function processPosts(d, posts, ctx) {
       const m = reshapeAway(toMergeDraft(a, post, cfg), cfg);
       if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
       m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
-      const launchHappened = d.events.some((e) => e.type === "launch" && e.status === "done" && e.flight === ctx.lastFlownFlight + 1);
+      const launchHappened = d.events.some((e) => e.type === "launch" && (e.status === "done" || e.status === "happening") && e.flight === ctx.lastFlownFlight + 1);
       const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened });
       if (why) {
         s.rejected++;
@@ -71,9 +72,27 @@ export async function processPosts(d, posts, ctx) {
     }
   }
   for (const p of passed) if (p.reposted && !fed.has(p.id)) noteRepost(d.usage, p, null, now, cfg); // read, but no news from it
+  recordPushes(d, touched, firstPrev, ctx);
+}
+
+/** Live flight alerts: Launch Library's liftoff merges like a post (core/live.mjs), then the same push rules. */
+export function mergeLiftoff(d, ll2Launches, ctx) {
+  const { cfg, now } = ctx, firstPrev = new Map(), touched = new Map();
+  for (const m of liftoffDrafts(d.events, ll2Launches, ctx.nextFlights[0], cfg, now)) {
+    const r = mergeDraft(d.events, m, cfg, now);
+    if (!r.event) continue;
+    d.events = r.events; ctx.stats.merged++;
+    if (!firstPrev.has(r.event.id)) firstPrev.set(r.event.id, r.prev);
+    touched.set(r.event.id, r.event);
+  }
+  if (touched.size) recordPushes(d, touched, firstPrev, ctx);
+}
+
+function recordPushes(d, touched, firstPrev, ctx) {
+  const { cfg, now } = ctx, s = ctx.stats;
   for (const [id, ev] of touched) {
     const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding });
-    if (p) { d.pushes.pushes.push({ eventId: id, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "recorded" }); s.pushesRecorded++; }
+    if (p) { d.pushes.pushes.push({ eventId: id, type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "recorded" }); s.pushesRecorded++; }
     const item = photoReviewItem(ev, cfg, now);
     d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);
     if (item) d.review.photoReview.push(item);

@@ -668,9 +668,13 @@
         "planned": "Flight {flight} launch {when}",
         "aborted": "Launch attempt scrubbed",
         "card": "Launch",
-        "nextLine": "Launch"
+        "nextLine": "Launch",
+        "pushDone": "Liftoff! Flight {flight} is on its way",
+        "pushHappening": "Liftoff! Flight {flight} is on its way"
       },
-      "purpose": "launch"
+      "purpose": "launch",
+      "pushOncePerFlight": true,
+      "_pushOncePerFlight": "Live flight alerts (18 Dec): liftoff is one push per flight, whether Launch Library or a post says it first, and however many vehicles fly."
     },
     {
       "id": "landing",
@@ -702,6 +706,7 @@
       "wording": {
         "doneCaught": "Caught by the tower",
         "doneSplashdown": "Splashed down in the {place}",
+        "doneSplashdownAnywhere": "Splashed down",
         "doneLost": "Lost during Flight {flight}",
         "done": "Flight {flight} complete",
         "doneBy": "Back by {date}",
@@ -710,9 +715,23 @@
         "happening": "{vehicle} is coming home",
         "planned": "{vehicle} landing {when}",
         "aborted": "{vehicle} did not complete its landing",
-        "card": "Landing"
+        "card": "Landing",
+        "pushHappening": "{vehicle} is coming home. Watch live"
       },
-      "purpose": "landing"
+      "purpose": "landing",
+      "pushByKind": {
+        "happening": {
+          "ship": "big"
+        }
+      },
+      "pushNeedsTrust": [
+        "done"
+      ],
+      "newerValueWins": [
+        "result"
+      ],
+      "_flightAlerts": "Live flight alerts (Bernardo, 18 Dec). A ship heading home (deorbit burn reported) is one Big heads-up; a booster's is silent because it lands minutes after liftoff. A result (caught, splashed down, lost) pushes once per vehicle, only when trusted (pushTrust). A later, equal-or-better source with a different result pushes once more as a correction.",
+      "newerValueNeedsTier": "confirmed"
     }
   ],
   "eventTypes": {
@@ -986,10 +1005,10 @@
         "reentry"
       ],
       "push": {
-        "done": "normal"
+        "done": "silent"
       },
       "pushRules": [
-        "All phases are Normal. Liftoff is the launch step (happening), and booster/ship results are the landing step (done with result), so they are never duplicated here."
+        "Silent (Bernardo, 18 Dec: one push per stage). Liftoff is the launch step and booster/ship results are the landing step; phases like hot staging stay on the flight's record card without a push."
       ],
       "wording": {
         "hot_staging": "Hot staging complete",
@@ -1430,5 +1449,27 @@
   "_repeatWording": "14 Dec (Bernardo): repeat wording renumbers itself. One done test -> wording.done; two or more -> every card uses wording.doneNth with {nth} (first, second ...). No round labels.",
   "oneCardPerCategory": {
     "_about": "14 Dec (Bernardo): each vehicle has one Road card per category. The latest update heads it (its sentence, photo and link); older updates of that category are its earlier updates, newest first, each with its own View on X."
+  },
+  "pushTrust": {
+    "_about": "Who can make a result push (steps with pushNeedsTrust). One confirmed source (SpaceX, FAA, Elon Musk) is enough; otherwise at least reportedMin different accounts with a role in reportedRoles must agree. Never one tracker alone.",
+    "reportedRoles": [
+      "core"
+    ],
+    "reportedMin": 2,
+    "correctionTitle": "Correction · {title}"
+  },
+  "liveFlight": {
+    "_about": "Live flight alerts (Bernardo, 18 Dec). When Launch Library gives one of liftoffStatuses for the next flight, each of its vehicles gets a launch (done) event from this source, so 'Liftoff!' goes out at the next run. During the launch window Launch Library is read every checker.json > ll2LaunchMinutes.",
+    "liftoffStatuses": [
+      "In Flight",
+      "Success",
+      "Failure",
+      "Partial Failure"
+    ],
+    "source": {
+      "handle": "LaunchLibrary",
+      "credit": "Launch Library",
+      "url": "https://thespacedevs.com/llapi"
+    }
   }
 }

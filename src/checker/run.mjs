@@ -12,7 +12,7 @@ import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keep
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
 import { refreshLaunchLibrary, refreshNews } from "./feeds.mjs";
-import { processPosts } from "./pipeline.mjs";
+import { processPosts, mergeLiftoff } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
 import { adminAlert } from "./alert.mjs";
@@ -47,8 +47,8 @@ export async function runChecker(o) {
   if (!st.news) delete st.news;
   const lastFlown = o.lastFlownFlight ?? lastFlownFlight(), nextFlights = [lastFlown + 1, lastFlown + 2];
   seedAssignments(d, cfg, now);
+  const tick = shouldRunTick({ ...cadenceInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], now, cfg), now, lastRunAt: st.lastRunAt }, cfg);
   if (mode === "run" && !o.force) {
-    const tick = shouldRunTick({ ...cadenceInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], now, cfg), now, lastRunAt: st.lastRunAt }, cfg);
     if (!tick.run) { log("skip: " + tick.reason); return { ran: false, reason: tick.reason }; }
     log("run: " + tick.reason);
   }
@@ -68,9 +68,10 @@ export async function runChecker(o) {
     if (mode === "backfill") await backfill(d, ctx);
     else {
       if (!env.X_BEARER_TOKEN) throw new ProviderFault("X_BEARER_TOKEN is not set");
-      const feeds = { cfg, fetch, now, usage, notes };
+      const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
+      mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, sinceIds: st.sinceIds, vehicles: activeVehicles(d.events, nextFlights), fetch });
       usage.xCalls += x.calls; usage.xPosts += x.read; countReposts(usage, x.posts);
       keepSeen(d, x.posts, cfg);

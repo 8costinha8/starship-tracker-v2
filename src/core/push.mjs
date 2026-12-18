@@ -3,6 +3,7 @@
 import { configuredPushLevel, statusRank, wordingOf, milestoneOf, purposeOf } from "./config.mjs";
 import { hoursBetween, vehicleName, fill, relativeWhen, londonParts, londonToUtc, shortDate } from "./util.mjs";
 import { stepSentence } from "./steps.mjs";
+import { trustedResult } from "./live.mjs";
 
 const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancelled: 12 };
 
@@ -15,14 +16,19 @@ const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancel
 export function pushDecision(prev, ev, cfg, ctx) {
   if (ctx.seeding) return null;
   if (ev.certainty === "implied") return null;
+  const def = cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {};
   const rev = ev.rev || 0; // a changed value (newerValueWins) is news again at the same status
+  if (def.pushOncePerFlight && ev.flight != null && ctx.pushLog.some((p) => p.type === ev.type && p.flight === ev.flight)) return null; // liftoff: once per flight
   const sentForEvent = ctx.pushLog.filter((p) => p.eventId === ev.id && (p.rev || 0) === rev);
   const bestSent = Math.max(0, ...sentForEvent.map((p) => statusRank(cfg, p.status)));
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
-  if (prev && prev.status === ev.status && (prev.rev || 0) === rev) return null; // only new sources, no news
+  const needsTrust = (def.pushNeedsTrust || []).includes(ev.status);
+  if (needsTrust && !trustedResult(ev, cfg)) return null; // a result needs SpaceX or two core trackers
+  const nowTrusted = needsTrust && prev && prev.status === ev.status && !trustedResult(prev, cfg);
+  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted) return null; // only new sources, no news
   if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
-  let level = configuredPushLevel(cfg, ev.type, ev.status);
+  let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);
   level = applyRules(level, prev, ev, cfg, ctx, sentForEvent);
   if (!level || level === "silent") return null;
   const text = pushText(ev, cfg, ctx.now);
@@ -75,10 +81,14 @@ export function pushText(ev, cfg, now) {
   const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: ev.at ? relativeWhen(ev.at, now) : "", purpose: purposeOf(cfg, d.forStep), what: d.what || "", reason: d.reason || "", date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
   let tpl = (ev.rev && w.moved) || w[ev.status] || w.done || "";
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
+  const link = ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates";
+  const pushTpl = w["push" + ev.status[0].toUpperCase() + ev.status.slice(1)]; // a push-only sentence (live flight alerts)
+  if (pushTpl) return { title, body: fill(pushTpl, vars), link };
   let body = fill(tpl, vars);
   if (cfg.stepById[ev.type] && (ev.status === "done" || ev.status === "aborted")) body = stepSentence(ev, ev.round || 1, cfg);
   if (ev.vehicle && cfg.stepById[ev.type] && ev.status !== "happening" && ev.status !== "planned" && !body.startsWith(vars.vehicle)) body = `${vars.vehicle}: ${body}`;
-  return { title, body, link: ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates" };
+  const corrected = ev.rev && cfg.stepById[ev.type] && (cfg.stepById[ev.type].newerValueWins || []).length;
+  return { title: corrected ? fill(cfg.raw.steps.pushTrust.correctionTitle, { title }) : title, body, link };
 }
 
 /**

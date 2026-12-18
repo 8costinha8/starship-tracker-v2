@@ -171,6 +171,8 @@ function applyNewerValues(ev, prev, draft, cfg) {
   const keys = (cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {}).newerValueWins || [];
   if (!keys.length || !draft.at || Date.parse(draft.at) <= Date.parse(prev.at)) return;
   if ((TIER[draft.source && draft.source.factTier] || 1) < (TIER[prev.certainty] || 1)) return;
+  const need = (cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {}).newerValueNeedsTier; // a landing result is corrected only by SpaceX, FAA or Elon
+  if (need && (!draft.source || draft.source.factTier !== need)) return;
   const d = draft.detail || {};
   const changed = keys.filter((k) => d[k] !== undefined && d[k] !== null && d[k] !== prev.detail[k]);
   if (!changed.length) return;
