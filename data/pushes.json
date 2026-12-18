@@ -512,6 +512,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-18T15:30:15.894Z"
+  },
+  {
+   "eventId": "ev_142pkqf",
+   "type": "tanking_test",
+   "flight": 17,
+   "status": "aborted",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests · Flight 17",
+   "body": "Booster 24: Loading test stopped early",
+   "link": "#/road/17/B24",
+   "at": "2026-12-18T15:45:14.631Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-18T15:45:14.631Z"
   }
  ]
 }

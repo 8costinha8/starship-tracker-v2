@@ -6639,6 +6639,16 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133949185108123729",
+     "postedAt": "2026-12-18T15:35:07.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2133774764376518723",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -6652,7 +6662,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-16T10:30:23.193Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-18T15:45:14.631Z",
    "versions": [
     {
      "changedAt": "2026-12-16T10:15:56.000Z",
@@ -7008,12 +7018,29 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2133950163349557377",
+     "postedAt": "2026-12-18T15:39:00.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2133950163349557377",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ1QXX3XsAAVf-N.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T15:00:11.214Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-18T15:45:14.631Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:48:13.000Z",
@@ -8198,12 +8225,14 @@
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "tanking_test",
-   "status": "happening",
+   "status": "aborted",
    "place": "lc39a",
-   "at": "2026-12-18T14:51:02.000Z",
+   "at": "2026-12-18T15:42:29.000Z",
    "atPrecision": "minute",
    "flight": 17,
-   "detail": {},
+   "detail": {
+    "forStep": "wdr"
+   },
    "certainty": "confirmed",
    "sources": [
     {
@@ -8255,12 +8284,63 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133949185108123729",
+     "postedAt": "2026-12-18T15:35:07.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2133774764376518723",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ1Pb2mbYAE0oyJ.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2133949810378240085",
+     "postedAt": "2026-12-18T15:37:36.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133883254092738914",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ1QChfWsAAv7oQ.jpg",
+       "width": 1061,
+       "height": 1037,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2133951038717874557",
+     "postedAt": "2026-12-18T15:42:29.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133949810378240085",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ1RKFCWwAA57_a.jpg",
+       "width": 2048,
+       "height": 1053,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-17T09:15:13.992Z",
-   "updatedAt": "2026-12-18T15:00:14.561Z",
+   "updatedAt": "2026-12-18T15:45:14.631Z",
    "versions": [
     {
      "changedAt": "2026-12-17T09:04:08.000Z",
@@ -8275,6 +8355,14 @@
      "post": "https://x.com/NASASpaceflight/status/2133938092180447289",
      "status": "happening",
      "at": "2026-12-18T14:51:02.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-18T15:42:29.000Z",
+     "post": "https://x.com/Flight2Starship/status/2133951038717874557",
+     "status": "aborted",
+     "at": "2026-12-18T15:42:29.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -8861,6 +8949,16 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2133949810378240085",
+     "postedAt": "2026-12-18T15:37:36.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133883254092738914",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -8874,7 +8972,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-18T15:45:14.631Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",
@@ -9377,6 +9475,54 @@
      "status": "planned",
      "at": "2026-12-19T05:59:00.000Z",
      "windowStart": "2026-12-19T05:59:00.000Z",
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1fh442c",
+   "vehicle": null,
+   "vehicleKind": "booster",
+   "type": "static_fire",
+   "status": "planned",
+   "place": "pad_2",
+   "at": "2026-12-18T15:38:58.000Z",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "forVehicle": "B23"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2133950154634092792",
+     "postedAt": "2026-12-18T15:38:58.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2133949185108123729",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ1QTvoaMAA8I8A.jpg",
+       "width": 1349,
+       "height": 759,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-18T15:45:14.631Z",
+   "updatedAt": "2026-12-18T15:45:14.631Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-18T15:38:58.000Z",
+     "post": "https://x.com/Blobifie/status/2133950154634092792",
+     "status": "planned",
+     "at": "2026-12-18T15:38:58.000Z",
+     "windowStart": null,
      "windowEnd": null
     }
    ]

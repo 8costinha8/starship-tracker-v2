@@ -13536,6 +13536,108 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133949185108123729",
+   "url": "https://x.com/Blobifie/status/2133949185108123729",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 24 is currently being loaded with lox!! https://t.co/VjbktWvWFv https://t.co/6BdkvZzyt3\n\n@Blobifie: Booster 24 has been lifted onto the starship launch mount at LC-39A! https://t.co/Amppf3pVPn https://t.co/ms5O26xquJ",
+   "createdAt": "2026-12-18T15:35:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1Pb2mbYAE0oyJ.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133774764376518723"
+   }
+  },
+  {
+   "id": "2133949810378240085",
+   "url": "https://x.com/Flight2Starship/status/2133949810378240085",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Propellant load of Super Heavy Booster 24 is underway at LC-39A for its Wet Dress Rehearsal.\n\n📸NSF https://t.co/iNVklEIfkx https://t.co/OERZHv0RTl\n\n@Flight2Starship: Booster 23 has been lifted to the Pad 2 Orbital Launch Mount for the final time ahead of Starship Flight 16.\n\n📸NSF https://t.co/okEF2ZWdTb https://t.co/mj0q2j0fzz",
+   "createdAt": "2026-12-18T15:37:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1QChfWsAAv7oQ.jpg",
+     "width": 1061,
+     "height": 1037,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2133883254092738914"
+   }
+  },
+  {
+   "id": "2133950154634092792",
+   "url": "https://x.com/Blobifie/status/2133950154634092792",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Frost is also forming on the methane tank ahead of todays static fire! https://t.co/cIuvsqTMgB https://t.co/E4Ro1Ibai6\n\n@Blobifie: Booster 24 is currently being loaded with lox!! https://t.co/VjbktWvWFv https://t.co/6BdkvZzyt3",
+   "createdAt": "2026-12-18T15:38:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1QTvoaMAA8I8A.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133949185108123729"
+   }
+  },
+  {
+   "id": "2133950163349557377",
+   "url": "https://x.com/LabPadre/status/2133950163349557377",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚨 New NOTAM A2122/26 — Piarco FIR\nDec 20, 15:00 CST – Dec 21, 18:35 CST\nFL245 – UNL https://t.co/W0n8jf7sBj",
+   "createdAt": "2026-12-18T15:39:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1QXX3XsAAVf-N.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133951038717874557",
+   "url": "https://x.com/Flight2Starship/status/2133951038717874557",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Propellant load on Booster 24 has been stopped quite early on.\n\n📸NSF https://t.co/mbk4wj5ZHL https://t.co/BLTRFvjBRS\n\n@Flight2Starship: Propellant load of Super Heavy Booster 24 is underway at LC-39A for its Wet Dress Rehearsal.\n\n📸NSF https://t.co/iNVklEIfkx https://t.co/OERZHv0RTl",
+   "createdAt": "2026-12-18T15:42:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1RKFCWwAA57_a.jpg",
+     "width": 2048,
+     "height": 1053,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2133949810378240085"
+   }
   }
  ]
 }
