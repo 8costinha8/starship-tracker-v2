@@ -1160,9 +1160,11 @@
         "net"
       ],
       "countdownStatuses": [
-        "Go"
+        "Go",
+        "TBC"
       ],
-      "_countdown": "The chip counts down only once SpaceX has confirmed the date and time (Launch Library status Go at minute precision). Until then it shows the NET date, so the Date row stays hidden."
+      "countdownWithinDays": 7,
+      "_countdown": "The chip counts down, as v1 did, when Launch Library gives an hour or better, the status is Go or TBC, and the launch is within countdownWithinDays (Bernardo, 18 Dec). The Date row then shows, so the date appears once. Confirmed (full dot) still needs status Go."
     }
   },
   "merge": {

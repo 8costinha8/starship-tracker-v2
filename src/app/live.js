@@ -55,7 +55,7 @@ function flightModel(events, state, f, now) {
     chip: core.progressChip(events, f, cfg, dateLine, ll2),
     next: core.nextMove(events, f, cfg, now),
     dateConfirmed: core.dateConfirmed(ll2, cfg),
-    dateRow: core.dateRowShown(core.chipState(ll2, dateLine, cfg), cfg),
+    dateRow: core.dateRowShown(core.chipState(ll2, dateLine, cfg, now), cfg),
   };
 }
 

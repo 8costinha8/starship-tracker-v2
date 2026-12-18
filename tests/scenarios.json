@@ -6654,7 +6654,7 @@
       }
     },
     {
-      "name": "chip: a minute-exact date still 'to be confirmed' shows NET on the chip, so the Date row stays hidden (regression 14 Dec)",
+      "name": "chip: a minute-exact date still 'to be confirmed' counts down like v1 but stays NET, not Confirmed (Bernardo, 18 Dec)",
       "fn": "dateRowCases",
       "input": {
         "cases": [
@@ -6684,11 +6684,11 @@
       },
       "expect": {
         "chip": [
-          "net",
+          "countdown",
           "countdown"
         ],
         "dateRow": [
-          false,
+          true,
           true
         ]
       }
@@ -10100,6 +10100,93 @@
           "chopstick_test",
           "chopstick_test",
           "deluge_test"
+        ]
+      }
+    },
+    {
+      "name": "countdown: hour precision or better, Go or TBC, within 7 days; Confirmed only on Go",
+      "fn": "dateRowCases",
+      "now": "2026-12-18T12:00:00Z",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "TBC"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec"
+            }
+          },
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec"
+            }
+          },
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-20T00:00:00Z",
+              "precision": "day",
+              "status": "Go"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec"
+            }
+          },
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "hour",
+              "status": "TBD"
+            },
+            "dateLine": {
+              "text": "NET 20 Dec"
+            }
+          },
+          {
+            "ll2": {
+              "flight": 16,
+              "net": "2026-12-30T21:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "dateLine": {
+              "text": "NET 30 Dec"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "chip": [
+          "countdown",
+          "countdown",
+          "net",
+          "net",
+          "net"
+        ],
+        "dateRow": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "confirmed": [
+          false,
+          true,
+          false,
+          false,
+          true
         ]
       }
     }
