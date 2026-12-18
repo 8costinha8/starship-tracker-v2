@@ -85,7 +85,8 @@ function plainSentence(e, round, cfg, total = 1) {
   }
   if (e.type === "landing" && e.detail && e.detail.result) {
     const key = { caught: "doneCaught", splashdown: "doneSplashdown", lost: "doneLost" }[e.detail.result];
-    return fill(w[key] || w.done, vars);
+    const pat = w[key] || w.done;
+    return fill(/{place}/.test(pat) && !vars.place && w[key + "Anywhere"] ? w[key + "Anywhere"] : pat, vars); // no place named: say less
   }
   if (e.atPrecision === "by" && w.doneBy) return fill(w.doneBy, { ...vars, date: shortDate(e.at) }); // reported later, no date given
   return fill(w.done, vars);
