@@ -4,10 +4,15 @@ import { shortDate, monthName, londonParts, fill } from "./util.mjs";
 /**
  * @param ll2  { net, precision: 'month'|'day'|'hour'|'minute'|'second', status } from Launch Library (may be null)
  * @param trackerDates [{ net: 'YYYY-MM-DD', handle }] from launch_date events with official=false
+ * Once SpaceX confirms (dateConfirmed) it drops NET: '20 Dec · 21:00 UK' (dates.overviewRow.confirmed, London time).
  * @returns { text, official, day: 'YYYY-MM-DD'|null }
  */
 export function launchDateLine(ll2, trackerDates, cfg) {
   const fine = ll2 && ["day", "hour", "minute", "second"].includes(String(ll2.precision).toLowerCase());
+  if (dateConfirmed(ll2, cfg)) {
+    const t = londonParts(ll2.net), hm = String(t.h).padStart(2, "0") + ":" + String(t.mi).padStart(2, "0");
+    return { text: fill(cfg.dates.overviewRow.confirmed, { date: shortDate(ll2.net), time: hm }), official: true, day: ll2.net.slice(0, 10) };
+  }
   if (fine) return { text: `NET ${shortDate(ll2.net)}`, official: true, day: ll2.net.slice(0, 10) };
   const need = cfg.dates.minTrustedSourcesForDay;
   const byDay = {};

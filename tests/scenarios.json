@@ -1853,6 +1853,60 @@
       }
     },
     {
+      "name": "dates: a confirmed date drops NET and shows the day and UK time",
+      "fn": "launchDateCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "trackers": []
+          },
+          {
+            "ll2": {
+              "net": "2027-06-01T12:30:00Z",
+              "precision": "second",
+              "status": "Go"
+            },
+            "trackers": []
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "TBC"
+            },
+            "trackers": []
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T00:00:00Z",
+              "precision": "day",
+              "status": "Go"
+            },
+            "trackers": []
+          }
+        ]
+      },
+      "expect": {
+        "texts": [
+          "20 Dec · 21:00 UK",
+          "1 Jun · 13:30 UK",
+          "NET 20 Dec",
+          "NET 20 Dec"
+        ],
+        "official": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
       "name": "guards: v1 mistakes are rejected before they reach the app",
       "fn": "guardCases",
       "now": "2026-12-09T12:00:00Z",
@@ -6697,7 +6751,7 @@
       }
     },
     {
-      "name": "launch date pill: says NET until SpaceX confirms the date and time, then Confirmed; never a time while unconfirmed",
+      "name": "launch date pill: says NET until SpaceX confirms the date and time, then Confirmed, and the headline drops NET for the UK time; never a time while unconfirmed",
       "fn": "datePill",
       "input": {
         "cases": [
@@ -6730,7 +6784,7 @@
         "text": [
           "NET 20 Dec",
           "NET 20 Dec",
-          "NET 20 Dec"
+          "20 Dec · 21:00 UK"
         ]
       }
     },
