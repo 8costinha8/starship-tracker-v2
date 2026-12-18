@@ -13768,6 +13768,35 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133997494333845917",
+   "url": "https://x.com/FAANews/status/2133997494333845917",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "The FAA is expecting the busiest holiday travel season in 20 years! 🎄✈️ Wednesday, December 23 will be the busiest air travel day with nearly 50K flights. Remember to check your flight status with your airline and get real-time airport updates at https://t.co/3jOGxjFDaf. https://t.co/bAgkJMSPig",
+   "createdAt": "2026-12-18T18:47:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ17aZgWsAAKM6b.jpg",
+     "width": 715,
+     "height": 528,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134000023603953972",
+   "url": "https://x.com/FAANews/status/2134000023603953972",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "Read the full release: https://t.co/nDODW1ZLIY",
+   "createdAt": "2026-12-18T18:57:08.000Z",
+   "inReplyToUserId": "160946337",
+   "media": [],
+   "quoted": null
   }
  ]
 }
