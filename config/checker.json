@@ -48,7 +48,10 @@
       "moreTitle": "🚀 Starship updates",
       "moreBody": "{n} more updates",
       "alertTitle": "⚠️ Checker problem",
-      "alertBody": "{reason}"
+      "alertBody": "{reason}",
+      "testTitle": "Test · 🚀 Flight · Flight 16",
+      "testBody": "Liftoff! Flight 16 is on its way",
+      "testLink": "#/road/16"
     }
   },
   "reviewKeep": 200,
