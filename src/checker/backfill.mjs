@@ -4,6 +4,7 @@
 import { account } from "../core/config.mjs";
 import { processPosts } from "./pipeline.mjs";
 import { fetchPosts, normalise } from "./x.mjs";
+import { activeVehicles } from "../core/fleet.mjs";
 import { currentPlace } from "../core/moves.mjs";
 import { countReposts } from "./usage.mjs";
 import { keepSeen, liveSinceOf } from "./store.mjs";
@@ -77,7 +78,7 @@ async function livePostsFromX(d, ctx) {
   if (!since || !ctx.xToken) return [];
   const floor = Date.parse(ctx.now) - (b.xMaxDays * 24 - 1) * 3600000;
   const start = new Date(Math.max(Date.parse(since) - 3600000, floor)).toISOString();
-  const x = await fetchPosts({ cfg: ctx.cfg, token: ctx.xToken, sinceId: null, fetch: ctx.fetch, startTime: start, maxPages: b.xMaxPages });
+  const x = await fetchPosts({ cfg: ctx.cfg, token: ctx.xToken, sinceId: null, vehicles: activeVehicles(d.events, ctx.nextFlights || []), fetch: ctx.fetch, startTime: start, maxPages: b.xMaxPages });
   ctx.stats.xCalls += x.calls; ctx.stats.xPosts += x.read; countReposts(ctx.stats, x.posts);
   return x.posts;
 }

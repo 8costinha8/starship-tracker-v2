@@ -81,7 +81,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
   - The dashed "next" card on the Road page must use the same words as the tile ("Roll to the pad for stacking / testing").
   - B24's journey card headline must not repeat its newest earlier update.
 
-**Part 1b: X read filter and reposts (approved).** Bernardo said yes on 18 Dec ("Okay. Yes. Yeah. Makes sense."). Do it after Part 1, inside the freeze if there's time, because launch days read the most posts.
+**Part 1b: X read filter and reposts: PR #2 (18 Dec).** Bernardo said yes on 18 Dec ("Okay. Yes. Yeah. Makes sense."). Do it after Part 1, inside the freeze if there's time, because launch days read the most posts.
 - **Reposts off:** go back to quotes and replies only (`-is:retweet`). Reposts cost 55 to 70 reads a day, and only 5 of 90 brought the news first.
 - **elonmusk and Blobifie get their own keyword searches,** so X only returns, and bills, their Starship posts. The other 12 accounts stay unfiltered, and they also relay what Elon says, which works as a safety net.
 - **Tested on 18 Dec against every stored post:** all 58 known-useful posts from these two accounts are still caught (56 Blobifie, 2 Elon, from v2's events and v1's review-sources). Posts paid for but never used drop from 331 to 41: Elon from 187 to 7, Blobifie from 144 to 34.
