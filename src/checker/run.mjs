@@ -82,8 +82,6 @@ export async function runChecker(o) {
       if (x.newestId) { st.sinceIds = { ...(st.sinceIds || {}), ...x.newestIds }; if (!st.sinceId || BigInt(x.newestId) > BigInt(st.sinceId)) st.sinceId = x.newestId; }
       await droppedCheck(d, ctx);
     }
-    const fl = (st.ll2 && st.ll2.launches || []).find((x) => x.flight === nextFlights[0]);
-    d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0]), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" }; // read by keeper.yml
     const archived = archiveFlown(d, cfg, now);
     if (archived.length) notes.push("archived flights " + archived.join(", "));
   } catch (e) {
@@ -93,6 +91,9 @@ export async function runChecker(o) {
     const fails = (st.health.failuresInRow || 0) + 1;
     if (e instanceof ProviderFault || fails >= 3) adminAlert(st, error, now);
   }
+  // read by keeper.yml; written even when X or the AI failed this run (never blank the launch-night windows)
+  const fl = (st.ll2 && st.ll2.launches || []).find((x) => x.flight === nextFlights[0]);
+  d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0]), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" };
   if (ok && (bump || dryRun)) {
     // rules-version gate: re-read answers are compared; a visible change waits for approval
     const visAfter = visibleLines(d, cfg, now);
