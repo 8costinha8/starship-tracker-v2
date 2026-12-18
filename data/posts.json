@@ -13797,6 +13797,18 @@
    "inReplyToUserId": "160946337",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134009709061714270",
+   "url": "https://x.com/TrackingTheSB/status/2134009709061714270",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "@megagoose11 If only there were a place where you could look and see where everything is\n\n@megagoose11: Omg I’m completely out of the loop on starship",
+   "createdAt": "2026-12-18T19:35:37.000Z",
+   "inReplyToUserId": "1800179877879898112",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
