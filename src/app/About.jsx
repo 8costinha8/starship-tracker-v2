@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import NotifyCard from "./NotifyCard.jsx";
+import { tapVersion } from "./notify.js";
 
 /** v1's menu drawer, with the notifications card (Phase 5). */
 export default function About({ open, onClose }) {
@@ -20,7 +21,7 @@ export default function About({ open, onClose }) {
           <dt>Photos</dt><dd>Each photo is credited to whoever published it.</dd>
           <dt>Next flight</dt><dd>Launch dates move often. The countdown runs off the best known date and is tagged NET until SpaceX confirms the exact time.</dd>
         </dl>
-        <p className="about-foot">Version 2</p>
+        <p className="about-foot" onClick={() => tapVersion()}>Version 2</p>
       </aside>
     </>
   );
