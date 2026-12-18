@@ -13809,6 +13809,30 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134020886986666049",
+   "url": "https://x.com/TrackingTheSB/status/2134020886986666049",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Marine assets used to cover Starship launches are arriving.\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0 \n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/NTiCRP9vBA",
+   "createdAt": "2026-12-18T20:20:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134020583260135424/img/SHXh8TwZOjwniLTs.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134020595004194817/img/gQmayQxQSje6vjzh.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
