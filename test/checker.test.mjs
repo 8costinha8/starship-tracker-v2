@@ -479,3 +479,12 @@ test("launch night: the ship window opens from the latest heading-home report, n
   assert.equal(fastInputs([ev], [], 16).shipComingAt, "2026-12-21T20:26:00Z");
   assert.equal(fastInputs([{ ...ev, sources: [] }], [], 16).shipComingAt, "2026-12-21T19:22:00Z");
 });
+
+test("launch night: the 1-minute windows are still written when X fails", async () => {
+  const w = world(), s = setup();
+  w.ll2 = [{ name: "Starship | Flight 16", net: "2026-12-20T21:00:00Z", net_precision: { name: "Minute" }, status: { abbrev: "Go" } }];
+  const base = w.fetch; w.fetch = async (url, o) => (String(url).startsWith("https://api.x.com/") ? { ok: false, status: 503, text: async () => "{\"title\":\"Service Unavailable\"}" } : base(url, o));
+  const r = await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T16:05:00Z" }); // the first run on this code, X down
+  assert.equal(r.ok, false);
+  assert.deepEqual(s.read("fast.json").windows.map((x) => x.id), ["launch", "deorbit", "shipLanding"]);
+});
