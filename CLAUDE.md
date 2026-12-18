@@ -8,7 +8,7 @@ Every line you read costs Bernardo's usage, so read only these:
 2. `HANDOVER.md` sections 4 and 5: the current state and the work queue. Read all of `HANDOVER.md` once, in your first session only.
 
 Then open only what the task needs:
-- `V2-GUIDE.md`: section 4 (the file map) to find files, then only the sections the task touches. The change notes at the end (from "One home per fact" onwards) override older text above them, and `HANDOVER.md` section 6 lists where the guide is out of date.
+- `guide/`: the technical guide, one file per topic. `guide/README.md` is the index and `guide/02-data-flow.md` has the file map; open only the topic the task touches. When a rule changes, edit its topic file in place (no change notes at the end).
 - `PRODUCT-SPEC.md`: only when a change affects what the app says, shows or sends.
 - `BUILD-PLAN.md`: only when starting or reporting on a phase.
 

@@ -1,0 +1,55 @@
+# 7. Screens
+
+Match v1's current "energy" look: `config/theme.json` has every colour, font, radius and motion value (dark navy #0D111D, cards #161C2C, ignition orange #FF6A3D, Manrope body, Space Grotesk numbers). Mobile column max 440 px; from 900 px wide two columns (Flight Log left, Road right) like v1. Tap targets 44 px. No text under 11 px. Respect reduced motion. Glows: INSET only (v1 lesson: outer glows spill and get clipped into hard boxes). **Yellow means next.** Lists go **newest first**.
+
+The app reads `events.json`, `state.json` and `flights-auto.json` (refresh every 2 min and on focus). The upcoming card, its pill, the Road page and `#/updates` all read one model (`src/app/live.js`), so each fact has one home.
+
+## Header
+Round menu button (left) · two pills: "Starship · Flight Log" and "Road to · Flight 16" (active pill uses `gradients.headerPill`) · swipe between the two pages like v1.
+
+## Flight Log page
+
+### Upcoming card (v1 layout)
+- Rows: Date, Site, Vehicle, then the description, then the yellow next line ([03-events-steps.md](03-events-steps.md)), then the Road pill. No "as of" line.
+- **Date chip** (top left) and Date row (`dates.chip.hideDateRowWhen`, `core.chipState` / `dateRowShown`):
+  - Provisional date: the chip shows "NET 20 Dec" and the Date row is hidden, so the date shows once.
+  - **Countdown**: when Launch Library's status is Go or TBC, precision is hour or better, and launch is within 7 days, the chip shows a ticking T– countdown (`countdownChip`, tags in `dates.chip.countdownTags`, statuses in `dates.chip.countdownStatuses`) and the Date row comes back. The same goes for the live and scrubbed states.
+  - Once the date is confirmed (Go), the Date row reads "20 Dec · 21:00 UK" ([04-places-wording.md](04-places-wording.md)).
+- **Road pill**: "Road to Flight N" + six dots + "X of 6 done" ([03-events-steps.md](03-events-steps.md)). It expands in place into one line per category (icon, title, status chip, one-line summary). Tapping a category opens only that one: v1's vertical rule with vehicle groups, the newest group on top and newest first inside; every earlier update carries its post link. Tapping an entry opens the Road page at that card with a highlight glow.
+- **Category status words**: Launch date "Not yet" (empty dot), "NET" (half dot), "Confirmed" (full dot, filled chip; only Go counts). The status is never a date or time, and the chip is outlined unless confirmed. Pad activity "In progress" (half dot) once there's been pad testing, "Complete" once both vehicles have made their final roll-out. The pill's Pad activity row shows site-only pad work, tasks joined naturally (`pad_work.summary`).
+- Calmer launch date style (approved 14 Dec) in `styles.css`.
+
+### Below the upcoming card
+1. "24 days since the last flight" connector.
+2. **Past flight cards, ONE template for all flights** (v1 problem: flights 1-12 look older than 13-15). Collapsed: thumbnail, "FLIGHT 15", outcome pill (success / partial / failure colours from theme), date, pad, "V3 · B22 / S42". Expanded: headline, story, photo gallery (swipe; narrative order like Flight 15's), highlights link, the archived Road pill ("Road to Flight 15 · 6 of 6 done") that opens the timeline boxes. **From Flight 16 on this pill and its boxes are built automatically from the event record when the flight launches** (`archivedRoad(events)`, written once into `data/flights-auto.json`, `checker.json > archivedRoadFrom`); only Flights 1-15 use hand-copied `road` blocks in `content/flights/N.json`. The collapsed pills use two looks from `config/theme.json > pills` (upcoming card: outlined, past cards: soft).
+   Data = `content/flights/N.json` (curated by humans: headline, story, photos, highlights) merged with `data/flights-auto.json` (facts from the checker). The bot never writes `content/`.
+
+## Road page
+
+1. **Flight switch**: one segment per upcoming flight, labelled just "Flight N" (today "Flight 16" | "Flight 17").
+2. **Site line**: shown only for flights not on the upcoming card (`model.flights[0]` is hidden, since the upcoming card already shows it).
+3. **"WHERE THEY ARE NOW"**: tiles in a 2-column grid, one per active vehicle on the selected flight ([04-places-wording.md](04-places-wording.md)). Below: "Last update 2h ago".
+4. **One card per vehicle** (booster first): header = name + "N updates" + chevron (no dots). Open: the **next step on top as a dashed card**, in the same words as the tile, then **one card per category** (`steps.oneCardPerCategory`), ordered by latest update, newest first. The latest update is the card: milestone label + icon (top left, milestone colour), date (top right, small), sentence, "View on X" link (credited original), photo (16:9, cover, source logo badge bottom right, never padded with flat bars). Older updates of that category are its **earlier updates**, each with its own View on X, showing how one item changed over time; an earlier update identical to the headline is dropped, duplicate posts never show, and an empty drawer is never shown.
+   - A vehicle's pad work with no milestone is its own Pad activity card; pad work for a milestone is that card's earlier update (`pad_work.detail.forStep`). Long journeys are one card ([03-events-steps.md](03-events-steps.md)).
+   - Done card: 1 px border in the milestone colour (~60%), background tint (~8%), optional inset glow. Next card: dashed border.
+   - Removed vehicle (scrapped/lost/retired): stays in its flight, pill next to its name ("Scrapped"), card moved to the bottom and closed; the replacement appears as a normal vehicle card.
+5. **General card**: four rows.
+   - **Launch date**, with the launch date history in its drawer.
+   - **FAA licence** ("No Flight 16 licence yet" / "FAA licence granted…").
+   - **Airspace**: the newest posted notice only ("Closures for a launch on 21 Dec").
+   - **Pad activity**: only work with no vehicle (deluge, tower work, chopsticks alone), and only at that flight's own pad (`flightPad`: Pad 2 for Flight 16, LC-39A for Flight 17).
+6. Default: every card of the NEXT flight open; later flights closed. Each card is its own box with clear spacing (Bernardo: must not read as one long list).
+7. Deep links: `#/road/16/S43?m=static_fire&e=<event id>` opens the Road page at that card and lights it up (v1's highlight).
+
+## Updates page (`#/updates`)
+Completed milestones only (`steps.json > updates`), for vehicles on the shown flights, newest first, grouped by London day. Each row: milestone colour chip, vehicle, sentence, time, credited link. The 08:45 recap opens here.
+
+## Menu
+Notifications (on/off; later "Big only" / "Everything"), About, Feedback, and in admin mode (five taps on "Version 2", or `?admin=1`, remembered in localStorage inside try/catch) the push card and **Review**: shows `data/review.json` so Bernardo can act on new types, unnamed events, rejected drafts, photo reviews, filter suggestions and conflicts. The menu shows a small dot while the photo review list is not empty.
+
+## Small things v1 taught us
+- Load fonts with one `<link>` in `index.html` (an `@import` blocked v1's whole stylesheet).
+- `viewport-fit=cover` + safe-area insets for the iPhone Home Screen app; status-bar style black-translucent.
+- Visitor counter: GoatCounter script with `?ref=` support (Bernardo creates the GoatCounter code; leave a placeholder). Links shared on X use `?ref=x`.
+- Link preview (Open Graph) tags like v1, pointing at the v2 URL.
+
