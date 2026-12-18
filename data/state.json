@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-18T15:00:14.561Z",
+ "lastRunAt": "2026-12-18T15:30:15.894Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133939748733403426",
+ "sinceId": "2133947419075170598",
  "health": {
-  "lastRun": "2026-12-18T15:00:14.561Z",
-  "lastRunMs": 58546,
-  "lastSuccess": "2026-12-18T15:00:14.561Z",
+  "lastRun": "2026-12-18T15:30:15.894Z",
+  "lastRunMs": 28699,
+  "lastSuccess": "2026-12-18T15:30:15.894Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T13:45:17.567Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-18T15:00:14.561Z",
+  "fetchedAt": "2026-12-18T15:30:15.894Z",
   "launches": [
    {
     "flight": 16,
@@ -43,7 +43,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-18T14:30:16.539Z",
+  "fetchedAt": "2026-12-18T15:15:13.052Z",
   "articles": [
    {
     "id": 41482,
@@ -139,6 +139,18 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2133945204516491393",
+   "url": "https://x.com/CSI_Starbase/status/2133945204516491393",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@jmontforttx Then don’t drive through West Texas because they are all over the place. They spent years training the trucks to do it on unpaved lease roads.  Seems they now have clearance to do it on certain highways. I’ve never seen one get in an accident before.\n\n@jmontforttx: Not a fan. No one in the cab. https://t.co/6phnjlgBjv",
+   "createdAt": "2026-12-18T15:19:18.000Z",
+   "inReplyToUserId": "4218124714",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-18",
@@ -3013,6 +3025,6 @@
   ]
  },
  "sinceIds": {
-  "all": "2133939748733403426"
+  "all": "2133947419075170598"
  }
 }

@@ -15077,6 +15077,81 @@
    "v": 1,
    "at": "2026-12-18T15:00:14.561Z",
    "drafts": []
+  },
+  "2133944160017141827": {
+   "v": 1,
+   "at": "2026-12-18T15:30:15.894Z",
+   "drafts": []
+  },
+  "2133945596604194840": {
+   "v": 1,
+   "at": "2026-12-18T15:30:15.894Z",
+   "drafts": [
+    {
+     "post": "2133945596604194840",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": "ship",
+     "type": "stacked",
+     "status": "planned",
+     "place": null,
+     "from": null,
+     "at": "2026-12-18T15:20:51.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2133947419075170598": {
+   "v": 1,
+   "at": "2026-12-18T15:30:15.894Z",
+   "drafts": [
+    {
+     "post": "2133947419075170598",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "planned",
+     "place": "highway_4",
+     "from": null,
+     "at": "2026-12-19T05:59:00.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "to_pad",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

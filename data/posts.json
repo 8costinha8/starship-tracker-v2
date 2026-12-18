@@ -13458,6 +13458,84 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133944160017141827",
+   "url": "https://x.com/LabPadre/status/2133944160017141827",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "https://t.co/fUpOzMwFKQ",
+   "createdAt": "2026-12-18T15:15:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1K58vWsAAR15z.jpg",
+     "width": 1024,
+     "height": 576,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ1K58VXMAAV2l2.jpg",
+     "width": 1024,
+     "height": 576,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ1K58KWkAAmF-w.jpg",
+     "width": 1024,
+     "height": 576,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ1K57-WwAI0Hbt.jpg",
+     "width": 1024,
+     "height": 576,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2133945204516491393",
+   "url": "https://x.com/CSI_Starbase/status/2133945204516491393",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@jmontforttx Then don’t drive through West Texas because they are all over the place. They spent years training the trucks to do it on unpaved lease roads.  Seems they now have clearance to do it on certain highways. I’ve never seen one get in an accident before.\n\n@jmontforttx: Not a fan. No one in the cab. https://t.co/6phnjlgBjv",
+   "createdAt": "2026-12-18T15:19:18.000Z",
+   "inReplyToUserId": "4218124714",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133945596604194840",
+   "url": "https://x.com/VickiCocks15/status/2133945596604194840",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@RAFPROOT @SpaceX @LabPadre No testing scheduled for Starbase...we're just waiting on Ship's arrival for stacking there!\n\n@RAFPROOT: @VickiCocks15 @SpaceX @LabPadre And it appears double testing!!!",
+   "createdAt": "2026-12-18T15:20:51.000Z",
+   "inReplyToUserId": "1620105966766198787",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2133947419075170598",
+   "url": "https://x.com/StarbaseInfos/status/2133947419075170598",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🔄 UPDATED · Starbase road delay\nProduction to Pad\n🕒 Dec 18, 11:59 PM → Dec 19, 4:00 AM CT\n🌐 Dec 19, 05:59 → 10:00 UTC\n⏳ Starts in 14h\nWas: Dec 18, 12:00 PM → 4:00 PM CT\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/j7k51G2zQr",
+   "createdAt": "2026-12-18T15:28:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1N3p8XsAALgUF.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

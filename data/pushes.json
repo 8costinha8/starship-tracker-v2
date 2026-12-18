@@ -482,6 +482,36 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-18T15:00:14.561Z"
+  },
+  {
+   "eventId": "ev_x2hk87",
+   "type": "stacked",
+   "flight": null,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking",
+   "body": "Stacking today",
+   "link": "#/updates",
+   "at": "2026-12-18T15:30:15.894Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-18T15:30:15.894Z"
+  },
+  {
+   "eventId": "ev_htl242",
+   "type": "road_closure",
+   "flight": null,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure",
+   "body": "Road closure tomorrow for a rollout",
+   "link": "#/updates",
+   "at": "2026-12-18T15:30:15.894Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-18T15:30:15.894Z"
   }
  ]
 }
