@@ -59,7 +59,7 @@ export function fastWindows(live = {}, timeline, cfg) {
   const at = (key) => {
     const re = new RegExp(F.timelineMatch[key], "i");
     const hit = (timeline || []).filter((x) => Number.isFinite(x.minutes) && x.minutes > 0 && re.test(x.what || "")).sort((a, b) => a.minutes - b.minutes);
-    const m = key === "boosterLanding" ? (hit[0] && hit[0].minutes) : (hit.length ? hit[hit.length - 1].minutes : null);
+    const m = hit.length ? hit[hit.length - 1].minutes : null; // the latest match: "Stage 1 Landing" after its burn, "Starship Catch" after the flip
     return base + (m != null ? m : F.typicalMinutes[key]) * MIN;
   };
   const iso = (t) => new Date(t).toISOString().replace(".000Z", "Z");

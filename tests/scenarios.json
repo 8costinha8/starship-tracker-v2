@@ -10355,7 +10355,7 @@
       }
     },
     {
-      "name": "cadence: three 1-minute windows on launch night from the mission timeline (else typical times); each waits for its result, a reported deorbit burn opens the ship window at once (Bernardo, 18 Dec)",
+      "name": "cadence: three 1-minute windows on launch night from the mission timeline (else typical times); each waits for its result, a reported deorbit burn opens the ship window at once (Bernardo, 18 Dec; last case: Flight 16 as Launch Library lists it)",
       "fn": "fastWindowCases",
       "input": {
         "cases": [
@@ -10394,6 +10394,45 @@
           },
           {
             "live": {}
+          },
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z"
+            },
+            "timeline": [
+              {
+                "what": "Booster Boostback Burn Startup",
+                "minutes": 2.4
+              },
+              {
+                "what": "Stage 1 Landing Burn",
+                "minutes": 6.1
+              },
+              {
+                "what": "Stage 1 Landing",
+                "minutes": 6.5
+              },
+              {
+                "what": "Starship Return Check",
+                "minutes": 1238.5
+              },
+              {
+                "what": "Deorbit Burn Start",
+                "minutes": 1295.5
+              },
+              {
+                "what": "Deorbit Burn End",
+                "minutes": 1295.6
+              },
+              {
+                "what": "Starship Landing Burn",
+                "minutes": 1351.8
+              },
+              {
+                "what": "Starship Catch",
+                "minutes": 1352.2
+              }
+            ]
           }
         ]
       },
@@ -10413,7 +10452,12 @@
           "shipLanding 21:57-22:10",
           "shipComing 21:40-22:10"
         ],
-        []
+        [],
+        [
+          "launch 20:55-21:36",
+          "deorbit 18:30-19:05",
+          "shipLanding 19:22-20:32"
+        ]
       ]
     },
     {
