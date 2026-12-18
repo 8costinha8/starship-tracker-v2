@@ -371,6 +371,102 @@
    "at": "2026-12-17T21:45:11.782Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1flo46u",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad · Flight 17",
+   "body": "Booster 24: Rolled out to LC-39A",
+   "link": "#/road/17/B24",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_18kbifj",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure · Flight 16",
+   "body": "Road closure on 20 Dec for a launch",
+   "link": "#/updates",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_1tx6jfx",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure · Flight 16",
+   "body": "Road closure on 21 Dec for a launch",
+   "link": "#/updates",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_45iznq",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Booster 23 arrived at Mega Bay 1",
+   "link": "#/road/16/B23",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_18e0m9y",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad",
+   "body": "{task} at Mega Bay 2",
+   "link": "#/updates",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_qhmfu2",
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad · Flight 16",
+   "body": "Booster 23: Rolled out to Pad 2",
+   "link": "#/road/16/B23",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_b8nde9",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "✈️ Airspace · Flight 16",
+   "body": "Airspace closures posted on 22 Dec for a launch",
+   "link": "#/updates",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_23w9mr",
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "✈️ Airspace · Flight 16",
+   "body": "Airspace closures posted today for a launch",
+   "link": "#/updates",
+   "at": "2026-12-18T14:00:23.491Z",
+   "sent": false,
+   "note": "Phase 3: recorded, not sent"
   }
  ]
 }
