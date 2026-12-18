@@ -10254,6 +10254,77 @@
           "normal"
         ]
       }
+    },
+    {
+      "name": "countdown chip: shows a ticking time to T-0 (T– on Go, NET on TBC), days once over 24 hours, Launching at T-0, nothing when the rule says no countdown",
+      "fn": "countdownChipCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "now": "2026-12-18T14:37:17Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "TBC"
+            },
+            "now": "2026-12-20T18:59:58Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "now": "2026-12-20T21:00:30Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T00:00:00Z",
+              "precision": "day",
+              "status": "Go"
+            },
+            "now": "2026-12-18T12:00:00Z"
+          },
+          {
+            "ll2": {
+              "net": "2027-01-31T00:00:00Z",
+              "precision": "minute",
+              "status": "Go"
+            },
+            "now": "2026-12-18T12:00:00Z"
+          },
+          {
+            "ll2": null,
+            "now": "2026-12-18T12:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "chips": [
+          {
+            "tag": "T–",
+            "value": "2d 06:22:43"
+          },
+          {
+            "tag": "NET",
+            "value": "02:00:02"
+          },
+          {
+            "tag": "T–",
+            "value": "Launching"
+          },
+          null,
+          null,
+          null
+        ]
+      }
     }
   ]
 }
