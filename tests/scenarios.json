@@ -10704,6 +10704,10 @@
                 {
                   "handle": "NASASpaceflight",
                   "url": "https://x.com/NASASpaceflight/status/1"
+                },
+                {
+                  "handle": "LabPadre",
+                  "url": "https://x.com/LabPadre/status/2"
                 }
               ]
             }
@@ -10750,6 +10754,103 @@
         "levels": [
           "big",
           null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: the ship heading home needs SpaceX, FAA, Elon or two core trackers reporting it, like a result; sources of an earlier status do not count (Bernardo, 18 Dec)",
+      "fn": "pushCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h0",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                },
+                {
+                  "handle": "LabPadre",
+                  "url": "https://x.com/LabPadre/status/2"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h3",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/9"
+                }
+              ],
+              "certainty": "confirmed"
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h4",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/7",
+                  "status": "planned"
+                },
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/8",
+                  "status": "happening"
+                }
+              ],
+              "certainty": "confirmed"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          null,
+          "big",
+          "big",
           null
         ]
       }
@@ -10937,10 +11038,10 @@
             "flight": 16,
             "detail": {},
             "source": {
-              "handle": "Blobifie",
-              "url": "https://x.com/Blobifie/status/1",
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/1",
               "postedAt": "2026-12-21T20:24:00Z",
-              "factTier": "reported",
+              "factTier": "confirmed",
               "media": []
             }
           },

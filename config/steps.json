@@ -725,8 +725,10 @@
         }
       },
       "pushNeedsTrust": [
-        "done"
+        "done",
+        "happening"
       ],
+      "_pushNeedsTrust": "Bernardo, 18 Dec: the ship's 'coming home' heads-up needs the same trust as a result (in the Flight 15 replay one tracker set it off an hour before the deorbit burn).",
       "newerValueWins": [
         "result"
       ],
