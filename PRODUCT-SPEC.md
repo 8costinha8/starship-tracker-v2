@@ -1,6 +1,6 @@
 # Starship Tracker: Product spec (v2, updated 18 Dec 2026)
 
-Plain-language description of what the app is and how it behaves. The technical detail is in `V2-GUIDE.md`; the newest decisions are in `HANDOVER.md` section 7.
+Plain-language description of what the app is and how it behaves. The technical detail is in `guide/` (index: `guide/README.md`); the newest decisions are in `HANDOVER.md` section 7.
 
 ## 1. What it is
 A free, ad-free mobile web app that shows exactly where SpaceX's Starship programme stands: where every booster and ship is right now, what's next for each, when the next flight is, and the story of every flight so far. It updates itself from trusted sources and sends a push when something happens.

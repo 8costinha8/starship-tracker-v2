@@ -1,6 +1,6 @@
 # Starship Tracker v2: Build plan
 
-Read `V2-GUIDE.md` first. Build **one phase at a time**. At the end of each phase: STOP, send Bernardo the report (format at the bottom), and wait for "go" before the next phase.
+Read `guide/README.md` first (the guide, split by topic; it was `V2-GUIDE.md` until 18 Dec). Build **one phase at a time**. At the end of each phase: STOP, send Bernardo the report (format at the bottom), and wait for "go" before the next phase.
 
 Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo can do on his phone), **Do not**.
 

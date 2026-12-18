@@ -1,0 +1,38 @@
+# 6. Pushes
+
+## Levels (from `config/steps.json > push`, plus the rules in `pushDecision()`)
+| Level | Examples | Rule |
+|---|---|---|
+| **Big** | launch date announced or moved (official), licence granted, scrub, liftoff, catch / splashdown / loss, static fire completed, vehicle lost or scrapped, mishap investigation opened or closed, a vehicle swapped onto the next flight | Always, immediately, any hour |
+| **Normal** | step completed (cryo, to the pad, stacked), moves between sites, road closure for a known purpose, aborted tests, new vehicle lined up | Immediately, one per event |
+| **Silent** | shuffles inside one site, repeat posts about the same event, test articles (unless notable), tracker-only dates, implied steps, anything stale | Never pushed |
+
+**One push per event per status step up.** A second push for the same event only when its status rises (happening → done), or when a `newerValueWins` value changes (`rev` goes up: an official launch date moves, Big push "Flight 16 moved to NET 20 Dec"). An arrival push is skipped if the "on the move" push went out under 2 hours earlier. Stale events (e.g. a `done` older than 24 h, a `happening` older than 6 h) never push: this also makes backfills silent.
+
+## Format (like v1)
+Title: `{milestone icon} {milestone label} · Flight {n}` e.g. `💥 Static fires · Flight 16`. Body: the card sentence with the vehicle, e.g. `Ship 43: Fired all six engines in a full-duration static fire`. Link: `#/road/16/S43` or `#/updates`.
+
+## The 08:45 recap
+At the first checker run at or after **08:45 Europe/London** (DST-aware; `recap()`), send ONE push summing up every Big/Normal push sent since 23:00 the evening before: `☀️ Overnight at Starbase`, up to 3 items + "and N more", opening `#/updates`. Nothing overnight → no recap. Once per day (`state.lastRecapDay`). Cut-off 12:00 Europe/London: if no run reaches it before 12:00 (for example the checker was down), there is no recap that day. Pushes during the night still go out as they happen; the recap is extra.
+
+Two refinements from Phase 5: more than `checker.json > pushes.maxPerRun` (3) news pushes in one run (a catch-up after a blind spell) fold the rest into one "more updates" push; and an alert goes out only from the run that raised it, never a stale one.
+
+## Live flight alerts (18 Dec, for Flight 16)
+
+Built from a review of v1's Flight 15 push log, not copied. Config: `steps.json > liveFlight`, `launch.pushOncePerFlight`, `pushTrust`; code: `src/core/live.mjs`, `push.mjs`.
+- **Liftoff** comes from Launch Library's In Flight status, merged before X is read, so it goes out even if X or the AI fails. Once per flight.
+- **Each stage's result** (caught, splashed down, lost) pushes once per vehicle, only when trusted: SpaceX, FAA or Elon, or two core trackers agreeing (`pushTrust`). Trust counts only sources that reported the current status (sources carry `status`). A later SpaceX/FAA/Elon post with a different result sends one "Correction" push. Filling in the first result after the heads-up is not a correction.
+- **The ship gets one heads-up** when its deorbit burn is reported ("Ship 43 is coming home. Watch live"), with the same trust as a result. The booster's is silent, because it lands minutes after liftoff.
+- Flight phases (hot staging, orbit) don't push. There is no separate "Flight complete" push. A splashdown with no place named says "Splashed down".
+- After liftoff the checker runs every 5 minutes until both stages have a result, for at most 48 h (`checker.json > cadence.untilHomeMaxHours`), plus 1-minute windows on launch night ([08-checker-tests.md](08-checker-tests.md)).
+
+## Phone delivery (Phase 5, live since 18 Dec)
+
+- **Firebase project `starship-tracker-v2`** (not v1's), Firestore in europe-west2, rules in `firestore.rules`. Secret `FIREBASE_SERVICE_ACCOUNT` in GitHub.
+- `src/checker/deliver.mjs` sends each run's push decisions, the recap and admin alerts; `firebase.mjs` talks to FCM. `checker.json > pushes.send`: `"off"` records only, `"admin"` sends to `role: "admin"` phones only. **Public pushes stay off** (`PUBLIC_PUSHES`) until Bernardo says otherwise.
+- Firestore `subscribers/{token}`: `{ createdAt, platform, role: "admin" | "user", level: "all" | "big" }`. Delete a token only on `messaging/registration-token-not-registered` or `messaging/invalid-registration-token`, or after 3 failed sends in a row.
+- **Admin switch:** five taps on "Version 2" in the menu turns on admin mode (the iPhone Home Screen app keeps its own storage); `?admin=1` still works in a browser. Admin mode shows the notification card and Review.
+- **Test push:** Actions → "Test push" (`test-push.yml`, `src/checker/test-push.mjs`) sends one push to admin phones by the same path as live pushes and writes no data.
+- **Service worker: do NOT call `showNotification()` yourself.** Firebase already shows notification pushes; doing both showed every push twice in v1.
+- iPhone: web push only works from the Home Screen app (iOS 16.4+). In Safari (not standalone) the notification card explains "Add to Home Screen first". Don't ask for permission on the first visit.
+- Firestore `feedback` collection: anyone can add, nobody can read.
