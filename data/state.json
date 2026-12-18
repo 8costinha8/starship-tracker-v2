@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-18T09:00:13.261Z",
+ "lastRunAt": "2026-12-18T09:15:14.339Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,20 +7,20 @@
  },
  "sinceId": "2133690798764150973",
  "health": {
-  "lastRun": "2026-12-18T09:00:13.261Z",
-  "lastRunMs": 223,
+  "lastRun": "2026-12-18T09:15:14.339Z",
+  "lastRunMs": 2082,
   "lastSuccess": "2026-12-17T22:30:26.042Z",
-  "failuresInRow": 42,
+  "failuresInRow": 43,
   "alert": {
-   "at": "2026-12-18T09:00:13.261Z",
+   "at": "2026-12-18T09:15:14.339Z",
    "reason": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
    "sent": false
   },
   "lastError": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
-  "lastErrorAt": "2026-12-18T09:00:13.261Z"
+  "lastErrorAt": "2026-12-18T09:15:14.339Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-18T08:45:39.409Z",
+  "fetchedAt": "2026-12-18T09:15:14.339Z",
   "launches": [
    {
     "flight": 16,
@@ -43,7 +43,7 @@
   ]
  },
  "news": {
-  "fetchedAt": "2026-12-18T08:30:27.377Z",
+  "fetchedAt": "2026-12-18T09:15:14.339Z",
   "articles": [
    {
     "id": 41482,
