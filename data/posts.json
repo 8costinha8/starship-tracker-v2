@@ -13638,6 +13638,27 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2133949810378240085"
    }
+  },
+  {
+   "id": "2133955029774238091",
+   "url": "https://x.com/Blobifie/status/2133955029774238091",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Well it looks like todays test is OVER. This is likely to delay the static fire 😢 https://t.co/zUt8prukIX https://t.co/G5vOcL0LGd\n\n@Blobifie: Frost is also forming on the methane tank ahead of todays static fire! https://t.co/cIuvsqTMgB https://t.co/E4Ro1Ibai6",
+   "createdAt": "2026-12-18T15:58:20.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1UlwPasAA081U.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133950154634092792"
+   }
   }
  ]
 }
