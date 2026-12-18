@@ -9232,6 +9232,44 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_zrpqq4",
+   "vehicle": null,
+   "vehicleKind": "booster",
+   "type": "pad_work",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-18T14:13:36.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "task": "mount_work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133928671606194437",
+     "postedAt": "2026-12-18T14:13:36.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133928671606194437",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133928554358247424/img/bF9aUS2nXvPKbjTE.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-18T14:15:12.636Z",
+   "updatedAt": "2026-12-18T14:15:12.636Z"
   }
  ]
 }

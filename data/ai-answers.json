@@ -14962,6 +14962,41 @@
    "v": 1,
    "at": "2026-12-18T14:00:23.491Z",
    "drafts": []
+  },
+  "2133928671606194437": {
+   "v": 1,
+   "at": "2026-12-18T14:15:12.636Z",
+   "drafts": [
+    {
+     "post": "2133928671606194437",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "booster",
+     "type": "pad_work",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-18T14:13:36.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "mount_work",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
