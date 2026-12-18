@@ -10921,6 +10921,59 @@
       }
     },
     {
+      "name": "push: a ship result after its heading-home heads-up is the first result, not a correction (Flight 15 replay, 18 Dec)",
+      "fn": "resultCorrection",
+      "now": "2026-12-21T21:30:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S43",
+            "vehicleKind": "ship",
+            "type": "landing",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-21T20:24:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "Blobifie",
+              "url": "https://x.com/Blobifie/status/1",
+              "postedAt": "2026-12-21T20:24:00Z",
+              "factTier": "reported",
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "vehicleKind": "ship",
+            "type": "landing",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-21T21:21:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "result": "caught"
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-21T21:21:00Z",
+              "factTier": "confirmed",
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          "🚀 Flight · Flight 16 | Ship 43 is coming home. Watch live",
+          "🚀 Flight · Flight 16 | Ship 43: Caught by the tower"
+        ]
+      }
+    },
+    {
       "name": "countdown chip: shows a ticking time to T-0 (T– on Go, NET on TBC), days once over 24 hours, Launching at T-0, nothing when the rule says no countdown",
       "fn": "countdownChipCases",
       "input": {

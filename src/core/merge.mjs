@@ -174,7 +174,7 @@ function applyNewerValues(ev, prev, draft, cfg) {
   const need = (cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {}).newerValueNeedsTier; // a landing result is corrected only by SpaceX, FAA or Elon
   if (need && (!draft.source || draft.source.factTier !== need)) return;
   const d = draft.detail || {};
-  const changed = keys.filter((k) => d[k] !== undefined && d[k] !== null && d[k] !== prev.detail[k]);
+  const changed = keys.filter((k) => d[k] !== undefined && d[k] !== null && prev.detail[k] != null && d[k] !== prev.detail[k]); // a first value fills in, it does not correct
   if (!changed.length) return;
   for (const k of changed) ev.detail[k] = d[k];
   ev.at = draft.at;
