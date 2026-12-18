@@ -48,9 +48,11 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 ## 5. What to do next, in order
 
+**v1 switched off (18 Dec, 14:32 UK, Bernardo's yes).** In v1, the Flight change checker, Keeper and Mission alert workflows are disabled and the running Keeper was cancelled. v1 no longer spends X, Grok or Claude credits and sends no pushes; its site stays up, frozen. Undo: in v1's Actions tab, Enable workflow on each (or `gh api -X PUT repos/8costinha8/starship-tracker/actions/workflows/<id>/enable`, ids 361711749, 386857659, 414645992). v2 is now the app for Flight 16.
+
 **Next:** Phase 5 to Bernardo's phone only, once he has created the v2 Firebase project (B1) and added its key to GitHub (B2). Then Flight 16 watch (NET 20 Dec, 21:00 UK). Work runs as one short thread per task in the Claude "Starship Project".
 
-**Launch plan (Bernardo, 18 Dec: "I like the plan").** Flight 16 (NET 20 Dec) is v2's live test. v1 keeps running for its users throughout.
+**Launch plan (Bernardo, 18 Dec: "I like the plan").** Flight 16 (NET 20 Dec) is v2's live test. v1 is off since 18 Dec (see above), so there is no side-by-side comparison.
 - Before the launch, in this order: Part 1 (countdown), Part 1b (X filter), then Phase 5 live to **Bernardo's phone only**. `PUBLIC_PUSHES` stays off. Firebase (B1) has to exist first. Shadow mode can be cut down to a dry run on stored data.
 - No refactors or risky changes until after the launch. During the launch, check the live app and report anything wrong.
 - After the launch, compare v2 with v1 using the checks below, and Bernardo decides whether to switch v1 off. If v2 does the same as or worse than v1, v1 stays.
