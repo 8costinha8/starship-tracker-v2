@@ -1,0 +1,208 @@
+# HANDOVER: Starship Tracker v2 (18 Dec 2026)
+
+This file brings a new coding agent (Claude) up to speed. Read it once fully, then use it as a reference. `CLAUDE.md` holds the day-to-day working rules.
+
+Sections 4 and 5 are the living part: update them at the end of every session. The Notion **Start here** page holds the short version for Bernardo and the decisions waiting for him.
+
+---
+
+## 1. The project in one minute
+
+- **What it is:** a free mobile web app that tracks SpaceX's Starship programme: where every booster and ship is, what's next for each, the next launch date, and the story of every past flight. It updates itself from trusted X accounts and Launch Library, and (from Phase 5) sends push notifications.
+- **v1** (https://8costinha8.github.io/starship-tracker/, repo `8costinha8/starship-tracker`) is live with real users and still sends pushes. It is **frozen: never change it**. It is the design reference and a data source for history.
+- **v2** (https://8costinha8.github.io/starship-tracker-v2/, repo `8costinha8/starship-tracker-v2`, public) is a rebuild of the engine behind the same look. It started because v1's pipeline had become a single 494 KB file of patches. No users have it yet, and it sends no pushes.
+- **Stack:**
+  - Vite and React on GitHub Pages.
+  - The checker is a Node script in GitHub Actions, running every 15 minutes, and every 5 minutes around launches.
+  - Data is plain JSON on the `data` branch, which the app reads from raw.githubusercontent.com.
+  - The rules are pure functions in `src/core`, driven by `config/*.json`.
+  - The app's reading AI is **Grok via the xAI API** (`grok-4.3`). That is separate from you, the coding agent.
+
+## 2. People and tools
+
+- **Bernardo:** the owner. He decides everything visible. See `CLAUDE.md` for how he likes to work.
+- **Scripto:** the previous coding agent, a Grok bot. It built Phases 0 to 4 on 14 Dec. It is being retired from this repo, and from now on **you are the only agent pushing to it**.
+- **Other Grok bots** (Tusk, Cypher, Sasha, DaVinci, Scribe) belong to Bernardo's wider setup. None of them work on this repo, so ignore any mention of them.
+
+## 3. How we got here
+
+- **9 to 13 Dec:** design sessions with Bernardo, then a handover pack: the guide, the build plan, config, a tested core of 45 tests and the scenarios.
+- **14 Dec:** Phases 0 to 4 were built in one day, followed by about eight fix batches (b38 to b42) after Bernardo reviewed the live app. Most of the product decisions in section 7 were made that day. By the evening Bernardo was happy with the screens. The last commit is `1860504` (b42: stored AI answers).
+- **15 to 18 Dec:** no code changes. Three tasks were written for Scripto but never done; they are now yours (section 5).
+
+## 4. Current state (18 Dec, morning)
+
+**Working**
+- The Flight Log, with the upcoming Flight 16 card, the Road pill and past flights 1 to 15 copied from v1.
+- The Road page for Flights 16 and 17, the Updates page, and the General card with Launch date, FAA licence, Airspace and Pad activity rows.
+- The data is stable: AI answers are stored per post, and two refreshes in a row give identical output.
+- 183 tests are passing (`npm test`, checked 18 Dec).
+
+**Broken or not right**
+1. **The checker was blind from 17 Dec 22:30** (Bernardo topped up X credits on 18 Dec, about 13:54 UK). X returns HTTP 402 "credits depleted", and v1 is hit the same way because the credit balance is shared across Bernardo's X account. Only Bernardo can fix this by topping up. The v2 health alert is recorded with `sent: false`, because alerts only go out from Phase 5, so nobody was told. **Flight 16 is NET 20 Dec, 21:00 UTC** (Launch Library status Go as of 18 Dec), so this matters now.
+2. ~~The countdown rule is too strict.~~ **Fixed 18 Dec (PR #1):** the chip counts down on Go or TBC at hour precision or better within 7 days; Confirmed still needs Go.
+3. **Photos on Road cards are not reliable.** Some are livestream stills or the wrong event. Bernardo wants placeholders for now (Part 2).
+4. Some small wording issues (Part 3).
+
+## 5. What to do next, in order
+
+**P0, Bernardo (not you):** top up X credits. Until then the checker can't read posts.
+
+**Launch plan (Bernardo, 18 Dec: "I like the plan").** Flight 16 (NET 20 Dec) is v2's live test. v1 keeps running for its users throughout.
+- Before the launch, in this order: Part 1 (countdown), Part 1b (X filter), then Phase 5 live to **Bernardo's phone only**. `PUBLIC_PUSHES` stays off. Firebase (B1) has to exist first. Shadow mode can be cut down to a dry run on stored data.
+- No refactors or risky changes until after the launch. During the launch, check the live app and report anything wrong.
+- After the launch, compare v2 with v1 using the checks below, and Bernardo decides whether to switch v1 off. If v2 does the same as or worse than v1, v1 stays.
+- Proposed checks, which Bernardo can change: every push v1 sent on launch night also arrived from v2; no duplicates; nothing wrong or stale; each one arrived within about 5 minutes of v1's; and the app showed the right state after each milestone.
+
+**Part 1: countdown: DONE 18 Dec (PR #1)**
+- **Countdown:** when Launch Library has hour, minute or second precision, the status is Go or TBC, and the launch is within 7 days. The top-left chip becomes the countdown, and the Date row comes back in v1's position, so the date still shows once.
+- **"Confirmed"** (full dot, filled chip) only when the status is Go. Otherwise the status stays "NET" with a half dot, even while counting down.
+- Config is in `steps.json > dates.chip.countdownStatuses` and `dates.overviewRow.confirmedStatuses`.
+- Add tests for TBC + minute (countdown, NET), Go + minute (countdown, Confirmed) and day precision (no countdown).
+- Report with screenshots.
+
+**Part 2: photos, placeholders for now**
+- Stop showing automatic photos on Road cards. Every card shows a clean placeholder in its own style, with no flat bars.
+- Keep the photo machinery and credits running in the background, just not displayed.
+- Past flight galleries in `content/flights` stay as they are.
+- From v1's `road-media.json` (27 hand picks, with cleaned images in v1's `images/` and credits in `data/photo-credits.json`) and v1's default images (e.g. `images/booster-raptor-default.jpg`), prepare a list mapping each v1 pick to the v2 card it belongs to (vehicle, category, date), and note which v2 cards have no pick.
+- Show none of it yet. Bernardo will decide which cards are hand-picked (e.g. Raptor cards use a fixed default) and which come from posts.
+
+**Part 3: review and simplify, as a senior engineer** (after the launch)
+- First send Bernardo a short written review, then work in small steps. Cover:
+  - special cases that should be general rules, and rules that contradict each other
+  - dead code, unused config and leftovers from dropped approaches
+  - logic that belongs in config, or the other way round
+  - whether tests check behaviour rather than wording, and whether every 14 Dec regression has a test
+  - whether the guide matches the code and section 7 (fix the guide, using section 6)
+  - costs and reliability: X reads, AI calls, Launch Library limits, and what happens when a source fails. Include an alert route that reaches Bernardo before Phase 5.
+- Refactor with **no visible change**: all tests passing, identical refresh output and identical screens.
+- Two small fixes to include:
+  - The dashed "next" card on the Road page must use the same words as the tile ("Roll to the pad for stacking / testing").
+  - B24's journey card headline must not repeat its newest earlier update.
+
+**Part 1b: X read filter and reposts (approved).** Bernardo said yes on 18 Dec ("Okay. Yes. Yeah. Makes sense."). Do it after Part 1, inside the freeze if there's time, because launch days read the most posts.
+- **Reposts off:** go back to quotes and replies only (`-is:retweet`). Reposts cost 55 to 70 reads a day, and only 5 of 90 brought the news first.
+- **elonmusk and Blobifie get their own keyword searches,** so X only returns, and bills, their Starship posts. The other 12 accounts stay unfiltered, and they also relay what Elon says, which works as a safety net.
+- **Tested on 18 Dec against every stored post:** all 58 known-useful posts from these two accounts are still caught (56 Blobifie, 2 Elon, from v2's events and v1's review-sources). Posts paid for but never used drop from 331 to 41: Elon from 187 to 7, Blobifie from 144 to 34.
+- **Two searches cost nothing extra.** X bills per post returned, not per request. Each search keeps its own `since_id`.
+- **Under 512 characters each** (X's limit for pay-per-use recent search): Elon 408, Blobifie 484.
+- **Vehicle ids** (b23, s43, …) come from the app's active fleet at run time. Never hand-type them.
+- **Keep the word lists in `config/sources.json`.** Add a scenario test that runs them against the stored useful posts and must catch all of them.
+- The queries as tested:
+  - `from:elonmusk -is:retweet (starship OR "super heavy" OR superheavy OR booster OR boosters OR ship OR ships OR raptor OR raptors OR starbase OR mechazilla OR chopsticks OR tower OR catch OR caught OR flight OR launch OR liftoff OR "static fire" OR orbit OR orbital OR mars OR moon OR hls OR propellant OR refilling OR "heat shield" OR tiles OR v3 OR pad OR "full stack" OR stacked OR b23 OR b24 OR s43 OR s44)`
+  - `from:Blobifie -is:retweet (starship OR "super heavy" OR booster OR ship OR raptor OR starbase OR gigabay OR megabay OR massey OR masseys OR "static fire" OR cryo OR tanking OR pad OR 39a OR kennedy OR ksc OR barge OR marmac OR roll OR rolled OR rolling OR rollout OR stack OR stacked OR catch OR tower OR chopsticks OR launch OR flight OR "test article" OR "build site" OR deluge OR tiles OR sections OR payload OR propellant OR hls OR nosecone OR orbital OR b23 OR b24 OR s43 OR s44)`
+
+**After the launch, for Bernardo: v1's X reads.** v1 is about 75% of the X bill: about 600 to 680 billed posts a day before v2 started, and $60 over the last 30 days in total. It reads elonmusk too. Changing v1 needs his explicit yes. The options are the same filter in v1, or switching v1's checker off once v2 takes over.
+
+**Phase 5** is now part of the launch plan above: live to Bernardo only, before Flight 16. It needs his Firebase v2 project (BUILD-PLAN B1).
+
+## 6. Where `V2-GUIDE.md` is out of date
+
+The change notes at the end of the guide are right, but the older sections above them still say:
+
+| Guide says | Now |
+|---|---|
+| 11.3: vehicle card header has dots + "3 of 5" | "N updates" count, no dots (dots only in the upcoming card's pill) |
+| Repeats (2nd static fire) get their own card | One card per category per vehicle; older ones are earlier updates |
+| Earlier updates = the event's other sources | Earlier updates = how one item changed over time; duplicates never show |
+| Flight switch "Flight 16 · NET 16 Dec" | "Flight 16" only |
+| Live countdown at hour precision or better within 7 days | Correct intent, but the code requires Go (see Part 1) |
+| "Moves are never cards" | Refined: see the move rules in section 7 |
+| `richWording` "off until Bernardo approves" | Approved and on (14 Dec); the `_about` text in `steps.json` is stale |
+| Booster order: to_pad before static fire | "To the pad" is a milestone only for the final roll-out for stacking/launch |
+| General card: launch date, licence, investigation, pad work, mission, airspace | Four rows: Launch date, FAA licence, Airspace (latest only), Pad activity (site-only work) |
+| Site row always shown | The Road page hides the Site line for the flight on the upcoming card |
+
+## 7. Decisions made with Bernardo (14 Dec): the source of truth
+
+**Layout and information**
+- Every piece of information has one home and appears once. Never blank known information while waiting for new data.
+- **The upcoming card:**
+  - The chip shows "NET 20 Dec" while the date is provisional, and the Date row is hidden then. When the chip shows a countdown, live or scrubbed state, the Date row comes back.
+  - A yellow "next" line sits under the description, e.g. "Next → Both vehicles · Roll to the pad for stacking / testing".
+- **The Road pill** opens to one line per category, and tapping a category expands it. Inside, vehicles are grouped and ordered newest first, so a group with a new update moves to the top. Tapping a milestone opens the Road page at that card, with a highlight glow.
+- **Status words for each category:**
+  - Launch date: "Not yet" (empty dot), "NET" (half dot), "Confirmed" (full dot). Only "Go" counts as confirmed. The status is never a date or a time.
+  - Pad activity: "In progress" (half dot) once there's been pad testing, and "Complete" once both vehicles have made their final roll-out.
+- **The launch date history** lists the first date announced and every move, each with when it happened and a link. It shows in the General card's Launch date row and in the pill's Launch date category. Times go in the history, and the headline is just the date. A date needs two sources, or Launch Library day precision. A single account, or someone reposting an old date, doesn't count.
+- **"Where they are now" tiles** show three lines:
+  - the vehicle name
+  - the place in white, e.g. "Mega Bay 1 · since 12 Dec" (the actual building, never "Production site" when a post names it; the full site name when away from Starbase, e.g. "Gigabay, Florida")
+  - the next step in yellow, e.g. "Next → Roll to the pad for stacking / testing". While the purpose isn't known, it says "for stacking / testing". Once a post says which, it switches to that one.
+- **Road page:**
+  - The flight switch says just "Flight N".
+  - The Site line is shown only for flights not on the upcoming card.
+  - Each vehicle card shows "N updates" (the cards shown, not counting the next step).
+  - One card per category per vehicle. The latest update is the card, with its photo and View on X, and older ones are earlier updates, each with View on X. Never show an empty earlier-updates drawer.
+- **Repeat wording renumbers itself.** With one test: "Completed a cryo test at Massey's". Once there's a second: "Completed its first…" and "Completed its second…". Never write "Round 2" plus "(2nd round)".
+- **Engine installs** are worked out from the earliest later step that needs engines (e.g. "Raptors installed by 9 Dec"). They are never shown as "next".
+
+**Moves and pad activity**
+- Every move updates the vehicle's tile.
+- A move for a milestone (to Massey's for cryo, to the pad for a static fire) is a notification only, because the milestone card tells that story.
+- A move for something with no milestone (chopstick tests, pusher tests, fit checks) is kept as Pad activity.
+- A move with no known purpose is a notification only.
+- "To the pad" is a milestone only for the final roll-out for stacking and launch, for both booster and ship.
+- **Pad activity involving a vehicle** goes on that vehicle's Road card. Pad activity with no vehicle (deluge, tower work, chopsticks alone) goes in the General card's "Pad activity" row, and only for that flight's own launch site (Pad 2 for Flight 16, LC-39A for Flight 17). The upcoming card's pill shows site-only pad activity.
+- **Long journeys** (e.g. B24 from Starbase to Florida) are one card with 3 to 5 real stages as earlier updates: left the Gigabay, Starbase · loaded onto the barge You'll Thank Me Later at the Port of Brownsville · departed · arrived at Port Canaveral · arrived at the Gigabay, Florida. Road stops like Highway 4 are notifications only.
+- Flights launch from different sites now. Flight 16 is from Pad 2 at Starbase; Flight 17 is expected from LC-39A at Kennedy. Each flight's site comes from the data, never assumed. Florida is a launch base, so vehicles there don't "expire" from the tracker.
+
+**Reading and data**
+- Reposts, quotes and replies by tracked accounts are read and credited to the original poster (reposts are under review; see section 5).
+- When a post reports something that already happened, use the date it happened, or "by [post date]" if it doesn't say. Never use the post date, or the vehicle's current place.
+- History before v2 started comes from v1's `data/vehicles.json` and `road.json`, through the same rules.
+- Sources stay at 14 accounts (section 10). The dropped ones were dropped on purpose.
+- Pushes, when they come, keep the guide's rules (Big, Normal or Silent, one per event, the 08:45 UK recap).
+
+## 8. Where the data lives
+
+Everything is in the repo as JSON. There is no database.
+
+- **`data` branch** (written only by the checker):
+  - `posts.json`: raw posts.
+  - `ai-answers.json`: stored AI reads per post.
+  - `events.json`: the facts. Every screen is worked out from this.
+  - `state.json`: the checker's memory, Launch Library data and health.
+  - `pushes.json`: the shadow pushes.
+  - `review.json`: things it couldn't understand.
+  - `usage.json` and `ai-log.json`: costs.
+  - `flights-auto.json`: the archived Road records for flights after they launch.
+  - `reading-changes.json`: the before and after list when the reading rules change.
+- **`main` branch:**
+  - `config/`: rules, places, sources, words, theme, app settings and the checker settings.
+  - `content/flights/N.json`: curated past flights. Humans write these; the checker never does.
+  - `src/core` (pure rules), `src/checker` (the Actions script), `src/app` (React).
+  - `tests/scenarios.json` and `test/*.test.mjs`.
+
+## 9. Costs (real numbers, 15 to 17 Dec)
+
+- About 96 checker runs a day, each making one X search.
+- About 160 to 180 X posts read a day, plus 55 to 70 repost reads.
+- 31 to 59 Grok calls a day, using 90k to 190k input tokens.
+- About 60 Launch Library calls a day.
+- On launch days the checker runs every 5 minutes, so expect about 3 times that.
+- GitHub Actions minutes are free, because the repo is public.
+- The X credit pool is shared with v1, which ran out on 6 Dec and again on 17 Dec. Treat X reads as the scarcest resource.
+
+## 10. Accounts, secrets and services
+
+- **GitHub repo secrets:**
+  - `X_BEARER_TOKEN`: from the X developer app "Tracker_v2", created 14 Dec. It shares the credit balance with v1's app.
+  - `XAI_API_KEY`: a dedicated v2 key.
+  - `FIREBASE_SERVICE_ACCOUNT`: not created yet (Phase 5).
+  - Never print or move secrets.
+- **Sources (14):**
+  - Official: SpaceX, FAANews, elonmusk (Starship statements only).
+  - Core: RGVaerialphotos, StarshipGazer, NASASpaceflight, LabPadre, TrackingTheSB.
+  - Second line: Blobifie, Flight2Starship, efraser77, StarbaseInfos, CSI_Starbase, VickiCocks15.
+- **Photo ranks:** only rank 1 (SpaceX) and rank 2 (top photographers) may ever appear automatically.
+- **Launch Library 2** (`ll.thespacedevs.com/2.3.0`): free tier, rate-limited. It refused requests on 14 Dec.
+
+## 11. Left behind from the Grok setup (ignore)
+
+- Scripto's Grok profile, memory rules and Notion page (`Scripto-instructions.md`). That approval rule is carried over in `CLAUDE.md`.
+- The original `START-HERE.md` Phase 0 message, and the 13 Dec zip. The repo supersedes both.
+- Notes about Tusk briefs and Grok usage limits.
+- Grok routines (a Thursday cost report, a v1 health watch and a paused weekly review). These ran in Grok, not in the repo. Bernardo decides whether to recreate any of them as Claude scheduled tasks.
+- The app's own AI staying on Grok/xAI is **not** a leftover. It's a product decision. Switching it is an "always ask" change, and would mean a controlled re-read of the stored answers with a before and after list.

@@ -4,15 +4,31 @@ Read `V2-GUIDE.md` first. Build **one phase at a time**. At the end of each phas
 
 Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo can do on his phone), **Do not**.
 
+> **Status at handover (18 Dec 2026)**
+>
+> | Phase | Status |
+> |---|---|
+> | Pre-phase B2 (X and xAI keys) | Done 14 Dec. Secrets `X_BEARER_TOKEN` (new X app "Tracker_v2") and `XAI_API_KEY` (new key) are in the repo. |
+> | Pre-phase B1 (Firebase v2), B3 (GoatCounter), B4 (candidate accounts), B5 (Flight 15 text) | Not done. B1 is needed before Phase 5. B4: Bernardo kept 14 accounts; candidates not added. |
+> | Phase 0 Repo, site, data branch | Done 14 Dec. |
+> | Phase 1 Own the core | Done 14 Dec (core README written, engines >= 20.19). |
+> | Phase 2 Flight Log | Done 14 Dec, plus a v1 look-and-feel pass. |
+> | Phase 3 Checker (no pushes) | Done 14 Dec. Live every 15 min. **Failing since 17 Dec 22:30: X credits depleted (HTTP 402).** |
+> | Phase 4 Road, Updates, live upcoming card | Built 14 Dec, then ~8 fix batches (b38 to b42). Accepted by Bernardo on 14 Dec night. |
+> | Phase 5 Pushes | Not started. Waits for: X credits, the Part 1 to 3 work in `HANDOVER.md`, and Firebase (B1). |
+> | Phases 6 to 8 | Not started. Phase 6 photos: interim placeholders first (see `HANDOVER.md`). |
+>
+> The work queued for the next session is in `HANDOVER.md` section 5, not here.
+
 ---
 
-## Before Phase 0: what Bernardo does (Scripto cannot)
+## Before Phase 0: what Bernardo does (the agent cannot)
 
 | # | Task | When |
 |---|---|---|
-| B1 | Create a new **Firebase project** `starship-tracker-v2` (Google account). Enable Cloud Messaging + Firestore. Send Scripto the web config (apiKey, projectId, appId, messagingSenderId) and the **VAPID key**. Create a **service account key** (JSON) | Before Phase 5 |
+| B1 | Create a new **Firebase project** `starship-tracker-v2` (Google account). Enable Cloud Messaging + Firestore. Send the agent the web config (apiKey, projectId, appId, messagingSenderId) and the **VAPID key**. Create a **service account key** (JSON) | Before Phase 5 |
 | B2 | Add repo secrets in GitHub (Settings → Secrets → Actions): `X_BEARER_TOKEN`, `XAI_API_KEY` (can be the same as v1), `FIREBASE_SERVICE_ACCOUNT` (the v2 JSON) | Before Phase 3 (X, xAI) and Phase 5 (Firebase) |
-| B3 | Optional: create a free **GoatCounter** site and give Scripto its code | Phase 8 |
+| B3 | Optional: create a free **GoatCounter** site and give the agent its code | Phase 8 |
 | B4 | Decide on candidate accounts ENNEPS and _Testflight_ (`config/sources.json > candidates`) | Any time |
 | B5 | Review the Flight 15 headline and story (section Phase 7) | Phase 7 |
 
@@ -44,7 +60,7 @@ Each phase lists: **Goal**, **Do**, **Files**, **Done when** (checks Bernardo ca
 
 ## Phase 1: Own the rules (already written and tested)
 
-**Goal**: Scripto understands the core before building screens on it. No UI yet.
+**Goal**: the agent understands the core before building screens on it. No UI yet.
 
 **Do**
 1. Read `config/steps.json`, `config/places.json` and `src/core/*.mjs` (each file is short). Run `npm test` (45 passing).

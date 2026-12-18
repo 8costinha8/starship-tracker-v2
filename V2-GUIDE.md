@@ -1,4 +1,6 @@
-# Starship Tracker v2: Guide for Scripto
+# Starship Tracker v2: Guide for the coding agent
+
+> **Handover note (18 Dec 2026).** This guide was written on 9 Dec and kept up to date by the previous coding agent (a Grok bot called Scripto) until 14 Dec. From 18 Dec the agent is Claude. Read `CLAUDE.md` and `HANDOVER.md` first: they hold the current state, priorities and the working rules. The change notes at the end of this guide (sections "One home per fact" and b38 to b42) are the newest decisions and **override older text above them** where they differ. Known places where this guide is out of date are listed in `HANDOVER.md` section 6.
 
 **Read this file first in every session. It replaces exploring the code.**
 Owner: Bernardo. Written 9 Dec 2026 from a long design session with Bernardo. Every rule here was agreed with him.
@@ -129,7 +131,7 @@ starship-tracker-v2/
 ```
 
 **Branches**
-- `main`: code, config, content. You (Scripto) work here. Pushing to `main` builds and deploys the site.
+- `main`: code, config, content. You (the coding agent) work here. Pushing to `main` builds and deploys the site.
 - `data`: written ONLY by the checker bot. Holds `data/*.json`. Never deploys anything. The app reads it from `https://raw.githubusercontent.com/8costinha8/starship-tracker-v2/data/data/<file>.json` (cached by GitHub for about 5 minutes; pushes cover the urgent moments).
 - Why: in v1 the bot edited `app.js` and committed hundreds of times a day into the same branch as the code. That caused conflicts, noise, and forced in-browser Babel. Never again.
 
