@@ -21,7 +21,7 @@ export default function About({ open, onClose }) {
           <dt>Photos</dt><dd>Each photo is credited to whoever published it.</dd>
           <dt>Next flight</dt><dd>Launch dates move often. The countdown runs off the best known date and is tagged NET until SpaceX confirms the exact time.</dd>
         </dl>
-        <p className="about-foot" onClick={() => tapVersion()}>Version 2</p>
+        <button type="button" className="about-foot about-version" onClick={() => tapVersion()}>Version 2</button>
       </aside>
     </>
   );
