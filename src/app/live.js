@@ -32,6 +32,7 @@ export function mainSource(ev) {
   const photoUrl = ev.photo && (ev.photo.sourceUrl || ev.photo.postUrl || ev.photo.creditUrl);
   return srcs.find((s) => s.url === photoUrl) || srcs[0] || null;
 }
+export const countdownChip = (ll2, now) => core.countdownChip(ll2, cfg, now);
 export const isX = (url) => /^https?:\/\/(x|twitter)\.com\//i.test(url || "");
 
 function flightModel(events, state, f, now) {
@@ -56,6 +57,7 @@ function flightModel(events, state, f, now) {
     next: core.nextMove(events, f, cfg, now),
     dateConfirmed: core.dateConfirmed(ll2, cfg),
     dateRow: core.dateRowShown(core.chipState(ll2, dateLine, cfg, now), cfg),
+    countdown: core.chipState(ll2, dateLine, cfg, now) === "countdown",
   };
 }
 

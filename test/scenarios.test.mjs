@@ -221,6 +221,7 @@ const RUN = {
     assert.deepEqual(sc.input.cases.map((c) => core.dateRowShown(core.chipState(c.ll2, c.dateLine, cfg, now(c)), cfg)), sc.expect.dateRow, "date row");
     if (sc.expect.confirmed) assert.deepEqual(sc.input.cases.map((c) => core.dateConfirmed(c.ll2, cfg)), sc.expect.confirmed, "confirmed");
   },
+  countdownChipCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.countdownChip(c.ll2, cfg, c.now)), sc.expect.chips),
   overviewRow: (sc, ev) => {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
     assert.equal(row.text, sc.expect.text); assert.equal(row.state, sc.expect.state);

@@ -1183,6 +1183,8 @@
         "TBC"
       ],
       "countdownWithinDays": 7,
+      "countdownTags": { "Go": "T–", "default": "NET" },
+      "countdownAtZero": "Launching",
       "_countdown": "The chip counts down, as v1 did, when Launch Library gives an hour or better, the status is Go or TBC, and the launch is within countdownWithinDays (Bernardo, 18 Dec). The Date row then shows, so the date appears once. Confirmed (full dot) still needs status Go."
     }
   },

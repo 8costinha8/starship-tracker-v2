@@ -43,7 +43,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 **Broken or not right**
 1. ~~The checker was blind from 17 Dec 22:30.~~ **Fixed 18 Dec:** Bernardo topped up X credits; the 14:00 run read the 148 missed posts and merged 42 events. Alerts still don't reach him until Phase 5. X returns HTTP 402 "credits depleted", and v1 is hit the same way because the credit balance is shared across Bernardo's X account. Only Bernardo can fix this by topping up. The v2 health alert is recorded with `sent: false`, because alerts only go out from Phase 5, so nobody was told. **Flight 16 is NET 20 Dec, 21:00 UTC** (Launch Library status Go as of 18 Dec), so this matters now.
-2. ~~The countdown rule is too strict.~~ **Fixed 18 Dec (PR #1):** the chip counts down on Go or TBC at hour precision or better within 7 days; Confirmed still needs Go.
+2. ~~The countdown rule is too strict.~~ **Fixed 18 Dec (PR #1):** the chip counts down on Go or TBC at hour precision or better within 7 days; Confirmed still needs Go. **18 Dec follow-up:** PR #1 only changed the rule; the chip still printed the date. The chip now shows the ticking countdown (`countdownChip`, tags in `steps.json > dates.chip.countdownTags`).
 3. **Photos on Road cards are not reliable.** Some are livestream stills or the wrong event. Bernardo wants placeholders for now (Part 2).
 4. Some small wording issues (Part 3).
 

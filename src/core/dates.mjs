@@ -81,3 +81,14 @@ export function flightSite(ll2, cfg) {
   if (ll2 && ll2.pad) return ll2.location ? fill(F.raw, { pad: ll2.pad, location: ll2.location }) : ll2.pad;
   return F.none;
 }
+
+const pad2 = (n) => String(n).padStart(2, "0");
+/** The chip's live countdown (v1's look): { tag, value } while chipState is countdown, else null. 'T–' on Go, 'NET' otherwise; days once over 24 hours. */
+export function countdownChip(ll2, cfg, now = Date.now()) {
+  if (chipState(ll2, null, cfg, now) !== "countdown") return null;
+  const C = cfg.raw.steps.dates.chip, at = typeof now === "number" ? now : Date.parse(now);
+  const name = typeof ll2.status === "object" ? ll2.status.name : ll2.status;
+  const s = Math.max(0, Math.floor((Date.parse(ll2.net) - at) / 1000));
+  const d = Math.floor(s / 86400), hms = `${pad2(Math.floor(s / 3600) % 24)}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}`;
+  return { tag: C.countdownTags[name] || C.countdownTags.default, value: s === 0 ? C.countdownAtZero : d > 0 ? `${d}d ${hms}` : hms };
+}
