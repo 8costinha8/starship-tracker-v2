@@ -21,6 +21,13 @@ Never read whole documents or scan the repo "just in case".
 - The checker runs in GitHub Actions (`checker.yml`, plus `keeper.yml` as a fallback) and writes **only** to the `data` branch.
 - Live site: https://8costinha8.github.io/starship-tracker-v2/
 - v1 (read-only reference, never push to it): https://github.com/8costinha8/starship-tracker
+- `npm run status` answers "is the checker working?" in five lines. Use it instead of reading workflow logs.
+
+## Saving Claude usage (agreed with Bernardo, 18 Dec)
+- One short thread per task. When the task is done, update `HANDOVER.md` and close the thread; the next task starts fresh.
+- Model and effort: coordinator Opus, low. Building, fixing and product decisions: Opus, medium. Routine checks (did a run pass, Version log, status): Sonnet, low, or Haiku for pure lookups.
+- Subagents only when Bernardo asks; Haiku for file searches.
+- Read only what the task needs, and use `head`, `grep` or `--json` filters instead of dumping whole logs or files.
 
 ## How Bernardo likes to work
 - Short, simple answers. Lead with the key points. Plain prose, no emoji headings. British spelling. Aim for about 150 words: long replies don't get read. Put depth in Notion or the docs, not the chat.
