@@ -13659,6 +13659,35 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2133950154634092792"
    }
+  },
+  {
+   "id": "2133969834643759579",
+   "url": "https://x.com/TrackingTheSB/status/2133969834643759579",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Overnight, Booster 23 was rolled to the pad and stacked on the OLM.",
+   "createdAt": "2026-12-18T16:57:10.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2133970530357092712",
+   "url": "https://x.com/TrackingTheSB/status/2133970530357092712",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 24 is currently undergoing testing at LC-39A. Marking the first time any vehicle has been tested on the mount.\n\nFollow Our Journey: https://t.co/b1ZNQAwhGM \n\n📸NSF | Space Coast Live | https://t.co/8fLDANbGUm\n\n#Tracking ⁠#Starship #CapeCanaveral #SpaceX https://t.co/xiR9eywcJt",
+   "createdAt": "2026-12-18T16:59:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ1ihDaWUAAywsh.png",
+     "width": 429,
+     "height": 236,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

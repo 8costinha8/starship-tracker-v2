@@ -527,6 +527,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-18T15:45:14.631Z"
+  },
+  {
+   "eventId": "ev_nshxx7",
+   "type": "stacked",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking · Flight 16",
+   "body": "Booster 23: Stacked on Pad 2",
+   "link": "#/road/16/B23",
+   "at": "2026-12-18T17:00:14.725Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-18T17:00:14.725Z"
   }
  ]
 }
