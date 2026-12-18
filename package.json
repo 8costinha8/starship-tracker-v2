@@ -8,7 +8,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "status": "node src/status.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

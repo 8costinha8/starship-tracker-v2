@@ -37,6 +37,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 - The Road page for Flights 16 and 17, the Updates page, and the General card with Launch date, FAA licence, Airspace and Pad activity rows.
 - The data is stable: AI answers are stored per post, and two refreshes in a row give identical output.
 - 183 tests are passing (`npm test`, checked 18 Dec).
+- `npm run status` shows the checker's health, today's X and AI calls and the next launch in five lines (added 18 Dec). The 14:00 run on 18 Dec succeeded after the X top-up.
+- Ways of working to save Claude usage (short threads, model per task) are in `CLAUDE.md`.
 
 **Broken or not right**
 1. ~~The checker was blind from 17 Dec 22:30.~~ **Fixed 18 Dec:** Bernardo topped up X credits; the 14:00 run read the 148 missed posts and merged 42 events. Alerts still don't reach him until Phase 5. X returns HTTP 402 "credits depleted", and v1 is hit the same way because the credit balance is shared across Bernardo's X account. Only Bernardo can fix this by topping up. The v2 health alert is recorded with `sent: false`, because alerts only go out from Phase 5, so nobody was told. **Flight 16 is NET 20 Dec, 21:00 UTC** (Launch Library status Go as of 18 Dec), so this matters now.
