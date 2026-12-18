@@ -15677,6 +15677,41 @@
      "phase": null
     }
    ]
+  },
+  "2134046123753164929": {
+   "v": 1,
+   "at": "2026-12-18T22:15:16.097Z",
+   "drafts": [
+    {
+     "post": "2134046123753164929",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "booster",
+     "type": "tanking_test",
+     "status": "done",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-18T22:00:19.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

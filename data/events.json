@@ -8352,12 +8352,30 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134046123753164929",
+     "postedAt": "2026-12-18T22:00:19.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2134046123753164929",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134045721661751296/img/5GyJfcfj3tFyLfaG.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-17T09:15:13.992Z",
-   "updatedAt": "2026-12-18T15:45:14.631Z",
+   "updatedAt": "2026-12-18T22:15:16.097Z",
    "versions": [
     {
      "changedAt": "2026-12-17T09:04:08.000Z",
