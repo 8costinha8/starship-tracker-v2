@@ -6,3 +6,5 @@
 .about .notify-card p { margin-top: 6px; }
 .about .notify-btn { margin-top: 12px; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: #FF6A3D; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .about .notify-btn:disabled { opacity: .6; }
+/* "Version 2" is a button so iPhone registers the five taps; it still looks like plain text. */
+.about .about-version { display: block; background: none; border: 0; padding: 8px 0; font: inherit; font-size: 12px; color: var(--faint); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-align: left; }

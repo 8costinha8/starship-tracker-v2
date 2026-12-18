@@ -129,6 +129,25 @@ const RUN = {
     const got = sc.input.cases.map((c) => { const p = core.pushDecision(c.prev && norm(c.prev), norm(c.ev), cfg, { now: sc.now, pushLog: c.pushLog || [] }); return p ? p.level : null; });
     assert.deepEqual(got, sc.expect.levels);
   },
+  pushTextCases: (sc) => sc.input.cases.forEach((c, i) => {
+    const t = core.pushText(norm(c), cfg, sc.now);
+    assert.equal(t.title, sc.expect[i].title, "title " + i); assert.equal(t.body, sc.expect[i].body, "body " + i);
+  }),
+  liftoffCases: (sc, ev) => {
+    const got = sc.input.cases.map((c) => core.liftoffDrafts([...ev, ...(c.events || []).map(norm)], c.ll2, 16, cfg, sc.now).map((d) => d.vehicle + " " + d.type + " " + d.status + " " + d.at));
+    assert.deepEqual(got, sc.expect.drafts);
+  },
+  resultCorrection: (sc) => {
+    let events = [], log = [];
+    const got = sc.input.drafts.map((d) => {
+      const r = core.mergeDraft(events, d, cfg, sc.now);
+      events = r.events;
+      const p = core.pushDecision(r.prev, r.event, cfg, { now: sc.now, pushLog: log });
+      if (p) log.push({ eventId: r.event.id, type: r.event.type, flight: r.event.flight, status: r.event.status, rev: p.rev });
+      return p ? p.title + " | " + p.body : null;
+    });
+    assert.deepEqual(got, sc.expect.pushes);
+  },
   pushText: (sc) => {
     const t = core.pushText(norm(sc.input.ev), cfg, sc.now);
     assert.equal(t.title, sc.expect.title); assert.equal(t.body, sc.expect.body);

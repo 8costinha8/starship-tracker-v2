@@ -76,6 +76,7 @@ export function draftPrompt({ posts, tracker, nextFlights, cfg }) {
     "- Anything that does not fit any type -> type 'unknown' (it goes to a human).",
     "- photoOfThis: true only if the attached photo/video shows THIS event itself. Example: 'Ship 43 rolled back to Mega Bay 2 after completing its cryo test' + a photo of the rollback -> the move draft gets photoOfThis=true, the cryo draft gets photoOfThis=false.",
     "- No outcome (landing, flight_event) for a flight that has not launched.",
+    "- Flight results: a booster or ship caught by the tower, splashed down, or lost -> landing, status done, with result. A completed deorbit burn, or the ship heading home for its catch or splashdown -> landing, status happening, for the ship.",
     "",
     `STEPS: ${steps}`,
     `OTHER TYPES: ${evTypes}`,

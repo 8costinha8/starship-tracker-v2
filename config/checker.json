@@ -6,6 +6,8 @@
     "normalMinutes": 15,
     "beforeHours": 24,
     "afterHours": 2,
+    "untilHomeMaxHours": 48,
+    "_untilHomeMaxHours": "Bernardo, 18 Dec: after liftoff, stay on the 5-minute cadence until both stages have a result (caught, splashed down or lost), at most this many hours. Flight 15's ship came home 22 h after liftoff.",
     "jitterGraceMinutes": 13,
     "holdCountsForHours": 12
   },
@@ -20,6 +22,8 @@
     "logKeep": 50
   },
   "ll2EveryMinutes": 15,
+  "ll2LaunchMinutes": 4,
+  "_ll2LaunchMinutes": "Live flight alerts (18 Dec): on the 5-minute cadence Launch Library is read every run (4 leaves room for timing jitter), so 'Liftoff!' follows its In Flight status within one run. 12 calls an hour, inside its free 15.",
   "newsEveryMinutes": 30,
   "newsKeep": 20,
   "droppedCheck": {

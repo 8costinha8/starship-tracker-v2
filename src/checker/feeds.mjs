@@ -4,7 +4,8 @@ import { ll2Precision } from "../core/dates.mjs";
 const due = (at, minutes, now) => !at || Date.parse(now) - Date.parse(at) >= minutes * 60000;
 
 export async function refreshLaunchLibrary(state, ctx) {
-  if (!due(state.ll2 && state.ll2.fetchedAt, ctx.cfg.checker.ll2EveryMinutes, ctx.now)) return false;
+  const every = ctx.launchWindow ? ctx.cfg.checker.ll2LaunchMinutes : ctx.cfg.checker.ll2EveryMinutes;
+  if (!due(state.ll2 && state.ll2.fetchedAt, every, ctx.now)) return false;
   const res = await ctx.fetch(ctx.cfg.raw.sources.apis.launchLibrary.url, { headers: { accept: "application/json" } });
   ctx.usage.ll2Calls++;
   if (!res.ok) { ctx.notes.push("Launch Library HTTP " + res.status + " (kept the last answer)"); return false; }

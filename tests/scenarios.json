@@ -2295,13 +2295,15 @@
             "label": "1 h after liftoff",
             "now": "2026-12-17T00:35:00Z",
             "t0": "2026-12-16T23:30:00Z",
-            "liftoffAt": "2026-12-16T23:35:00Z"
+            "liftoffAt": "2026-12-16T23:35:00Z",
+            "homeAt": "2026-12-16T23:43:00Z"
           },
           {
             "label": "3 h after liftoff",
             "now": "2026-12-17T02:40:00Z",
             "t0": "2026-12-16T23:30:00Z",
-            "liftoffAt": "2026-12-16T23:35:00Z"
+            "liftoffAt": "2026-12-16T23:35:00Z",
+            "homeAt": "2026-12-16T23:43:00Z"
           },
           {
             "label": "hold, far from T-0",
@@ -2314,7 +2316,8 @@
             "now": "2026-12-17T03:00:00Z",
             "t0": "2026-12-16T23:30:00Z",
             "holdActive": true,
-            "liftoffAt": "2026-12-16T23:35:00Z"
+            "liftoffAt": "2026-12-16T23:35:00Z",
+            "homeAt": "2026-12-16T23:43:00Z"
           },
           {
             "label": "no T-0",
@@ -10252,6 +10255,614 @@
           null,
           null,
           "normal"
+        ]
+      }
+    },
+    {
+      "name": "cadence: after liftoff, stay at 5 min until both stages are home, at most 48 h",
+      "fn": "cadenceCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "label": "3 h after liftoff, ship still in orbit",
+            "now": "2026-12-21T00:00:00Z",
+            "t0": "2026-12-20T21:00:00Z",
+            "liftoffAt": "2026-12-20T21:00:00Z"
+          },
+          {
+            "label": "22 h after liftoff, ship coming home",
+            "now": "2026-12-21T19:00:00Z",
+            "t0": "2026-12-20T21:00:00Z",
+            "liftoffAt": "2026-12-20T21:00:00Z"
+          },
+          {
+            "label": "22 h after liftoff, both stages home",
+            "now": "2026-12-21T19:30:00Z",
+            "t0": "2026-12-20T21:00:00Z",
+            "liftoffAt": "2026-12-20T21:00:00Z",
+            "homeAt": "2026-12-21T19:20:00Z"
+          },
+          {
+            "label": "49 h after liftoff, no result on record",
+            "now": "2026-12-22T22:00:00Z",
+            "t0": "2026-12-20T21:00:00Z",
+            "liftoffAt": "2026-12-20T21:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "minutes": [
+          5,
+          5,
+          15,
+          15
+        ]
+      }
+    },
+    {
+      "name": "cadence: a liftoff from a post or Launch Library and both stage results are read from the record",
+      "fn": "cadenceInputsCase",
+      "now": "2026-12-21T19:30:00Z",
+      "events": [
+        {
+          "flight": 16,
+          "at": "2026-12-20T21:00:00Z",
+          "id": "l1",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "launch",
+          "status": "happening"
+        },
+        {
+          "flight": 16,
+          "at": "2026-12-20T21:07:00Z",
+          "id": "b",
+          "vehicle": "B23",
+          "vehicleKind": "booster",
+          "type": "landing",
+          "status": "done",
+          "detail": {
+            "result": "caught"
+          }
+        },
+        {
+          "flight": 16,
+          "at": "2026-12-21T19:20:00Z",
+          "id": "s",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "landing",
+          "status": "done",
+          "detail": {
+            "result": "caught"
+          }
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "ll2": [
+          {
+            "flight": 16,
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "minute"
+          }
+        ]
+      },
+      "expect": {
+        "t0": "2026-12-20T21:00:00Z",
+        "holdActive": false,
+        "liftoffAt": "2026-12-20T21:00:00Z",
+        "flight17t0": null
+      }
+    },
+    {
+      "name": "liftoff: Launch Library's In Flight gives each flight vehicle a launch, once",
+      "fn": "liftoffCases",
+      "now": "2026-12-20T21:03:00Z",
+      "use": [
+        "fleet"
+      ],
+      "input": {
+        "cases": [
+          {
+            "label": "Go: not yet",
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-20T21:00:00Z",
+                "status": "Go"
+              }
+            ]
+          },
+          {
+            "label": "In Flight",
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-20T21:00:00Z",
+                "status": "In Flight"
+              }
+            ]
+          },
+          {
+            "label": "a post already gave the booster's liftoff",
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-20T21:00:00Z",
+                "status": "In Flight"
+              }
+            ],
+            "events": [
+              {
+                "flight": 16,
+                "at": "2026-12-20T21:00:00Z",
+                "id": "lp",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "happening"
+              }
+            ]
+          },
+          {
+            "label": "Flight 17 lifting off is not Flight 16",
+            "ll2": [
+              {
+                "flight": 17,
+                "net": "2026-12-20T21:00:00Z",
+                "status": "In Flight"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "drafts": [
+          [],
+          [
+            "B23 launch done 2026-12-20T21:00:00Z",
+            "S43 launch done 2026-12-20T21:00:00Z"
+          ],
+          [
+            "S43 launch done 2026-12-20T21:00:00Z"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "name": "push: liftoff is one push per flight, whoever says it first",
+      "fn": "pushCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "lb",
+              "vehicle": "B23",
+              "vehicleKind": "booster",
+              "type": "launch",
+              "status": "done",
+              "certainty": "confirmed"
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "ls",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "launch",
+              "status": "done",
+              "certainty": "confirmed"
+            },
+            "pushLog": [
+              {
+                "eventId": "lb",
+                "type": "launch",
+                "flight": 16,
+                "status": "done",
+                "at": "2026-12-20T21:05:00Z"
+              }
+            ]
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "lp",
+              "vehicle": "B23",
+              "vehicleKind": "booster",
+              "type": "launch",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/4"
+                }
+              ]
+            },
+            "pushLog": [
+              {
+                "eventId": "lb",
+                "type": "launch",
+                "flight": 16,
+                "status": "done",
+                "at": "2026-12-20T21:05:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          "big",
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: a stage result needs SpaceX, or two core trackers, never one tracker alone",
+      "fn": "pushCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "r1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "r2",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                },
+                {
+                  "handle": "Blobifie",
+                  "url": "https://x.com/Blobifie/status/3"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "r3",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                },
+                {
+                  "handle": "LabPadre",
+                  "url": "https://x.com/LabPadre/status/2"
+                }
+              ]
+            },
+            "prev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "r3",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "r4",
+              "vehicle": "B23",
+              "vehicleKind": "booster",
+              "type": "landing",
+              "status": "done",
+              "detail": {
+                "result": "lost"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/4"
+                }
+              ],
+              "certainty": "confirmed"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          null,
+          null,
+          "big",
+          "big"
+        ]
+      }
+    },
+    {
+      "name": "push: the ship heading home is one heads-up, the booster's is silent, flight phases are silent",
+      "fn": "pushCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h2",
+              "vehicle": "B23",
+              "vehicleKind": "booster",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "f1",
+              "type": "flight_event",
+              "status": "done",
+              "detail": {
+                "phase": "hot_staging"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/4"
+                }
+              ],
+              "certainty": "confirmed"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          "big",
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: live flight sentences, and a splashdown with no place named still sends",
+      "fn": "pushTextCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "flight": 16,
+            "at": "2026-12-20T21:00:00Z",
+            "id": "t1",
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "launch",
+            "status": "done"
+          },
+          {
+            "flight": 16,
+            "at": "2026-12-20T21:00:00Z",
+            "id": "t2",
+            "vehicle": "S43",
+            "vehicleKind": "ship",
+            "type": "landing",
+            "status": "happening"
+          },
+          {
+            "flight": 16,
+            "at": "2026-12-20T21:00:00Z",
+            "id": "t3",
+            "vehicle": "S43",
+            "vehicleKind": "ship",
+            "type": "landing",
+            "status": "done",
+            "detail": {
+              "result": "caught"
+            }
+          },
+          {
+            "flight": 16,
+            "at": "2026-12-20T21:00:00Z",
+            "id": "t4",
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "landing",
+            "status": "done",
+            "detail": {
+              "result": "splashdown"
+            }
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "🚀 Flight · Flight 16",
+          "body": "Liftoff! Flight 16 is on its way"
+        },
+        {
+          "title": "🚀 Flight · Flight 16",
+          "body": "Ship 43 is coming home. Watch live"
+        },
+        {
+          "title": "🚀 Flight · Flight 16",
+          "body": "Ship 43: Caught by the tower"
+        },
+        {
+          "title": "🚀 Flight · Flight 16",
+          "body": "Booster 23: Splashed down"
+        }
+      ]
+    },
+    {
+      "name": "push: a result is corrected once, and only by SpaceX, FAA or Elon",
+      "fn": "resultCorrection",
+      "now": "2026-12-20T21:30:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "landing",
+            "status": "done",
+            "place": null,
+            "at": "2026-12-20T21:08:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "result": "caught"
+            },
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/1",
+              "postedAt": "2026-12-20T21:08:00Z",
+              "factTier": "reported",
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "landing",
+            "status": "done",
+            "place": null,
+            "at": "2026-12-20T21:09:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "result": "caught"
+            },
+            "source": {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/2",
+              "postedAt": "2026-12-20T21:09:00Z",
+              "factTier": "reported",
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "landing",
+            "status": "done",
+            "place": null,
+            "at": "2026-12-20T21:12:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "result": "lost"
+            },
+            "source": {
+              "handle": "Blobifie",
+              "url": "https://x.com/Blobifie/status/3",
+              "postedAt": "2026-12-20T21:12:00Z",
+              "factTier": "reported",
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "vehicleKind": "booster",
+            "type": "landing",
+            "status": "done",
+            "place": null,
+            "at": "2026-12-20T21:20:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "result": "splashdown"
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/4",
+              "postedAt": "2026-12-20T21:20:00Z",
+              "factTier": "confirmed",
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          null,
+          "🚀 Flight · Flight 16 | Booster 23: Caught by the tower",
+          null,
+          "Correction · 🚀 Flight · Flight 16 | Booster 23: Splashed down"
         ]
       }
     },

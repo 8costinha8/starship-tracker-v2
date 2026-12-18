@@ -174,6 +174,28 @@ test("checker: pushes are recorded with rev (a moved date is news again) and nev
   assert.ok(p.every((x) => x.level && x.title && x.body && x.eventId));
 });
 
+test("live flight: Launch Library's liftoff pushes once even when the AI is down; a result needs two core trackers", async () => {
+  const w = world(), s = setup();
+  w.ll2 = [{ name: "Starship | Flight 16", net: "2026-12-20T21:00:00Z", net_precision: { name: "Minute" }, status: { abbrev: "Go" } }];
+  w.tweets.push(tw("100", "1", "Flight 16 vehicles at the pad", "2026-12-20T19:00:00Z")); w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T20:00:00Z" }); // first run seeds
+  w.ll2[0].status.abbrev = "In Flight"; w.aiStatus = 402;
+  w.tweets.push(tw("200", "3", "Liftoff of Starship!", "2026-12-20T21:00:30Z"));
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T21:03:00Z" });
+  let p = s.read("pushes.json").pushes;
+  assert.deepEqual(p.map((x) => x.body), ["Liftoff! Flight 16 is on its way"], "liftoff from Launch Library, the AI being down does not stop it");
+  w.aiStatus = 200;
+  w.tweets.push(tw("300", "1", "Booster 23 caught by the tower!", "2026-12-20T21:07:00Z"));
+  w.ai.push([{ ...D, post: "200", vehicle: "B23", type: "launch", status: "happening", flight: 16, at: "2026-12-20T21:00:30Z" }, { ...D, post: "300", vehicle: "B23", type: "landing", status: "done", flight: 16, at: "2026-12-20T21:07:00Z", result: "caught" }]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T21:08:00Z" });
+  assert.equal(s.read("pushes.json").pushes.length, 1, "no second liftoff, and one tracker alone is not enough for a result");
+  w.tweets.push(tw("400", "2", "B23 CAUGHT", "2026-12-20T21:07:30Z"));
+  w.ai.push([{ ...D, post: "400", vehicle: "B23", type: "landing", status: "done", flight: 16, at: "2026-12-20T21:07:30Z", result: "caught" }]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T21:13:00Z" });
+  p = s.read("pushes.json").pushes;
+  assert.deepEqual(p.map((x) => x.body), ["Liftoff! Flight 16 is on its way", "Booster 23: Caught by the tower"]);
+});
+
 test("checker: a credit error stops the run, keeps since_id, counts a failure", async () => {
   const w = world(), s = setup();
   w.tweets.push(tw("100", "1", "Ship 43 static fire", "2026-12-14T09:00:00Z")); w.ai.push([]);
