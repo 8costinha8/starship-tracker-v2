@@ -34,6 +34,19 @@
     "keepReposts": 1000,
     "_keepReposts": "usage.reposts.items kept (Thursday 17 Dec review: extra X reads and how often a repost brought news first)."
   },
+  "pushes": {
+    "_about": "Phase 5. send: off = record only; admin = send to role 'admin' phones only (Bernardo). Public pushes stay off. More than maxPerRun news pushes in one run (a catch-up after a blind spell) fold the rest into one 'more updates' push.",
+    "send": "admin",
+    "maxPerRun": 3,
+    "siteUrl": "https://8costinha8.github.io/starship-tracker-v2/",
+    "icon": "icons/icon-v20261114c-192.png",
+    "text": {
+      "moreTitle": "🚀 Starship updates",
+      "moreBody": "{n} more updates",
+      "alertTitle": "⚠️ Checker problem",
+      "alertBody": "{reason}"
+    }
+  },
   "reviewKeep": 200,
   "pushesKeep": 500,
   "seenKeep": 3000,

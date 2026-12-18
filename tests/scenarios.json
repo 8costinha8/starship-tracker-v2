@@ -10189,6 +10189,71 @@
           true
         ]
       }
+    },
+    {
+      "name": "push: a sentence with a missing vehicle, place or task is never sent",
+      "fn": "pushCases",
+      "now": "2026-12-18T14:00:00Z",
+      "input": {
+        "cases": [
+          {
+            "ev": {
+              "id": "a",
+              "vehicle": null,
+              "type": "to_pad",
+              "status": "planned",
+              "place": null,
+              "at": "2026-12-18T18:00:00Z",
+              "flight": 16
+            }
+          },
+          {
+            "ev": {
+              "id": "b",
+              "vehicle": "B23",
+              "type": "to_pad",
+              "status": "planned",
+              "place": null,
+              "at": "2026-12-18T18:00:00Z",
+              "flight": 16
+            }
+          },
+          {
+            "ev": {
+              "id": "c",
+              "vehicle": null,
+              "type": "pad_work",
+              "status": "done",
+              "place": "mega_bay_2",
+              "at": "2026-12-18T05:23:04Z",
+              "flight": null,
+              "detail": {
+                "task": "other",
+                "what": "ship transport stand moved in"
+              }
+            }
+          },
+          {
+            "ev": {
+              "id": "d",
+              "vehicle": "B23",
+              "type": "to_pad",
+              "status": "planned",
+              "place": "pad_2",
+              "at": "2026-12-18T18:00:00Z",
+              "flight": 16
+            }
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          null,
+          null,
+          null,
+          "normal"
+        ]
+      }
     }
   ]
 }

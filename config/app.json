@@ -33,5 +33,31 @@
     "count": "{done} of {total}",
     "updatesSub": "Flights {a} and {b}",
     "siteLabel": "Site"
+  },
+  "notify": {
+    "_about": "Phase 5. Public web settings of the v2 Firebase project (they ship in the site; the secret key lives only in GitHub). showToAll stays false while pushes go to Bernardo only: the card appears after ?admin=1.",
+    "web": {
+      "apiKey": "AIzaSyBKHu79L7-T3FSwhQYPEiui1fgifIoJt1E",
+      "authDomain": "starship-tracker-v2.firebaseapp.com",
+      "projectId": "starship-tracker-v2",
+      "storageBucket": "starship-tracker-v2.firebasestorage.app",
+      "messagingSenderId": "422165095410",
+      "appId": "1:422165095410:web:1a052739f8a7f35912016b"
+    },
+    "vapidKey": "BI6e39Yzm18xmUHw7ZBU1LKBVMTy_T351vhXGZ0Y_zW5nZiVoPRvToHCYYJnWNlmKP47IFei2b3V7tEhpmrK9s0",
+    "showToAll": false,
+    "text": {
+      "title": "Notifications",
+      "on": "On. A push for each milestone on the road to the next flight.",
+      "off": "Off.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "working": "One moment…",
+      "homeScreen": "On iPhone, add this app to your Home Screen first (Share, then Add to Home Screen), then open it from there.",
+      "blocked": "Notifications are blocked for this app in your phone's settings.",
+      "unsupported": "This browser can't show notifications.",
+      "failed": "That didn't work. Try again.",
+      "admin": "Admin phone"
+    }
   }
 }

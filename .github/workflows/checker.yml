@@ -2,7 +2,7 @@ name: Checker
 
 # One checker tick (guide section 12, BUILD-PLAN Phase 3). The keeper dispatches it every 5 minutes;
 # src/core/cadence.mjs decides whether this tick does a real run (every 5 min near a launch or during a hold,
-# every 15 min otherwise). Writes ONLY to the data branch. Phase 3 sends no pushes.
+# every 15 min otherwise). Writes ONLY to the data branch. Phase 5 sends pushes to admin phones only.
 # Manual runs: mode=backfill (one-off history from v1) or force=true (run even if the cadence says skip).
 
 on:
@@ -54,6 +54,7 @@ jobs:
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           DATA_DIR: data-branch
           CACHE_DIR: .checker-cache
           MODE: ${{ inputs.mode || 'run' }}

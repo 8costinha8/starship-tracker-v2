@@ -1,6 +1,9 @@
-// Admin alert hook. Phase 3: a no-op that only records the reason in state.health.alert (Phase 5 sends it to Bernardo).
+// Admin alert hook. Records the reason in state.health.alert; deliver.mjs sends it to Bernardo's phone (Phase 5).
 export function adminAlert(state, reason, now) {
   state.health = state.health || {};
+  const old = state.health.alert;
+  // the same problem is told once per 6 hours, not every run
+  if (old && old.sent && old.reason === reason && Date.parse(now) - Date.parse(old.at) < 6 * 36e5) return;
   state.health.alert = { at: now, reason, sent: false };
-  console.log("admin alert (not sent until Phase 5): " + reason);
+  console.log("admin alert: " + reason);
 }

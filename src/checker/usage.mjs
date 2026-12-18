@@ -3,7 +3,7 @@ import { londonParts } from "../core/util.mjs";
 
 const SUM = ["xCalls", "xPosts", "xRepostReads", "aiCalls", "inputTokens", "outputTokens", "reasoningTokens", "ll2Calls", "newsCalls"];
 
-export const newCounters = (mode, now) => ({ at: now, mode, xCalls: 0, xPosts: 0, xRepostReads: 0, aiCalls: 0, inputTokens: 0, outputTokens: 0, reasoningTokens: 0, ll2Calls: 0, newsCalls: 0, posts: 0, passed: 0, drafts: 0, merged: 0, rejected: 0, pushesRecorded: 0 });
+export const newCounters = (mode, now) => ({ at: now, mode, xCalls: 0, xPosts: 0, xRepostReads: 0, aiCalls: 0, inputTokens: 0, outputTokens: 0, reasoningTokens: 0, ll2Calls: 0, newsCalls: 0, posts: 0, passed: 0, drafts: 0, merged: 0, rejected: 0, pushesRecorded: 0, pushesSent: 0 });
 
 export function flushUsage(u, rows, cfg) {
   u._about = "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.";

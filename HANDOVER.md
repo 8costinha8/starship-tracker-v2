@@ -48,7 +48,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 ## 5. What to do next, in order
 
-**Next:** Phase 5 to Bernardo's phone only, once he has created the v2 Firebase project (B1) and added its key to GitHub (B2). Then Flight 16 watch (NET 20 Dec, 21:00 UK). Work runs as one short thread per task in the Claude "Starship Project".
+**Phase 5 (18 Dec):** Bernardo created the v2 Firebase project (B1: starship-tracker-v2, Firestore europe-west2, rules from `firestore.rules` published) and added `FIREBASE_SERVICE_ACCOUNT` (B2). The PR "Phase 5: pushes to Bernardo's phone only" adds sending (`src/checker/deliver.mjs`, `firebase.mjs`, `config/checker.json > pushes`), the menu card (`?admin=1`), and a rule that never sends a sentence with a missing piece (11 of the 39 recorded pushes were broken, e.g. "{task} at Pad 2"). After merge: Bernardo opens the app from his Home Screen with `?admin=1` and turns notifications on. **Next:** Then Flight 16 watch (NET 20 Dec, 21:00 UK). Work runs as one short thread per task in the Claude "Starship Project".
 
 **Launch plan (Bernardo, 18 Dec: "I like the plan").** Flight 16 (NET 20 Dec) is v2's live test. v1 keeps running for its users throughout.
 - Before the launch, in this order: Part 1 (countdown), Part 1b (X filter), then Phase 5 live to **Bernardo's phone only**. `PUBLIC_PUSHES` stays off. Firebase (B1) has to exist first. Shadow mode can be cut down to a dry run on stored data.

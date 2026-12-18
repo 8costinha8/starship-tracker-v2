@@ -1,0 +1,8 @@
+/* Phase 5 notifications card in the menu, in the menu's own colours. */
+.about .notify-card { margin: 18px 0 4px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); }
+.about .notify-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.about .notify-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.about .notify-tag { font-size: 11px; color: var(--faint); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 2px 8px; }
+.about .notify-card p { margin-top: 6px; }
+.about .notify-btn { margin-top: 12px; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: #FF6A3D; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.about .notify-btn:disabled { opacity: .6; }
