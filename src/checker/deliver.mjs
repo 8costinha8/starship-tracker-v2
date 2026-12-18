@@ -20,7 +20,7 @@ export function outbox(d, cfg, now) {
   const r = recap(sent, now, st.lastRecapDay || null);
   if (r && r.push) extra.push(r.push);
   const a = st.health && st.health.alert;
-  if (a && !a.sent && Date.parse(now) - Date.parse(a.at) < 2 * 36e5) extra.push({ level: "normal", title: P.text.alertTitle, body: fill(P.text.alertBody, { reason: a.reason }), link: "" });
+  if (a && !a.sent && a.at === now) extra.push({ level: "normal", title: P.text.alertTitle, body: fill(P.text.alertBody, { reason: a.reason }), link: "" });
   return { send, held, extra, recapDay: r ? r.day : null };
 }
 

@@ -67,7 +67,7 @@ test("alerts: a checker problem reaches the phone once, and the same problem is 
   assert.equal(f.sent.length, 1);
 });
 
-test("alerts: an old unsent alert from before Phase 5 is not sent", () => {
-  const box = outbox(data([], { health: { alert: { at: "2026-12-17T22:30:00.000Z", reason: "old", sent: false } } }), cfg, NOW);
+test("alerts: an alert from an earlier run is not sent once the checker is working again", () => {
+  const box = outbox(data([], { health: { alert: { at: "2026-12-18T13:45:00.000Z", reason: "old", sent: false } } }), cfg, NOW);
   assert.equal(box.extra.length, 0);
 });
