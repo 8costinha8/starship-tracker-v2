@@ -11,7 +11,12 @@ export default function NotifyCard() {
   const [state, setState] = useState("off");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  useEffect(() => { readAdminSwitch(); setShown(showCard()); setState(pushState()); }, []);
+  useEffect(() => {
+    const sync = () => { setShown(showCard()); setState(pushState()); };
+    readAdminSwitch(); sync();
+    window.addEventListener("stv2-admin", sync);
+    return () => window.removeEventListener("stv2-admin", sync);
+  }, []);
   if (!shown) return null;
   const flip = async () => {
     setBusy(true); setFailed(false);

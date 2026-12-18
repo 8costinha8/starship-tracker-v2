@@ -6,7 +6,7 @@ const N = app.notify;
 const TOKEN_KEY = "stv2-push-token", ADMIN_KEY = "stv2-admin";
 const BASE = import.meta.env.BASE_URL;
 
-/** ?admin=1 marks this phone as Bernardo's; ?admin=0 clears it. Never asks on the first visit. */
+/** ?admin=1 (or five taps on "Version 2") marks this phone as Bernardo's; ?admin=0 clears it. Never asks on the first visit. */
 export function readAdminSwitch() {
   const q = new URLSearchParams(location.search).get("admin");
   if (q === "1") localStorage.setItem(ADMIN_KEY, "1");
@@ -15,6 +15,18 @@ export function readAdminSwitch() {
 }
 
 export const isAdmin = () => localStorage.getItem(ADMIN_KEY) === "1";
+
+/** The Home Screen app keeps its own storage, so ?admin=1 opened in Safari never reaches it.
+ * Five quick taps on "Version 2" in the menu flip the admin switch from inside the app. */
+let taps = [];
+export function tapVersion(now = Date.now()) {
+  taps = [...taps.filter((t) => now - t < 3000), now];
+  if (taps.length < 5) return false;
+  taps = [];
+  if (isAdmin()) localStorage.removeItem(ADMIN_KEY); else localStorage.setItem(ADMIN_KEY, "1");
+  window.dispatchEvent(new Event("stv2-admin"));
+  return true;
+}
 export const showCard = () => N.showToAll || isAdmin();
 
 /** "on" | "off" | "homeScreen" | "blocked" | "unsupported" */
