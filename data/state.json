@@ -1,26 +1,26 @@
 {
- "lastRunAt": "2026-12-18T14:45:15.758Z",
+ "lastRunAt": "2026-12-18T15:00:14.561Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2133934067750162716",
+ "sinceId": "2133939748733403426",
  "health": {
-  "lastRun": "2026-12-18T14:45:15.758Z",
-  "lastRunMs": 3808,
-  "lastSuccess": "2026-12-18T14:45:15.758Z",
+  "lastRun": "2026-12-18T15:00:14.561Z",
+  "lastRunMs": 58546,
+  "lastSuccess": "2026-12-18T15:00:14.561Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
    "reason": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
-   "sent": false
+   "sent": true
   },
   "lastError": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
   "lastErrorAt": "2026-12-18T13:45:17.567Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-18T14:30:16.539Z",
+  "fetchedAt": "2026-12-18T15:00:14.561Z",
   "launches": [
    {
     "flight": 16,
@@ -127,6 +127,17 @@
      "type": "video"
     }
    ],
+   "quoted": null
+  },
+  {
+   "id": "2133939493782630761",
+   "url": "https://x.com/NASASpaceflight/status/2133939493782630761",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "and on YT: https://t.co/I54upkbDxM",
+   "createdAt": "2026-12-18T14:56:36.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
    "quoted": null
   }
  ],
@@ -3002,6 +3013,6 @@
   ]
  },
  "sinceIds": {
-  "all": "2133934067750162716"
+  "all": "2133939748733403426"
  }
 }

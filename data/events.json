@@ -8198,10 +8198,10 @@
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "tanking_test",
-   "status": "planned",
+   "status": "happening",
    "place": "lc39a",
-   "at": "2026-12-17T09:04:08.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-18T14:51:02.000Z",
+   "atPrecision": "minute",
    "flight": 17,
    "detail": {},
    "certainty": "confirmed",
@@ -8235,18 +8235,46 @@
      "media": [],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133938092180447289",
+     "postedAt": "2026-12-18T14:51:02.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2133938092180447289",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2133938108970238378",
+     "postedAt": "2026-12-18T14:51:06.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2133938108970238378",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-17T09:15:13.992Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-18T15:00:14.561Z",
    "versions": [
     {
      "changedAt": "2026-12-17T09:04:08.000Z",
      "post": "https://x.com/elonmusk/status/2133488404042334493",
      "status": "planned",
      "at": "2026-12-17T09:04:08.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-18T14:51:02.000Z",
+     "post": "https://x.com/NASASpaceflight/status/2133938092180447289",
+     "status": "happening",
+     "at": "2026-12-18T14:51:02.000Z",
      "windowStart": null,
      "windowEnd": null
     }

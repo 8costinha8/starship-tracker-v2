@@ -467,6 +467,21 @@
    "at": "2026-12-18T14:00:23.491Z",
    "sent": false,
    "note": "Phase 3: recorded, not sent"
+  },
+  {
+   "eventId": "ev_142pkqf",
+   "type": "tanking_test",
+   "flight": 17,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests · Flight 17",
+   "body": "Booster 24 propellant loading test at LC-39A",
+   "link": "#/road/17/B24",
+   "at": "2026-12-18T15:00:14.561Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-18T15:00:14.561Z"
   }
  ]
 }
