@@ -9,6 +9,16 @@
     "untilHomeMaxHours": 48,
     "_untilHomeMaxHours": "Bernardo, 18 Dec: after liftoff, stay on the 5-minute cadence until both stages have a result (caught, splashed down or lost), at most this many hours. Flight 15's ship came home 22 h after liftoff.",
     "jitterGraceMinutes": 13,
+    "fast": {
+      "_timelineMatch": "Each key takes the latest timeline entry it matches (Flight 16 on Launch Library: Stage 1 Landing T+6.5 min, Deorbit Burn End T+21 h 36 min, Starship Catch T+22 h 32 min).",
+      "_about": "Bernardo, 18 Dec: three 1-minute windows on launch night, timed from the mission's own timeline (Launch Library), else the typical minutes below. 1) launch: beforeMinutes before T-0 until the booster has a result. 2) deorbit: beforeMinutes before the burn until the ship's heading-home is reported. 3) shipLanding: beforeMinutes before the expected landing until the ship has a result. A window waits for its result up to maxAfterMinutes past its expected time; a reported deorbit burn opens window 3 at once, for up to reportedMaxMinutes. Outside them the keeper ticks every 5 minutes.",
+      "everyMinutes": 1,
+      "launch": { "beforeMinutes": 5, "maxAfterMinutes": 30 },
+      "deorbit": { "beforeMinutes": 5, "maxAfterMinutes": 30 },
+      "shipLanding": { "beforeMinutes": 10, "maxAfterMinutes": 60, "reportedMaxMinutes": 90 },
+      "typicalMinutes": { "boosterLanding": 7, "deorbit": 47, "shipLanding": 65 },
+      "timelineMatch": { "boosterLanding": "(stage 1|booster).*(landing|catch|splash)", "deorbit": "deorbit", "shipLanding": "(ship|starship|vehicle).*(landing|catch|splash)|^landing$|splashdown" }
+    },
     "holdCountsForHours": 12
   },
   "ai": {
@@ -23,6 +33,8 @@
   },
   "ll2EveryMinutes": 15,
   "ll2LaunchMinutes": 4,
+  "timelineEveryMinutes": 60,
+  "_timelineEveryMinutes": "Bernardo, 18 Dec: in the launch window, the next flight's mission timeline (for the 1-minute windows) is read from its detailed record at most hourly until Launch Library has one.",
   "_ll2LaunchMinutes": "Live flight alerts (18 Dec): on the 5-minute cadence Launch Library is read every run (4 leaves room for timing jitter), so 'Liftoff!' follows its In Flight status within one run. 12 calls an hour, inside its free 15.",
   "newsEveryMinutes": 30,
   "newsKeep": 20,
@@ -48,7 +60,10 @@
       "moreTitle": "🚀 Starship updates",
       "moreBody": "{n} more updates",
       "alertTitle": "⚠️ Checker problem",
-      "alertBody": "{reason}"
+      "alertBody": "{reason}",
+      "testTitle": "Test · 🚀 Flight · Flight 16",
+      "testBody": "Liftoff! Flight 16 is on its way",
+      "testLink": "#/road/16"
     }
   },
   "reviewKeep": 200,

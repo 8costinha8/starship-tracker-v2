@@ -257,7 +257,9 @@
       "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?search=Starship&limit=10&mode=normal",
       "use": "Official NET, net_precision, status, pad, window. The only source that can make a date 'official' besides SpaceX/FAA.",
       "rateLimit": "Free tier is rate limited: call at most once every 15 minutes, cache the last good answer in data/state.json.",
-      "_mode": "mode=normal (14 Dec): list mode carries no pad, so the flight's site could not be read."
+      "_mode": "mode=normal (14 Dec): list mode carries no pad, so the flight's site could not be read.",
+      "detailUrl": "https://ll.thespacedevs.com/2.3.0/launches/{id}/?mode=detailed",
+      "_detailUrl": "The detailed record carries the mission timeline (relative times after T-0), read only in the launch window, at most hourly (checker.json > timelineEveryMinutes)."
     },
     "spaceflightNews": {
       "url": "https://api.spaceflightnewsapi.net/v4/articles/?search=starship&ordering=-published_at&limit=20",

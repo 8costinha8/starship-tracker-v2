@@ -10355,6 +10355,112 @@
       }
     },
     {
+      "name": "cadence: three 1-minute windows on launch night from the mission timeline (else typical times); each waits for its result, a reported deorbit burn opens the ship window at once (Bernardo, 18 Dec; last case: Flight 16 as Launch Library lists it)",
+      "fn": "fastWindowCases",
+      "input": {
+        "cases": [
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z"
+            }
+          },
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z"
+            },
+            "timeline": [
+              {
+                "what": "Booster Landing | Booster catch",
+                "minutes": 6.5
+              },
+              {
+                "what": "Deorbit Burn",
+                "minutes": 49
+              },
+              {
+                "what": "Starship Landing | Splashdown",
+                "minutes": 66
+              }
+            ]
+          },
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z",
+              "liftoffAt": "2026-12-20T21:02:00Z",
+              "boosterHomeAt": "2026-12-20T21:09:00Z",
+              "shipComingAt": "2026-12-20T21:40:00Z",
+              "shipHomeAt": "2026-12-20T22:10:00Z"
+            }
+          },
+          {
+            "live": {}
+          },
+          {
+            "live": {
+              "t0": "2026-12-20T21:00:00Z"
+            },
+            "timeline": [
+              {
+                "what": "Booster Boostback Burn Startup",
+                "minutes": 2.4
+              },
+              {
+                "what": "Stage 1 Landing Burn",
+                "minutes": 6.1
+              },
+              {
+                "what": "Stage 1 Landing",
+                "minutes": 6.5
+              },
+              {
+                "what": "Starship Return Check",
+                "minutes": 1238.5
+              },
+              {
+                "what": "Deorbit Burn Start",
+                "minutes": 1295.5
+              },
+              {
+                "what": "Deorbit Burn End",
+                "minutes": 1295.6
+              },
+              {
+                "what": "Starship Landing Burn",
+                "minutes": 1351.8
+              },
+              {
+                "what": "Starship Catch",
+                "minutes": 1352.2
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        [
+          "launch 20:55-21:37",
+          "deorbit 21:42-22:17",
+          "shipLanding 21:55-23:05"
+        ],
+        [
+          "launch 20:55-21:36",
+          "deorbit 21:44-22:19",
+          "shipLanding 21:56-23:06"
+        ],
+        [
+          "launch 20:57-21:09",
+          "shipLanding 21:57-22:10",
+          "shipComing 21:40-22:10"
+        ],
+        [],
+        [
+          "launch 20:55-21:36",
+          "deorbit 18:30-19:05",
+          "shipLanding 19:22-20:32"
+        ]
+      ]
+    },
+    {
       "name": "cadence: a liftoff from a post or Launch Library and both stage results are read from the record",
       "fn": "cadenceInputsCase",
       "now": "2026-12-21T19:30:00Z",
@@ -10704,6 +10810,10 @@
                 {
                   "handle": "NASASpaceflight",
                   "url": "https://x.com/NASASpaceflight/status/1"
+                },
+                {
+                  "handle": "LabPadre",
+                  "url": "https://x.com/LabPadre/status/2"
                 }
               ]
             }
@@ -10750,6 +10860,103 @@
         "levels": [
           "big",
           null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: the ship heading home needs SpaceX, FAA, Elon or two core trackers reporting it, like a result; sources of an earlier status do not count (Bernardo, 18 Dec)",
+      "fn": "pushCases",
+      "now": "2026-12-20T21:05:00Z",
+      "input": {
+        "cases": [
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h0",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1"
+                },
+                {
+                  "handle": "LabPadre",
+                  "url": "https://x.com/LabPadre/status/2"
+                }
+              ]
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h3",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/9"
+                }
+              ],
+              "certainty": "confirmed"
+            }
+          },
+          {
+            "ev": {
+              "flight": 16,
+              "at": "2026-12-20T21:00:00Z",
+              "id": "h4",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/7",
+                  "status": "planned"
+                },
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/8",
+                  "status": "happening"
+                }
+              ],
+              "certainty": "confirmed"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "levels": [
+          null,
+          "big",
+          "big",
           null
         ]
       }
@@ -10917,6 +11124,59 @@
           "🚀 Flight · Flight 16 | Booster 23: Caught by the tower",
           null,
           "Correction · 🚀 Flight · Flight 16 | Booster 23: Splashed down"
+        ]
+      }
+    },
+    {
+      "name": "push: a ship result after its heading-home heads-up is the first result, not a correction (Flight 15 replay, 18 Dec)",
+      "fn": "resultCorrection",
+      "now": "2026-12-21T21:30:00Z",
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "S43",
+            "vehicleKind": "ship",
+            "type": "landing",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-21T20:24:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/1",
+              "postedAt": "2026-12-21T20:24:00Z",
+              "factTier": "confirmed",
+              "media": []
+            }
+          },
+          {
+            "vehicle": "S43",
+            "vehicleKind": "ship",
+            "type": "landing",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-21T21:21:00Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "result": "caught"
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-21T21:21:00Z",
+              "factTier": "confirmed",
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          "🚀 Flight · Flight 16 | Ship 43 is coming home. Watch live",
+          "🚀 Flight · Flight 16 | Ship 43: Caught by the tower"
         ]
       }
     },

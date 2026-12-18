@@ -82,7 +82,7 @@ function mergeDraft0(events, draft0, cfg, now) {
       flight: draft.flight ?? (draft.vehicle && fleet(events)[draft.vehicle] ? fleet(events)[draft.vehicle].flight : null) ?? (draft.detail && draft.detail.forFlight) ?? null,
       detail: { ...(draft.detail || {}) },
       certainty: draft.source && draft.source.factTier === "confirmed" ? "confirmed" : "reported",
-      sources: draft.source ? [draft.source] : [], photo: null, photoLock: false,
+      sources: draft.source ? [{ ...draft.source, status: draft.status }] : [], photo: null, photoLock: false,
       createdAt: now, updatedAt: now,
     };
     if (cfg.stepById[ev.type] && ev.status === "done" && ev.vehicle) ev.round = events.filter((e) => e.vehicle === ev.vehicle && e.type === ev.type && e.status === "done").length + 1;
@@ -93,7 +93,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   }
   const prev = events[idx];
   const ev = structuredClone(prev);
-  if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push(draft.source);
+  if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push({ ...draft.source, status: draft.status });
   if (!ev.vehicle && draft.vehicle) { ev.vehicle = draft.vehicle; ev.vehicleKind = vehicleKind(draft.vehicle); }
   if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
   // a more exact time only sharpens the date it already has (within its period), never moves it days later
@@ -174,7 +174,7 @@ function applyNewerValues(ev, prev, draft, cfg) {
   const need = (cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {}).newerValueNeedsTier; // a landing result is corrected only by SpaceX, FAA or Elon
   if (need && (!draft.source || draft.source.factTier !== need)) return;
   const d = draft.detail || {};
-  const changed = keys.filter((k) => d[k] !== undefined && d[k] !== null && d[k] !== prev.detail[k]);
+  const changed = keys.filter((k) => d[k] !== undefined && d[k] !== null && prev.detail[k] != null && d[k] !== prev.detail[k]); // a first value fills in, it does not correct
   if (!changed.length) return;
   for (const k of changed) ev.detail[k] = d[k];
   ev.at = draft.at;

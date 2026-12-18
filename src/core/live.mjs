@@ -22,11 +22,12 @@ export function liftoffDrafts(events, ll2Launches, flight, cfg, now) {
 /** A step result is trusted when one confirmed source says it, or enough different core accounts agree (steps.json > pushTrust). */
 export function trustedResult(ev, cfg) {
   if (!ev) return false;
-  if (ev.certainty === "confirmed") return true;
   const T = cfg.raw.steps.pushTrust;
-  const handles = new Set((ev.sources || []).filter((s) => {
-    const a = cfg.accounts[String(s.handle || "").replace(/^@/, "").toLowerCase()];
-    return a && T.reportedRoles.includes(a.role);
-  }).map((s) => String(s.handle).toLowerCase()));
+  const acct = (s) => cfg.accounts[String(s.handle || "").replace(/^@/, "").toLowerCase()];
+  const all = ev.sources || [];
+  if (!all.some((s) => s.status)) { if (ev.certainty === "confirmed") return true; } // older records: no status on their sources
+  const own = all.filter((s) => !s.status || s.status === ev.status); // only sources that reported this status
+  if (own.some((s) => s.factTier === "confirmed" || (acct(s) && acct(s).factTier === "confirmed"))) return true;
+  const handles = new Set(own.filter((s) => acct(s) && T.reportedRoles.includes(acct(s).role)).map((s) => String(s.handle).toLowerCase()));
   return handles.size >= T.reportedMin;
 }

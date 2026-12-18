@@ -7,7 +7,7 @@ const FILES = {
   events: ["events.json", { events: [] }], state: ["state.json", {}], pushes: ["pushes.json", { pushes: [] }],
   review: ["review.json", {}], usage: ["usage.json", { runs: [], days: {} }], aiLog: ["ai-log.json", { calls: [] }],
   flightsAuto: ["flights-auto.json", { flights: [] }], seen: ["posts.json", { posts: [] }],
-  aiAnswers: ["ai-answers.json", { rulesVersion: null, answers: {} }], readingChanges: ["reading-changes.json", {}],
+  aiAnswers: ["ai-answers.json", { rulesVersion: null, answers: {} }], readingChanges: ["reading-changes.json", {}], fast: ["fast.json", { windows: [] }],
 };
 const REVIEW_KEYS = ["newType", "unnamed", "rejected", "photoReview", "needsFill", "filterSuggestions", "conflicts"];
 

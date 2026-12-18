@@ -5,13 +5,13 @@ import { readdirSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
-import { cadenceInputs, shouldRunTick } from "../core/cadence.mjs";
+import { cadenceInputs, shouldRunTick, fastWindows, fastInputs } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
 import { activeVehicles } from "../core/fleet.mjs";
 import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen, liveSinceOf } from "./store.mjs";
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
-import { refreshLaunchLibrary, refreshNews } from "./feeds.mjs";
+import { refreshLaunchLibrary, refreshNews, refreshTimeline } from "./feeds.mjs";
 import { processPosts, mergeLiftoff } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
@@ -71,6 +71,7 @@ export async function runChecker(o) {
       const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
+      if (feeds.launchWindow) await refreshTimeline(st, feeds, nextFlights[0]).catch((e) => notes.push("Launch Library timeline: " + e.message));
       mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, sinceIds: st.sinceIds, vehicles: activeVehicles(d.events, nextFlights), fetch });
       usage.xCalls += x.calls; usage.xPosts += x.read; countReposts(usage, x.posts);
@@ -81,6 +82,8 @@ export async function runChecker(o) {
       if (x.newestId) { st.sinceIds = { ...(st.sinceIds || {}), ...x.newestIds }; if (!st.sinceId || BigInt(x.newestId) > BigInt(st.sinceId)) st.sinceId = x.newestId; }
       await droppedCheck(d, ctx);
     }
+    const fl = (st.ll2 && st.ll2.launches || []).find((x) => x.flight === nextFlights[0]);
+    d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0]), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" }; // read by keeper.yml
     const archived = archiveFlown(d, cfg, now);
     if (archived.length) notes.push("archived flights " + archived.join(", "));
   } catch (e) {

@@ -3,6 +3,20 @@ import { ll2Precision } from "../core/dates.mjs";
 
 const due = (at, minutes, now) => !at || Date.parse(now) - Date.parse(at) >= minutes * 60000;
 
+/** "PT1H5M30S" / "-PT10M" -> minutes (null if unreadable). */
+export function isoMinutes(v) {
+  const m = String(v || "").match(/^(-)?P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?$/);
+  if (!m || m[0] === "P" || m[0] === "-P") return null;
+  const n = (+(m[2] || 0)) * 1440 + (+(m[3] || 0)) * 60 + (+(m[4] || 0)) + (+(m[5] || 0)) / 60;
+  return m[1] ? -n : n;
+}
+/** Launch Library's mission timeline -> [{ what, minutes }] after T-0, or null when it has none. */
+export function timelineOf(l) {
+  const t = (l && l.timeline) || [];
+  const out = t.map((x) => ({ what: [x.type && x.type.abbrev, x.type && x.type.description].filter(Boolean).join(" | "), minutes: isoMinutes(x.relative_time) })).filter((x) => x.what && x.minutes != null);
+  return out.length ? out : null;
+}
+
 export async function refreshLaunchLibrary(state, ctx) {
   const every = ctx.launchWindow ? ctx.cfg.checker.ll2LaunchMinutes : ctx.cfg.checker.ll2EveryMinutes;
   if (!due(state.ll2 && state.ll2.fetchedAt, every, ctx.now)) return false;
@@ -12,17 +26,32 @@ export async function refreshLaunchLibrary(state, ctx) {
   const json = await res.json();
   const launches = (json.results || []).map((l) => {
     const m = String(l.name || "").match(/Flight (\d+)/i);
-    return { flight: m ? Number(m[1]) : null, name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
+    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
       location: (l.pad && l.pad.location && l.pad.location.name) || (typeof l.location === "string" ? l.location : null) || null };
   }).filter((l) => l.flight);
   // Never blank known information (14 Dec): an answer without a pad keeps the last known pad and location for that flight.
   const before = (state.ll2 && state.ll2.launches) || [];
   for (const l of launches) {
     const old = before.find((b) => b.flight === l.flight);
+    if (!l.timeline && old && old.timeline) l.timeline = old.timeline; // never blank a known timeline
     if (!l.pad && old && old.pad) { l.pad = old.pad; l.location = old.location || null; l.padFrom = old.padFrom || (state.ll2 && state.ll2.fetchedAt) || null; }
   }
-  state.ll2 = { fetchedAt: ctx.now, launches };
+  state.ll2 = { fetchedAt: ctx.now, launches, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
   return true;
+}
+
+/** Launch window only: the next flight's timeline from its detailed record, when the list gave none (at most every timelineEveryMinutes). */
+export async function refreshTimeline(state, ctx, flight) {
+  const l = state.ll2 && (state.ll2.launches || []).find((x) => x.flight === flight);
+  const api = ctx.cfg.raw.sources.apis.launchLibrary;
+  if (!l || !l.id || l.timeline || !api.detailUrl || !due(state.ll2.timelineAt, ctx.cfg.checker.timelineEveryMinutes, ctx.now)) return false;
+  if (Date.parse(ctx.now) > Date.parse(l.net) - 30 * 60000) return false; // only on the 5-minute ticks before T-0: stays inside the free 15 calls an hour
+  state.ll2.timelineAt = ctx.now;
+  const res = await ctx.fetch(api.detailUrl.replace("{id}", l.id), { headers: { accept: "application/json" } });
+  ctx.usage.ll2Calls++;
+  if (!res.ok) { ctx.notes.push("Launch Library timeline HTTP " + res.status); return false; }
+  l.timeline = timelineOf(await res.json());
+  return Boolean(l.timeline);
 }
 
 export async function refreshNews(state, ctx) {
