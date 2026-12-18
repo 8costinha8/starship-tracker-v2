@@ -6,10 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadConfig } from "../src/core/load-config.node.mjs";
 import { runChecker } from "../src/checker/run.mjs";
-import { normalise, buildQuery } from "../src/checker/x.mjs";
+import { normalise, buildQuery, buildQueries, fetchPosts } from "../src/checker/x.mjs";
 import { noteRepost, newCounters, countReposts } from "../src/checker/usage.mjs";
 
 const cfg = loadConfig();
+const useful = JSON.parse(readFileSync(new URL("../tests/fixtures/x-filter-useful.json", import.meta.url), "utf8"));
 const ALLOWED = ["https://api.x.com/", "https://api.x.ai/", "https://ll.thespacedevs.com/", "https://api.spaceflightnewsapi.net/"];
 
 function world() {
@@ -19,8 +20,9 @@ function world() {
     assert.ok(ALLOWED.some((a) => url.startsWith(a)), "unexpected host: " + url);
     const reply = (body, status = 200) => ({ ok: status < 400, status, text: async () => JSON.stringify(body), json: async () => body });
     if (url.startsWith("https://api.x.com/2/tweets/search/recent")) {
-      const since = new URL(url).searchParams.get("since_id");
-      const data = w.tweets.filter((t) => !since || BigInt(t.id) > BigInt(since)).sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : -1));
+      const u = new URL(url), since = u.searchParams.get("since_id");
+      const from = [...u.searchParams.get("query").matchAll(/from:(\w+)/g)].map((m) => m[1]); // like X: only the listed accounts
+      const data = w.tweets.filter((t) => !since || BigInt(t.id) > BigInt(since)).filter((t) => !w.users[t.author_id] || from.includes(w.users[t.author_id])).sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : -1));
       return reply(data.length ? { data, includes: { users: Object.entries(w.users).map(([id, username]) => ({ id, username })), media: [{ media_key: "m1", type: "photo", url: "https://pbs.twimg.com/m1.jpg", width: 1600, height: 900 }] }, meta: { newest_id: data[0].id, result_count: data.length } } : { meta: { result_count: 0 } });
     }
     if (url.startsWith("https://api.x.ai/")) {
@@ -48,9 +50,32 @@ function setup() {
   return { dir, commits, opts, read };
 }
 
-test("x: query lists every account and stays under 512 characters", () => {
+test("x: reposts are off, filtered accounts get their own keyword search with the fleet's ids, every query under 512 characters", () => {
   const q = buildQuery(cfg);
-  assert.ok(q.length < 512); assert.match(q, /from:SpaceX/); assert.doesNotMatch(q, /-is:retweet/); // reposts are news (14 Dec)
+  assert.match(q, /from:SpaceX/); assert.match(q, /-is:retweet/); // reposts off (18 Dec)
+  assert.doesNotMatch(q, /from:elonmusk|from:Blobifie/);
+  const all = buildQueries(cfg, ["B23", "S43", "B24", "S44"]);
+  assert.deepEqual(all.map((x) => x.key), ["all", "elonmusk", "Blobifie"]);
+  for (const x of all) assert.ok(x.query.length < 512, x.key + " is " + x.query.length);
+  assert.match(all[1].query, /^from:elonmusk -is:retweet \(starship OR "super heavy" OR /); assert.match(all[2].query, / OR b23 OR s43 OR b24 OR s44\)$/);
+});
+
+test("x: the filtered searches still catch every stored useful post from those accounts", () => {
+  const F = cfg.raw.sources.x.filteredSearches.accounts, ids = ["b23", "b24", "s43", "s44"];
+  const toks = (t) => " " + (t.toLowerCase().match(/[a-z0-9]+/g) || []).join(" ") + " "; // X keyword matching: whole words, any case
+  const missed = useful.posts.filter((p) => ![...F[p.handle], ...ids].some((w) => toks(p.text).includes(toks(w))));
+  assert.deepEqual(missed.map((p) => p.url), []);
+  assert.ok(useful.posts.length >= 40);
+});
+
+test("x: each search keeps its own since_id", async () => {
+  const seen = [];
+  const fetch = async (url) => { const u = new URL(url); seen.push([u.searchParams.get("query").split(" ")[0], u.searchParams.get("since_id")]);
+    const id = { "(from:SpaceX": "300", "from:elonmusk": "200", "from:Blobifie": "250" }[u.searchParams.get("query").split(" ")[0]];
+    return { ok: true, status: 200, text: async () => JSON.stringify({ meta: { newest_id: id, result_count: 0 } }) }; };
+  const r = await fetchPosts({ cfg, token: "t", sinceId: "100", sinceIds: { elonmusk: "150" }, fetch });
+  assert.deepEqual(seen, [["(from:SpaceX", "100"], ["from:elonmusk", "150"], ["from:Blobifie", "100"]]);
+  assert.deepEqual(r.newestIds, { all: "300", elonmusk: "200", Blobifie: "250" }); assert.equal(r.newestId, "300"); assert.equal(r.calls, 3);
 });
 
 test("x: normalise keeps self-replies, long text, media and quoted credit", () => {
@@ -108,7 +133,7 @@ test("checker: first run seeds Flights 16/17, merges posts, records no pushes, l
   assert.equal(st.ll2.launches[0].flight, 16);
   const u = s.read("usage.json");
   assert.equal(u.runs.length, 1);
-  assert.deepEqual([u.runs[0].xCalls, u.runs[0].xPosts, u.runs[0].aiCalls, u.runs[0].inputTokens, u.runs[0].outputTokens, u.runs[0].reasoningTokens], [1, 2, 1, 1000, 200, 150]);
+  assert.deepEqual([u.runs[0].xCalls, u.runs[0].xPosts, u.runs[0].aiCalls, u.runs[0].inputTokens, u.runs[0].outputTokens, u.runs[0].reasoningTokens], [3, 2, 1, 1000, 200, 150]); // 3 searches: all + 2 filtered
   assert.equal(u.days["2026-12-14"].runs, 1);
   assert.equal(s.commits.length, 1);
   assert.ok(existsSync(join(s.opts.dataDir, "data", "ai-log.json")));

@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
 import { cadenceInputs, shouldRunTick } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
+import { activeVehicles } from "../core/fleet.mjs";
 import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen, liveSinceOf } from "./store.mjs";
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
@@ -69,12 +70,13 @@ export async function runChecker(o) {
       const feeds = { cfg, fetch, now, usage, notes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
-      const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, fetch });
+      const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, sinceIds: st.sinceIds, vehicles: activeVehicles(d.events, nextFlights), fetch });
       usage.xCalls += x.calls; usage.xPosts += x.read; countReposts(usage, x.posts);
       keepSeen(d, x.posts, cfg);
       if (!st.liveSince) st.liveSince = liveSinceOf(d) || now; // when live checking began
       await processPosts(d, x.posts, ctx);
-      if (x.newestId) st.sinceId = x.newestId; // only after the posts are merged: a failed run reads them again
+      // only after the posts are merged: a failed run reads them again
+      if (x.newestId) { st.sinceIds = { ...(st.sinceIds || {}), ...x.newestIds }; if (!st.sinceId || BigInt(x.newestId) > BigInt(st.sinceId)) st.sinceId = x.newestId; }
       await droppedCheck(d, ctx);
     }
     const archived = archiveFlown(d, cfg, now);
