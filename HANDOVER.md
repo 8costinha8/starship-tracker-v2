@@ -46,6 +46,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 2. ~~The countdown rule is too strict.~~ **Fixed 18 Dec (PR #1):** the chip counts down on Go or TBC at hour precision or better within 7 days; Confirmed still needs Go. **18 Dec follow-up:** PR #1 only changed the rule; the chip still printed the date. The chip now shows the ticking countdown (`countdownChip`, tags in `steps.json > dates.chip.countdownTags`).
 3. **Photos on Road cards are not reliable.** Some are livestream stills or the wrong event. Bernardo wants placeholders for now (Part 2).
 4. Some small wording issues (Part 3).
+5. **Confirmed date still said NET (18 Dec, PR "Drop NET once the date is confirmed", waiting for Bernardo's yes).** `launchDateLine` now uses `dates.overviewRow.confirmed` ("20 Dec · 21:00 UK") once `dateConfirmed` is true (Go, hour or better). Launch date history lines keep NET, since they record what was said at the time.
 
 ## 5. What to do next, in order
 
