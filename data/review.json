@@ -131,6 +131,20 @@
    "vehicleKind": "booster",
    "at": "2026-12-18T15:38:58.000Z",
    "post": "https://x.com/Blobifie/status/2133950154634092792"
+  },
+  {
+   "eventId": "ev_30r4h8",
+   "type": "move",
+   "vehicleKind": "booster",
+   "at": "2026-12-18T18:39:09.000Z",
+   "post": "https://x.com/SpaceX/status/2133995501670592889"
+  },
+  {
+   "eventId": "ev_1sr4g1a",
+   "type": "to_pad",
+   "vehicleKind": "booster",
+   "at": "2026-12-18T18:39:09.000Z",
+   "post": "https://x.com/SpaceX/status/2133995501670592889"
   }
  ],
  "rejected": [

@@ -9593,6 +9593,129 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_30r4h8",
+   "vehicle": null,
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "done",
+   "place": "pad_1",
+   "at": "2026-12-18T18:39:09.000Z",
+   "atPrecision": "by",
+   "flight": 16,
+   "detail": {},
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2133995501670592889",
+     "postedAt": "2026-12-18T18:39:09.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133995501670592889",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ15aqRXoAABrxy.jpg",
+       "width": 1920,
+       "height": 1280,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ15dG-WEAAUpDL.jpg",
+       "width": 1920,
+       "height": 1280,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ15e4lWQAATKkR.jpg",
+       "width": 1920,
+       "height": 1280,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ15hniWYAAvrn_.jpg",
+       "width": 1920,
+       "height": 1079,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ15jXPW8AAPrkm.jpg",
+       "width": 1920,
+       "height": 1280,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ15kwgWcAAUpJ5.jpg",
+       "width": 1920,
+       "height": 1280,
+       "type": "photo"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HZ15aqRXoAABrxy.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-18T18:39:09.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2133995501670592889",
+    "width": 1920,
+    "height": 1280
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-18T18:45:12.883Z",
+   "updatedAt": "2026-12-18T18:45:12.883Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-18T18:39:09.000Z",
+     "post": "https://x.com/SpaceX/status/2133995501670592889",
+     "status": "done",
+     "at": "2026-12-18T18:39:09.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1sr4g1a",
+   "vehicle": null,
+   "vehicleKind": "booster",
+   "type": "to_pad",
+   "status": "done",
+   "place": "pad_1",
+   "at": "2026-12-18T18:39:09.000Z",
+   "atPrecision": "by",
+   "flight": 16,
+   "detail": {},
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2133995501670592889",
+     "postedAt": "2026-12-18T18:39:09.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2133995501670592889",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-18T18:45:12.883Z",
+   "updatedAt": "2026-12-18T18:45:12.883Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-18T18:39:09.000Z",
+     "post": "https://x.com/SpaceX/status/2133995501670592889",
+     "status": "done",
+     "at": "2026-12-18T18:39:09.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

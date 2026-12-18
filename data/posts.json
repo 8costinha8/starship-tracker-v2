@@ -13706,6 +13706,68 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2133993902692548961",
+   "url": "https://x.com/elonmusk/status/2133993902692548961",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "In case you’re wondering why Starship is made of stainless steel, which most people normally think of as too heavy for flying objects https://t.co/Md7mla1Xl1\n\n@Dogetothemoon: If you want a detailed explanation of why Elon Musk switched Starship from carbon fiber to stainless steel. https://t.co/Vw1QhocGCT",
+   "createdAt": "2026-12-18T18:32:48.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "Dogetothemoon",
+    "url": "https://x.com/Dogetothemoon/status/2133660666976469182"
+   }
+  },
+  {
+   "id": "2133995501670592889",
+   "url": "https://x.com/SpaceX/status/2133995501670592889",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Super Heavy moved to the pad at Starbase ahead of Starship Flight 16 https://t.co/PXZgbcP9oy",
+   "createdAt": "2026-12-18T18:39:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ15aqRXoAABrxy.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ15dG-WEAAUpDL.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ15e4lWQAATKkR.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ15hniWYAAvrn_.jpg",
+     "width": 1920,
+     "height": 1079,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ15jXPW8AAPrkm.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ15kwgWcAAUpJ5.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
