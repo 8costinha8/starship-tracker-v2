@@ -44,13 +44,16 @@ export function launchDateRow(ll2, trackerDates, cfg) {
   return { text: known ? row.pillNet : row.pillNone || row.pillNet, confirmed: false };
 }
 
-/** The upcoming card's chip state (steps.json > dates.chip): a Launch Library status state, else countdown at hour precision or better, else net. */
-export function chipState(ll2, dateLine, cfg) {
+/** The upcoming card's chip state (steps.json > dates.chip): a Launch Library status state, else countdown (hour precision or better, a countdown status, within countdownWithinDays), else net. */
+export function chipState(ll2, dateLine, cfg, now = Date.now()) {
   const C = cfg.raw.steps.dates.chip;
-  const st = ll2 && ll2.status && C.statusStates[typeof ll2.status === "object" ? ll2.status.name : ll2.status];
+  const name = ll2 && ll2.status && (typeof ll2.status === "object" ? ll2.status.name : ll2.status);
+  const st = name && C.statusStates[name];
   if (st) return st;
-  if (dateConfirmed(ll2, cfg)) return "countdown";
-  return "net";
+  const t = ll2 && ll2.net ? Date.parse(ll2.net) : NaN, at = typeof now === "number" ? now : Date.parse(now);
+  const counts = C.countdownStatuses.includes(name) && C.countdownPrecisions.includes(String(ll2.precision).toLowerCase()) &&
+    !Number.isNaN(t) && t - at <= C.countdownWithinDays * 86400000;
+  return counts ? "countdown" : "net";
 }
 /** The Date row shows only when the chip is not already showing the date (one home per fact). */
 export const dateRowShown = (state, cfg) => !cfg.raw.steps.dates.chip.hideDateRowWhen.includes(state);

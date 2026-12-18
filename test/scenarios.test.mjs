@@ -197,8 +197,10 @@ const RUN = {
   },
   updatesTexts: (sc, ev) => assert.deepEqual(core.updatesFeed(ev, sc.input.flights, cfg).flatMap((g) => g.items.map((i) => i.text)), sc.expect.texts),
   dateRowCases: (sc) => {
-    assert.deepEqual(sc.input.cases.map((c) => core.chipState(c.ll2, c.dateLine, cfg)), sc.expect.chip, "chip state");
-    assert.deepEqual(sc.input.cases.map((c) => core.dateRowShown(core.chipState(c.ll2, c.dateLine, cfg), cfg)), sc.expect.dateRow, "date row");
+    const now = (c) => c.now || sc.now || "2026-12-18T12:00:00Z";
+    assert.deepEqual(sc.input.cases.map((c) => core.chipState(c.ll2, c.dateLine, cfg, now(c))), sc.expect.chip, "chip state");
+    assert.deepEqual(sc.input.cases.map((c) => core.dateRowShown(core.chipState(c.ll2, c.dateLine, cfg, now(c)), cfg)), sc.expect.dateRow, "date row");
+    if (sc.expect.confirmed) assert.deepEqual(sc.input.cases.map((c) => core.dateConfirmed(c.ll2, cfg)), sc.expect.confirmed, "confirmed");
   },
   overviewRow: (sc, ev) => {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
