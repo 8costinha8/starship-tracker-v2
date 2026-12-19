@@ -14828,6 +14828,39 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134274866404831704",
+   "url": "https://x.com/Blobifie/status/2134274866404831704",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@VAMoffical Hopefully with their 7 trillion launch contracts on reusable rockets they can get things sped up. \n\nEspecially once new glenns back since it launches 48 kuipers at a time and 9X4 launches 70\n\n@VAMoffical: @Blobifie Still long way to go for amazon right?",
+   "createdAt": "2026-12-19T13:09:15.000Z",
+   "inReplyToUserId": "2122358346133180416",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134275228327149995",
+   "url": "https://x.com/Blobifie/status/2134275228327149995",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 was moved to the launch site and has since been stacked atop Booster 23!!\n\nIn just a few days we might see this very ship perform a succesfull landing in the indian ocean!! https://t.co/3POCS9nEZF https://t.co/PvWDkt8NQZ\n\n@Blobifie: Ship 43 has entered highway 3+1 and is making its way to the launch complex for launch! https://t.co/xQla6WUpp2 https://t.co/HLGJrl4TaR",
+   "createdAt": "2026-12-19T13:10:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134274918275825664/img/IYcdbciYfwneSiqi.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134181294401851895"
+   }
   }
  ]
 }
