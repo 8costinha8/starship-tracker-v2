@@ -12733,6 +12733,99 @@
           ]
         ]
       }
+    },
+    {
+      "name": "general: Pad activity is one card on top, Stacking folds into it as earlier updates, newest first",
+      "fn": "generalSectionCase",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-11T12:00:00Z",
+      "input": {
+        "flight": 16,
+        "vehicles": [
+          "B23",
+          "S43"
+        ],
+        "ll2": {
+          "flight": 16,
+          "pad": "Orbital Launch Pad B"
+        }
+      },
+      "events": [
+        {
+          "id": "p1",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-08T10:00:00Z",
+          "place": "pad_2",
+          "detail": {
+            "task": "deluge_test"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/p1",
+              "postedAt": "2026-12-08T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b23-stk",
+          "type": "stacked",
+          "vehicle": "B23",
+          "status": "done",
+          "at": "2026-12-09T10:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/b23",
+              "postedAt": "2026-12-09T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "s43-stk",
+          "type": "stacked",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-10T10:00:00Z",
+          "place": "pad_2",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/s43",
+              "postedAt": "2026-12-10T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 3,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "milestones": [
+          "pad",
+          "date",
+          "licence",
+          "airspace"
+        ],
+        "text": "Ship 43: Stacked on Pad 2",
+        "history": 2,
+        "photo": null
+      }
     }
   ]
 }

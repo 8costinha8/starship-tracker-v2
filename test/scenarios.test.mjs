@@ -272,6 +272,14 @@ const RUN = {
       .map((c) => [c.milestone, c.photo.credit, c.photo.creditUrl, (core.mainSource(c.event) || {}).url || null]);
     assert.deepEqual(got, sc.expect.cards);
   },
+  generalSectionCase: (sc, ev) => {
+    const g = core.generalSection(core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2, []), core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg), cfg);
+    assert.deepEqual(g.map((c) => c.milestone), sc.expect.milestones);
+    assert.equal(g[0].text, sc.expect.text);
+    assert.equal(g[0].history.length, sc.expect.history);
+    assert.ok(Date.parse(g[0].history[0].at) > Date.parse(g[0].history[1].at), "earlier updates newest first");
+    assert.equal(g[0].photo, sc.expect.photo);
+  },
   generalFromVehiclesCase: (sc, ev) => {
     const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && c.photo.placeholder]);
     assert.deepEqual(got, sc.expect.cards);

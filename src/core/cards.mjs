@@ -1,7 +1,7 @@
 // Road page display rules for vehicle cards (config/cards.json, 18 Dec). Display only: it never changes the record,
 // the pill's rows or what the checker stores. Rules by milestone and vehicle type, so every future vehicle follows them.
 import { vehicleKind, vehicleName, fill, byTimeDesc } from "./util.mjs";
-import { oneCardPerCategory } from "./steps.mjs";
+import { oneCardPerCategory, histLine } from "./steps.mjs";
 
 const rulesOf = (cfg) => cfg.cards || { categories: {} };
 const catOf = (cfg, milestone) => rulesOf(cfg).categories[milestone] || {};
@@ -60,3 +60,27 @@ export function generalFromVehicles(vehicles, cfg) {
   cards.sort(byTimeDesc);
   return oneCardPerCategory(cards, cfg).map((c) => ({ ...c, photo: cardPhoto(c, null, cfg) }));
 }
+
+/**
+ * The General card as shown (Bernardo, 19 Dec): a category in cards.json > general.joins folds into its host (Stacking into Pad activity),
+ * so there is one card: the newest update is the headline and the rest are its earlier updates, newest first. Then general.order puts the rows
+ * in place (Pad activity on top); rows it does not name keep their order after those.
+ */
+export function generalSection(rows, fromVehicles, cfg) {
+  const G = rulesOf(cfg).general || {};
+  let list = [...rows, ...fromVehicles];
+  for (const [from, into] of Object.entries(G.joins || {})) {
+    const host = list.find((c) => c.milestone === into), guests = list.filter((c) => c.milestone === from);
+    if (!host || !guests.length) continue;
+    const dated = [host, ...guests].filter((c) => c.at).sort(byTimeDesc), head = dated[0];
+    const lines = dated.flatMap((c) => [...(c === head ? [] : [histLine(c.text, c.at, cfg, urlOf(c))]), ...(c.history || [])]);
+    const seen = new Set([head.text.trim().toLowerCase()]);
+    const history = lines.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0))
+      .filter((h) => { const k = (h.text || h.line || "").trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    const merged = { ...head, kind: host.kind, milestone: into, history, photo: head === host ? host.photo : null };
+    list = list.filter((c) => c.milestone !== from).map((c) => (c === host ? merged : c));
+  }
+  const order = G.order || [], rank = (c) => { const i = order.indexOf(c.milestone); return i < 0 ? order.length : i; };
+  return list.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => c);
+}
+const urlOf = (c) => { const s = c.event && c.event.sources; return (s && s[0] && s[0].url) || null; };
