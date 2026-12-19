@@ -22,7 +22,7 @@ Two refinements from Phase 5: more than `checker.json > pushes.maxPerRun` (3) ne
 ## Live flight alerts (18 Dec, for Flight 16)
 
 Built from a review of v1's Flight 15 push log, not copied. Config: `steps.json > liveFlight`, `launch.pushOncePerFlight`, `pushTrust`; code: `src/core/live.mjs`, `push.mjs`.
-- **Liftoff** comes from Launch Library's In Flight status, merged before X is read, so it goes out even if X or the AI fails. Once per flight.
+- **Liftoff** comes from Launch Library's In Flight status, merged before X is read, so it goes out even if X or the AI fails. Once per flight. It also raises a liftoff that a post reported as "happening" to done, because the mission end (archive, log card, photo story) needs a done launch; the replay test checks Flight 16 is archived 2 hours after the catch.
 - **Each stage's result** (caught, splashed down, lost) pushes once per vehicle, only when trusted: SpaceX, FAA or Elon, or two core trackers agreeing (`pushTrust`). Trust counts only sources that reported the current status (sources carry `status`). A later SpaceX/FAA/Elon post with a different result sends one "Correction" push. Filling in the first result after the heads-up is not a correction.
 - **The ship gets one heads-up** when its deorbit burn is reported ("Ship 43 is coming home. Watch live"), with the same trust as a result. The booster's is silent, because it lands minutes after liftoff.
 - Flight phases (hot staging, orbit) don't push. There is no separate "Flight complete" push. A splashdown with no place named says "Splashed down".

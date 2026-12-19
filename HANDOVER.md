@@ -48,6 +48,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 - **Docs (18 Dec):** the technical guide is split into `guide/` by topic and brought up to date (section 6).
 - **Duplicate pushes fixed (19 Dec, Bernardo asked to push straight away).** Ship 43's roll to Pad 2 pushed three times overnight (a `move` event, then the `to_pad` step, then the arrival 90 min later) and the 08:45 recap repeated all three; the recap was also not logged. Now one push per piece of news across events and sources (`steps.json > pushDedupe`, guide 06), the recap lists each piece once and is logged in `pushes.json`. The Flight 15 launch night replay is now a permanent test (`test/replay.test.mjs`): liftoff, booster result, ship heads-up and catch, once each.
 
+- **Stuck flight fix (19 Dec, PR 36, Bernardo's card: merge now).** If a post reported liftoff as "happening" before Launch Library, the launch never became done, so no archive, log card or photo story. Launch Library's In Flight now raises it to done (`core/live.mjs`). The Flight 15 replay also checks Flight 16 is archived 2 h after the catch. Gaps 2 (upcoming card during flight) and 3 (flight phases merging) from the flight journey page are still open, for after Flight 16.
+
 **Broken or not right**
 1. ~~The checker was blind from 17 Dec 22:30.~~ **Fixed 18 Dec:** Bernardo topped up X credits; the 14:00 run read the 148 missed posts and merged 42 events. Alerts still don't reach him until Phase 5. X returns HTTP 402 "credits depleted", and v1 is hit the same way because the credit balance is shared across Bernardo's X account. Only Bernardo can fix this by topping up. The v2 health alert is recorded with `sent: false`, because alerts only go out from Phase 5, so nobody was told. **Flight 16 is NET 20 Dec, 21:00 UTC** (Launch Library status Go as of 18 Dec), so this matters now.
 2. ~~The countdown rule is too strict.~~ **Fixed 18 Dec (PR #1):** the chip counts down on Go or TBC at hour precision or better within 7 days; Confirmed still needs Go. **18 Dec follow-up:** PR #1 only changed the rule; the chip still printed the date. The chip now shows the ticking countdown (`countdownChip`, tags in `steps.json > dates.chip.countdownTags`).
@@ -59,6 +61,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 7. **Confirmed launch date glows (19 Dec, PR 30, Bernardo asked, verified live).** Once `dateConfirmed` is true, General's Launch date card gets the same done glow as the FAA licence card, in the date yellow (`generalCards` sets `confirmed`; `RoadPost` treats it as done).
 
 8. **Road tiles open the vehicle cards (19 Dec, PR 33, Bernardo's card: push live now, verified live).** Tapping a "Where they are now" tile grows that vehicle's cards out in one panel below; tapping the other switches; everything, General included, starts closed; deep links open what they name (`src/app/panels.js`, `VehicleMorph.jsx`, guide 07 items 3, 4, 6). Checked at iPhone size in Chromium only; Bernardo to check in Safari.
+
+9. **Raptor removed from the app (19 Dec, PR 38, Bernardo: merge).** `cards.json categories.engines.removed` plus the dot gone from `steps.json progressChip.dots`: no Raptor dot or overview row (pill reads 5 of 5), no Raptor boxes on past Road cards (`shownRoad`, Flights 1-15 too), no Updates line, and its push is silent. The step stays for implied logic.
 
 ## 5. What to do next, in order
 

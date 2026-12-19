@@ -228,7 +228,7 @@
       "push": {
         "planned": "silent",
         "happening": "silent",
-        "done": "normal",
+        "done": "silent",
         "aborted": "silent",
         "cancelled": "silent"
       },
@@ -1252,15 +1252,11 @@
     "_arrivalJoinsTripFrom": "An arrival at a broader place of these kinds (Kennedy Space Center) on the same site as the open trip's destination completes that trip (Booster 24: 'arrived at Kennedy Space Center' = in the Gigabay). An arrival posted after the vehicle set off again is never a repeat of its earlier arrival."
   },
   "progressChip": {
-    "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
+    "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's dots so it stays familiar, minus Raptor (removed from the app, Bernardo, 19 Dec: see cards.json categories.engines). Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
     "dots": [
       {
         "milestone": "cryo",
         "from": "steps:cryo"
-      },
-      {
-        "milestone": "engines",
-        "from": "steps:engines"
       },
       {
         "milestone": "static",

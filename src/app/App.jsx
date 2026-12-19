@@ -14,6 +14,7 @@ import { daysBetween, daysLabel } from "./format.js";
 import { motion, reduceMotion } from "./theme.js";
 import { storySlots } from "../core/story.mjs";
 import { logFlights, upcomingFacts } from "../core/autolog.mjs";
+import { shownRoad } from "../core/overview.mjs";
 import { cfg } from "./cfg.js";
 
 const WIDE = "(min-width: 900px)";
@@ -47,7 +48,7 @@ export default function App() {
   const flights = useMemo(() => logFlights(written, data && data.flightsAuto, (n) => data && storySlots(data.stories, n, cfg), upcomingInfo, cfg), [data]);
   const nextFlight = (flights.length ? flights[0].n : 0) + 1;
   const model = useMemo(() => liveModel(data, nextFlight, now), [data, nextFlight, now]);
-  const shownFlights = useMemo(() => flights.map((f) => { const a = data && data.flightsAuto.find((x) => x.flight === f.n && x.road); return a ? { ...f, road: a.road } : f; }), [data, flights]);
+  const shownFlights = useMemo(() => flights.map((f) => { const a = data && data.flightsAuto.find((x) => x.flight === f.n && x.road); const road = shownRoad(a ? a.road : f.road, cfg); return road === f.road ? f : { ...f, road }; }), [data, flights]);
   // Deep links: #/road/16/B23?m=static_fire&e=<id>, #/updates. A tap on a milestone line goes through the same path.
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
   const goTo = useCallback((link) => {

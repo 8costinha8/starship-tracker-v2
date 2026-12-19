@@ -6,14 +6,15 @@ import { vehicleKind } from "./util.mjs";
 
 /**
  * Launch drafts for the next flight once Launch Library says it has lifted off: one per vehicle flying on it
- * that has no liftoff on record yet. They go through the same merge and push rules as a post.
+ * that has no done liftoff on record yet. They go through the same merge and push rules as a post.
  * @param ll2Launches state.ll2.launches ([{ flight, net, status }])
  */
 export function liftoffDrafts(events, ll2Launches, flight, cfg, now) {
   const L = cfg.raw.steps.liveFlight;
   const l = (ll2Launches || []).find((x) => x.flight === flight);
   if (!l || !l.net || !L.liftoffStatuses.includes(l.status)) return [];
-  const flown = (v) => events.some((e) => e.type === "launch" && e.flight === flight && e.vehicle === v && (e.status === "happening" || e.status === "done"));
+  // Only a done liftoff counts: a post read as "happening" is raised to done by this draft, so the mission can end (archive, log card, story)
+  const flown = (v) => events.some((e) => e.type === "launch" && e.flight === flight && e.vehicle === v && e.status === "done");
   const vehicles = activeVehicles(events, [flight]).filter((v) => !flown(v));
   const source = { handle: L.source.handle, url: L.source.url, postedAt: now, credit: L.source.credit, creditUrl: null, media: [], factTier: "confirmed", photoRank: 99 };
   return vehicles.map((v) => ({ vehicle: v, vehicleKind: vehicleKind(v), type: "launch", status: "done", place: null, at: l.net, atPrecision: "minute", flight, detail: {}, source }));
