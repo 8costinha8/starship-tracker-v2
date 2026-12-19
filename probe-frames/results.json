@@ -1,0 +1,15 @@
+[
+ {
+  "id": "2131794819584491979",
+  "video": "https://video.twimg.com/amplify_video/2131794209266892800/vid/avc1/3840x2160/6xaqqtXvWaMqUq-e.mp4",
+  "frames": 62,
+  "best": 58,
+  "at": 29,
+  "score": {
+   "mean": 128.72229166666668,
+   "sharp": 2252.489930955121,
+   "bright": 0.21430555555555555,
+   "score": 67.80246023804698
+  }
+ }
+]
