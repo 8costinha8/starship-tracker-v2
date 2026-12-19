@@ -41,7 +41,7 @@ function flightModel(events, state, f, now) {
   const dateLine = core.launchDateLine(ll2, trackers, cfg);
   const vehicles = core.vehiclesForFlight(events, f).map((v) => {
     const next = v.removed ? null : core.vehicleNext(events, v.id, cfg, now);
-    const cards = core.vehicleCards(events, v.id, cfg, next);
+    const cards = core.displayCards(core.vehicleCards(events, v.id, cfg, next), v.id, cfg);
     return { ...v, count: core.updateCount(cards, cfg), name: core.vehicleName(v.id), tile: core.trackerTile(events, v.id, cfg, now), nextLine: v.removed ? null : core.nextLine(events, v.id, cfg, now), cards };
   });
   const ids = vehicles.map((v) => v.id);
@@ -51,7 +51,7 @@ function flightModel(events, state, f, now) {
     flight: f, ll2, dateLine, vehicles, lastPost,
     site: core.flightSite(ll2, cfg),
     nextLines: core.flightNextLines(events, f, cfg, now),
-    general: core.generalCards(events, f, cfg, now, ll2, trackers),
+    general: [...core.generalCards(events, f, cfg, now, ll2, trackers), ...core.generalFromVehicles(core.vehiclesForFlight(events, f).filter((v) => !v.removed).map((v) => ({ id: v.id, cards: core.vehicleCards(events, v.id, cfg) })), cfg)],
     rows: core.overviewRows(events, f, cfg, now, ll2),
     chip: core.progressChip(events, f, cfg, dateLine, ll2),
     next: core.nextMove(events, f, cfg, now),

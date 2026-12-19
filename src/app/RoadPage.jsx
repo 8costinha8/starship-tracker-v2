@@ -6,7 +6,7 @@ import { T, fill, agoText, ukTime, mainSource } from "./live.js";
 import { sinceLabel } from "../core/index.mjs";
 
 /** A General card row as a Road card (date line, licence, notices). */
-const generalCard = (g) => ({ history: g.history || null, kind: g.kind, milestone: g.milestone, text: g.text, date: g.date || "", event: g.event || null, type: g.event ? g.event.type : g.milestone === "date" ? "launch_date" : g.milestone });
+const generalCard = (g) => ({ history: g.history || null, kind: g.kind, milestone: g.milestone, text: g.text, date: g.date || "", event: g.event || null, photo: g.photo, type: g.event ? g.event.type : g.milestone === "date" ? "launch_date" : g.milestone });
 
 /** Updates page (#/updates): record entries, newest first, grouped by London day. */
 function UpdatesList({ groups, onRoad, flight }) {

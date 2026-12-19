@@ -11250,6 +11250,231 @@
           null
         ]
       }
+    },
+    {
+      "name": "photos: every card starts from its category's standard photo, chosen by vehicle type",
+      "fn": "displayCardsCase",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "B23"
+      },
+      "expect": {
+        "cards": [
+          [
+            "pad",
+            "standard: images/standard/pad-booster.jpg"
+          ],
+          [
+            "cryo",
+            "standard: images/standard/cryo-booster.jpg"
+          ]
+        ]
+      },
+      "events": [
+        {
+          "id": "b23-stk",
+          "type": "stacked",
+          "vehicle": "B23",
+          "status": "done",
+          "at": "2026-12-09T10:00:00Z",
+          "place": "pad_2"
+        }
+      ]
+    },
+    {
+      "name": "photos: a SpaceX photo replaces the standard; a photographer's photo does not yet",
+      "fn": "displayCardsCase",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "events": [
+        {
+          "id": "s43-sf2",
+          "type": "static_fire",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-05T16:15:00Z",
+          "place": "masseys",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/sf.jpg",
+            "rank": 1,
+            "credit": "SpaceX"
+          }
+        },
+        {
+          "id": "s43-cryo2",
+          "type": "cryo",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-10-26T10:00:00Z",
+          "place": "masseys",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/cryo.jpg",
+            "rank": 2,
+            "credit": "RGVaerialphotos"
+          }
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "static",
+            "real: https://pbs.twimg.com/media/sf.jpg"
+          ],
+          [
+            "cryo",
+            "standard: images/standard/cryo-ship.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cards: Raptor, Stacking and Launch leave the vehicle cards; a category with no standard photo shows a labelled placeholder",
+      "fn": "displayCardsCase",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-11T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "events": [
+        {
+          "id": "s43-eng",
+          "type": "engines",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-03T10:00:00Z",
+          "place": "mega_bay_2"
+        },
+        {
+          "id": "s43-stk",
+          "type": "stacked",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-10T10:00:00Z",
+          "place": "pad_2"
+        },
+        {
+          "id": "b23-stk",
+          "type": "stacked",
+          "vehicle": "B23",
+          "status": "done",
+          "at": "2026-12-09T10:00:00Z",
+          "place": "pad_2"
+        },
+        {
+          "id": "s43-pl",
+          "type": "payload_loading",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-11-01T10:00:00Z",
+          "place": "masseys"
+        },
+        {
+          "id": "s43-launch",
+          "type": "launch",
+          "vehicle": "S43",
+          "status": "planned",
+          "at": "2026-12-20T21:00:00Z",
+          "place": "pad_2"
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "pad",
+            "standard: images/standard/pad-ship.jpg"
+          ],
+          [
+            "static",
+            "standard: images/standard/static-ship.jpg"
+          ],
+          [
+            "other",
+            "placeholder: Update photo to come"
+          ],
+          [
+            "cryo",
+            "standard: images/standard/cryo-ship.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "general: Stacking joins the General card, one card naming each vehicle, with a placeholder photo",
+      "fn": "generalFromVehiclesCase",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-11T12:00:00Z",
+      "input": {
+        "vehicles": [
+          "B23",
+          "S43"
+        ]
+      },
+      "events": [
+        {
+          "id": "s43-eng",
+          "type": "engines",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-03T10:00:00Z",
+          "place": "mega_bay_2"
+        },
+        {
+          "id": "s43-stk",
+          "type": "stacked",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-10T10:00:00Z",
+          "place": "pad_2"
+        },
+        {
+          "id": "b23-stk",
+          "type": "stacked",
+          "vehicle": "B23",
+          "status": "done",
+          "at": "2026-12-09T10:00:00Z",
+          "place": "pad_2"
+        },
+        {
+          "id": "s43-pl",
+          "type": "payload_loading",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-11-01T10:00:00Z",
+          "place": "masseys"
+        },
+        {
+          "id": "s43-launch",
+          "type": "launch",
+          "vehicle": "S43",
+          "status": "planned",
+          "at": "2026-12-20T21:00:00Z",
+          "place": "pad_2"
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "stack",
+            "Ship 43: Stacked on Pad 2",
+            "Stacking photo to come"
+          ]
+        ]
+      }
     }
   ]
 }

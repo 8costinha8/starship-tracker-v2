@@ -1,5 +1,5 @@
 // Node-only helper (checker + tests). The browser imports the same JSON files through Vite instead.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { makeCfg } from "./config.mjs";
@@ -15,5 +15,6 @@ export function loadConfig(configDir = join(here, "..", "..", "config")) {
     sources: read(configDir, "sources.json"),
     words: read(configDir, "words.json"),
     checker: read(configDir, "checker.json"),
+    cards: existsSync(join(configDir, "cards.json")) ? read(configDir, "cards.json") : null,
   });
 }
