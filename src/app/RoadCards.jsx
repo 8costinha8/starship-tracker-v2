@@ -61,13 +61,13 @@ export function RoadPost({ c, hl }) {
   const photo = c.photo !== undefined ? c.photo : ev && ev.photo, slim = !(photo && (photo.placeholder || photo.url));
   const link = ev && main && <SourceLink url={main.url} />;
   return (
-    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (slim ? " post-slim" : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
+    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (slim ? " post-slim" + (c.history && c.history.length && !date ? " slim-bu-top" : "") : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
       data-ms={c.milestone} data-step={c.type || undefined} data-entry={ev ? ev.id : undefined}>
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
       {slim ? <>
-        {/* No photo (19 Dec): the arrow sits beside the sentence and the Earlier updates row is always kept, so every slim card is the same height. */}
+        {/* No photo (19 Dec): the arrow sits beside the sentence; Earlier updates takes the date's top-right spot (under the text if the card has a date), so slim cards share one height. */}
         <div className="slim-row"><p className="post-text">{c.text}</p>{link}</div>
-        <div className="card-foot slim-foot"><History items={c.history} /></div>
+        {c.history && c.history.length ? <div className="card-foot slim-foot"><History items={c.history} /></div> : null}
       </> : <>
         <p className="post-text">{c.text}</p>
         <CardPhoto photo={photo} />
