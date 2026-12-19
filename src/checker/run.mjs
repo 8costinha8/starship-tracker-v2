@@ -15,6 +15,7 @@ import { refreshLaunchLibrary, refreshNews, refreshTimeline } from "./feeds.mjs"
 import { processPosts, mergeLiftoff } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
+import { autoFlown } from "../core/autolog.mjs";
 import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
 import { deliver } from "./deliver.mjs";
@@ -46,7 +47,8 @@ export async function runChecker(o) {
   st.ll2 = fresher(st.ll2, cache.ll2); st.news = fresher(st.news, cache.news);
   if (!st.ll2) delete st.ll2;
   if (!st.news) delete st.news;
-  const lastFlown = o.lastFlownFlight ?? lastFlownFlight(), nextFlights = [lastFlown + 1, lastFlown + 2];
+  // the newest log card: hand-written (content/flights) or automatic once a mission ended (cards.json > autoLog)
+  const lastFlown = Math.max(o.lastFlownFlight ?? lastFlownFlight(), autoFlown(d.flightsAuto.flights, cfg)), nextFlights = [lastFlown + 1, lastFlown + 2];
   seedAssignments(d, cfg, now);
   const tick = shouldRunTick({ ...cadenceInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], now, cfg), now, lastRunAt: st.lastRunAt }, cfg);
   if (mode === "run" && !o.force) {

@@ -4,6 +4,7 @@
 import { hoursBetween } from "../core/util.mjs";
 import { vehiclesForFlight } from "../core/fleet.mjs";
 import { archivedRoad } from "../core/overview.mjs";
+import { logFacts } from "../core/autolog.mjs";
 
 /** When the flight's mission ended (ISO), or null while it is still flying. */
 export function missionEndAt(events, launch) {
@@ -30,7 +31,8 @@ export function archiveFlown(d, cfg, now) {
     d.events = d.events.filter((e) => !moved.includes(e));
     // From Flight 16 on the past card's Road is built from the record (Flights 1-15 keep content/flights road blocks)
     const road = l.flight >= cfg.checker.archivedRoadFrom ? archivedRoad(moved, l.flight, cfg) : null;
-    d.flightsAuto.flights.push({ flight: l.flight, launchedAt: l.at, vehicles, road });
+    // log: what the automatic log card is built from (config/cards.json > autoLog)
+    d.flightsAuto.flights.push({ flight: l.flight, launchedAt: l.at, vehicles, road, log: logFacts(moved, l.flight, cfg, ((d.state && d.state.ll2 && d.state.ll2.launches) || []).find((x) => x.flight === l.flight)) });
     done.push(l.flight);
   }
   return done;

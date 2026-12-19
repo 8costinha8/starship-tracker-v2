@@ -9,6 +9,7 @@ export * from "./push.mjs";
 export * from "./merge.mjs";
 export * from "./photos.mjs";
 export * from "./story.mjs";
+export * from "./autolog.mjs";
 export * from "./cards.mjs";
 export * from "./sources.mjs";
 export * from "./dates.mjs";

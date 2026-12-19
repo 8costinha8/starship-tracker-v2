@@ -106,7 +106,7 @@ a.watch-badge-live:active { transform: scale(.96); }
 .photo-credit { position: absolute; right: 8px; bottom: 6px; font-size: 9.5px; letter-spacing: .02em; color: rgba(228,234,246,.65); z-index: 1; }
 .photo-thumb .photo-credit { display: none; } /* keep the small thumbnail clean; credit shows on the bigger gallery images */
 .photo.tappable { cursor: pointer; }
-.story-empty { background: rgba(255,255,255,.04); border: 1px dashed rgba(142,163,212,.28); } /* flight story slot with no photo yet */
+.photo-empty, .story-empty { background: rgba(255,255,255,.04); border: 1px dashed rgba(142,163,212,.28); } /* flight story slot with no photo yet */
 
 /* lightbox */
 .lightbox {

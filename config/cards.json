@@ -29,6 +29,31 @@
     "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card next to Pad activity.", "show": false, "home": "general" },
     "flight": { "_about": "Launch and Landing leave the vehicle cards; their photos belong to the flight log.", "show": false, "home": "flightLog" }
   },
+  "autoLog": {
+    "_about": "Automatic flight log (Bernardo, 19 Dec 2026). When a flight's mission ends and the checker archives it, the log card is built from the record with these fixed patterns, and the upcoming card moves to the next flight at once. A hand-written content/flights/N.json still wins. Outcome: the ship leads (lost after reaching space, one of spacePhases = partial; lost before = failure; no ship result = no pill); ship home = success, or partial when the booster was lost (boosterLostIsPartial, Bernardo's card 19 Dec). Thumbnail: the first filled flight story slot in thumbSlots, else an empty box. upcoming: used when content/upcoming/N.json is missing ({block} from the previous log card, {nth} = 17th). enabled: false restores the old logic (log card and next flight only once someone adds content/flights/N.json). src/core/autolog.mjs.",
+    "enabled": true,
+    "fromFlight": 16,
+    "spacePhases": ["ship_orbit", "payload_deploy", "reentry"],
+    "boosterLostIsPartial": true,
+    "padUnknown": "Pad to come",
+    "headline": {
+      "success": "Flight {n} succeeds from {pad}",
+      "partial": "Flight {n} reaches space from {pad}",
+      "failure": "Flight {n} ends early",
+      "none": "Flight {n} has flown"
+    },
+    "results": {
+      "caught": "{vehicle} was caught by the tower.",
+      "splashdown": "{vehicle} splashed down in the {place}.",
+      "splashdownAnywhere": "{vehicle} splashed down.",
+      "lost": "{vehicle} was lost."
+    },
+    "thumbSlots": ["liftoff", "landing", "booster_return", "ship_in_space", "hot_staging", "climbing", "reentry", "rollout"],
+    "upcoming": {
+      "vehicleLabel": "Vehicle {block}",
+      "note": "{nth} test flight of the two-stage Starship launch vehicle."
+    }
+  },
   "flightStory": {
     "_about": "Flight log photo story (Bernardo, 19 Dec 2026). Eight slots per flown flight, in this order, shown in the flight's existing photo carousel. Only new X photos: any source with a photoRank can fill a slot, lower rank wins (SpaceX 1 replaces any lower-ranked photo), equal rank goes to the larger landscape photo, and a tie keeps the photo in place. A slot with no photo stays an empty box, never a standard photo. A photo reaches a slot only through an event it shows (photoOfThis) that matches the slot, posted between beforeHours before liftoff and openHours after it; after that the story is frozen. enabled: false switches the checker step and the strip off together. Built by src/core/story.mjs into data/flights-auto.json > stories.",
     "enabled": true,
