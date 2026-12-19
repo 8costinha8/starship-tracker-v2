@@ -5436,6 +5436,94 @@
       }
     },
     {
+      "name": "merge: each flight phase is its own moment (ascent, hot staging, ship in space), a repeat post of one phase joins it",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-20T21:30:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "flight_event",
+            "status": "done",
+            "at": "2026-12-20T21:01:00Z",
+            "flight": 16,
+            "detail": {
+              "phase": "ascent"
+            },
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/1",
+              "postedAt": "2026-12-20T21:01:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "type": "flight_event",
+            "status": "done",
+            "at": "2026-12-20T21:03:00Z",
+            "flight": 16,
+            "detail": {
+              "phase": "hot_staging"
+            },
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/2",
+              "postedAt": "2026-12-20T21:03:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "type": "flight_event",
+            "status": "done",
+            "at": "2026-12-20T21:03:00Z",
+            "flight": 16,
+            "detail": {
+              "phase": "hot_staging"
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/3",
+              "postedAt": "2026-12-20T21:03:00Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          },
+          {
+            "type": "flight_event",
+            "status": "done",
+            "at": "2026-12-20T21:10:00Z",
+            "flight": 16,
+            "detail": {
+              "phase": "ship_orbit"
+            },
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/4",
+              "postedAt": "2026-12-20T21:10:00Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 3
+      }
+    },
+    {
       "name": "(14 Dec: Pad activity describes pad work) overview: the pad row says where the vehicles are now (a booster back in production after its roll-out is not at the pad)",
       "fn": "overviewRow",
       "use": [

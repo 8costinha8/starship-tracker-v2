@@ -37,6 +37,7 @@ export function sameEvent(ex, d, cfg) {
   }
   if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
+  if (a.phase && b.phase && a.phase !== b.phase) return false; // ascent, hot staging, ship in space = three moments of one flight
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
   const hours = (cfg && cfg.merge && cfg.merge.matchHours) || { default: 12 };
   return Math.abs(hoursBetween(ex.at, d.at)) <= (hours[d.type] ?? hours.default);
