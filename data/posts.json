@@ -14625,6 +14625,111 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134247623217356863",
+   "url": "https://x.com/NASASpaceflight/status/2134247623217356863",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "LAUNCH! SpaceX Falcon 9 B1080-30 launches LF-04 from SLC-40, Cape Canaveral, Florida. https://t.co/x0Z3J8wSPa https://t.co/nrq2T5Y5EC\n\n@SpaceX: Watch Falcon 9 launch the @AmazonLeo LF-04 mission to orbit https://t.co/HYSwLaAuKM",
+   "createdAt": "2026-12-19T11:21:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134247447492747264/img/tU2kcogwkC4-Q-Ui.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134243835261989337"
+   }
+  },
+  {
+   "id": "2134249044952457540",
+   "url": "https://x.com/Blobifie/status/2134249044952457540",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Touchdown of Falcon 9 B1080 completing its 30th launch and landing to date!! https://t.co/KyqzC88mhB https://t.co/4uDmdIO6vX\n\n@Blobifie: MECO, Stage Separation, And 2nd stage ignition!!\n\nNo views of the 2nd stage because amazon is weird about showing LEO sats live for everyone BUT ariane space. https://t.co/BtX2sizLhH https://t.co/VXGSrZC7FK",
+   "createdAt": "2026-12-19T11:26:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5gL2sa8AApDc-.jpg",
+     "width": 1493,
+     "height": 830,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134247650052739392"
+   }
+  },
+  {
+   "id": "2134249162304557263",
+   "url": "https://x.com/SpaceX/status/2134249162304557263",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Falcon 9’s first stage has landed on the A Shortfall of Gravitas droneship https://t.co/wz8pNbC9ID",
+   "createdAt": "2026-12-19T11:27:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134249100769947648/img/auuUqiFjkOhOsqLy.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134249444413493684",
+   "url": "https://x.com/NASASpaceflight/status/2134249444413493684",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And booster touchdown. https://t.co/ViRkm9sJpx",
+   "createdAt": "2026-12-19T11:28:14.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134249270098239489/img/5rs7joZrN6Rm6hwh.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134249609539314155",
+   "url": "https://x.com/Blobifie/status/2134249609539314155",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "And we also have confirmation of a good parking orbit!\n\nWith this launch, the total amount of amazon LEO sattellites launched into orbit is now at 456/3236!! https://t.co/bDG81yN4zA https://t.co/w2OdrfTiiE\n\n@Blobifie: Touchdown of Falcon 9 B1080 completing its 30th launch and landing to date!! https://t.co/KyqzC88mhB https://t.co/4uDmdIO6vX",
+   "createdAt": "2026-12-19T11:28:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5gPVYbkAAe3R1.jpg",
+     "width": 1493,
+     "height": 830,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ5gWHdboAExrzA.jpg",
+     "width": 1493,
+     "height": 830,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134249044952457540"
+   }
   }
  ]
 }
