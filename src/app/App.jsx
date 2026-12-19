@@ -73,12 +73,15 @@ export default function App() {
   const closeAbout = useCallback(() => setAboutOpen(false), []);
   const closeLightbox = useCallback(() => setLightbox(null), []);
 
-  // Every page opens clean (phone): once the Road page covers the log, fold every open card, drawer and list.
+  // Every page opens clean. Phone: once the Road page covers the log, fold every open card, drawer and list.
+  // Desktop: the log stays on screen, so it folds whenever you go to the Road column (chip, milestone or link).
+  const foldLog = () => { pending.current = null; setOpenId(null); setLogGen((g) => g + 1); };
   useEffect(() => {
     if (!feedOpen || wide) return;
-    const t = setTimeout(() => { pending.current = null; setOpenId(null); setLogGen((g) => g + 1); }, SLIDE_MS + 30);
+    const t = setTimeout(foldLog, SLIDE_MS + 30);
     return () => clearTimeout(t);
   }, [feedOpen, wide]);
+  useEffect(() => { if (wide && route.at && route.page !== "log") foldLog(); }, [route]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const register = (n, el) => { if (el) cardEls.current[n] = el; };
   // One card open at a time. Tapping the open card closes it in place.
@@ -223,6 +226,7 @@ export default function App() {
   // Phone: open the Road page. Desktop: Road is already on screen, so glide its column to the top and flash it.
   const openRoad = () => {
     if (!wide) { setFeedOpen(true); return; }
+    foldLog();
     const p = feedScroll.current; if (!p) return;
     p.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
     const pane = p.closest(".feed-pane");
