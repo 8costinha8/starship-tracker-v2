@@ -87,6 +87,14 @@
    "vehicle": "B24",
    "status": "happening",
    "reason": "unknown type (review as newType)"
+  },
+  {
+   "at": "2026-12-19T05:20:20.395Z",
+   "post": "https://x.com/TrackingTheSB/status/2134153439047467302",
+   "type": "unknown",
+   "vehicle": "S6",
+   "status": "planned",
+   "reason": "unknown type (review as newType)"
   }
  ],
  "unnamed": [
