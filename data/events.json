@@ -9090,7 +9090,9 @@
    "at": "2026-12-19T06:46:53.000Z",
    "atPrecision": "minute",
    "flight": 16,
-   "detail": {},
+   "detail": {
+    "from": "mega_bay_2"
+   },
    "certainty": "reported",
    "sources": [
     {
@@ -9131,6 +9133,42 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134179708858454118",
+     "postedAt": "2026-12-19T06:51:08.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134179708858454118",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4hFHAXQAA5Ydg.jpg",
+       "width": 722,
+       "height": 528,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134181294401851895",
+     "postedAt": "2026-12-19T06:57:26.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134143454599131608",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4idU9aAAARnpm.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -9144,7 +9182,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-19T06:50:11.796Z",
+   "updatedAt": "2026-12-19T07:05:17.143Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",

@@ -14293,6 +14293,45 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134179708858454118",
+   "url": "https://x.com/TrackingTheSB/status/2134179708858454118",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 is rolling to the Launch Site ahead of Flight 16 targeting NET Sunday.\n\nFollow Our Journey: https://t.co/UqJI1NQiUk\n\n📸 NSF | Starbase Live | https://t.co/PX4wBcpee0\n\n#Tracking #starship #Starbase #SpaceX https://t.co/bnZt5JJhq6",
+   "createdAt": "2026-12-19T06:51:08.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4hFHAXQAA5Ydg.jpg",
+     "width": 722,
+     "height": 528,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134181294401851895",
+   "url": "https://x.com/Blobifie/status/2134181294401851895",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 has entered highway 3+1 and is making its way to the launch complex for launch! https://t.co/xQla6WUpp2 https://t.co/HLGJrl4TaR\n\n@Blobifie: Ship 43 has left MB2 ahead of stuff https://t.co/THrVzIe7qZ https://t.co/ac12lMNMGe",
+   "createdAt": "2026-12-19T06:57:26.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4idU9aAAARnpm.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134143454599131608"
+   }
   }
  ]
 }
