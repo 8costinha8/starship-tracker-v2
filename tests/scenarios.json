@@ -10552,7 +10552,7 @@
       }
     },
     {
-      "name": "liftoff: Launch Library's In Flight gives each flight vehicle a launch, once",
+      "name": "liftoff: Launch Library's In Flight gives each flight vehicle a done launch, once, even after a post said 'happening'",
       "fn": "liftoffCases",
       "now": "2026-12-20T21:03:00Z",
       "use": [
@@ -10581,7 +10581,7 @@
             ]
           },
           {
-            "label": "a post already gave the booster's liftoff",
+            "label": "a post said the booster is lifting off (happening): Launch Library still makes it done",
             "ll2": [
               {
                 "flight": 16,
@@ -10610,6 +10610,27 @@
                 "status": "In Flight"
               }
             ]
+          },
+          {
+            "label": "a post already said the booster lifted off (done)",
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-20T21:00:00Z",
+                "status": "In Flight"
+              }
+            ],
+            "events": [
+              {
+                "flight": 16,
+                "at": "2026-12-20T21:00:00Z",
+                "id": "lp",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done"
+              }
+            ]
           }
         ]
       },
@@ -10621,9 +10642,13 @@
             "S43 launch done 2026-12-20T21:00:00Z"
           ],
           [
+            "B23 launch done 2026-12-20T21:00:00Z",
             "S43 launch done 2026-12-20T21:00:00Z"
           ],
-          []
+          [],
+          [
+            "S43 launch done 2026-12-20T21:00:00Z"
+          ]
         ]
       }
     },

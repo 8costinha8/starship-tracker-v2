@@ -73,7 +73,7 @@ function world() {
   return w;
 }
 
-test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster result, ship heads-up and catch, once each, however many posts repeat them", { timeout: 120000 }, async () => {
+test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster result, ship heads-up and catch, once each, however many posts repeat them, then archives the flight", { timeout: 120000 }, async () => {
   const dir = mkdtempSync(join(tmpdir(), "replay-"));
   mkdirSync(join(dir, "data", "data"), { recursive: true });
   for (const [f, v] of Object.entries({ "events.json": { events: [] }, "state.json": { droppedCheckDay: "2026-12-20" }, "pushes.json": { pushes: [] }, "review.json": {} })) writeFileSync(join(dir, "data", "data", f), JSON.stringify(v));
@@ -93,5 +93,8 @@ test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster resul
     "🚀 Flight · Flight 16 | Ship 43 is coming home. Watch live",
     "🚀 Flight · Flight 16 | Ship 43: Caught by the tower",
   ], got.join("\n"));
+  // Mission end: the catch plus 2 hours archives Flight 16 and builds its log card, though posts read the liftoff as "happening"
+  const auto = JSON.parse(readFileSync(join(dir, "data", "data", "flights-auto.json"), "utf8")).flights;
+  assert.deepEqual(auto.map((f) => f.flight), [16], "Flight 16 archived into flights-auto");
   console.log("# replay pushes:\n# " + got.join("\n# "));
 });
