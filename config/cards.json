@@ -26,8 +26,13 @@
     },
     "move": { "_about": "Moves: no photo, they are mostly notifications or earlier updates.", "photo": "none" },
     "engines": { "_about": "Raptor: removed from the vehicle cards (Bernardo, 18 Dec).", "show": false },
-    "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card next to Pad activity.", "show": false, "home": "general" },
+    "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card, inside the Pad activity card (general.joins).", "show": false, "home": "general" },
     "flight": { "_about": "Launch and Landing leave the vehicle cards; their photos belong to the flight log.", "show": false, "home": "flightLog" }
+  },
+  "general": {
+    "_about": "General card order and merges (Bernardo, 19 Dec): Pad activity always on top, and one card for it. Stacking folds into it: the newest pad update is the headline, the rest are earlier updates. src/core/cards.mjs > generalSection.",
+    "order": ["pad", "date", "licence", "airspace"],
+    "joins": { "stack": "pad" }
   },
   "autoLog": {
     "_about": "Automatic flight log (Bernardo, 19 Dec 2026). When a flight's mission ends and the checker archives it, the log card is built from the record with these fixed patterns, and the upcoming card moves to the next flight at once. A hand-written content/flights/N.json still wins. Outcome: the ship leads (lost after reaching space, one of spacePhases = partial; lost before = failure; no ship result = no pill); ship home = success, or partial when the booster was lost (boosterLostIsPartial, Bernardo's card 19 Dec). Thumbnail: the first filled flight story slot in thumbSlots, else an empty box. upcoming: used when content/upcoming/N.json is missing ({block} from the previous log card, {nth} = 17th). enabled: false restores the old logic (log card and next flight only once someone adds content/flights/N.json). src/core/autolog.mjs.",
