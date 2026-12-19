@@ -26,12 +26,7 @@ export function agoText(iso, now) {
 }
 
 /** Main link of a record card: the photo's own post, else the first (earliest) source. */
-export function mainSource(ev) {
-  if (!ev) return null;
-  const srcs = ev.sources || [];
-  const photoUrl = ev.photo && (ev.photo.sourceUrl || ev.photo.postUrl || ev.photo.creditUrl);
-  return srcs.find((s) => s.url === photoUrl) || srcs[0] || null;
-}
+export const mainSource = core.mainSource;
 export const countdownChip = (ll2, now) => core.countdownChip(ll2, cfg, now);
 export const isX = (url) => /^https?:\/\/(x|twitter)\.com\//i.test(url || "");
 

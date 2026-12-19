@@ -266,6 +266,11 @@ const RUN = {
     const got = core.displayCards(core.vehicleCards(ev, sc.input.vehicle, cfg), sc.input.vehicle, cfg, ev).filter((c) => c.kind !== "next").map((c) => [c.milestone, ph(c.photo)]);
     assert.deepEqual(got, sc.expect.cards);
   },
+  photoLinksCase: (sc, ev) => {
+    const got = core.displayCards(core.vehicleCards(ev, sc.input.vehicle, cfg), sc.input.vehicle, cfg, ev).filter((c) => c.kind !== "next" && c.photo && c.photo.url)
+      .map((c) => [c.milestone, c.photo.credit, c.photo.creditUrl, (core.mainSource(c.event) || {}).url || null]);
+    assert.deepEqual(got, sc.expect.cards);
+  },
   generalFromVehiclesCase: (sc, ev) => {
     const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && c.photo.placeholder]);
     assert.deepEqual(got, sc.expect.cards);
