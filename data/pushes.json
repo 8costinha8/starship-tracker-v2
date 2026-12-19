@@ -587,6 +587,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-19T06:50:11.796Z"
+  },
+  {
+   "eventId": "ev_12x28zb",
+   "type": "to_pad",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🏗️ Pad · Flight 16",
+   "body": "Ship 43: Rolled out to Pad 2",
+   "link": "#/road/16/S43",
+   "at": "2026-12-19T08:20:32.795Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-19T08:20:32.795Z"
   }
  ]
 }

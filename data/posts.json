@@ -14389,6 +14389,42 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134199687599280577",
+   "url": "https://x.com/TrackingTheSB/status/2134199687599280577",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 has arrived at the launch site and is awaiting stacking.\n\nFollow Our Journey: https://t.co/UqJI1NQiUk \n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0  \n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/wQGdPfx9yE",
+   "createdAt": "2026-12-19T08:10:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4ycmTaQAAHkZl.jpg",
+     "width": 1352,
+     "height": 1072,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134201721253658801",
+   "url": "https://x.com/RGVaerialphotos/status/2134201721253658801",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Ship 43 has arrived. It will soon be stacked onto Booster 23.\n\nT-36 hours. https://t.co/Kjccq8K21f",
+   "createdAt": "2026-12-19T08:18:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134201113167663104/img/lOVeStENEflfOIge.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

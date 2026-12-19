@@ -9103,9 +9103,9 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "to_pad",
-   "status": "happening",
+   "status": "done",
    "place": "pad_2",
-   "at": "2026-12-19T06:46:53.000Z",
+   "at": "2026-12-19T08:10:31.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -9205,20 +9205,56 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134199687599280577",
+     "postedAt": "2026-12-19T08:10:31.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134199687599280577",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4ycmTaQAAHkZl.jpg",
+       "width": 1352,
+       "height": 1072,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2134201721253658801",
+     "postedAt": "2026-12-19T08:18:36.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2134201721253658801",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134201113167663104/img/lOVeStENEflfOIge.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "done"
     }
    ],
    "photo": {
-    "url": "https://pbs.twimg.com/media/HZ4gG9WaIAAwitr.jpg",
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2134201113167663104/img/lOVeStENEflfOIge.jpg",
     "rank": 2,
-    "postedAt": "2026-12-19T06:46:53.000Z",
+    "postedAt": "2026-12-19T08:18:36.000Z",
     "credit": "RGVaerialphotos",
-    "creditUrl": "https://x.com/RGVaerialphotos/status/2134178640577638628",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2134201721253658801",
     "width": 3840,
     "height": 2160
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-19T07:20:18.903Z",
+   "updatedAt": "2026-12-19T08:20:32.795Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",
@@ -9233,6 +9269,14 @@
      "post": "https://x.com/RGVaerialphotos/status/2134178640577638628",
      "status": "happening",
      "at": "2026-12-19T06:46:53.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-19T08:10:31.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2134199687599280577",
+     "status": "done",
+     "at": "2026-12-19T08:10:31.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -9609,15 +9653,17 @@
   },
   {
    "id": "ev_x2hk87",
-   "vehicle": null,
+   "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "stacked",
    "status": "planned",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-18T15:20:51.000Z",
    "atPrecision": "by",
    "flight": null,
-   "detail": {},
+   "detail": {
+    "forVehicle": "B23"
+   },
    "certainty": "reported",
    "sources": [
     {
@@ -9629,12 +9675,23 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2134201721253658801",
+     "postedAt": "2026-12-19T08:18:36.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2134201721253658801",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T15:30:15.894Z",
-   "updatedAt": "2026-12-18T15:30:15.894Z",
+   "updatedAt": "2026-12-19T08:20:32.795Z",
    "versions": [
     {
      "changedAt": "2026-12-18T15:20:51.000Z",
