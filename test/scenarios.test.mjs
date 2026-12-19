@@ -238,6 +238,7 @@ const RUN = {
     assert.deepEqual(got, sc.expect.rejected);
   },
   generalDateGlow: (sc, ev) => assert.deepEqual(sc.input.cases.map((ll2) => Boolean(core.generalCards(ev, sc.input.flight, cfg, sc.now, ll2, [])[0].confirmed)), sc.expect.glow),
+  generalGlowCases: (sc, ev) => assert.deepEqual(sc.input.flights.map((f) => core.generalCards(ev, f, cfg, sc.now, null, []).filter((c) => c.milestone !== "pad").flatMap((c) => [c.milestone, Boolean(c.confirmed)])), sc.expect.glow),
   generalCards: (sc, ev) => {
     const cards = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2, sc.input.trackers);
     assert.deepEqual(cards.map((c) => c.text), sc.expect.texts);

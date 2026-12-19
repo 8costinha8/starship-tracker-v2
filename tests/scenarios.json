@@ -2018,6 +2018,57 @@
       }
     },
     {
+      "name": "general: a card glows only once its news is in (licence granted, airspace notice posted); the next flight with neither does not glow",
+      "fn": "generalGlowCases",
+      "now": "2026-12-19T12:00:00Z",
+      "events": [
+        {
+          "id": "gl1",
+          "type": "licence",
+          "status": "done",
+          "flight": 16,
+          "at": "2026-12-15T10:00:00Z"
+        },
+        {
+          "id": "gl2",
+          "type": "airspace_notice",
+          "status": "planned",
+          "flight": 16,
+          "at": "2026-12-18T12:00:00Z",
+          "detail": {
+            "forStep": "launch",
+            "windowStart": "2026-12-20T21:00:00Z"
+          }
+        }
+      ],
+      "input": {
+        "flights": [
+          16,
+          17
+        ]
+      },
+      "expect": {
+        "glow": [
+          [
+            "date",
+            false,
+            "licence",
+            true,
+            "airspace",
+            true
+          ],
+          [
+            "date",
+            false,
+            "licence",
+            false,
+            "airspace",
+            false
+          ]
+        ]
+      }
+    },
+    {
       "name": "guards: v1 mistakes are rejected before they reach the app",
       "fn": "guardCases",
       "now": "2026-12-09T12:00:00Z",
