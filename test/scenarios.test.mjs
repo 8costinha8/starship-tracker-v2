@@ -278,7 +278,7 @@ const RUN = {
     assert.equal(g[0].text, sc.expect.text);
     assert.equal(g[0].history.length, sc.expect.history);
     assert.ok(Date.parse(g[0].history[0].at) > Date.parse(g[0].history[1].at), "earlier updates newest first");
-    assert.equal(g[0].photo, sc.expect.photo);
+    if (sc.expect.photoUrl) assert.equal(g[0].photo.url, sc.expect.photoUrl); else assert.equal(g[0].photo, sc.expect.photo);
   },
   generalFromVehiclesCase: (sc, ev) => {
     const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && c.photo.placeholder]);
