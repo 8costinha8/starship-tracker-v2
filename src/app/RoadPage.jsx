@@ -92,7 +92,7 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
               {active.map((v) => (
                 <button type="button" className={"tile" + (vOpen === v.id ? " on" : vOpen ? " dim" : "")} key={v.id} aria-expanded={vOpen === v.id} onClick={() => setTile({ flight: fm.flight, id: tapTile(vOpen, v.id) })}>
                   <b className="tile-name">{v.name}</b>
-                  {(v.tile.place || v.tile.since) && <span className="tile-place">{[v.tile.place, sinceLabel(v.tile.since)].filter(Boolean).join(" · ")}</span>}
+                  {(v.tile.place || v.tile.since) && <span className="tile-place">{[v.tile.place || (v.tile.since && v.tile.phrase), sinceLabel(v.tile.since)].filter(Boolean).join(" · ")}</span>}
                   {v.nextLine && <span className="next-line">{v.nextLine}</span>}
                   <span className="tile-foot"><span>{v.count}</span>{TILE_CHEV(vOpen === v.id)}</span>
                 </button>

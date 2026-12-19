@@ -1157,8 +1157,13 @@
         "second"
       ],
       "confirmedStatuses": [
-        "Go"
+        "Go",
+        "In Flight",
+        "Success",
+        "Failure",
+        "Partial Failure"
       ],
+      "_confirmedAfterLiftoff": "From liftoff the date is a fact, not a plan: Launch Library's liftoff statuses count as confirmed too, so the Launch date stays Confirmed (full dot, 6 of 6) and shows the liftoff time (Bernardo, 19 Dec).",
       "pillNet": "NET",
       "pillConfirmed": "Confirmed",
       "_pill": "The Launch date status, the same everywhere (14 Dec): Not yet (empty dot) with no date, NET (half dot) until SpaceX confirms the date and time (status Go, minute precision), then Confirmed (full dot). The status chip is outlined unless confirmed.",
@@ -1189,6 +1194,9 @@
       "countdownWithinDays": 7,
       "countdownTags": { "Go": "T–", "default": "NET" },
       "countdownAtZero": "Launching",
+      "elapsedStates": ["live", "done"],
+      "elapsedTag": "T+",
+      "_elapsed": "From liftoff the chip counts up from the liftoff time (dates.mjs > liftoffTime: Launch Library's net once it says In Flight, else the launch on record) with a T+ tag, until the flight moves to the log (Bernardo, 19 Dec).",
       "_countdown": "The chip counts down, as v1 did, when Launch Library gives an hour or better, the status is Go or TBC, and the launch is within countdownWithinDays (Bernardo, 18 Dec). The Date row then shows, so the date appears once. Confirmed (full dot) still needs status Go."
     }
   },

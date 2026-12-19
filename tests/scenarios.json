@@ -12944,6 +12944,175 @@
         "history": 2,
         "photoUrl": "images/standard/pad-general.jpg"
       }
+    },
+    {
+      "name": "T+ chip: from liftoff the chip counts up from the liftoff time with a T+ tag, days once over 24 hours, nothing without a liftoff time",
+      "fn": "countdownChipCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "net": "2026-12-20T21:02:00Z",
+              "precision": "second",
+              "status": "In Flight"
+            },
+            "liftoff": "2026-12-20T21:02:00Z",
+            "now": "2026-12-20T21:10:05Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:02:00Z",
+              "precision": "second",
+              "status": "Success"
+            },
+            "liftoff": "2026-12-20T21:02:00Z",
+            "now": "2026-12-21T22:03:01Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:02:00Z",
+              "precision": "second",
+              "status": "In Flight"
+            },
+            "now": "2026-12-20T21:10:05Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:02:00Z",
+              "precision": "minute",
+              "status": "Hold"
+            },
+            "liftoff": "2026-12-20T21:02:00Z",
+            "now": "2026-12-20T21:10:05Z"
+          }
+        ]
+      },
+      "expect": {
+        "chips": [
+          {
+            "tag": "T+",
+            "value": "00:08:05"
+          },
+          {
+            "tag": "T+",
+            "value": "1d 01:01:01"
+          },
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "liftoff time: Launch Library's net once it says In Flight, else the earliest done launch on record, else none",
+      "fn": "liftoffTimeCases",
+      "events": [
+        {
+          "id": "l1",
+          "vehicle": "B23",
+          "type": "launch",
+          "status": "done",
+          "flight": 16,
+          "at": "2026-12-20T21:03:00Z",
+          "createdAt": "2026-12-20T21:05:00Z"
+        },
+        {
+          "id": "l2",
+          "vehicle": "S43",
+          "type": "launch",
+          "status": "done",
+          "flight": 16,
+          "at": "2026-12-20T21:04:00Z",
+          "createdAt": "2026-12-20T21:05:00Z"
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "cases": [
+          {
+            "net": "2026-12-20T21:02:00Z",
+            "precision": "second",
+            "status": "In Flight"
+          },
+          {
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "minute",
+            "status": "Go"
+          },
+          null
+        ]
+      },
+      "expect": {
+        "liftoff": [
+          "2026-12-20T21:02:00Z",
+          "2026-12-20T21:03:00.000Z",
+          "2026-12-20T21:03:00.000Z"
+        ]
+      }
+    },
+    {
+      "name": "launch date after liftoff: In Flight or Success is a confirmed date (full dot, Confirmed, the liftoff time), not NET",
+      "fn": "dateRowCases",
+      "now": "2026-12-20T21:10:00Z",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "net": "2026-12-20T21:02:00Z",
+              "precision": "second",
+              "status": "In Flight"
+            }
+          },
+          {
+            "ll2": {
+              "net": "2026-12-20T21:02:00Z",
+              "precision": "second",
+              "status": "Success"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "chip": [
+          "live",
+          "done"
+        ],
+        "dateRow": [
+          true,
+          true
+        ],
+        "confirmed": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "tracker: a vehicle whose launch is done and has not landed shows In flight since liftoff",
+      "fn": "trackerTile",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-20T21:10:00Z",
+      "events": [
+        {
+          "id": "lf",
+          "vehicle": "S43",
+          "type": "launch",
+          "status": "done",
+          "flight": 16,
+          "at": "2026-12-20T21:02:00Z",
+          "createdAt": "2026-12-20T21:03:00Z"
+        }
+      ],
+      "input": {
+        "vehicle": "S43"
+      },
+      "expect": {
+        "phrase": "In flight",
+        "place": null,
+        "since": "2026-12-20T21:02:00Z"
+      }
     }
   ]
 }
