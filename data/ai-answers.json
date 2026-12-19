@@ -17395,6 +17395,41 @@
    "v": 1,
    "at": "2026-12-19T13:50:13.362Z",
    "drafts": []
+  },
+  "2134294594581901429": {
+   "v": 1,
+   "at": "2026-12-19T14:35:16.857Z",
+   "drafts": [
+    {
+     "post": "2134294594581901429",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "stacked",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-19T14:27:39.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
