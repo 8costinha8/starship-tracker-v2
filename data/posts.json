@@ -14093,6 +14093,42 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2129842073536967001"
    }
+  },
+  {
+   "id": "2134149247444361712",
+   "url": "https://x.com/StarbaseInfos/status/2134149247444361712",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nMasseys to Production\n🕒 Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\n🌐 Dec 20, 05:59 → 10:00 UTC\n⏳ Starts in 1d 1h\nLikely vehicle transport to/from the Massey's test site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/3cehkZPTCJ",
+   "createdAt": "2026-12-19T04:50:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4FbmbX0AEyQBA.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134150256350663151",
+   "url": "https://x.com/StarbaseInfos/status/2134150256350663151",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ CANCELLED · Starbase road delay\nPad to Production\nWas: Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\nRemoved from the city's list before the window started.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/EpAU6Jby6Z",
+   "createdAt": "2026-12-19T04:54:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4GWVqXYAAuMpv.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
