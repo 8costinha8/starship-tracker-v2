@@ -14332,6 +14332,27 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2134143454599131608"
    }
+  },
+  {
+   "id": "2134185833519550718",
+   "url": "https://x.com/Flight2Starship/status/2134185833519550718",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "T-38 hours\n\nShip 43 is rolling to the launch site for flight.\n\n📸NSF https://t.co/P4p9bQy7hd https://t.co/7hDUhRDLGI\n\n@Flight2Starship: Propellant load on Booster 24 has been stopped quite early on.\n\n📸NSF https://t.co/mbk4wj5ZHL https://t.co/BLTRFvjBRS",
+   "createdAt": "2026-12-19T07:15:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4ms0MWMAA0gX9.jpg",
+     "width": 2048,
+     "height": 1064,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2133951038717874557"
+   }
   }
  ]
 }

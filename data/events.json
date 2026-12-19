@@ -8405,12 +8405,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134185833519550718",
+     "postedAt": "2026-12-19T07:15:28.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133951038717874557",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4ms0MWMAA0gX9.jpg",
+       "width": 2048,
+       "height": 1064,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "aborted"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-17T09:15:13.992Z",
-   "updatedAt": "2026-12-19T05:20:20.395Z",
+   "updatedAt": "2026-12-19T07:20:18.903Z",
    "versions": [
     {
      "changedAt": "2026-12-17T09:04:08.000Z",
@@ -9169,6 +9187,24 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134185833519550718",
+     "postedAt": "2026-12-19T07:15:28.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2133951038717874557",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4ms0MWMAA0gX9.jpg",
+       "width": 2048,
+       "height": 1064,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -9182,7 +9218,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-19T07:05:17.143Z",
+   "updatedAt": "2026-12-19T07:20:18.903Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",
