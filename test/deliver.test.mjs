@@ -83,3 +83,17 @@ test("test push: one fixed message to admin phones only, nothing without the key
   assert.equal(f.sent[0].webpush.notification.body, "Liftoff! Flight 16 is on its way");
   assert.equal((await testPush({ cfg, env: {}, fetch: f.fetch })).ok, false);
 });
+
+test("pushes: the 08:45 recap is logged in pushes.json, lists each piece of news once, and is not repeated by the next run", async () => {
+  const f = fakeFirebase(), notes = [], at = "2026-12-19T08:45:00.000Z";
+  const night = (eventId, body, t) => ({ eventId, news: "travel|S43|pad_2", status: "happening", level: "normal", title: "T", body, link: "#/road/16/S43", at: t, sent: true, note: "sent to admin" });
+  const d = data([night("mv", "Ship 43 is on the move to Pad 2", "2026-12-19T06:35:00.000Z"), night("tp", "Ship 43 is on the move to Pad 2", "2026-12-19T06:50:00.000Z"), night("tp", "Ship 43: Rolled out to Pad 2", "2026-12-19T08:20:00.000Z")]);
+  await deliver(d, { cfg, env: { FIREBASE_SERVICE_ACCOUNT: SA }, fetch: f.fetch, now: at, notes });
+  assert.deepEqual(f.sent.map((m) => m.webpush.notification.body), ["Ship 43: Rolled out to Pad 2"]);
+  const logged = d.pushes.pushes.filter((p) => p.type === "recap");
+  assert.equal(logged.length, 1);
+  assert.equal(logged[0].sent, true);
+  assert.equal(d.state.lastRecapDay, "2026-12-19");
+  await deliver(d, { cfg, env: { FIREBASE_SERVICE_ACCOUNT: SA }, fetch: f.fetch, now: "2026-12-19T08:50:00.000Z", notes });
+  assert.equal(f.sent.length, 1);
+});

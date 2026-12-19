@@ -22,6 +22,7 @@ export function pushDecision(prev, ev, cfg, ctx) {
   const sentForEvent = ctx.pushLog.filter((p) => p.eventId === ev.id && (p.rev || 0) === rev);
   const bestSent = Math.max(0, ...sentForEvent.map((p) => statusRank(cfg, p.status)));
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
+  if (sameNewsSent(ev, cfg, ctx)) return null; // another event or source already told this news
   const needsTrust = (def.pushNeedsTrust || []).includes(ev.status);
   if (needsTrust && !trustedResult(ev, cfg)) return null; // a result needs SpaceX or two core trackers
   const nowTrusted = needsTrust && prev && prev.status === ev.status && !trustedResult(prev, cfg);
@@ -29,24 +30,49 @@ export function pushDecision(prev, ev, cfg, ctx) {
   if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
   let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);
-  level = applyRules(level, prev, ev, cfg, ctx, sentForEvent);
+  level = applyRules(level, prev, ev, cfg);
   if (!level || level === "silent") return null;
   const text = pushText(ev, cfg, ctx.now);
   if (!complete(text.body)) return null; // a missing name or place: say less, never send a broken sentence
+  if (recentNews(ctx, cfg).some((p) => p.body === text.body)) return null; // the same sentence again, whatever event it came from
   return { level, rev, ...text };
 }
 
-function applyRules(level, prev, ev, cfg, ctx, sentForEvent) {
+/** What a push is about, so several events or sources telling the same news count once (steps.json > pushDedupe). */
+export function newsKey(ev, cfg) {
+  const D = cfg.raw.steps.pushDedupe;
+  if (!D || !ev || !ev.vehicle || !ev.type) return null;
+  const group = Object.keys(D.groups).find((g) => D.groups[g].types.includes(ev.type)) || ev.type;
+  const fields = (D.groups[group] && D.groups[group].keyFields) || D.keyFields;
+  return [group, ...fields.map((f) => ev[f] ?? "")].join("|");
+}
+
+/** The push log line for a decision, the same in the checker and the tests. */
+export function pushLogEntry(ev, p, now, cfg) {
+  return { eventId: ev.id, news: newsKey(ev, cfg), type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "recorded" };
+}
+
+const within = (p, ctx, cfg) => p.at && hoursBetween(p.at, ctx.now) < cfg.raw.steps.pushDedupe.windowHours;
+const recentNews = (ctx, cfg) => ctx.pushLog.filter((p) => p.eventId && within(p, ctx, cfg));
+
+function sameNewsSent(ev, cfg, ctx) {
+  const D = cfg.raw.steps.pushDedupe, key = newsKey(ev, cfg);
+  if (!D || !key) return false;
+  const group = D.groups[key.split("|")[0]] || {};
+  const same = ctx.pushLog.filter((p) => (p.news === key || p.eventId === ev.id) && within(p, ctx, cfg));
+  const rank = statusRank(cfg, ev.status);
+  if (same.some((p) => p.eventId !== ev.id && statusRank(cfg, p.status) >= rank)) return true;
+  const quiet = group.quietArrivalHours;
+  return !!quiet && ev.status === "done" && same.some((p) => p.status === "happening" && hoursBetween(p.at, ctx.now) < quiet);
+}
+
+function applyRules(level, prev, ev, cfg) {
   const d = ev.detail || {};
   switch (ev.type) {
     case "move": {
       const from = cfg.places[d.from], to = cfg.places[ev.place];
       if (from && to && from.site === to.site) return "silent"; // shuffle inside one site
       if (to && to.kind === "pad" && ev.status === "done") return "silent"; // the to_pad step pushes instead
-      if (ev.status === "done") {
-        const onTheMove = sentForEvent.find((p) => p.status === "happening");
-        if (onTheMove && hoursBetween(onTheMove.at, ctx.now) < 2) return "silent";
-      }
       return level;
     }
     case "road_closure":
@@ -93,7 +119,7 @@ export function pushText(ev, cfg, now) {
 
 /**
  * Overnight recap. Sends once per London day, at the first run at or after 08:45 London,
- * covering big + normal pushes sent from 23:00 the previous evening. Nothing overnight -> no recap.
+ * covering big + normal pushes sent from 23:00 the previous evening, each piece of news once. Nothing overnight -> no recap.
  * @param pushLog [{eventId,status,level,at,body}]  @param lastRecapDay 'YYYY-MM-DD' or null
  */
 export function recap(pushLog, now, lastRecapDay) {
@@ -105,7 +131,10 @@ export function recap(pushLog, now, lastRecapDay) {
   const end = londonToUtc(p.y, p.mo, p.d, 8, 45);
   const y = new Date(Date.UTC(p.y, p.mo - 1, p.d) - 864e5);
   const start = londonToUtc(y.getUTCFullYear(), y.getUTCMonth() + 1, y.getUTCDate(), 23, 0);
-  const items = pushLog.filter((x) => (x.level === "big" || x.level === "normal") && x.at >= start && x.at < end);
+  const night = pushLog.filter((x) => x.type !== "recap" && x.type !== "more" && (x.level === "big" || x.level === "normal") && x.at >= start && x.at < end);
+  const latest = new Map(); // each piece of news once, by its latest sentence
+  for (const x of [...night].sort((m, n) => (m.at < n.at ? -1 : 1))) { const k = x.news || x.eventId || x.body; latest.delete(k); latest.set(k, x); }
+  const items = [...latest.values()];
   if (!items.length) return { day: today, push: null };
   const shown = items.slice(0, 3).map((x) => x.body);
   const more = items.length - shown.length;

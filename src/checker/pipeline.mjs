@@ -4,7 +4,7 @@ import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace } from ".
 import { toMergeDraft } from "../core/extract.mjs";
 import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays } from "../core/readers.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
-import { pushDecision } from "../core/push.mjs";
+import { pushDecision, pushLogEntry } from "../core/push.mjs";
 import { liftoffDrafts } from "../core/live.mjs";
 import { photoReviewItem, needsFill } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
@@ -92,7 +92,7 @@ function recordPushes(d, touched, firstPrev, ctx) {
   const { cfg, now } = ctx, s = ctx.stats;
   for (const [id, ev] of touched) {
     const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding });
-    if (p) { d.pushes.pushes.push({ eventId: id, type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "recorded" }); s.pushesRecorded++; }
+    if (p) { d.pushes.pushes.push(pushLogEntry(ev, p, now, cfg)); s.pushesRecorded++; }
     const item = photoReviewItem(ev, cfg, now);
     d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);
     if (item) d.review.photoReview.push(item);
