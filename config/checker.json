@@ -89,6 +89,7 @@
     }
   ],
   "archiveAfterHours": 2,
+  "_archiveAfterHours": "Bernardo, 19 Dec: a flight is archived this many hours after its mission ends (booster and ship both have a result), so late corrections still land; or cadence.untilHomeMaxHours after liftoff if a result never comes.",
   "archivedRoadFrom": 16,
   "_archivedRoadFrom": "From this flight on, archiving also writes the past card's Road (archivedRoad) into flights-auto.json. Earlier flights keep content/flights/N.json road blocks.",
   "backfill": {

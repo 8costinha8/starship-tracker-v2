@@ -356,12 +356,34 @@ test("archive: a launched Flight 16 gets its past-card Road built from the recor
     { id: "sf", vehicle: "B23", vehicleKind: "booster", type: "static_fire", status: "done", place: "pad_2", at: "2026-12-11T21:27:00Z", flight: 16, detail: { engines: 33 }, sources: [], certainty: "confirmed" },
     { id: "l16", vehicle: null, type: "launch", status: "done", place: "pad_2", at: "2026-12-20T12:30:00Z", flight: 16, detail: {}, sources: [], certainty: "confirmed" }],
     archive: {}, flightsAuto: { flights: [{ flight: 15, launchedAt: "2026-11-15T00:00:00Z", vehicles: [], road: null }] } };
-  assert.deepEqual(archiveFlown(d, cfg, "2026-12-20T16:00:00Z"), [16]);
+  d.events.push(landing("B23", "2026-12-20T12:37:00Z"), landing("S43", "2026-12-21T10:00:00Z"));
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-21T12:30:00Z"), [16]);
   const f16 = d.flightsAuto.flights.find((f) => f.flight === 16);
   assert.deepEqual(f16.road.boxes.find((b) => b.milestone === "static"), { milestone: "static", vehicle: "Booster 23", lines: ["33-engine static fire", "Completed 11 Dec"] });
   assert.equal(d.flightsAuto.flights.find((f) => f.flight === 15).road, null, "Flights 14 and 15 keep their copied road");
   assert.ok(d.events.every((e) => e.flight !== 16), "Flight 16's events moved to the archive");
-  assert.deepEqual(archiveFlown(d, cfg, "2026-12-20T17:00:00Z"), [], "written once");
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-21T13:00:00Z"), [], "written once");
+});
+
+const landing = (v, at, flight = 16) => ({ id: "land-" + v, vehicle: v, vehicleKind: v[0] === "B" ? "booster" : "ship", type: "landing", status: "done", place: null, at, flight, detail: {}, sources: [], certainty: "confirmed" });
+
+test("archive: a flight stays live until the booster and the ship both have a result, then archiveAfterHours more", async () => {
+  const { archiveFlown } = await import("../src/checker/archive.mjs");
+  const launch = { id: "l16", vehicle: null, type: "launch", status: "done", place: "pad_2", at: "2026-12-20T21:00:00Z", flight: 16, detail: {}, sources: [], certainty: "confirmed" };
+  const d = { events: [launch, landing("B23", "2026-12-20T21:07:00Z")], archive: {}, flightsAuto: { flights: [] } };
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-21T12:00:00Z"), [], "booster home, ship still in space: not archived");
+  assert.ok(d.events.includes(launch), "the launch stays on record, so the ship's result is still accepted");
+  d.events.push(landing("S43", "2026-12-21T19:32:00Z"));
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-21T20:00:00Z"), [], "caught 28 min ago: still inside the correction window");
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-21T21:32:00Z"), [16], "archived archiveAfterHours after the mission ends");
+});
+
+test("archive: a flight with a missing result is archived untilHomeMaxHours after liftoff", async () => {
+  const { archiveFlown } = await import("../src/checker/archive.mjs");
+  const launch = { id: "l16", vehicle: null, type: "launch", status: "done", place: "pad_2", at: "2026-12-20T21:00:00Z", flight: 16, detail: {}, sources: [], certainty: "confirmed" };
+  const d = { events: [launch, landing("B23", "2026-12-20T21:07:00Z")], archive: {}, flightsAuto: { flights: [] } };
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-22T20:59:00Z"), []);
+  assert.deepEqual(archiveFlown(d, cfg, "2026-12-22T21:00:00Z"), [16]);
 });
 
 // b42: stored AI answers. Once a post is read, its answer is kept and reused; history never shifts on its own.
