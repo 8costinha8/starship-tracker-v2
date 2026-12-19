@@ -17,7 +17,17 @@ export function embedToken(id) {
   return ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, "");
 }
 
+// The video file of a post, from the official X API (one post read).
 export async function videoUrl(id) {
+  const token = process.env.X_BEARER_TOKEN;
+  if (token) {
+    const r = await fetch(`https://api.x.com/2/tweets/${id}?expansions=attachments.media_keys&media.fields=variants,type`, { headers: { authorization: "Bearer " + token } });
+    if (!r.ok) throw new Error(`x ${id}: ${r.status}`);
+    const media = ((await r.json()).includes?.media || []).find((m) => m.variants);
+    const mp4 = (media?.variants || []).filter((v) => v.content_type === "video/mp4");
+    mp4.sort((a, b) => (b.bit_rate || 0) - (a.bit_rate || 0));
+    return mp4[0]?.url || null;
+  }
   const r = await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&token=${embedToken(id)}`);
   if (!r.ok) throw new Error(`embed ${id}: ${r.status}`);
   const j = await r.json();
