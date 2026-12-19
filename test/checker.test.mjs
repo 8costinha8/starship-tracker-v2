@@ -488,3 +488,27 @@ test("launch night: the 1-minute windows are still written when X fails", async 
   assert.equal(r.ok, false);
   assert.deepEqual(s.read("fast.json").windows.map((x) => x.id), ["launch", "deorbit", "shipLanding"]);
 });
+
+test("photo story: a failure in the story step is only noted; the run, its 1-minute windows and its commit go on", async () => {
+  const w = world(), s = setup();
+  w.ll2 = [{ name: "Starship | Flight 16", net: "2026-12-20T21:00:00Z", net_precision: { name: "Minute" }, status: { abbrev: "Go" } }];
+  w.tweets.push(tw("100", "1", "Flight 16 vehicles at the pad", "2026-12-20T15:00:00Z")); w.ai.push([]);
+  const broken = { ...cfg, cards: { ...cfg.cards, get flightStory() { throw new Error("broken story config"); } } };
+  const r = await runChecker({ ...s.opts, cfg: broken, fetch: w.fetch, now: "2026-12-20T16:05:00Z" });
+  assert.equal(r.ok, true);
+  assert.ok(r.notes.some((n) => n.startsWith("photo story:")), "the failure is noted");
+  assert.deepEqual(s.read("fast.json").windows.map((x) => x.id), ["launch", "deorbit", "shipLanding"]);
+});
+
+test("photo story: the checker writes the story to flights-auto.json once the flight has lifted off, and enabled: false leaves it out", async () => {
+  const { updateStories } = await import("../src/checker/story.mjs");
+  const d = { events: [{ id: "a", vehicle: "B23", type: "assignment", status: "done", flight: 16, at: "2026-12-01T00:00:00Z", detail: { flight: 16 }, sources: [] },
+    { id: "l", vehicle: "B23", vehicleKind: "booster", type: "launch", status: "done", flight: 16, at: "2026-12-20T21:00:00Z", detail: {}, sources: [{ handle: "SpaceX", postedAt: "2026-12-20T21:02:00Z", photoRank: 1, media: [{ url: "sx.jpg", width: 2000, height: 1125 }] }] }],
+    archive: {}, flightsAuto: { flights: [] } };
+  const off = { ...cfg, cards: { ...cfg.cards, flightStory: { ...cfg.cards.flightStory, enabled: false } } };
+  assert.equal(updateStories(d, off, "2026-12-20T21:10:00Z", []), false);
+  assert.equal(d.flightsAuto.stories, undefined);
+  assert.equal(updateStories(d, cfg, "2026-12-20T21:10:00Z", []), true);
+  assert.equal(d.flightsAuto.stories["16"].slots.find((x) => x.id === "liftoff").photo.url, "sx.jpg");
+  assert.equal(d.flightsAuto.stories["16"].slots.length, 8);
+});

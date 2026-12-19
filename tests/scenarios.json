@@ -11475,6 +11475,660 @@
           ]
         ]
       }
+    },
+    {
+      "name": "photo story: each slot takes the photo of its own moment from any ranked source; a slot with none stays empty",
+      "fn": "photoStory",
+      "use": [
+        "fleet"
+      ],
+      "input": {
+        "flight": 16,
+        "rounds": [
+          {
+            "now": "2026-12-20T23:00:00Z",
+            "events": [
+              {
+                "id": "s43-pad",
+                "vehicle": "S43",
+                "vehicleKind": "ship",
+                "type": "to_pad",
+                "status": "done",
+                "at": "2026-12-17T12:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "RGVaerialphotos",
+                    "url": "https://x.com/RGVaerialphotos/status/rollout.jpg",
+                    "postedAt": "2026-12-17T13:00:00Z",
+                    "photoRank": 2,
+                    "media": [
+                      {
+                        "url": "rollout.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fe-hs",
+                "type": "flight_event",
+                "status": "done",
+                "at": "2026-12-20T21:03:00Z",
+                "flight": 16,
+                "detail": {
+                  "phase": "hot_staging"
+                },
+                "sources": [
+                  {
+                    "handle": "NASASpaceflight",
+                    "url": "https://x.com/NASASpaceflight/status/hs.jpg",
+                    "postedAt": "2026-12-20T21:04:00Z",
+                    "photoRank": 2,
+                    "media": [
+                      {
+                        "url": "hs.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "b23-land",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "landing",
+                "status": "done",
+                "at": "2026-12-20T21:07:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "TrackingTheSB",
+                    "url": "https://x.com/TrackingTheSB/status/boost-r4.jpg",
+                    "postedAt": "2026-12-20T21:09:00Z",
+                    "photoRank": 4,
+                    "media": [
+                      {
+                        "url": "boost-r4.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "s43-land",
+                "vehicle": "S43",
+                "vehicleKind": "ship",
+                "type": "landing",
+                "status": "planned",
+                "at": "2026-12-21T19:30:00Z",
+                "flight": 16,
+                "sources": []
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "rollout": "rollout.jpg",
+          "liftoff": "lift-r3.jpg",
+          "hot_staging": "hs.jpg",
+          "booster_return": "boost-r4.jpg"
+        }
+      ]
+    },
+    {
+      "name": "photo story: SpaceX replaces a lower-ranked photo; equal rank goes to the larger photo; a smaller or lower-ranked one never replaces",
+      "fn": "photoStory",
+      "use": [
+        "fleet"
+      ],
+      "input": {
+        "flight": 16,
+        "rounds": [
+          {
+            "now": "2026-12-20T21:05:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T21:20:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3-big.jpg",
+                    "postedAt": "2026-12-20T21:10:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3-big.jpg",
+                        "width": 3840,
+                        "height": 2160
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T21:30:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3-big.jpg",
+                    "postedAt": "2026-12-20T21:10:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3-big.jpg",
+                        "width": 3840,
+                        "height": 2160
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/lift-spacex.jpg",
+                    "postedAt": "2026-12-20T21:25:00Z",
+                    "photoRank": 1,
+                    "media": [
+                      {
+                        "url": "lift-spacex.jpg",
+                        "width": 1600,
+                        "height": 900
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T21:40:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3-big.jpg",
+                    "postedAt": "2026-12-20T21:10:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3-big.jpg",
+                        "width": 3840,
+                        "height": 2160
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/lift-spacex.jpg",
+                    "postedAt": "2026-12-20T21:25:00Z",
+                    "photoRank": 1,
+                    "media": [
+                      {
+                        "url": "lift-spacex.jpg",
+                        "width": 1600,
+                        "height": 900
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "RGVaerialphotos",
+                    "url": "https://x.com/RGVaerialphotos/status/lift-r2.jpg",
+                    "postedAt": "2026-12-20T21:35:00Z",
+                    "photoRank": 2,
+                    "media": [
+                      {
+                        "url": "lift-r2.jpg",
+                        "width": 6000,
+                        "height": 4000
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "liftoff": "lift-r3.jpg"
+        },
+        {
+          "liftoff": "lift-r3-big.jpg"
+        },
+        {
+          "liftoff": "lift-spacex.jpg"
+        },
+        {
+          "liftoff": "lift-spacex.jpg"
+        }
+      ]
+    },
+    {
+      "name": "photo story: photos from before the window, portrait or small photos and non-photo sources never fill a slot, and one photo never fills two slots",
+      "fn": "photoStory",
+      "use": [
+        "fleet"
+      ],
+      "input": {
+        "flight": 16,
+        "rounds": [
+          {
+            "now": "2026-12-20T22:00:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/old-prelaunch.jpg",
+                    "postedAt": "2026-12-19T10:00:00Z",
+                    "photoRank": 1,
+                    "media": [
+                      {
+                        "url": "old-prelaunch.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/portrait.jpg",
+                    "postedAt": "2026-12-20T21:02:00Z",
+                    "photoRank": 1,
+                    "media": [
+                      {
+                        "url": "portrait.jpg",
+                        "width": 1080,
+                        "height": 1920
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "StarshipGazer",
+                    "url": "https://x.com/StarshipGazer/status/small.jpg",
+                    "postedAt": "2026-12-20T21:02:00Z",
+                    "photoRank": 2,
+                    "media": [
+                      {
+                        "url": "small.jpg",
+                        "width": 640,
+                        "height": 360
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "LaunchLibrary",
+                    "postedAt": "2026-12-20T21:00:00Z",
+                    "photoRank": null,
+                    "media": [
+                      {
+                        "url": "ll.jpg",
+                        "width": 2000,
+                        "height": 1000
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "NASASpaceflight",
+                    "url": "https://x.com/NASASpaceflight/status/shared.jpg",
+                    "postedAt": "2026-12-20T21:03:00Z",
+                    "photoRank": 2,
+                    "media": [
+                      {
+                        "url": "shared.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fe-asc",
+                "type": "flight_event",
+                "status": "done",
+                "at": "2026-12-20T21:01:30Z",
+                "flight": 16,
+                "detail": {
+                  "phase": "ascent"
+                },
+                "sources": [
+                  {
+                    "handle": "NASASpaceflight",
+                    "url": "https://x.com/NASASpaceflight/status/shared.jpg",
+                    "postedAt": "2026-12-20T21:03:00Z",
+                    "photoRank": 2,
+                    "media": [
+                      {
+                        "url": "shared.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/climb.jpg",
+                    "postedAt": "2026-12-20T21:02:30Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "climb.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "liftoff": "shared.jpg",
+          "climbing": "climb.jpg"
+        }
+      ]
+    },
+    {
+      "name": "photo story: frozen after openHours, so a later SpaceX photo no longer changes it; a flight that has not flown has no story",
+      "fn": "photoStory",
+      "use": [
+        "fleet"
+      ],
+      "input": {
+        "flight": 16,
+        "rounds": [
+          {
+            "now": "2026-12-20T20:00:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "planned",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T22:00:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-25T22:00:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  },
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/late-spacex.jpg",
+                    "postedAt": "2026-12-20T22:30:00Z",
+                    "photoRank": 1,
+                    "media": [
+                      {
+                        "url": "late-spacex.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "liftoff": "lift-r3.jpg"
+        },
+        {
+          "liftoff": "lift-r3.jpg"
+        }
+      ]
+    },
+    {
+      "name": "photo story: switched off in config, the checker builds nothing and the app shows nothing",
+      "fn": "photoStory",
+      "use": [
+        "fleet"
+      ],
+      "input": {
+        "flight": 16,
+        "enabled": false,
+        "rounds": [
+          {
+            "now": "2026-12-20T22:00:00Z",
+            "events": [
+              {
+                "id": "l-b23",
+                "vehicle": "B23",
+                "vehicleKind": "booster",
+                "type": "launch",
+                "status": "done",
+                "at": "2026-12-20T21:00:00Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "LabPadre",
+                    "url": "https://x.com/LabPadre/status/lift-r3.jpg",
+                    "postedAt": "2026-12-20T21:01:00Z",
+                    "photoRank": 3,
+                    "media": [
+                      {
+                        "url": "lift-r3.jpg",
+                        "width": 1920,
+                        "height": 1080
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null
+      ]
     }
   ]
 }

@@ -12,6 +12,8 @@ import { liveModel, upcomingInfo } from "./live.js";
 import { parseRoute } from "./route.js";
 import { daysBetween, daysLabel } from "./format.js";
 import { motion, reduceMotion } from "./theme.js";
+import { storySlots } from "../core/story.mjs";
+import { cfg } from "./cfg.js";
 
 const WIDE = "(min-width: 900px)";
 const { commitDistance: SWIPE_DIST, flickPxPerMs: SWIPE_FLICK, pageSlideMs: SLIDE_MS } = motion.swipe;
@@ -225,11 +227,11 @@ export default function App() {
             </div>
             <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + nextFlight}>{FEED_ICON}</button>
           </header>
-          <UpcomingCard info={upcomingInfo(nextFlight)} live={model && model.flights[0]} onOpenLink={goTo} />
+          <UpcomingCard info={upcomingInfo(nextFlight)} live={model && model.flights[0]} story={data && storySlots(data.stories, nextFlight, cfg)} onOpenLink={goTo} onPhotoTap={(src, alt) => setLightbox({ src, alt })} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
           {shownFlights.map((f, i) => (
             <div key={f.n}>
-              <FlightCard f={f} open={openId === f.n} onTap={handleTap} onPhotoTap={(src, alt) => setLightbox({ src, alt })} register={register} eager={i < 2} />
+              <FlightCard f={f} story={data && storySlots(data.stories, f.n, cfg)} open={openId === f.n} onTap={handleTap} onPhotoTap={(src, alt) => setLightbox({ src, alt })} register={register} eager={i < 2} />
               {i < flights.length - 1 && <Connector label={daysLabel(daysBetween(flights[i + 1].date, f.date))} />}
             </div>
           ))}
