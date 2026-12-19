@@ -14557,6 +14557,74 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134243835261989337",
+   "url": "https://x.com/SpaceX/status/2134243835261989337",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Watch Falcon 9 launch the @AmazonLeo LF-04 mission to orbit https://t.co/HYSwLaAuKM",
+   "createdAt": "2026-12-19T11:05:57.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2134247055669493931",
+   "url": "https://x.com/Blobifie/status/2134247055669493931",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Liftoff of Falcon 9 B1080, sending 24 Kuiper satellites into a Low Earth Orbit!!\n\nThis is Falcon 9's 4th Amazon LEO mission and the 1st of 10 extra missions following its extended launch agreement in january.  \n\nThis is also the first falcon 9 launch from Florida in 15 days. https://t.co/6p2GBHoM2s https://t.co/VYXTxXzf5z\n\n@Blobifie: Ariane 6 has succesfully deployed all 36 Kuiper satellites into a proper orbit, completing its 4th succesfull amazon launch!\n\nWith this launch the total number of LEO sats launched into orbit is now 432/3236!! https://t.co/VE0Sy1a9WC https://t.co/DYrgdYjQ3g",
+   "createdAt": "2026-12-19T11:18:45.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5eSHyaMAA5JcV.jpg",
+     "width": 1536,
+     "height": 830,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ5eTG_bkAADyAx.jpg",
+     "width": 1536,
+     "height": 830,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ5eUJbbIAAFR7J.jpg",
+     "width": 1536,
+     "height": 830,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ5eV_ya4AAt740.jpg",
+     "width": 1536,
+     "height": 830,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2125218190150287809"
+   }
+  },
+  {
+   "id": "2134247092012929032",
+   "url": "https://x.com/SpaceX/status/2134247092012929032",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Liftoff! https://t.co/04wev81aYy",
+   "createdAt": "2026-12-19T11:18:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134247014447648768/img/qvnHHF_KvkiloDPy.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
