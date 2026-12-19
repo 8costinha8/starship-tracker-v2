@@ -38,6 +38,7 @@ export function milestoneVars(id, card = false) {
   for (const [k, v] of Object.entries(m.dotVars || {})) out["--" + k] = v;
   return out;
 }
+export const milestoneGlows = (id) => !!(steps.milestones[id] || {}).cardGlow;
 export const milestoneLabel = (id) => (steps.milestones[id] || {}).label || id;
 export const milestoneShort = (id) => (steps.milestones[id] || {}).shortLabel || milestoneLabel(id);
 export const reduceMotion = () => (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.classList.contains("v-rm");

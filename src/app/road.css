@@ -143,7 +143,7 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 .post .chip-img { height: 14px; width: auto; display: block; }
 /* Raptor: black dot colour cannot tint a dark card; use its accent and v1's Raptor badge look (as on the overview row) */
 .post[data-ms="engines"] { --c: var(--m-engines-accent, #C9D2E6); }
-.post[data-ms="engines"] .chip { color: #E8EAEE; background: rgba(14,15,17,.35); border: 1.5px solid #0E0F11; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+.post[data-ms="engines"] .chip, .post[data-ms="airspace"] .chip { color: #E8EAEE; background: rgba(14,15,17,.35); border: 1.5px solid #0E0F11; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
 .post-photo { position: relative; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0B0F18; }
 .post-photo .src-badge { position: absolute; right: 8px; bottom: 8px; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85), 0 2px 6px rgba(0,0,0,.45); background: #2A3550; display: grid; place-items: center; }
 .post-photo .src-badge img { width: 100%; height: 100%; object-fit: cover; }
@@ -244,3 +244,14 @@ button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer;
 .bu-go { flex: none; display: flex; align-items: center; color: var(--link, #A9BDF0); }
 .bu-go svg { width: 15px; height: 15px; }
 
+/* Slim cards (no photo, 19 Dec): text flush with the chip, a plain arrow beside it; Earlier updates sits top right (in the date's spot) and its list opens below. */
+.post.post-slim { padding: 11px 12px; }
+.post-slim .slim-row { display: flex; align-items: center; gap: 10px; margin-top: 7px; min-height: 28px; }
+.post-slim .slim-row > .post-text { margin: 0; padding-left: 4px; flex: 1; min-width: 0; }
+.post-slim .slim-row > .post-credit.src-link { flex: none; margin: 0; }
+.post-slim .slim-row > .post-credit.src-link a { display: flex; align-items: center; justify-content: flex-end; width: 40px; height: 28px; min-height: 0; padding: 0; color: #A9BDF0; }
+.post-slim .slim-row .sl-t { display: none; }
+.post > .card-foot.slim-foot { display: block; margin-top: 0; }
+.post-slim > .slim-foot > .buildup.feed-bu { margin-top: 0; }
+.st .post-slim > .slim-foot > .buildup.feed-bu > summary { min-height: 24px; font-size: 12.5px; }
+.st .post-slim.slim-bu-top > .slim-foot > .buildup.feed-bu > summary { position: absolute; top: 11px; right: 12px; padding: 0; }
