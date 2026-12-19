@@ -15,6 +15,7 @@ import { refreshLaunchLibrary, refreshNews, refreshTimeline } from "./feeds.mjs"
 import { processPosts, mergeLiftoff } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
+import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
 import { deliver } from "./deliver.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
@@ -91,6 +92,7 @@ export async function runChecker(o) {
     const fails = (st.health.failuresInRow || 0) + 1;
     if (e instanceof ProviderFault || fails >= 3) adminAlert(st, error, now);
   }
+  updateStories(d, cfg, now, notes); // flight log photo story: own try/catch, can never stop the windows or pushes below
   // read by keeper.yml; written even when X or the AI failed this run (never blank the launch-night windows)
   const fl = (st.ll2 && st.ll2.launches || []).find((x) => x.flight === nextFlights[0]);
   d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0]), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" };

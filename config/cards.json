@@ -28,5 +28,22 @@
     "engines": { "_about": "Raptor: removed from the vehicle cards (Bernardo, 18 Dec).", "show": false },
     "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card next to Pad activity.", "show": false, "home": "general" },
     "flight": { "_about": "Launch and Landing leave the vehicle cards; their photos belong to the flight log.", "show": false, "home": "flightLog" }
+  },
+  "flightStory": {
+    "_about": "Flight log photo story (Bernardo, 19 Dec 2026). Eight slots per flown flight, in this order, shown in the flight's existing photo carousel. Only new X photos: any source with a photoRank can fill a slot, lower rank wins (SpaceX 1 replaces any lower-ranked photo), equal rank goes to the larger landscape photo, and a tie keeps the photo in place. A slot with no photo stays an empty box, never a standard photo. A photo reaches a slot only through an event it shows (photoOfThis) that matches the slot, posted between beforeHours before liftoff and openHours after it; after that the story is frozen. enabled: false switches the checker step and the strip off together. Built by src/core/story.mjs into data/flights-auto.json > stories.",
+    "enabled": true,
+    "fromFlight": 16,
+    "photoRanks": [1, 2, 3, 4],
+    "openHours": 72,
+    "slots": [
+      { "id": "rollout", "label": "Rollout", "beforeHours": 240, "match": [{ "type": "to_pad" }] },
+      { "id": "liftoff", "label": "Liftoff", "match": [{ "type": "launch" }] },
+      { "id": "climbing", "label": "Climbing", "match": [{ "type": "flight_event", "phase": "ascent" }] },
+      { "id": "hot_staging", "label": "Hot staging", "match": [{ "type": "flight_event", "phase": "hot_staging" }] },
+      { "id": "booster_return", "label": "Booster return", "match": [{ "type": "flight_event", "phase": "booster_boostback" }, { "type": "landing", "vehicleKind": "booster" }] },
+      { "id": "ship_in_space", "label": "Ship in space", "match": [{ "type": "flight_event", "phase": "ship_orbit" }, { "type": "flight_event", "phase": "payload_deploy" }] },
+      { "id": "reentry", "label": "Reentry", "match": [{ "type": "flight_event", "phase": "reentry" }] },
+      { "id": "landing", "label": "Landing", "match": [{ "type": "landing", "vehicleKind": "ship" }] }
+    ]
   }
 }

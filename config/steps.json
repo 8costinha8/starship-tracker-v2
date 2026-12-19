@@ -1000,6 +1000,7 @@
         "phase"
       ],
       "phases": [
+        "ascent",
         "hot_staging",
         "booster_boostback",
         "ship_orbit",
@@ -1013,6 +1014,7 @@
         "Silent (Bernardo, 18 Dec: one push per stage). Liftoff is the launch step and booster/ship results are the landing step; phases like hot staging stay on the flight's record card without a push."
       ],
       "wording": {
+        "ascent": "Climbing after liftoff",
         "hot_staging": "Hot staging complete",
         "booster_boostback": "Booster boostback burn complete",
         "ship_orbit": "Ship is in space",

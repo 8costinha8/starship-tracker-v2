@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PhotoCarousel from "./PhotoCarousel.jsx";
+import StoryStrip from "./StoryStrip.jsx";
 import { asset, longDate } from "./format.js";
 import { milestoneVars, milestoneLabel, milestoneShort } from "./theme.js";
 
@@ -46,7 +47,7 @@ function PastRoad({ f, open }) {
 }
 
 /** ONE template for every past flight (guide 11.2). Data: content/flights/N.json. */
-export default function FlightCard({ f, open, onTap, onPhotoTap, register, eager }) {
+export default function FlightCard({ f, story, open, onTap, onPhotoTap, register, eager }) {
   const name = "Starship Flight " + f.n;
   const thumb = asset(f.photo.thumb);
   const onKey = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(f.n); } };
@@ -73,7 +74,7 @@ export default function FlightCard({ f, open, onTap, onPhotoTap, register, eager
             <h3 className="headline">{f.headline}</h3>
             <p className="story">{f.story}</p>
             {f.road && <PastRoad f={f} open={open} />}
-            {open ? (
+            {open && story ? <StoryStrip slots={story} title={name} onPhotoTap={onPhotoTap} /> : open ? (
               <PhotoCarousel>
                 {f.photo.gallery.map((p, i) => (
                   <PhotoSlot key={p} size="wide" src={asset(p)} eager={i < 2} alt={f.headline + " — photo " + (i + 1)}

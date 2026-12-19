@@ -8,7 +8,7 @@ const FILES = ["events.json", "state.json", "flights-auto.json"];
 async function loadAll() {
   const [ev, st, fa] = await Promise.all(FILES.map((f) => fetch(app.data.base + f + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
   if (!ev) return null;
-  return { events: ev.events || [], state: st || {}, flightsAuto: (fa && fa.flights) || [], loadedAt: new Date().toISOString() };
+  return { events: ev.events || [], state: st || {}, flightsAuto: (fa && fa.flights) || [], stories: (fa && fa.stories) || {}, loadedAt: new Date().toISOString() };
 }
 
 /** null until the first answer arrives; a failed refresh keeps the last good data. */

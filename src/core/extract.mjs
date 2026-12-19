@@ -42,7 +42,7 @@ export function draftSchema(cfg) {
       state: nullable({ type: "string", enum: ["go", "hold", "recycle", "scrub", "open", "closed"] }),
       recap: nullable({ type: "boolean", description: "true if the post is a roundup or recap (a weekly summary, 'this week at Starbase', 'week in review') that restates things that already happened on earlier days. false for a post reporting something as it happens or that was just done." }),
       vessel: nullable({ type: "string", description: "move only: the name of the ship or barge carrying the vehicle, exactly as the post writes it" }),
-      phase: nullable({ type: "string", enum: ["hot_staging", "booster_boostback", "ship_orbit", "payload_deploy", "reentry"] }),
+      phase: nullable({ type: "string", enum: cfg.eventTypes.flight_event.phases, description: "only for flight_event: ascent = climbing after liftoff, before hot staging" }),
     },
   };
   return { type: "object", additionalProperties: false, required: ["drafts"], properties: { drafts: { type: "array", items: draft } } };

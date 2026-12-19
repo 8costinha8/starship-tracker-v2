@@ -107,6 +107,20 @@ const RUN = {
     });
     assert.deepEqual(got, sc.expect.after);
   },
+  photoStory: (sc, ev) => {
+    // rounds: each adds events (by id, replacing) and rebuilds the stories; expect: slot id -> photo url per round
+    const c = sc.input.enabled === false ? { ...cfg, cards: { ...cfg.cards, flightStory: { ...cfg.cards.flightStory, enabled: false } } } : cfg;
+    let events = ev, stories = {};
+    sc.input.rounds.forEach((r, i) => {
+      const add = (r.events || []).map(norm);
+      events = [...events.filter((e) => !add.some((a) => a.id === e.id)), ...add];
+      stories = core.buildStories(events, [], stories, c, r.now);
+      const shown = core.storySlots(stories, sc.input.flight, c);
+      const got = shown && Object.fromEntries(shown.filter((x) => x.photo).map((x) => [x.id, x.photo.url]));
+      assert.deepEqual(got, sc.expect[i], "round " + (i + 1));
+      if (shown) assert.deepEqual(shown.map((x) => x.id), c.cards.flightStory.slots.map((x) => x.id), "all slots, in order");
+    });
+  },
   photoReviewCase: (sc) => {
     let e = norm(sc.input.event);
     e.photo = core.choosePhoto(e, cfg, sc.now);
