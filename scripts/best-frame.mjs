@@ -1,5 +1,6 @@
 // Best frame from an X video post, with no AI and no X API read.
-// Usage: node scripts/best-frame.mjs <outDir> <postId> [postId ...]
+// Usage: node scripts/best-frame.mjs [--clear] <outDir> <postId> [postId ...]
+// The checker uses pickFrame for new video posts (src/checker/frames.mjs).
 // For each post: finds the video file through X's public embed data, samples
 // frames every 0.5 s, scores them (sharp, well exposed, with a bright plume or
 // sky), and saves the best one at full size as <outDir>/<postId>.jpg plus a
@@ -37,10 +38,11 @@ export async function videoUrl(id) {
   return mp4[0]?.url || null;
 }
 
-// Scores one frame (RGB pixels, width w). A static fire's best moment is the
-// most visible flame: orange-yellow pixels, in a sharp, well exposed frame.
-// Smoke alone is white, so it does not count as flame.
-export function scoreFrame(px, w) {
+// Scores one frame (RGB pixels, width w). mode "flame" (static fires, launches):
+// the most visible flame, orange-yellow pixels, in a sharp, well exposed frame;
+// smoke alone is white, so it does not count as flame. mode "clear" (everything
+// else): the sharpest well exposed frame.
+export function scoreFrame(px, w, mode = "flame") {
   const n = px.length / 3, h = n / w, grey = new Float32Array(n);
   let sum = 0, fire = 0;
   for (let i = 0; i < n; i++) {
@@ -56,7 +58,8 @@ export function scoreFrame(px, w) {
   }
   const sharp = lap / m, flame = fire / n;
   const exposure = mean < 35 || mean > 225 ? 0.2 : 1;
-  return { mean, sharp, flame, score: (flame + 0.002) * Math.sqrt(sharp) * exposure };
+  const weight = mode === "clear" ? 1 : flame + 0.002;
+  return { mean, sharp, flame, score: weight * Math.sqrt(sharp) * exposure };
 }
 
 export function pickBest(scores) {
@@ -66,30 +69,47 @@ export function pickBest(scores) {
   return best;
 }
 
-async function run(outDir, arg) {
-  const [id, direct] = arg.split("=");
-  const url = direct || await videoUrl(id);
-  if (!url) return { id, error: "no video" };
-  const file = join(tmpdir(), `${id}.mp4`);
-  writeFileSync(file, Buffer.from(await (await fetch(url)).arrayBuffer()));
+// Downloads a video to a temp file. Refuses one over maxBytes or slower than ms.
+export async function download(url, file, { fetch = globalThis.fetch, maxBytes = 80e6, ms = 60000 } = {}) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(ms) });
+  if (!r.ok) throw new Error(`video ${r.status}`);
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (buf.length > maxBytes) throw new Error(`video too large (${Math.round(buf.length / 1e6)} MB)`);
+  writeFileSync(file, buf);
+}
+
+// The best frame of a video file, saved full size as outJpg. Returns { frames, best, at, score }.
+export function pickFrame(file, outJpg, mode = "flame") {
   const raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf", `fps=${FPS},scale=${W}:-2,format=rgb24`, "-f", "rawvideo", "-"], { maxBuffer: 1 << 28 });
   const probe = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf", `scale=${W}:-2`, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "ppm", "-"]);
   const h = Number(probe.toString("latin1").split(/\s+/)[2]);
   const size = W * h * 3, scores = [];
-  for (let o = 0; o + size <= raw.length; o += size) scores.push(scoreFrame(raw.subarray(o, o + size), W));
+  for (let o = 0; o + size <= raw.length; o += size) scores.push(scoreFrame(raw.subarray(o, o + size), W, mode));
+  if (!scores.length) throw new Error("no frames");
   const best = pickBest(scores), at = best / FPS;
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", file, "-frames:v", "1", "-q:v", "2", join(outDir, `${id}.jpg`)]);
-  const cols = 8, rows = Math.ceil(scores.length / cols);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", file, "-frames:v", "1", "-q:v", "2", outJpg]);
+  return { frames: scores.length, best, at, score: scores[best] };
+}
+
+async function run(outDir, arg, mode) {
+  const [id, direct] = arg.split("=");
+  const url = direct || await videoUrl(id);
+  if (!url) return { id, error: "no video" };
+  const file = join(tmpdir(), `${id}.mp4`);
+  await download(url, file, { maxBytes: 1e9, ms: 300000 });
+  const picked = pickFrame(file, join(outDir, `${id}.jpg`), mode);
+  const cols = 8, rows = Math.ceil(picked.frames / cols);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", file, "-vf", `fps=${FPS},scale=240:-2,tile=${cols}x${rows}`, "-frames:v", "1", "-q:v", "4", join(outDir, `${id}-sheet.jpg`)]);
-  return { id, video: url, frames: scores.length, best, at, score: scores[best] };
+  return { id, video: url, ...picked };
 }
 
 if (process.argv[1]?.endsWith("best-frame.mjs")) {
-  const [outDir, ...ids] = process.argv.slice(2);
+  const args = process.argv.slice(2), mode = args[0] === "--clear" ? (args.shift(), "clear") : "flame";
+  const [outDir, ...ids] = args;
   mkdirSync(outDir, { recursive: true });
   const results = [];
   for (const id of ids) {
-    try { results.push(await run(outDir, id)); } catch (e) { results.push({ id, error: String(e.message || e) }); }
+    try { results.push(await run(outDir, id, mode)); } catch (e) { results.push({ id, error: String(e.message || e) }); }
     console.log(JSON.stringify(results.at(-1)));
   }
   writeFileSync(join(outDir, "results.json"), JSON.stringify(results, null, 1));

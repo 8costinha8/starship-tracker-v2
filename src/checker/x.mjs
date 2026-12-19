@@ -25,6 +25,16 @@ export function buildQueries(cfg, vehicles = []) {
 export const buildQuery = (cfg) => buildQueries(cfg)[0].query;
 
 /**
+ * A video's file (media.fields=variants, free with the read): the sharpest MP4 at or under videoMaxBitRate, else the smallest.
+ * The frame picker (src/checker/frames.mjs) reads it to replace X's automatic thumbnail.
+ */
+export function videoOf(m, maxBitRate = 2500000) {
+  const mp4 = (m.variants || []).filter((v) => v.content_type === "video/mp4" && v.url).sort((a, b) => (a.bit_rate || 0) - (b.bit_rate || 0));
+  if (!mp4.length) return {};
+  return { video: ([...mp4].reverse().find((v) => (v.bit_rate || 0) <= maxBitRate) || mp4[0]).url };
+}
+
+/**
  * X response -> normalised posts, oldest first. References (14 Dec, sources.x.references): a repost is read as the original
  * (full text, photos) credited to the original poster (quoted); a quote and a reply carry the original's words after their own.
  */
@@ -37,7 +47,7 @@ export function normalise(json, xcfg = {}) {
   const url = (handle, id) => "https://x.com/" + handle + "/status/" + id;
   const textOf = (t) => (t.note_tweet && t.note_tweet.text) || t.text || "";
   const mediaOf = (t) => ((t.attachments && t.attachments.media_keys) || []).map((k) => media[k]).filter(Boolean)
-    .map((m) => ({ url: m.type === "photo" ? m.url : m.preview_image_url, width: m.width, height: m.height, type: m.type })).filter((m) => m.url);
+    .map((m) => ({ url: m.type === "photo" ? m.url : m.preview_image_url, width: m.width, height: m.height, type: m.type, ...videoOf(m, xcfg.videoMaxBitRate) })).filter((m) => m.url);
   const ref = (t, type) => { const r = (t.referenced_tweets || []).find((x) => x.type === type), o = r && tweets[r.id]; return o ? { id: r.id, t: o, handle: users[o.author_id] || null } : null; };
   return (json.data || []).map((t) => {
     const handle = users[t.author_id] || "unknown";

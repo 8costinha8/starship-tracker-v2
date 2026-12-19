@@ -1,0 +1,50 @@
+name: Video frames
+
+# Picks the best frame of new video posts (src/checker/frames.mjs, cards.json > frameRules) so cards never show
+# X's automatic thumbnail. Hourly, apart from the checker. Installs ffmpeg only when a video is waiting.
+# Writes only data/frames.json and data/frames/*.jpg on the data branch. No AI, no X read.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: frames
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check
+        id: check
+        env:
+          DATA_DIR: data-branch
+        run: node src/checker/frames.mjs --check
+      - name: Install ffmpeg
+        if: steps.check.outputs.todo != '0'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Pick
+        if: steps.check.outputs.todo != '0'
+        env:
+          DATA_DIR: data-branch
+        run: |
+          git -C data-branch config user.name "v2-checker"
+          git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node src/checker/frames.mjs
