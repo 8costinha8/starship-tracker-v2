@@ -10756,6 +10756,38 @@
    "photoLock": false,
    "createdAt": "2026-12-19T20:35:16.446Z",
    "updatedAt": "2026-12-19T20:35:16.446Z"
+  },
+  {
+   "id": "ev_1klut8p",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-19T22:55:36.000Z",
+   "atPrecision": "by",
+   "flight": 16,
+   "detail": {
+    "official": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2134422425278263689",
+     "postedAt": "2026-12-19T22:55:36.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2134422425278263689",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T23:00:15.767Z",
+   "updatedAt": "2026-12-19T23:00:15.767Z"
   }
  ]
 }
