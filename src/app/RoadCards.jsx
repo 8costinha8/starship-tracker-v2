@@ -58,13 +58,21 @@ export function RoadPost({ c, hl }) {
   const ev = c.event, main = mainSource(ev);
   const done = (["step", "implied", "event", "journey"].includes(c.kind) || (c.kind === "date" && c.confirmed)) && !c.aborted; // a confirmed launch date glows like the licence
   const date = ev ? whenText(ev.at, ev.atPrecision) : c.date || "";
+  const photo = c.photo !== undefined ? c.photo : ev && ev.photo, slim = !(photo && (photo.placeholder || photo.url));
+  const link = ev && main && <SourceLink url={main.url} />;
   return (
-    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
+    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (slim ? " post-slim" : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
       data-ms={c.milestone} data-step={c.type || undefined} data-entry={ev ? ev.id : undefined}>
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
-      <p className="post-text">{c.text}</p>
-      <CardPhoto photo={c.photo !== undefined ? c.photo : ev && ev.photo} />
-      {(ev && main) || (c.history && c.history.length) ? <div className="card-foot">{ev && main && <SourceLink url={main.url} />}<History items={c.history} /></div> : null}
+      {slim ? <>
+        {/* No photo (19 Dec): the arrow sits beside the sentence and the Earlier updates row is always kept, so every slim card is the same height. */}
+        <div className="slim-row"><p className="post-text">{c.text}</p>{link}</div>
+        <div className="card-foot slim-foot"><History items={c.history} /></div>
+      </> : <>
+        <p className="post-text">{c.text}</p>
+        <CardPhoto photo={photo} />
+        {link || (c.history && c.history.length) ? <div className="card-foot">{link}<History items={c.history} /></div> : null}
+      </>}
     </article>
   );
 }

@@ -244,3 +244,13 @@ button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer;
 .bu-go { flex: none; display: flex; align-items: center; color: var(--link, #A9BDF0); }
 .bu-go svg { width: 15px; height: 15px; }
 
+/* Slim cards (no photo, 19 Dec): text starts flush with the chip, a plain arrow beside it, Earlier updates under it; that row stays blank when empty. */
+.post.post-slim { padding: 11px 12px; }
+.post-slim .slim-row { display: flex; align-items: center; gap: 10px; margin-top: 7px; min-height: 28px; }
+.post-slim .slim-row > .post-text { margin: 0; flex: 1; min-width: 0; }
+.post-slim .slim-row > .post-credit.src-link { flex: none; margin: 0; }
+.post-slim .slim-row > .post-credit.src-link a { display: flex; align-items: center; justify-content: flex-end; width: 40px; height: 28px; min-height: 0; padding: 0; color: #A9BDF0; }
+.post-slim .slim-row .sl-t { display: none; }
+.post > .card-foot.slim-foot, .post > .card-foot.slim-foot:empty { display: block; margin-top: 0; min-height: 24px; }
+.st .post-slim > .slim-foot > .buildup.feed-bu > summary { min-height: 24px; padding-top: 4px; font-size: 12.5px; }
+.post-slim > .slim-foot > .buildup.feed-bu { margin-top: 0; }
