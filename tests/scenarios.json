@@ -11753,6 +11753,75 @@
       }
     },
     {
+      "name": "photos: a standard photo's badge shows who took it but opens the card's own milestone post; a real photo opens its own post",
+      "fn": "photoLinksCase",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "events": [
+        {
+          "id": "s43-sf3",
+          "type": "static_fire",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-05T16:15:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/111"
+            }
+          ],
+          "photo": {
+            "url": "https://pbs.twimg.com/media/sf.jpg",
+            "rank": 1,
+            "credit": "SpaceX",
+            "creditUrl": "https://x.com/SpaceX/status/111"
+          }
+        },
+        {
+          "id": "s43-cryo3",
+          "type": "cryo",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-10-26T10:00:00Z",
+          "place": "masseys",
+          "sources": [
+            {
+              "handle": "RGVaerialphotos",
+              "url": "https://x.com/RGVaerialphotos/status/222"
+            }
+          ],
+          "photo": {
+            "url": "https://pbs.twimg.com/media/cryo.jpg",
+            "rank": 2,
+            "credit": "RGVaerialphotos",
+            "creditUrl": "https://x.com/RGVaerialphotos/status/222"
+          }
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "static",
+            "SpaceX",
+            "https://x.com/SpaceX/status/111",
+            "https://x.com/SpaceX/status/111"
+          ],
+          [
+            "cryo",
+            "NASASpaceflight",
+            "https://x.com/RGVaerialphotos/status/222",
+            "https://x.com/RGVaerialphotos/status/222"
+          ]
+        ]
+      }
+    },
+    {
       "name": "cards: Raptor, Stacking and Launch leave the vehicle cards; a category with no standard photo shows a labelled placeholder",
       "fn": "displayCardsCase",
       "use": [

@@ -7,6 +7,14 @@ const rulesOf = (cfg) => cfg.cards || { categories: {} };
 const catOf = (cfg, milestone) => rulesOf(cfg).categories[milestone] || {};
 const labelOf = (cfg, milestone) => ((cfg.milestones || {})[milestone] || {}).label || milestone;
 
+/** The post a card's "View on X" link opens: the source that posted the card's own photo, else its first source. */
+export function mainSource(ev) {
+  if (!ev) return null;
+  const srcs = ev.sources || [];
+  const photoUrl = ev.photo && (ev.photo.sourceUrl || ev.photo.postUrl || ev.photo.creditUrl);
+  return srcs.find((s) => s.url === photoUrl) || srcs[0] || null;
+}
+
 /**
  * The photo a card shows: { url, credit, creditUrl, standard } or { placeholder: text } or null (no photo box).
  * Real photo when its source rank is allowed, else the category's standard photo, else a labelled placeholder.
@@ -22,7 +30,9 @@ export function cardPhoto(card, vehicle, cfg, events = []) {
   const own = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
   if (own) return { ...own, standard: false };
   const std = (cat.standard || {})[vehicleKind(vehicle)];
-  if (std && std.url) return { url: std.url, credit: std.credit || null, creditUrl: null, standard: true };
+  // Standard photo (Bernardo, 19 Dec): the badge shows who took it, but tapping it opens the card's own milestone post.
+  const post = mainSource(card.event);
+  if (std && std.url) return { url: std.url, credit: std.credit || null, creditUrl: post ? post.url : null, standard: true };
   return { placeholder: fill(R.placeholder || "{label}", { label: labelOf(cfg, card.milestone) }) };
 }
 
