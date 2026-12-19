@@ -1,6 +1,8 @@
 {
   "_about": "Photo rules for the Road page's vehicle cards (Bernardo, 18 Dec: spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn). Display only: the checker still picks and stores photos as before (sources.json > photos). Every card starts from its category's standard photo, so no card is ever empty. A stored photo replaces it only when its source rank is in realPhotoRanks (1 = SpaceX for now; the photographers' 48 h rule comes in a later PR). A category with no standard photo for that vehicle type shows a labelled placeholder. Works for every vehicle and flight by its milestone and vehicle type (B = booster, S = ship), never by id.",
   "realPhotoRanks": [1],
+  "_videoFrames": "Best frames picked from video posts (Bernardo, 19 Dec: never X's automatic thumbnail). Each id is the X video's media id; its frame is public/images/frames/<id>.jpg, made by scripts/best-frame.mjs (no AI: the sharp, well exposed frame with the most visible flame). Display only. From the post-Flight 16 batch the checker picks the frame itself when it stores a video post.",
+  "videoFrames": ["2131794209266892800"],
   "placeholder": "{label} photo to come",
   "generalLine": "{vehicle}: {text}",
   "categories": {
