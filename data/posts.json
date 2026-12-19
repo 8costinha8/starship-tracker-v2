@@ -14054,6 +14054,24 @@
     "handle": "NASAAdmin",
     "url": "https://x.com/NASAAdmin/status/2133572343251226841"
    }
+  },
+  {
+   "id": "2134108477014282704",
+   "url": "https://x.com/StarbaseInfos/status/2134108477014282704",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nPad to Production\n🕒 Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\n🌐 Dec 20, 05:59 → 10:00 UTC\n⏳ Starts in 1d 3h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/uATWSc7DJG",
+   "createdAt": "2026-12-19T02:08:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ3gWdaW0AA36Ai.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

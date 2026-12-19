@@ -9745,6 +9745,49 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_nk6216",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T05:59:00.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "statusFrom": "post",
+    "windowStart": "2026-12-20T05:59:00.000Z"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134108477014282704",
+     "postedAt": "2026-12-19T02:08:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134108477014282704",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T02:20:13.282Z",
+   "updatedAt": "2026-12-19T02:20:13.282Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-19T02:08:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134108477014282704",
+     "status": "planned",
+     "at": "2026-12-20T05:59:00.000Z",
+     "windowStart": "2026-12-20T05:59:00.000Z",
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
