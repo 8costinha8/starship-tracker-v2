@@ -230,6 +230,7 @@ const RUN = {
     const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg }) !== null);
     assert.deepEqual(got, sc.expect.rejected);
   },
+  generalDateGlow: (sc, ev) => assert.deepEqual(sc.input.cases.map((ll2) => Boolean(core.generalCards(ev, sc.input.flight, cfg, sc.now, ll2, [])[0].confirmed)), sc.expect.glow),
   generalCards: (sc, ev) => {
     const cards = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2, sc.input.trackers);
     assert.deepEqual(cards.map((c) => c.text), sc.expect.texts);

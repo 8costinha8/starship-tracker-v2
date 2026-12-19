@@ -1907,6 +1907,41 @@
       }
     },
     {
+      "name": "general: the launch date card glows like the licence card once SpaceX confirms the date and time, not before",
+      "fn": "generalDateGlow",
+      "now": "2026-12-19T12:00:00Z",
+      "events": [],
+      "input": {
+        "flight": 16,
+        "cases": [
+          {
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "minute",
+            "status": "Go"
+          },
+          {
+            "net": "2026-12-20T21:00:00Z",
+            "precision": "minute",
+            "status": "TBC"
+          },
+          {
+            "net": "2026-12-20T00:00:00Z",
+            "precision": "day",
+            "status": "Go"
+          },
+          null
+        ]
+      },
+      "expect": {
+        "glow": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
       "name": "guards: v1 mistakes are rejected before they reach the app",
       "fn": "guardCases",
       "now": "2026-12-09T12:00:00Z",

@@ -47,7 +47,7 @@ function CardPhoto({ photo }) {
 /** One Road card: next (dashed), done (milestone tint) or plain. Photo 16:9 cover, never padded. */
 export function RoadPost({ c, hl }) {
   const ev = c.event, main = mainSource(ev);
-  const done = ["step", "implied", "event", "journey"].includes(c.kind) && !c.aborted;
+  const done = (["step", "implied", "event", "journey"].includes(c.kind) || (c.kind === "date" && c.confirmed)) && !c.aborted; // a confirmed launch date glows like the licence
   const date = ev ? whenText(ev.at, ev.atPrecision) : c.date || "";
   return (
     <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
