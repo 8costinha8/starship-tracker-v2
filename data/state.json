@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T23:00:15.767Z",
+ "lastRunAt": "2026-12-19T23:05:16.299Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134422425278263689",
+ "sinceId": "2134424427047616618",
  "health": {
-  "lastRun": "2026-12-19T23:00:15.767Z",
-  "lastRunMs": 44816,
-  "lastSuccess": "2026-12-19T23:00:15.767Z",
+  "lastRun": "2026-12-19T23:05:16.299Z",
+  "lastRunMs": 1429,
+  "lastSuccess": "2026-12-19T23:05:16.299Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T23:00:15.767Z",
+  "fetchedAt": "2026-12-19T23:05:16.299Z",
   "launches": [
    {
     "flight": 16,
@@ -342,6 +342,18 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134424427047616618",
+   "url": "https://x.com/NASASpaceflight/status/2134424427047616618",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@brotherdarul @elonmusk It does make sense given Sunday's forecast.\n\n@brotherdarul: @NASASpaceflight @elonmusk Elon's out here breaking news, I guess.",
+   "createdAt": "2026-12-19T23:03:33.000Z",
+   "inReplyToUserId": "1586007364301426690",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-19",
@@ -3216,7 +3228,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134422425278263689",
+  "all": "2134424427047616618",
   "Blobifie": "2134312047425003597",
   "elonmusk": "2134415601892540529"
  },
