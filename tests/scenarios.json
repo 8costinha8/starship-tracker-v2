@@ -574,7 +574,7 @@
       }
     },
     {
-      "name": "next: an optional wet dress rehearsal only becomes next when announced, and then wins if imminent",
+      "name": "next: once both vehicles are stacked nothing is next, not launch and not an announced wet dress rehearsal",
       "fn": "nextMove",
       "use": [
         "fleet"
@@ -647,8 +647,84 @@
         }
       },
       "expect": {
-        "before": "Launch next",
-        "after": "Booster 23 · Wet dress rehearsal tomorrow"
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "name": "next line: stacking is the last yellow line on tiles and the upcoming card; stacked vehicles show none",
+      "fn": "nextLineCases",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T09:00:00Z",
+      "events": [
+        {
+          "id": "w1",
+          "vehicle": "B23",
+          "type": "stacked",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-13T10:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w2",
+          "vehicle": "S43",
+          "type": "stacked",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-13T12:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w3",
+          "vehicle": "B23",
+          "type": "static_fire",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-11T20:00:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w4",
+          "vehicle": "S43",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-12-05T16:15:00Z",
+          "flight": 16
+        },
+        {
+          "id": "w5",
+          "vehicle": "B23",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-10-15T21:02:00Z"
+        },
+        {
+          "id": "w6",
+          "vehicle": "S43",
+          "type": "cryo",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-10-22T10:00:00Z"
+        }
+      ],
+      "input": {
+        "flight": 16,
+        "vehicles": [
+          "B23",
+          "S43"
+        ]
+      },
+      "expect": {
+        "lines": [
+          null,
+          null
+        ],
+        "flight": []
       }
     },
     {
