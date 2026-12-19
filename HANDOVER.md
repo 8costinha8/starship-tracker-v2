@@ -75,6 +75,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 13. **Stacking is the last yellow next (19 Dec, PR 50, Bernardo: merge).** `steps.json > nextMove.lastStep: "stacked"`: a stacked vehicle has no next line, and launch or wet dress rehearsal are never next (tiles, vehicle cards, upcoming card). Also stops a later "stacking" post re-announcing a vehicle already stacked.
 
+14. **Press glow fills the whole box (19 Dec, PR 52, Bernardo: merge).** Flight cards now shrink and tint as a whole (closed; open cards tint a top band, no scale), and Road section headers reach the section's edges so its rounded clip shapes the tint. CSS only (`styles.css`, `road.css` tail).
+
 ## 5. What to do next, in order
 
 **Photo rules, next PRs** (spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn): photographers' photos within 48 h (`cards.json > realPhotoRanks` to `[1, 2]` plus the window), chopsticks variant for booster pad cards, Raptor dot off the pill (needs a before and after), static fire best frame (B23 done 19 Dec, PR 41: `scripts/best-frame.mjs` + `cards.json > videoFrames`; next, in its own thread after Flight 16: checker asks X for `media.fields=variants` and runs the picker on new video posts; the 22 stored rank 2 video posts need about 22 paid X reads, ask first), flight log 8-photo story (done 19 Dec). After Flight 16 no log file is needed (PR 23). Display-only ones may ship before Flight 16; checker-touching ones wait until Monday.
