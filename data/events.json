@@ -9085,10 +9085,10 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "to_pad",
-   "status": "planned",
+   "status": "happening",
    "place": "pad_2",
-   "at": "2026-12-18T18:00:00.000Z",
-   "atPrecision": "hour",
+   "at": "2026-12-19T06:46:53.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {},
    "certainty": "reported",
@@ -9113,18 +9113,52 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2134178640577638628",
+     "postedAt": "2026-12-19T06:46:53.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2134178640577638628",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4gG9WaIAAwitr.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HZ4gG9WaIAAwitr.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-19T06:46:53.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2134178640577638628",
+    "width": 3840,
+    "height": 2160
+   },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-19T06:35:16.036Z",
+   "updatedAt": "2026-12-19T06:50:11.796Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",
      "post": "https://x.com/VickiCocks15/status/2133662374829633967",
      "status": "planned",
      "at": "2026-12-18T18:00:00.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-19T06:46:53.000Z",
+     "post": "https://x.com/RGVaerialphotos/status/2134178640577638628",
+     "status": "happening",
+     "at": "2026-12-19T06:46:53.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -9543,9 +9577,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "done",
+   "status": "happening",
    "place": "highway_4",
-   "at": "2026-12-19T06:18:05.000Z",
+   "at": "2026-12-19T05:59:00.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -9575,12 +9609,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134177940459938208",
+     "postedAt": "2026-12-19T06:44:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134177940459938208",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4fhxAXQAAYw8u.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T15:30:15.894Z",
-   "updatedAt": "2026-12-19T06:20:14.046Z",
+   "updatedAt": "2026-12-19T06:50:11.796Z",
    "versions": [
     {
      "changedAt": "2026-12-18T15:28:06.000Z",
@@ -9595,6 +9647,14 @@
      "post": "https://x.com/StarbaseInfos/status/2134171390815150394",
      "status": "done",
      "at": "2026-12-19T06:18:05.000Z",
+     "windowStart": "2026-12-19T05:59:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-19T06:44:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134177940459938208",
+     "status": "happening",
+     "at": "2026-12-19T05:59:00.000Z",
      "windowStart": "2026-12-19T05:59:00.000Z",
      "windowEnd": null
     }
@@ -9816,9 +9876,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "planned",
+   "status": "cancelled",
    "place": "production_site",
-   "at": "2026-12-20T05:59:00.000Z",
+   "at": "2026-12-19T06:48:06.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -9871,12 +9931,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134178944647618776",
+     "postedAt": "2026-12-19T06:48:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134178944647618776",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ4gcN3W0AAqWea.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T02:20:13.282Z",
-   "updatedAt": "2026-12-19T06:20:14.046Z",
+   "updatedAt": "2026-12-19T06:50:11.796Z",
    "versions": [
     {
      "changedAt": "2026-12-19T02:08:05.000Z",
@@ -9899,6 +9977,14 @@
      "post": "https://x.com/StarbaseInfos/status/2134170384798752842",
      "status": "planned",
      "at": "2026-12-20T05:59:00.000Z",
+     "windowStart": "2026-12-20T05:59:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-19T06:48:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134178944647618776",
+     "status": "cancelled",
+     "at": "2026-12-19T06:48:06.000Z",
      "windowStart": "2026-12-20T05:59:00.000Z",
      "windowEnd": null
     }

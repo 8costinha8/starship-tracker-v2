@@ -14227,6 +14227,72 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134177940459938208",
+   "url": "https://x.com/StarbaseInfos/status/2134177940459938208",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Pad\n🕒 Dec 18, 11:59 PM → Dec 19, 4:00 AM CT\n🌐 Dec 19, 05:59 → 10:00 UTC\n⏳ In progress, ends in 3h 15\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/AtgH3wLiU4",
+   "createdAt": "2026-12-19T06:44:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4fhxAXQAAYw8u.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134177943454986581",
+   "url": "https://x.com/efraser77/status/2134177943454986581",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@DavidJDPhotos Nice view\n\n@DavidJDPhotos: 43 https://t.co/RyIntPA84S",
+   "createdAt": "2026-12-19T06:44:07.000Z",
+   "inReplyToUserId": "1519449411490779137",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134178640577638628",
+   "url": "https://x.com/RGVaerialphotos/status/2134178640577638628",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Ship 43 is on its way to Pad 2 ahead of Flight 16! https://t.co/17SegHgv4m",
+   "createdAt": "2026-12-19T06:46:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4gG9WaIAAwitr.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134178944647618776",
+   "url": "https://x.com/StarbaseInfos/status/2134178944647618776",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ CANCELLED · Starbase road delay\nPad to Production\nWas: Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\nRemoved from the city's list before the window started.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/w3pIz4WBVP",
+   "createdAt": "2026-12-19T06:48:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ4gcN3W0AAqWea.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
