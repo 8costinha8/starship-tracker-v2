@@ -9241,6 +9241,23 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134230995885052128",
+     "postedAt": "2026-12-19T10:14:56.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134181294401851895",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134230566233108480/img/YQ1rErYuO1eGVk_o.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -9254,7 +9271,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-19T08:20:32.795Z",
+   "updatedAt": "2026-12-19T10:20:27.716Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",
@@ -10240,6 +10257,55 @@
    "photoLock": false,
    "createdAt": "2026-12-19T09:50:15.343Z",
    "updatedAt": "2026-12-19T09:50:15.343Z"
+  },
+  {
+   "id": "ev_lau4gu",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "stacked",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-19T10:19:40.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "forVehicle": "S43"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134232187633602926",
+     "postedAt": "2026-12-19T10:19:40.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134232187633602926",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ5QpCnaUAAuHSy.jpg",
+       "width": 1212,
+       "height": 718,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T10:20:27.716Z",
+   "updatedAt": "2026-12-19T10:20:27.716Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-19T10:19:40.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2134232187633602926",
+     "status": "happening",
+     "at": "2026-12-19T10:19:40.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

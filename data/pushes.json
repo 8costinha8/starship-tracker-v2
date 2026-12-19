@@ -602,6 +602,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-19T08:20:32.795Z"
+  },
+  {
+   "eventId": "ev_lau4gu",
+   "news": null,
+   "type": "stacked",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking · Flight 16",
+   "body": "Stacking under way at Pad 2",
+   "link": "#/updates",
+   "at": "2026-12-19T10:20:27.716Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-19T10:20:27.716Z"
   }
  ]
 }

@@ -14467,6 +14467,45 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134230995885052128",
+   "url": "https://x.com/Blobifie/status/2134230995885052128",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 has arrived at Pad-2 ahead of being lifted onto Booster 23.\n\nIf everything goes according to what was foretold, then we could see this ship splashdown in as little as 3 days from now! https://t.co/akLS75pzwR https://t.co/PvWDkt8NQZ\n\n@Blobifie: Ship 43 has entered highway 3+1 and is making its way to the launch complex for launch! https://t.co/xQla6WUpp2 https://t.co/HLGJrl4TaR",
+   "createdAt": "2026-12-19T10:14:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134230566233108480/img/YQ1rErYuO1eGVk_o.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134181294401851895"
+   }
+  },
+  {
+   "id": "2134232187633602926",
+   "url": "https://x.com/TrackingTheSB/status/2134232187633602926",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 is being lifted atop Booster 23 ahead of Flight 16.\n\nFollow Our Journey: https://t.co/UqJI1NQiUk \n\n📸 NSF | Starbase Live | https://t.co/PX4wBcpee0  \n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/ARWFy4BnlN",
+   "createdAt": "2026-12-19T10:19:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5QpCnaUAAuHSy.jpg",
+     "width": 1212,
+     "height": 718,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
