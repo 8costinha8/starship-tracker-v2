@@ -172,6 +172,8 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 .post-photo .src-badge img { width: 100%; height: 100%; object-fit: cover; }
 .post-photo .src-init { color: #fff; font-size: 12px; font-weight: 800; }
 .post-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-ph { display: grid; place-items: center; border: 1.5px dashed rgba(255,255,255,.18); background: rgba(255,255,255,.03); }
+.post-ph span { color: #8C96B3; font-size: 13px; font-weight: 600; }
 .all-upd { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: var(--tap); margin: 4px 0 18px; text-align: center; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); font-size: 13.5px; font-weight: 700; color: #A9BDF0; cursor: pointer; }
 .all-upd:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 2px; }
 .upd-row { margin-bottom: 10px; }

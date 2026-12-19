@@ -36,6 +36,14 @@ function History({ items }) {
   );
 }
 
+/** The card's photo (config/cards.json): a real or standard photo with its source badge, or a labelled placeholder. */
+function CardPhoto({ photo }) {
+  if (!photo) return null;
+  if (photo.placeholder) return <div className="post-photo post-ph"><span>{photo.placeholder}</span></div>;
+  if (!photo.url) return null;
+  return <div className="post-photo"><img src={/^https?:/.test(photo.url) ? photo.url : asset(photo.url)} alt="" loading="lazy" decoding="async" />{photo.credit && <PhotoBadge photo={photo} />}</div>;
+}
+
 /** One Road card: next (dashed), done (milestone tint) or plain. Photo 16:9 cover, never padded. */
 export function RoadPost({ c, hl }) {
   const ev = c.event, main = mainSource(ev);
@@ -46,7 +54,7 @@ export function RoadPost({ c, hl }) {
       data-ms={c.milestone} data-step={c.type || undefined} data-entry={ev ? ev.id : undefined}>
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
       <p className="post-text">{c.text}</p>
-      {ev && ev.photo && ev.photo.url && <div className="post-photo"><img src={ev.photo.url} alt="" loading="lazy" decoding="async" /><PhotoBadge photo={ev.photo} /></div>}
+      <CardPhoto photo={c.photo !== undefined ? c.photo : ev && ev.photo} />
       {(ev && main) || (c.history && c.history.length) ? <div className="card-foot">{ev && main && <SourceLink url={main.url} />}<History items={c.history} /></div> : null}
     </article>
   );

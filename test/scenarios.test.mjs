@@ -236,6 +236,15 @@ const RUN = {
   atAfterMerge: (sc, ev) => { let events = ev; const got = []; for (const d of sc.input.drafts) { const r = core.mergeDraft(events, d, cfg, sc.now); events = r.events; got.push(r.event.at); } assert.deepEqual(got, sc.expect.at); },
   datePill: (sc) => { assert.deepEqual(sc.input.cases.map((l) => core.launchDateRow(l, [], cfg).text), sc.expect.pill, "pill"); assert.deepEqual(sc.input.cases.map((l) => core.launchDateLine(l, [], cfg).text), sc.expect.text, "headline"); },
   launchDateFromPostsAt: (sc) => assert.equal(core.addLaunchDates(sc.input.post, [], cfg, 16).find((d) => d.type === "launch_date").netAt, sc.expect.netAt),
+  displayCardsCase: (sc, ev) => {
+    const ph = (p) => (!p ? "none" : p.placeholder ? "placeholder: " + p.placeholder : (p.standard ? "standard: " : "real: ") + p.url);
+    const got = core.displayCards(core.vehicleCards(ev, sc.input.vehicle, cfg), sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.milestone, ph(c.photo)]);
+    assert.deepEqual(got, sc.expect.cards);
+  },
+  generalFromVehiclesCase: (sc, ev) => {
+    const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && c.photo.placeholder]);
+    assert.deepEqual(got, sc.expect.cards);
+  },
   vehicleCardsHist: (sc, ev) => assert.deepEqual(core.vehicleCards(ev, sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.text, (c.history || []).map((h) => h.line)]), sc.expect.cards),
   generalPad: (sc, ev) => { const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2 || null, []); assert.deepEqual(g.map((c) => c.kind), sc.expect.kinds); const p = g.find((c) => c.kind === "pad"); assert.equal(p.text, sc.expect.text); assert.deepEqual(p.history.map((h) => h.line), sc.expect.history); },
   nextLineCases: (sc, ev) => { assert.deepEqual(sc.input.vehicles.map((v) => core.nextLine(ev, v, cfg, sc.now)), sc.expect.lines, "tiles"); assert.deepEqual(core.flightNextLines(ev, sc.input.flight, cfg, sc.now), sc.expect.flight, "card"); },

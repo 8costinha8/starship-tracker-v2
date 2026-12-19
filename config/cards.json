@@ -1,0 +1,31 @@
+{
+  "_about": "Photo rules for the Road page's vehicle cards (Bernardo, 18 Dec: spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn). Display only: the checker still picks and stores photos as before (sources.json > photos). Every card starts from its category's standard photo, so no card is ever empty. A stored photo replaces it only when its source rank is in realPhotoRanks (1 = SpaceX for now; the photographers' 48 h rule comes in a later PR). A category with no standard photo for that vehicle type shows a labelled placeholder. Works for every vehicle and flight by its milestone and vehicle type (B = booster, S = ship), never by id.",
+  "realPhotoRanks": [1],
+  "placeholder": "{label} photo to come",
+  "generalLine": "{vehicle}: {text}",
+  "categories": {
+    "cryo": {
+      "standard": {
+        "booster": { "url": "images/standard/cryo-booster.jpg", "credit": "StarshipGazer" },
+        "ship": { "url": "images/standard/cryo-ship.jpg", "credit": "NASASpaceflight" }
+      }
+    },
+    "static": {
+      "standard": {
+        "booster": { "url": "images/standard/cryo-booster.jpg", "credit": "StarshipGazer" },
+        "ship": { "url": "images/standard/static-ship.jpg", "credit": "SpaceX" }
+      }
+    },
+    "pad": {
+      "_about": "Boosters: SpaceX's own post wins when there is one (rank 1); Bernardo's chopsticks photo is the fallback.",
+      "standard": {
+        "booster": { "url": "images/standard/pad-booster.jpg" },
+        "ship": { "url": "images/standard/pad-ship.jpg", "credit": "mymatrixplug" }
+      }
+    },
+    "move": { "_about": "Moves: no photo, they are mostly notifications or earlier updates.", "photo": "none" },
+    "engines": { "_about": "Raptor: removed from the vehicle cards (Bernardo, 18 Dec).", "show": false },
+    "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card next to Pad activity.", "show": false, "home": "general" },
+    "flight": { "_about": "Launch and Landing leave the vehicle cards; their photos belong to the flight log.", "show": false, "home": "flightLog" }
+  }
+}

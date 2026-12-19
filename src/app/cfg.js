@@ -4,5 +4,6 @@ import steps from "../../config/steps.json";
 import places from "../../config/places.json";
 import sources from "../../config/sources.json";
 import words from "../../config/words.json";
+import cards from "../../config/cards.json";
 
-export const cfg = makeCfg({ steps, places, sources, words });
+export const cfg = makeCfg({ steps, places, sources, words, cards });
