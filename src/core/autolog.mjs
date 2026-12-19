@@ -28,11 +28,12 @@ export function autoFlown(flightsAuto, cfg) {
   return Math.max(0, ...(flightsAuto || []).filter((f) => f.log && f.flight >= conf(cfg).fromFlight).map((f) => f.flight));
 }
 
-/** v1's log rule: the ship decides. Home = success; lost after reaching space = partial; lost before = failure; no result = null. */
-export function autoOutcome(log) {
-  const ship = log.results.find((r) => r.kind === "ship");
+/** The ship leads: lost after reaching space = partial, lost before = failure, no result = null. Ship home = success,
+ * or partial when the booster was lost and boosterLostIsPartial is on (Bernardo, 19 Dec). */
+export function autoOutcome(log, cfg) {
+  const ship = log.results.find((r) => r.kind === "ship"), booster = log.results.find((r) => r.kind === "booster");
   if (!ship || !ship.result) return null;
-  if (ship.result !== "lost") return "success";
+  if (ship.result !== "lost") return booster && booster.result === "lost" && conf(cfg) && conf(cfg).boosterLostIsPartial ? "partial" : "success";
   return log.reachedSpace ? "partial" : "failure";
 }
 
@@ -42,7 +43,7 @@ const placeName = (id, cfg) => (id && cfg.places[id] ? cfg.places[id].name : nul
 export function autoLogCard(entry, prev, info, slots, cfg) {
   const A = conf(cfg), log = entry.log, n = entry.flight;
   const pad = placeName(log.pad, cfg), padPlace = log.pad && cfg.places[log.pad];
-  const outcome = autoOutcome(log);
+  const outcome = autoOutcome(log, cfg);
   const name = (r) => (r.vehicle ? vehicleName(r.vehicle) : null);
   const results = log.results.filter((r) => r.result && name(r)).map((r) => {
     const key = r.result === "splashdown" && !placeName(r.place, cfg) ? "splashdownAnywhere" : r.result;

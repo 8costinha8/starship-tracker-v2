@@ -49,12 +49,15 @@ test("autolog: a hand-written content/flights card wins over the automatic one",
   assert.deepEqual(logFlights(mine, fa, slots, () => ({}), cfg).map((f) => f.headline || f.n), ["Hand-written", 15]);
 });
 
-test("autolog: the ship decides the outcome, as in v1's log of Flights 1 to 15", () => {
-  const L = (ship, reachedSpace) => ({ reachedSpace, results: [{ kind: "booster", result: "lost" }, { kind: "ship", result: ship }] });
-  assert.equal(autoOutcome(L("caught", true)), "success", "booster lost, ship home (Flights 12, 13)");
-  assert.equal(autoOutcome(L("lost", true)), "partial", "ship lost after reaching space (Flights 3, 9)");
-  assert.equal(autoOutcome(L("lost", false)), "failure", "ship lost on the way up (Flights 7, 8)");
-  assert.equal(autoOutcome(L(null, true)), null, "no ship result after 48 h: no pill, say less");
+test("autolog: the outcome: ship lost = partial or failure, ship home = success, or partial when the booster was lost", () => {
+  const L = (ship, reachedSpace, booster = "lost") => ({ reachedSpace, results: [{ kind: "booster", result: booster }, { kind: "ship", result: ship }] });
+  assert.equal(autoOutcome(L("caught", true, "caught"), cfg), "success", "both home");
+  assert.equal(autoOutcome(L("caught", true), cfg), "partial", "booster lost, ship home (Bernardo, 19 Dec)");
+  const keep = { ...cfg, cards: { ...cfg.cards, autoLog: { ...cfg.cards.autoLog, boosterLostIsPartial: false } } };
+  assert.equal(autoOutcome(L("caught", true), keep), "success", "v1's rule (Flights 12, 13) with boosterLostIsPartial off");
+  assert.equal(autoOutcome(L("lost", true), cfg), "partial", "ship lost after reaching space (Flights 3, 9)");
+  assert.equal(autoOutcome(L("lost", false), cfg), "failure", "ship lost on the way up (Flights 7, 8)");
+  assert.equal(autoOutcome(L(null, true), cfg), null, "no ship result after 48 h: no pill, say less");
   const c = logFlights(written, [{ flight: 16, launchedAt: "2026-12-20T21:00:00Z", vehicles: ["B23", "S43"], road: null, log: { pad: null, reachedSpace: false, results: [{ kind: "booster", vehicle: "B23", result: "splashdown", place: null }, { kind: "ship", vehicle: null, result: null, place: null }] } }], () => null, () => ({}), cfg)[0];
   assert.equal(c.headline, "Flight 16 has flown"); assert.equal(c.story, "Booster 23 splashed down."); assert.equal(c.photo.thumbUrl, null); assert.equal(c.ship, "S43");
 });
