@@ -2,6 +2,7 @@
 // Bernardo, 19 Dec: the mission ends when the booster AND the ship both have a result (caught, splashed down or lost),
 // then archiveAfterHours more for late corrections; or untilHomeMaxHours after liftoff if a result never comes. archivedRoad() builds the past card's Road once, into flights-auto.json.
 import { hoursBetween } from "../core/util.mjs";
+import { flightVersion } from "../core/version.mjs";
 import { vehiclesForFlight } from "../core/fleet.mjs";
 import { archivedRoad } from "../core/overview.mjs";
 import { logFacts } from "../core/autolog.mjs";
@@ -32,7 +33,11 @@ export function archiveFlown(d, cfg, now) {
     // From Flight 16 on the past card's Road is built from the record (Flights 1-15 keep content/flights road blocks)
     const road = l.flight >= cfg.checker.archivedRoadFrom ? archivedRoad(moved, l.flight, cfg) : null;
     // log: what the automatic log card is built from (config/cards.json > autoLog)
-    d.flightsAuto.flights.push({ flight: l.flight, launchedAt: l.at, vehicles, road, log: logFacts(moved, l.flight, cfg, ((d.state && d.state.ll2 && d.state.ll2.launches) || []).find((x) => x.flight === l.flight)) });
+    const ll = ((d.state && d.state.ll2 && d.state.ll2.launches) || []).find((x) => x.flight === l.flight);
+    // version: fixed once at archive time, so history never shifts (config/cards.json > versions)
+    const kept = d.state && d.state.ll2 && d.state.ll2.versions && d.state.ll2.versions[l.flight];
+    const version = flightVersion(ll && ll.version ? ll : kept ? { version: kept } : null, vehicles, cfg);
+    d.flightsAuto.flights.push({ flight: l.flight, launchedAt: l.at, vehicles, version, road, log: logFacts(moved, l.flight, cfg, ll) });
     done.push(l.flight);
   }
   return done;

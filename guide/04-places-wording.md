@@ -16,7 +16,7 @@
 Three lines: the vehicle name; the place in white ("Mega Bay 1 · since 12 Dec"); the next step in yellow ("Next → Roll to the pad for stacking / testing", see [03-events-steps.md](03-events-steps.md)).
 
 The place phrase is fixed, first match wins:
-Scrapped / Lost / Retired → landing result ("Caught by the tower", "Splashed down", "Lost") → "In flight" → live move ("Shipping to Florida" if the destination is in Florida, else "On the move → Pad 2") → "Stacked on Pad 2" → "Preparing for launch" (`trackerStates.launchPrep`) → "Testing at Massey's" (test happening) → "Back in production" (in production after visiting a test site or pad) → the place's own phrase ("On the pad", "At Massey's", "In production").
+Scrapped / Lost / Retired → landing result ("Caught by the tower", "Splashed down", "Lost") → "In flight" (launch done or happening, no landing yet) → live move ("Shipping to Florida" if the destination is in Florida, else "On the move → Pad 2") → "Stacked on Pad 2" → "Preparing for launch" (`trackerStates.launchPrep`) → "Testing at Massey's" (test happening) → "Back in production" (in production after visiting a test site or pad) → the place's own phrase ("On the pad", "At Massey's", "In production").
 - A move only counts as "arrived" when its status is `done`. A short move expires after 36 h; a trip to Florida after 14 days.
 - `readers.arrival`: "has arrived at X" gives a finished move when the AI read nothing; an unnamed vehicle is resolved by its open trip to the same site.
 - `readers.sections`: "Ship 44's A2:4 section rolled into MB2" is a location fact, kept from a roundup only while the vehicle has no known place.

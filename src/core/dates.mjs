@@ -1,5 +1,6 @@
 // Launch date line. 'Say it plainly or say less' (agreed 9 Dec): never 'estimated'/'unofficial'.
 import { shortDate, monthName, londonParts, fill } from "./util.mjs";
+import { liftoffAt } from "./story.mjs";
 
 /**
  * @param ll2  { net, precision: 'month'|'day'|'hour'|'minute'|'second', status } from Launch Library (may be null)
@@ -88,12 +89,25 @@ export function flightSite(ll2, cfg) {
 }
 
 const pad2 = (n) => String(n).padStart(2, "0");
-/** The chip's live countdown (v1's look): { tag, value } while chipState is countdown, else null. 'T–' on Go, 'NET' otherwise; days once over 24 hours. */
-export function countdownChip(ll2, cfg, now = Date.now()) {
-  if (chipState(ll2, null, cfg, now) !== "countdown") return null;
+/** The liftoff time shown on the chip: Launch Library's net once its status is a liftoff status (steps.json > liveFlight.liftoffStatuses; it moves net to the real T-0),
+ *  else the earliest done launch on record for the flight. null before liftoff. */
+export function liftoffTime(events, ll2, flight, cfg) {
+  const name = ll2 && ll2.status && (typeof ll2.status === "object" ? ll2.status.name : ll2.status);
+  if (ll2 && ll2.net && cfg.raw.steps.liveFlight.liftoffStatuses.includes(name)) return ll2.net;
+  return liftoffAt(events || [], flight);
+}
+
+/** The chip's live clock (v1's look): { tag, value }. Counts down ('T–' on Go, 'NET' otherwise) while chipState is countdown;
+ *  counts up ('T+') from liftoffIso while chipState is one of chip.elapsedStates; else null. Days once over 24 hours. */
+export function countdownChip(ll2, cfg, now = Date.now(), liftoffIso = null) {
   const C = cfg.raw.steps.dates.chip, at = typeof now === "number" ? now : Date.parse(now);
+  const state = chipState(ll2, null, cfg, now);
+  const clock = (s) => { const d = Math.floor(s / 86400), hms = `${pad2(Math.floor(s / 3600) % 24)}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}`; return d > 0 ? `${d}d ${hms}` : hms; };
+  if (C.elapsedStates.includes(state) && liftoffIso && !Number.isNaN(Date.parse(liftoffIso))) {
+    return { tag: C.elapsedTag, value: clock(Math.max(0, Math.floor((at - Date.parse(liftoffIso)) / 1000))) };
+  }
+  if (state !== "countdown") return null;
   const name = typeof ll2.status === "object" ? ll2.status.name : ll2.status;
   const s = Math.max(0, Math.floor((Date.parse(ll2.net) - at) / 1000));
-  const d = Math.floor(s / 86400), hms = `${pad2(Math.floor(s / 3600) % 24)}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}`;
-  return { tag: C.countdownTags[name] || C.countdownTags.default, value: s === 0 ? C.countdownAtZero : d > 0 ? `${d}d ${hms}` : hms };
+  return { tag: C.countdownTags[name] || C.countdownTags.default, value: s === 0 ? C.countdownAtZero : clock(s) };
 }

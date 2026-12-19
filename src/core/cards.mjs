@@ -18,6 +18,16 @@ export function mainSource(ev) {
 }
 
 /**
+ * A video post's photo is X's automatic thumbnail, often the opening second. When the frame picker
+ * (scripts/best-frame.mjs) has saved a better frame for that video, listed in config/cards.json > videoFrames, show that instead.
+ */
+export function withFrame(p, cfg) {
+  const m = p && p.url && /amplify_video_thumb\/(\d+)\//.exec(p.url);
+  if (!m || !(rulesOf(cfg).videoFrames || []).includes(m[1])) return p;
+  return { ...p, url: `images/frames/${m[1]}.jpg`, videoThumb: p.url };
+}
+
+/**
  * The photo a card shows: { url, credit, creditUrl, standard } or { placeholder: text } or null (no photo box).
  * Real photo when its source rank is allowed, else the category's standard photo, else a labelled placeholder.
  */
@@ -26,11 +36,11 @@ export function cardPhoto(card, vehicle, cfg, events = []) {
   if (card.kind === "next") return null;
   if (cat.photo === "none") return null; // by category: a journey that ends at the pad is Pad activity and gets the pad photo
   const p = card.event && card.event.photo;
-  if (p && p.url && (R.realPhotoRanks || [1]).includes(p.rank)) return { ...p, standard: false };
+  if (p && p.url && (R.realPhotoRanks || [1]).includes(p.rank)) return { ...withFrame(p, cfg), standard: false };
   // A category can look back (useVehiclePhoto): when the card's own update has no allowed photo, the vehicle's newest allowed photo of that category
   // (SpaceX's roll-out post, even when it is no card of its own) still beats the standard.
   const own = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
-  if (own) return { ...own, standard: false };
+  if (own) return { ...withFrame(own, cfg), standard: false };
   const std = (cat.standard || {})[vehicle ? vehicleKind(vehicle) : "general"];
   // Standard photo (Bernardo, 19 Dec): the badge shows who took it, but tapping it opens the card's own milestone post.
   const post = mainSource(card.event);

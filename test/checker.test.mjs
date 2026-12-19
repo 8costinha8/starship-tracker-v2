@@ -534,3 +534,22 @@ test("photo story: the checker writes the story to flights-auto.json once the fl
   assert.equal(d.flightsAuto.stories["16"].slots.find((x) => x.id === "liftoff").photo.url, "sx.jpg");
   assert.equal(d.flightsAuto.stories["16"].slots.length, 8);
 });
+
+test("no post pairs a flight: Launch Library's booster and ship fill it (one detailed read a day, silent), and a seed or post still wins", async () => {
+  const { vehiclesOf } = await import("../src/checker/feeds.mjs");
+  const { vehiclesForFlight } = await import("../src/core/fleet.mjs");
+  assert.deepEqual(vehiclesOf({ rocket: { launcher_stage: [{ launcher: { serial_number: "Booster 23" } }], spacecraft_stage: { spacecraft: { serial_number: "S43" } } } }), { booster: "B23", ship: "S43" });
+  assert.equal(vehiclesOf({ rocket: {} }), null);
+  const w = world(), s = setup();
+  w.ll2 = [{ id: "f17", name: "Starship | Flight 17", net: "2027-01-31T00:00:00Z", net_precision: { name: "Month" }, status: { abbrev: "TBD" } }];
+  const base = w.fetch, detail = [];
+  w.fetch = async (url, o) => { if (String(url).includes("/launches/f17/")) { detail.push(url); return { ok: true, status: 200, json: async () => ({ rocket: { launcher_stage: [{ launcher: { serial_number: "Booster 25" } }], spacecraft_stage: [{ spacecraft: { serial_number: "Ship 45" } }] } }) }; } return base(url, o); };
+  w.tweets.push(tw("100", "1", "Starbase today", "2026-12-15T15:00:00Z")); w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-15T16:00:00Z", force: true });
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-15T17:00:00Z", force: true });
+  assert.equal(detail.length, 1, "the detailed record once a day");
+  const ev = s.read("events.json").events;
+  assert.deepEqual(ev.filter((e) => e.id.startsWith("ll-")).map((e) => e.id + " " + e.vehicle).sort(), ["ll-f17-booster B25", "ll-f17-ship S45"]);
+  assert.deepEqual(vehiclesForFlight(ev, 17).map((v) => v.id), ["B24", "S44"], "the seeded pair wins over Launch Library");
+  assert.ok(!s.read("pushes.json").pushes.some((p) => /B25|S45/.test(p.body || "")), "never pushed");
+});

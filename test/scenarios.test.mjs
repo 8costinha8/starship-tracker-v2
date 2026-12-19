@@ -95,6 +95,13 @@ const RUN = {
       assert.equal(p && p.level, sc.expect.lastPush);
     }
   },
+  llVehicles: (sc, ev) => {
+    core.llAssignments(ev, sc.input.launches, sc.input.flights, sc.now);
+    if (sc.input.thenLaunches) core.llAssignments(ev, sc.input.thenLaunches, sc.input.flights, sc.now);
+    for (const [f, ids] of Object.entries(sc.expect.flights)) assert.deepEqual(core.vehiclesForFlight(ev, Number(f)).filter((v) => !v.removed).map((v) => v.id), ids, "Flight " + f);
+    if (sc.input.draft) assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.unnamedGoesTo);
+    assert.equal(ev.filter((e) => e.id && e.id.startsWith("ll-")).length, sc.expect.llEvents);
+  },
   resolveVehicle: (sc, ev) => assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.vehicle),
   photoSequence: (sc) => {
     let e = norm({ id: "p", type: "static_fire", status: "done", at: sc.input.eventAt });
@@ -248,7 +255,8 @@ const RUN = {
     assert.deepEqual(sc.input.cases.map((c) => core.dateRowShown(core.chipState(c.ll2, c.dateLine, cfg, now(c)), cfg)), sc.expect.dateRow, "date row");
     if (sc.expect.confirmed) assert.deepEqual(sc.input.cases.map((c) => core.dateConfirmed(c.ll2, cfg)), sc.expect.confirmed, "confirmed");
   },
-  countdownChipCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.countdownChip(c.ll2, cfg, c.now)), sc.expect.chips),
+  countdownChipCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.countdownChip(c.ll2, cfg, c.now, c.liftoff || null)), sc.expect.chips),
+  liftoffTimeCases: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.liftoffTime(ev, c, sc.input.flight, cfg)), sc.expect.liftoff),
   overviewRow: (sc, ev) => {
     const row = core.overviewRows(ev, sc.input.flight, cfg, sc.now, null).find((r) => r.milestone === sc.input.milestone);
     assert.equal(row.text, sc.expect.text); assert.equal(row.state, sc.expect.state);
