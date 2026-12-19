@@ -3,6 +3,8 @@
   "realPhotoRanks": [1],
   "_videoFrames": "Best frames picked from video posts (Bernardo, 19 Dec: never X's automatic thumbnail). Each id is the X video's media id; its frame is public/images/frames/<id>.jpg, made by scripts/best-frame.mjs (no AI: the sharp, well exposed frame with the most visible flame). Display only. From the post-Flight 16 batch the checker picks the frame itself when it stores a video post.",
   "videoFrames": ["2131794209266892800"],
+  "_frameRules": "The checker picks the best frame itself when it stores a video post (src/checker/frames.mjs, after the pushes, never in a launch-night window, no AI, no extra X read). Scored by the update's milestone: flame (static fire, launch) or clear (sharp and well exposed); none skips (moves show no photo). ranks: which photo ranks get a frame (2 = photographers, ready for when realPhotoRanks adds them). Off switch: enabled false.",
+  "frameRules": { "enabled": true, "ranks": [1, 2], "maxPerRun": 2, "maxMB": 80, "timeoutSeconds": 60, "byMilestone": { "static": "flame", "flight": "flame", "move": "none" }, "default": "clear" },
   "placeholder": "{label} photo to come",
   "generalLine": "{vehicle}: {text}",
   "categories": {

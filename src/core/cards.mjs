@@ -22,9 +22,23 @@ export function mainSource(ev) {
  * (scripts/best-frame.mjs) has saved a better frame for that video, listed in config/cards.json > videoFrames, show that instead.
  */
 export function withFrame(p, cfg) {
-  const m = p && p.url && /amplify_video_thumb\/(\d+)\//.exec(p.url);
-  if (!m || !(rulesOf(cfg).videoFrames || []).includes(m[1])) return p;
-  return { ...p, url: `images/frames/${m[1]}.jpg`, videoThumb: p.url };
+  const id = p && videoThumbId(p.url);
+  if (!id || !(rulesOf(cfg).videoFrames || []).includes(id)) return p;
+  return { ...p, url: `images/frames/${id}.jpg`, videoThumb: p.url };
+}
+
+/** The X media id of a video's automatic thumbnail URL, else null. */
+export const videoThumbId = (url) => ((url && /amplify_video_thumb\/(\d+)\//.exec(url)) || [])[1] || null;
+
+/**
+ * Frames picked for new video posts (src/checker/frames.mjs; frames.json and the frames/ folder on the data branch). Display only: each update whose photo is a picked video's thumbnail shows the frame instead.
+ */
+export function applyFrames(events, frames, base) {
+  if (!frames || !Object.keys(frames).length) return events;
+  return events.map((ev) => {
+    const p = ev.photo, id = p && videoThumbId(p.url), f = id && frames[id];
+    return f && !f.failed ? { ...ev, photo: { ...p, url: `${base}frames/${id}.jpg`, videoThumb: p.url } } : ev;
+  });
 }
 
 /**

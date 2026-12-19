@@ -3,6 +3,8 @@
   "version": 1,
   "x": {
     "endpoint": "https://api.x.com/2/tweets/search/recent",
+    "videoMaxBitRate": 2500000,
+    "_videoMaxBitRate": "A video post keeps the link to its sharpest MP4 at or under this bit rate (720p), for the frame picker (cards.json > frameRules).",
     "queryTemplate": "({fromList}) -is:retweet",
     "_queryNote": "Reposts off (Bernardo, 18 Dec): quotes and replies only. Reposts cost 55 to 70 reads a day and brought the news first 5 times out of 90. No '-is:reply': self-threads and replies are read too. Every query stays under 512 characters.",
     "filteredSearches": {
