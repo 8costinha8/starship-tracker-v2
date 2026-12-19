@@ -14861,6 +14861,36 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2134181294401851895"
    }
+  },
+  {
+   "id": "2134284318491251151",
+   "url": "https://x.com/SpaceX/status/2134284318491251151",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Falcon 9 launches the @AmazonLeo LF-04 mission to orbit from Florida https://t.co/pFBewAVXUf",
+   "createdAt": "2026-12-19T13:46:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ6ANjyWsAE0caO.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ6AQg6XsAAzWJa.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ6AQhBWAAAjbAo.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
