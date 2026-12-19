@@ -14983,6 +14983,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134322845324808310",
+   "url": "https://x.com/elonmusk/status/2134322845324808310",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Next episode of the @SpaceX documentary: Catching the Ship! https://t.co/0rE9iIhPNi\n\n@SpaceX: Full and rapid reusability of rockets is one of the most daunting engineering challenges humanity has ever undertaken, where getting it right will open our pathway to the stars. \n\nWatch \"Don't Panic\" and go alongside the team who is making it possible. https://t.co/epcfM0lcfQ",
+   "createdAt": "2026-12-19T16:19:54.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134303024361390398"
+   }
   }
  ]
 }
