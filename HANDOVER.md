@@ -62,7 +62,9 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 8. **Road tiles open the vehicle cards (19 Dec, PR 33, Bernardo's card: push live now, verified live).** Tapping a "Where they are now" tile grows that vehicle's cards out in one panel below; tapping the other switches; everything, General included, starts closed; deep links open what they name (`src/app/panels.js`, `VehicleMorph.jsx`, guide 07 items 3, 4, 6). Checked at iPhone size in Chromium only; Bernardo to check in Safari.
 
-9. **Flight phases stay apart (19 Dec, PR pending, waits on Bernardo's card).** `sameEvent` merged every flight_event within 3 h, so ship in space and payload deploy joined hot staging and the Ship in space story slot stayed empty (and a ship lost after orbit would read Failure, not Partial). A different `detail.phase` is now a different event. Phases still never push and never make a Road card (Bernardo, 19 Dec: in-flight events are notifications only, the story lives on the log card). F15 replay: still 4 pushes; phases on record went from hot staging, reentry to hot staging, ship in space, payload deploy, reentry.
+9. **Raptor removed from the app (19 Dec, PR 38, Bernardo: merge).** `cards.json categories.engines.removed` plus the dot gone from `steps.json progressChip.dots`: no Raptor dot or overview row (pill reads 5 of 5), no Raptor boxes on past Road cards (`shownRoad`, Flights 1-15 too), no Updates line, and its push is silent. The step stays for implied logic.
+
+10. **Flight phases stay apart (19 Dec, PR 42, waits on Bernardo's card).** `sameEvent` merged every flight_event within 3 h, so ship in space and payload deploy joined hot staging and the Ship in space story slot stayed empty (and a ship lost after orbit would read Failure, not Partial). A different `detail.phase` is now a different event. Phases still never push and never make a Road card (Bernardo, 19 Dec: in-flight events are notifications only, the story lives on the log card). F15 replay: still 4 pushes; phases on record went from hot staging, reentry to hot staging, ship in space, payload deploy, reentry.
 
 ## 5. What to do next, in order
 
