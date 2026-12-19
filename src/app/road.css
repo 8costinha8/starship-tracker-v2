@@ -116,7 +116,7 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 .xm-foot a { display: inline-flex; align-items: center; gap: 4px; color: #A9BDF0; text-decoration: none; font-weight: 600; }
 .xm-foot svg { width: 12px; height: 12px; }
 .feed-section.rfs { background: #161C2C; border-color: rgba(255,106,61,.25); border-radius: 24px; }
-.post, .rfs-feed .post { background: #10151F; border-color: rgba(255,255,255,.07); border-radius: 18px; transition: var(--press); }
+.post, .rfs-feed .post, .vx-feed .post { background: #10151F; border-color: rgba(255,255,255,.07); border-radius: 18px; transition: var(--press); }
 .post:active { transform: scale(.985); transition: transform .08s; }
 .chip { font-weight: 800; }
 .feed-section.rfs { box-shadow: inset 0 2px 0 rgba(255,106,61,.55), 0 20px 40px -28px rgba(255,90,50,.45); }
@@ -160,8 +160,8 @@ button.feed-pill:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 4px
 .last-upd { margin: 10px 2px 16px; font-size: 12px; color: var(--faint, #8592B5); }
 .road-sec .feed-pill-title { overflow: hidden; text-overflow: ellipsis; }
 .sec-pill { --c: #AAB6D6; padding: 3px 8px; font-size: 10.5px; }
-.rfs-feed .post.post-done { border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 8%, #10151F); box-shadow: inset 0 0 28px -14px color-mix(in srgb, var(--c) 45%, transparent); }
-.rfs-feed .post.post-next { border: 1.5px dashed color-mix(in srgb, var(--c) 70%, transparent); background: #10151F; }
+.rfs-feed .post.post-done, .vx-feed .post.post-done { border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 8%, #10151F); box-shadow: inset 0 0 28px -14px color-mix(in srgb, var(--c) 45%, transparent); }
+.rfs-feed .post.post-next, .vx-feed .post.post-next { border: 1.5px dashed color-mix(in srgb, var(--c) 70%, transparent); background: #10151F; }
 .post[data-step] { --t: var(--c); }
 .post .chip-img { height: 14px; width: auto; display: block; }
 /* Raptor: black dot colour cannot tint a dark card; use its accent and v1's Raptor badge look (as on the overview row) */
@@ -200,3 +200,34 @@ button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer;
 .buildup.feed-bu li.bu-pill { display: flex; flex-direction: column; }
 .buildup.feed-bu li.bu-pill .bu-text { order: 1; }
 .buildup.feed-bu li.bu-pill .src-link { order: 2; margin-top: 6px; float: none; position: static; text-align: right; }
+/* Tiles open the vehicle cards (Bernardo, 19 Dec): one shared panel under the tiles, guide 07 Road page item 4 */
+.tiles .tile { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 18px; background: #10151F; border: 1px solid rgba(255,255,255,.07); min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease, transform 160ms ease; }
+.tiles .tile:active { transform: scale(.97); }
+.tiles .tile:focus-visible { outline: 2px solid #A9BDF0; outline-offset: 2px; }
+.tiles .tile.on { background: #28304b; border-color: #5a6590; box-shadow: 0 0 0 1px rgba(169,189,240,.25), 0 8px 24px rgba(0,0,0,.35); }
+.tiles .tile:not(.on).dim { opacity: .72; }
+.tile-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.07); font-size: 12px; font-weight: 600; color: #9aa3bd; transition: border-color 320ms ease, color 320ms ease; }
+.tile.on .tile-foot { color: #e8ecf7; border-color: rgba(255,255,255,.14); }
+.vx-chev { transition: transform 380ms cubic-bezier(.22,.9,.24,1); }
+.vx-chev.up { transform: rotate(180deg); }
+.vx-panel { position: relative; margin: 12px 0 0; background: #28304b; border: 1px solid #3a4363; border-radius: 22px; overflow: visible; transform-origin: top center; }
+.vx-panel.vx-closed { opacity: 0; transform: translateY(-10px) scale(.98); border-color: transparent; pointer-events: none; overflow: hidden; }
+.vx-panel:not(.vx-closed) .vx-inner { overflow: hidden; border-radius: 22px; }
+.vx-caret { position: absolute; top: -7px; width: 12px; height: 12px; margin-left: -6px; background: #28304b; border-left: 1px solid #3a4363; border-top: 1px solid #3a4363; transform: rotate(45deg); transition: left 420ms cubic-bezier(.22,.9,.24,1); z-index: 1; }
+.vx-closed .vx-caret { opacity: 0; }
+.vx-inner { padding: 6px 12px 14px; }
+.vx-inner .vx-head { display: flex; align-items: baseline; gap: 8px; padding: 10px 2px 12px; border-bottom: 1px solid #3a4363; margin-bottom: 12px; }
+.vx-head b { font-size: 17px; font-weight: 700; color: #e8ecf7; }
+.vx-head span { font-size: 14px; color: #9aa3bd; }
+.vx-feed { display: flex; flex-direction: column; gap: 10px; }
+.vx-feed .post::after { border-radius: 16px; }
+.vx-feed .post-date { font-size: 12px; font-weight: 500; color: #9aa3bd; }
+.vx-feed .post > .post-text { margin-top: 9px; font-size: 14px; }
+.vx-out { opacity: 0; transform: translateY(-6px); transition: opacity 150ms ease, transform 150ms ease; }
+.vx-in .vx-head, .vx-in .vx-feed > * { animation: vx-rise 420ms cubic-bezier(.22,.9,.24,1) both; }
+.vx-in .vx-feed > *:nth-child(1) { animation-delay: 60ms; } .vx-in .vx-feed > *:nth-child(2) { animation-delay: 100ms; }
+.vx-in .vx-feed > *:nth-child(3) { animation-delay: 140ms; } .vx-in .vx-feed > *:nth-child(n+4) { animation-delay: 180ms; }
+@keyframes vx-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.general-gap { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .vx-in .vx-head, .vx-in .vx-feed > * { animation: none; } }

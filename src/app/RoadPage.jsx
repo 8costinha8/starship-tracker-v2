@@ -4,6 +4,8 @@ import { Section, RoadPost, Chip, SourceLink } from "./RoadCards.jsx";
 import { milestoneVars, reduceMotion } from "./theme.js";
 import { T, fill, agoText, ukTime, mainSource } from "./live.js";
 import { sinceLabel } from "../core/index.mjs";
+import { MorphPanel, TILE_CHEV } from "./VehicleMorph.jsx";
+import { linkedPanel, tapTile, sectionOpen } from "./panels.js";
 
 /** A General card row as a Road card (date line, licence, notices). */
 const generalCard = (g) => ({ history: g.history || null, kind: g.kind, confirmed: g.confirmed, milestone: g.milestone, text: g.text, date: g.date || "", event: g.event || null, photo: g.photo, type: g.event ? g.event.type : g.milestone === "date" ? "launch_date" : g.milestone });
@@ -29,18 +31,23 @@ function UpdatesList({ groups, onRoad, flight }) {
   );
 }
 
-/** Road page (guide 11.3): flight switch, where they are now, one card per vehicle, General card. Deep links open and highlight a card. */
+/** Road page (guide 07): flight switch, where they are now (tiles open each vehicle's cards), removed vehicles, General card. Deep links open and highlight a card. */
 export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef, route, onRoute, now }) {
   const [sel, setSel] = useState(0);
   const [openMap, setOpenMap] = useState({});
   const [hl, setHl] = useState(null);
+  const [tile, setTile] = useState({ flight: null, id: null }); // the open tile panel, per flight
   const updates = route && route.page === "updates";
   const ready = !!model;
   useEffect(() => {
     if (!ready || !route || route.page !== "road") return;
     const i = model.flights.findIndex((f) => f.flight === route.flight);
     if (i >= 0) setSel(i);
-    if (route.who) { setOpenMap((m) => ({ ...m, [route.flight + "|" + route.who]: true })); setHl({ ...route, at: Date.now() }); }
+    if (!route.who) return;
+    const linked = i >= 0 ? linkedPanel(route.who, model.flights[i].vehicles) : null;
+    if (linked) setTile({ flight: route.flight, id: linked });
+    else setOpenMap((m) => ({ ...m, [route.flight + "|" + route.who]: true }));
+    setHl({ ...route, at: Date.now() });
   }, [route, ready]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { // scroll the deep-linked card into view, then light it up (v1's highlight)
     if (!hl || !scrollRef.current) return;
@@ -56,8 +63,12 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
     return () => clearTimeout(t);
   }, [hl, scrollRef, wide]);
   const fm = ready ? model.flights[sel] : null;
-  const isOpen = (id, removed) => openMap[fm.flight + "|" + id] ?? (sel === 0 && !removed);
-  const toggle = (id, removed) => setOpenMap((m) => ({ ...m, [fm.flight + "|" + id]: !isOpen(id, removed) }));
+  const isOpen = (id) => sectionOpen(openMap, fm.flight, id);
+  const toggle = (id) => setOpenMap((m) => ({ ...m, [fm.flight + "|" + id]: !sectionOpen(m, fm.flight, id) }));
+  const active = fm ? fm.vehicles.filter((v) => !v.removed) : [];
+  const vOpen = fm && tile.flight === fm.flight ? tile.id : null;
+  const feed = (v) => (v.cards.length ? v.cards.map((c, i) => <RoadPost key={(c.event ? c.event.id : c.kind + c.type) + i} c={c} />) : <p className="rtf-soon">{T.nothingYet}</p>);
+  const panel = (id) => { const v = active.find((x) => x.id === id); return v ? <><div className="vx-head"><b>{v.name}</b><span>{v.count}</span></div><div className="vx-feed" data-vehicle={v.id}>{feed(v)}</div></> : null; };
   return (
     <aside className="feed-pane" aria-label={updates ? T.updatesTitle : "Road to Flight " + flight} aria-hidden={!wide && !shown}>
       <div className="feed" ref={scrollRef}>
@@ -78,21 +89,22 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
             {fm.flight !== model.flights[0].flight && <p className="road-site"><span>{T.siteLabel}</span>{fm.site}</p>}
             <h3 className="tiles-title">{T.tilesTitle}</h3>
             <div className="tiles">
-              {fm.vehicles.filter((v) => !v.removed).map((v) => (
-                <div className="tile" key={v.id}>
+              {active.map((v) => (
+                <button type="button" className={"tile" + (vOpen === v.id ? " on" : vOpen ? " dim" : "")} key={v.id} aria-expanded={vOpen === v.id} onClick={() => setTile({ flight: fm.flight, id: tapTile(vOpen, v.id) })}>
                   <b className="tile-name">{v.name}</b>
                   {(v.tile.place || v.tile.since) && <span className="tile-place">{[v.tile.place, sinceLabel(v.tile.since)].filter(Boolean).join(" · ")}</span>}
                   {v.nextLine && <span className="next-line">{v.nextLine}</span>}
-                </div>
+                  <span className="tile-foot"><span>{v.count}</span>{TILE_CHEV(vOpen === v.id)}</span>
+                </button>
               ))}
             </div>
+            <MorphPanel openId={vOpen} col={Math.max(0, active.findIndex((v) => v.id === vOpen)) % 2} render={panel} />
             {fm.lastPost && <p className="last-upd">{fill(T.lastUpdate, { ago: agoText(fm.lastPost, now) })}</p>}
-            {fm.vehicles.map((v) => (
-              <Section key={fm.flight + v.id} id={v.id} title={v.name} pill={v.removed ? v.tile.phrase : null} count={v.count} open={isOpen(v.id, v.removed)} onToggle={() => toggle(v.id, v.removed)}>
-                {v.cards.length ? v.cards.map((c, i) => <RoadPost key={(c.event ? c.event.id : c.kind + c.type) + i} c={c} />) : <p className="rtf-soon">{T.nothingYet}</p>}
-              </Section>
+            <div className="general-gap" />
+            {fm.vehicles.filter((v) => v.removed).map((v) => (
+              <Section key={fm.flight + v.id} id={v.id} title={v.name} pill={v.tile.phrase} count={v.count} open={isOpen(v.id)} onToggle={() => toggle(v.id)}>{feed(v)}</Section>
             ))}
-            <Section id="general" title={T.general} open={isOpen("general", false)} onToggle={() => toggle("general", false)}>
+            <Section id="general" title={T.general} open={isOpen("general")} onToggle={() => toggle("general")}>
               {fm.general.map((g, i) => <RoadPost key={i} c={generalCard(g)} />)}
             </Section>
             <button type="button" className="all-upd" onClick={() => onRoute({ page: "updates" })}>{T.allUpdates}</button>
