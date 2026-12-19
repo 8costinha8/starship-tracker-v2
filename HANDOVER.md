@@ -66,6 +66,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 10. **Flights with no vehicle posts (19 Dec, Bernardo's yes: push now).** When no post or seed pairs a next flight's booster and ship, the checker fills them from Launch Library's detailed record (once a day per flight, outside the launch window, silent; a post always wins). Unnamed posts then find their vehicle. See `guide/03-events-steps.md` > Who flies which flight. Flights 16 and 17 already match the seeds, so nothing visible changed.
 
+11. **Best frame for every new video post (19 Dec, PR open, merge after Flight 16).** The checker now keeps each video post's 720p link (free with the read); an hourly `frames.yml` job, apart from the checker and never in a launch-night window, picks the frame (flame for static fires and launches, clear otherwise) into `data/frames/` + `data/frames.json`, and the app swaps it in (guide 07). The 22 stored video posts have no link yet (rank 2, not shown today); re-reading them costs about 22 X reads and waits for Bernardo's yes.
+
 ## 5. What to do next, in order
 
 **Photo rules, next PRs** (spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn): photographers' photos within 48 h (`cards.json > realPhotoRanks` to `[1, 2]` plus the window), chopsticks variant for booster pad cards, Raptor dot off the pill (needs a before and after), static fire best frame (costs, ask first), flight log 8-photo story (done 19 Dec). After Flight 16 no log file is needed (PR 23). Display-only ones may ship before Flight 16; checker-touching ones wait until Monday.
