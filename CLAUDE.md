@@ -16,7 +16,7 @@ Never read whole documents or scan the repo "just in case".
 
 ## Commands
 - `npm ci` installs (Node 20.19 or newer).
-- `npm test` must pass before every push. It runs scenarios and checker tests with fake APIs, without the network.
+- `npm test 2>&1 | tail -8` must pass before every push (full output is ~15k tokens, so always pipe it). It runs scenarios and checker tests with fake APIs, without the network. To debug a failure, re-run only that test file.
 - `npx vite build` builds the site. Pushing to `main` deploys it through `.github/workflows/deploy.yml`.
 - The checker runs in GitHub Actions (`checker.yml`, plus `keeper.yml` as a fallback) and writes **only** to the `data` branch.
 - Live site: https://8costinha8.github.io/starship-tracker-v2/
@@ -27,6 +27,8 @@ Never read whole documents or scan the repo "just in case".
 - One short thread per task. When the task is done, update `HANDOVER.md` and close the thread; the next task starts fresh.
 - Model and effort: coordinator Opus, low. Building, fixing and product decisions: Opus, medium. Routine checks (did a run pass, Version log, status): Sonnet, low, or Haiku for pure lookups.
 - Subagents only when Bernardo asks; Haiku for file searches.
+- Thread length cap (19 Dec): about 25 steps. At that point, or when the task is done, update `HANDOVER.md` and close; the next task starts fresh. Every step re-reads the whole thread, so cost grows roughly with the square of length.
+- Never open `tests/scenarios.json` or `config/steps.json` whole; use `grep` or `jq`.
 - Read only what the task needs, and use `head`, `grep` or `--json` filters instead of dumping whole logs or files.
 
 ## How Bernardo likes to work
