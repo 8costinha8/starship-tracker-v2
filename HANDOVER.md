@@ -58,6 +58,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 5. **Confirmed date still said NET (18 Dec, PR 9, merged, verified live).** `launchDateLine` now uses `dates.overviewRow.confirmed` ("20 Dec · 21:00 UK") once `dateConfirmed` is true (Go, hour or better). Launch date history lines keep NET, since they record what was said at the time.
 7. **Confirmed launch date glows (19 Dec, PR 30, Bernardo asked, verified live).** Once `dateConfirmed` is true, General's Launch date card gets the same done glow as the FAA licence card, in the date yellow (`generalCards` sets `confirmed`; `RoadPost` treats it as done).
 
+8. **Road tiles open the vehicle cards (19 Dec, PR 33, Bernardo's card: push live now, verified live).** Tapping a "Where they are now" tile grows that vehicle's cards out in one panel below; tapping the other switches; everything, General included, starts closed; deep links open what they name (`src/app/panels.js`, `VehicleMorph.jsx`, guide 07 items 3, 4, 6). Checked at iPhone size in Chromium only; Bernardo to check in Safari.
+
 ## 5. What to do next, in order
 
 **Photo rules, next PRs** (spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn): photographers' photos within 48 h (`cards.json > realPhotoRanks` to `[1, 2]` plus the window), chopsticks variant for booster pad cards, Raptor dot off the pill (needs a before and after), static fire best frame (costs, ask first), flight log 8-photo story (done 19 Dec). After Flight 16 no log file is needed (PR 23). Display-only ones may ship before Flight 16; checker-touching ones wait until Monday.
