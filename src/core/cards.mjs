@@ -5,6 +5,8 @@ import { oneCardPerCategory, histLine } from "./steps.mjs";
 
 const rulesOf = (cfg) => cfg.cards || { categories: {} };
 const catOf = (cfg, milestone) => rulesOf(cfg).categories[milestone] || {};
+/** A category taken out of the whole app (cards.json categories.<m>.removed): no dot, overview row, Updates line or past Road box. */
+export const removedCategory = (cfg, milestone) => catOf(cfg, milestone).removed === true;
 const labelOf = (cfg, milestone) => ((cfg.milestones || {})[milestone] || {}).label || milestone;
 
 /** The post a card's "View on X" link opens: the source that posted the card's own photo, else its first source. */

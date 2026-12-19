@@ -6,6 +6,7 @@ import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine, launchDateRow, flightPad } from "./dates.mjs";
 import { generalCards, progressChip, sitePadWork } from "./views.mjs";
 import { launchDateHistory } from "./history.mjs";
+import { removedCategory } from "./cards.mjs";
 
 const STATE = { full: "done", half: "progress", empty: "none" };
 const isDone = (s) => s && (s.state === "done" || s.state === "doneBy");
@@ -144,4 +145,12 @@ function firstLine(m, evs, v, cfg, A) {
   if (m === "static") return n > 1 ? fill(A.static.many, { n }) : last.detail && last.detail.engines ? fill(A.static.one, { engines: last.detail.engines }) : A.static.oneNoCount;
   if (m === "pad") return fill(A.pad.one, { place: (cfg.places[last.place] || {}).name || "" }).trim();
   return "";
+}
+
+/** A past card's Road as shown: a category since taken out of the app (Raptor, 19 Dec) leaves its dots, count and boxes, on hand-written and archived roads alike. */
+export function shownRoad(road, cfg) {
+  if (!road) return road;
+  const keep = (m) => !removedCategory(cfg, m);
+  const done = road.done.filter(keep), gone = road.done.length - done.length;
+  return { ...road, done, total: road.total ? road.total - gone : road.total, boxes: road.boxes.filter((b) => keep(b.milestone)) };
 }
