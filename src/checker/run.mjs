@@ -7,11 +7,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
 import { cadenceInputs, shouldRunTick, fastWindows, fastInputs } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
-import { activeVehicles } from "../core/fleet.mjs";
+import { activeVehicles, llAssignments } from "../core/fleet.mjs";
 import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen, liveSinceOf } from "./store.mjs";
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
-import { refreshLaunchLibrary, refreshNews, refreshTimeline } from "./feeds.mjs";
+import { refreshLaunchLibrary, refreshNews, refreshTimeline, refreshVehicles } from "./feeds.mjs";
 import { processPosts, mergeLiftoff } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
@@ -74,6 +74,8 @@ export async function runChecker(o) {
       const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
+      await refreshVehicles(st, feeds, nextFlights).catch((e) => notes.push("Launch Library vehicles: " + e.message));
+      llAssignments(d.events, st.ll2 && st.ll2.launches, nextFlights, now); // before the posts: unnamed ones can then find their vehicle
       if (feeds.launchWindow) await refreshTimeline(st, feeds, nextFlights[0]).catch((e) => notes.push("Launch Library timeline: " + e.message));
       mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, sinceIds: st.sinceIds, vehicles: activeVehicles(d.events, nextFlights), fetch });
