@@ -43,7 +43,8 @@ Round menu button (left) · two pills: "Starship · Flight Log" and "Road to · 
 5. **General card**: four rows, Pad activity first (Bernardo, 19 Dec; `cards.json > general.order`), then Launch date, FAA licence, Airspace.
    - **Launch date**, with the launch date history in its drawer.
    - **FAA licence** ("No Flight 16 licence yet" / "FAA licence granted…").
-   - **Airspace**: the newest posted notice only ("Closures for a launch on 21 Dec").
+   - **Airspace**: the newest posted notice only ("Closures for a launch on 21 Dec"). Silver, with Raptor's black chip.
+   - A General card glows only once its news is in: date confirmed, licence granted, airspace notice posted (`confirmed` in `generalCards`). A "No … yet" card never glows.
    - **Pad activity**: only work with no vehicle (deluge, tower work, chopsticks alone), and only at that flight's own pad (`flightPad`: Pad 2 for Flight 16, LC-39A for Flight 17). Always one card: the newest of that pad work and the vehicles' Stacking is the headline, everything else its earlier updates, newest first (`cards.mjs > generalSection`). The merged card shows no photo.
 6. Default: everything closed on every flight (Bernardo, 19 Dec): no tile panel open, General and removed vehicles' cards closed (`src/app/panels.js`, `test/panels.test.mjs`). A deep link opens what it names: an active vehicle (`#/road/16/S43`) opens its tile panel, `general` or a removed vehicle opens that card. Each card is its own box with clear spacing (Bernardo: must not read as one long list).
 7. Deep links: `#/road/16/S43?m=static_fire&e=<event id>` opens the Road page at that card and lights it up (v1's highlight).

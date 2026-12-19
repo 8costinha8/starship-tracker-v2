@@ -26,9 +26,9 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
   const purpose = (e) => { const st = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep]; return st ? (st.purpose || st.wording.card || st.id).toLowerCase() : "launch"; };
   return [
     { kind: "date", milestone: "date", text: date.text, at: null, confirmed: dateConfirmed(ll2, cfg), history: launchDateHistory(events, flight, cfg) },
-    lic ? { kind: "event", milestone: "licence", text: fill(lw.done, { flight }), date: shortDate(lic.at), at: lic.at, event: lic }
+    lic ? { kind: "event", milestone: "licence", text: fill(lw.done, { flight }), date: shortDate(lic.at), at: lic.at, event: lic, confirmed: true }
         : { kind: "none", milestone: "licence", text: fill(lw.none, { flight }), at: null },
-    notice ? { kind: "live", milestone: aw.milestone, text: airspaceText(notice, purpose(notice), shortDate(when(notice)), when(notice), cfg), date: shortDate(notice.at), at: notice.at, event: notice }
+    notice ? { kind: "live", milestone: aw.milestone, text: airspaceText(notice, purpose(notice), shortDate(when(notice)), when(notice), cfg), date: shortDate(notice.at), at: notice.at, event: notice, confirmed: true }
            : { kind: "none", milestone: aw.milestone, text: aw.wording.none, at: null },
     padRow(events, cfg, flightPad(ll2, cfg)),
   ];
