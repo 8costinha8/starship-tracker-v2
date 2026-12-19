@@ -55,6 +55,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 4. Some small wording issues (Part 3).
 6. **Standard photo dot (19 Dec, PR 27, Bernardo's card yes, verified live).** The dot on a standard photo shows who took it, and tapping it opens the card's own milestone post (same as View on X); a real photo's dot opens its own post. The booster-on-pad standard has no known photographer, so no dot; ship cryo is v1's clean NSF still (`s44-cryo-nsf-grok-fill.jpg`).
 5. **Confirmed date still said NET (18 Dec, PR 9, merged, verified live).** `launchDateLine` now uses `dates.overviewRow.confirmed` ("20 Dec · 21:00 UK") once `dateConfirmed` is true (Go, hour or better). Launch date history lines keep NET, since they record what was said at the time.
+7. **Confirmed launch date glows (19 Dec, PR 30, Bernardo asked, verified live).** Once `dateConfirmed` is true, General's Launch date card gets the same done glow as the FAA licence card, in the date yellow (`generalCards` sets `confirmed`; `RoadPost` treats it as done).
 
 ## 5. What to do next, in order
 
