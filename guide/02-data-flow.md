@@ -90,8 +90,8 @@ starship-tracker-v2/
 | File | What |
 |---|---|
 | `data/events.json` | All events for the next two flights, unassigned vehicles, last 30 days |
-| `data/archive/flight-N.json` | Events of a flown flight (moved there after landing) |
-| `data/flights-auto.json` | Facts of flown flights: n, date, pad, vehicles, results, archived Road |
+| `data/archive/flight-N.json` | Events of a flown flight (moved there 2 h after both stages have a result, or 48 h after liftoff) |
+| `data/flights-auto.json` | Facts of flown flights: n, date, vehicles, archived Road, `log` (pad, results, reached space) for the automatic log card |
 | `data/pushes.json` | Log of push decisions (eventId, status, rev, level, at, title, body, sent) |
 | `data/state.json` | sinceIds, last run, last good Launch Library answer, lastRecapDay, health, media cache |
 | `data/review.json` | For Bernardo: newType, unnamed, rejected, photoReview, needsFill, filterSuggestions, conflicts |
