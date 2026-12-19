@@ -229,6 +229,22 @@
    "vehicle": "S43",
    "status": "done",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-19T09:50:15.343Z",
+   "post": "https://x.com/VickiCocks15/status/2134223326004253036",
+   "type": "move",
+   "vehicle": null,
+   "status": "planned",
+   "reason": "move without a vehicle"
+  },
+  {
+   "at": "2026-12-19T09:50:15.343Z",
+   "post": "https://x.com/VickiCocks15/status/2134223326004253036",
+   "type": "move",
+   "vehicle": null,
+   "status": "planned",
+   "reason": "move without a vehicle"
   }
  ],
  "photoReview": [

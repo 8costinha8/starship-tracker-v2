@@ -10034,7 +10034,8 @@
    "detail": {
     "statusFrom": "post",
     "windowStart": "2026-12-20T05:59:00.000Z",
-    "from": "masseys"
+    "from": "masseys",
+    "forStep": "launch"
    },
    "certainty": "reported",
    "sources": [
@@ -10110,12 +10111,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134223326004253036",
+     "postedAt": "2026-12-19T09:44:27.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2134223326004253036",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T02:20:13.282Z",
-   "updatedAt": "2026-12-19T07:50:19.027Z",
+   "updatedAt": "2026-12-19T09:50:15.343Z",
    "versions": [
     {
      "changedAt": "2026-12-19T02:08:05.000Z",
@@ -10198,6 +10210,36 @@
    "photoLock": false,
    "createdAt": "2026-12-19T08:35:37.534Z",
    "updatedAt": "2026-12-19T08:35:37.534Z"
+  },
+  {
+   "id": "ev_3ntqn6",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "launch",
+   "status": "planned",
+   "place": "pad_2",
+   "at": "2026-12-20T00:00:00.000Z",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134222396450296044",
+     "postedAt": "2026-12-19T09:40:45.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2134222396450296044",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T09:50:15.343Z",
+   "updatedAt": "2026-12-19T09:50:15.343Z"
   }
  ]
 }
