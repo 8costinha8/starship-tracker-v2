@@ -17084,6 +17084,41 @@
    "v": 1,
    "at": "2026-12-19T11:35:14.467Z",
    "drafts": []
+  },
+  "2134254619446407282": {
+   "v": 1,
+   "at": "2026-12-19T11:50:30.701Z",
+   "drafts": [
+    {
+     "post": "2134254619446407282",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "stacked",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-19T11:48:48.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

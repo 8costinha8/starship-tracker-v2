@@ -14730,6 +14730,27 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2134249044952457540"
    }
+  },
+  {
+   "id": "2134254619446407282",
+   "url": "https://x.com/Flight2Starship/status/2134254619446407282",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Starship stacked for flight!!\n\nApproaching T-33 hours to the opening of 75-minute launch window which opens at 3pm CT tomorrow. \n\n📸NSF https://t.co/a0dF9wfs7P https://t.co/kGCNYu4XRY\n\n@Flight2Starship: T-34 hours\n\nShip 43 is being stacked atop Booster 23 ahead of Starship Flight 16!!\n\n📸NSF https://t.co/DJR9YL9mzW https://t.co/bDNgRjZvh8",
+   "createdAt": "2026-12-19T11:48:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5lQv7WEAAFzB2.jpg",
+     "width": 1413,
+     "height": 1081,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134238699231568286"
+   }
   }
  ]
 }

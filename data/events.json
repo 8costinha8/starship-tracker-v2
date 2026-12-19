@@ -10316,12 +10316,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134254619446407282",
+     "postedAt": "2026-12-19T11:48:48.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134238699231568286",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ5lQv7WEAAFzB2.jpg",
+       "width": 1413,
+       "height": 1081,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T10:20:27.716Z",
-   "updatedAt": "2026-12-19T10:20:27.716Z",
+   "updatedAt": "2026-12-19T11:50:30.701Z",
    "versions": [
     {
      "changedAt": "2026-12-19T10:19:40.000Z",
