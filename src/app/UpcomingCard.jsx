@@ -45,11 +45,11 @@ function Overview({ rows, main, onOpenLink }) {
   );
 }
 
-/** The live countdown chip (v1's look: 'T–' or 'NET' tag, then the time), ticking every second. */
-function Countdown({ ll2 }) {
+/** The live clock chip (v1's look: 'T–' or 'NET' tag counting down, 'T+' counting up from liftoff), ticking every second. */
+function Countdown({ ll2, liftoff }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
-  const c = countdownChip(ll2, now);
+  const c = countdownChip(ll2, now, liftoff);
   if (!c) return null;
   return <div className="cd"><span className="cd-tag">{c.tag}</span><span className="cd-val">{c.value}</span></div>;
 }
@@ -65,7 +65,7 @@ export default function UpcomingCard({ info, live, onOpenLink }) {
   const names = live ? live.vehicles.filter((v) => !v.removed).map((v) => v.name).join(", ") : "";
   return (
     <section className="next" aria-label={"Next flight: Flight " + n}>
-      <div className="next-top">{live && live.countdown ? <Countdown ll2={live.ll2} /> : <div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span></div>}</div>
+      <div className="next-top">{live && live.countdown ? <Countdown ll2={live.ll2} liftoff={live.liftoff} /> : <div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span></div>}</div>
       <div className="next-title"><span className="t-word">Starship Flight</span><span className="t-num">{n}</span></div>
       <dl className="facts">
         {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}</dd></>}
