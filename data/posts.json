@@ -14799,6 +14799,35 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134262916241047660",
+   "url": "https://x.com/LabPadre/status/2134262916241047660",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚨 New NOTAM A0720/26 — Curaçao FIR\nDec 20, 15:00 CST – Dec 22, 17:00 CST\nSFC – UNL https://t.co/18YSclHYIm",
+   "createdAt": "2026-12-19T12:21:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5sz_MXgAAhIIp.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134263723246211419",
+   "url": "https://x.com/SpaceX/status/2134263723246211419",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Successful deployment of all LF-04 satellites confirmed",
+   "createdAt": "2026-12-19T12:24:58.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
