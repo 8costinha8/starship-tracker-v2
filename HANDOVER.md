@@ -64,6 +64,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 9. **Raptor removed from the app (19 Dec, PR 38, Bernardo: merge).** `cards.json categories.engines.removed` plus the dot gone from `steps.json progressChip.dots`: no Raptor dot or overview row (pill reads 5 of 5), no Raptor boxes on past Road cards (`shownRoad`, Flights 1-15 too), no Updates line, and its push is silent. The step stays for implied logic.
 
+10. **Flights with no vehicle posts (19 Dec, Bernardo's yes: push now).** When no post or seed pairs a next flight's booster and ship, the checker fills them from Launch Library's detailed record (once a day per flight, outside the launch window, silent; a post always wins). Unnamed posts then find their vehicle. See `guide/03-events-steps.md` > Who flies which flight. Flights 16 and 17 already match the seeds, so nothing visible changed.
+
 ## 5. What to do next, in order
 
 **Photo rules, next PRs** (spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn): photographers' photos within 48 h (`cards.json > realPhotoRanks` to `[1, 2]` plus the window), chopsticks variant for booster pad cards, Raptor dot off the pill (needs a before and after), static fire best frame (costs, ask first), flight log 8-photo story (done 19 Dec). After Flight 16 no log file is needed (PR 23). Display-only ones may ship before Flight 16; checker-touching ones wait until Monday.

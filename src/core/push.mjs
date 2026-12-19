@@ -82,7 +82,7 @@ function applyRules(level, prev, ev, cfg) {
     case "launch_date":
       return d.official ? level : "silent";
     case "assignment":
-      if (d.seeded) return "silent";
+      if (d.seeded || d.launchLibrary) return "silent";
       return d.replaces ? "big" : "normal";
     case "test_article":
       return d.notable ? "normal" : "silent";
