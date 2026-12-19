@@ -10158,6 +10158,46 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1mfgwni",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-18T14:32:57.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "task": "other",
+    "what": "BQD retraction/extension test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2133933541444534406",
+     "postedAt": "2026-12-18T14:32:57.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2133933541444534406",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2133933406643752960/img/E5acmEeIHsvck_Lk.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T08:35:37.534Z",
+   "updatedAt": "2026-12-19T08:35:37.534Z"
   }
  ]
 }

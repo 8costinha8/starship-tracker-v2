@@ -16737,6 +16737,41 @@
      "phase": null
     }
    ]
+  },
+  "2133933541444534406": {
+   "v": 1,
+   "at": "2026-12-19T08:35:37.534Z",
+   "drafts": [
+    {
+     "post": "2133933541444534406",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-18T14:32:57.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "other",
+     "what": "BQD retraction/extension test",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
