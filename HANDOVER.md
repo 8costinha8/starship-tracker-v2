@@ -32,6 +32,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 ## 4. Current state (18 Dec, 20:30 UK)
 
+- 19 Dec: PR 17 merged and live: booster Pad activity uses the vehicle's SpaceX roll-out photo (B24 now), new booster-on-pad fallback photo. B23's SpaceX post ("Super Heavy moved to the pad", no number) is not tied to B23 by the checker; a reading fix after Flight 16.
+
 **Working**
 - The Flight Log, with the upcoming Flight 16 card, the Road pill and past flights 1 to 15 copied from v1.
 - The Road page for Flights 16 and 17, the Updates page, and the General card with Launch date, FAA licence, Airspace and Pad activity rows.
