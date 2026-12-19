@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T06:20:14.046Z",
+ "lastRunAt": "2026-12-19T06:35:16.036Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134171390815150394",
+ "sinceId": "2134172200504881529",
  "health": {
-  "lastRun": "2026-12-19T06:20:14.046Z",
-  "lastRunMs": 24269,
-  "lastSuccess": "2026-12-19T06:20:14.046Z",
+  "lastRun": "2026-12-19T06:35:16.036Z",
+  "lastRunMs": 15845,
+  "lastSuccess": "2026-12-19T06:35:16.036Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T06:20:14.046Z",
+  "fetchedAt": "2026-12-19T06:35:16.036Z",
   "launches": [
    {
     "flight": 16,
@@ -48,8 +48,15 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-19T06:05:13.482Z",
+  "fetchedAt": "2026-12-19T06:35:16.036Z",
   "articles": [
+   {
+    "id": 41513,
+    "title": "Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A",
+    "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-pad-2-24-completes-first-tanking-39a/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-12-19T06:01:22Z"
+   },
    {
     "id": 41482,
     "title": "SpaceX places first Starship booster on Florida launch pad ahead of testing",
@@ -3041,7 +3048,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134171390815150394",
+  "all": "2134172200504881529",
   "Blobifie": "2134153867235623108",
   "elonmusk": "2133993902692548961"
  }

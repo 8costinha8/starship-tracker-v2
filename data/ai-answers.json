@@ -16062,6 +16062,70 @@
      "phase": null
     }
    ]
+  },
+  "2134172200504881529": {
+   "v": 1,
+   "at": "2026-12-19T06:35:16.036Z",
+   "drafts": [
+    {
+     "post": "2134172200504881529",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "move",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-19T06:21:18.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2134172200504881529",
+     "photoOfThis": false,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "to_pad",
+     "status": "planned",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-19T06:21:18.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

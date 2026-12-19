@@ -557,6 +557,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-18T18:45:12.883Z"
+  },
+  {
+   "eventId": "ev_rav8gr",
+   "type": "move",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Ship 43 is on the move to Pad 2",
+   "link": "#/road/16/S43",
+   "at": "2026-12-19T06:35:16.036Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-19T06:35:16.036Z"
   }
  ]
 }
