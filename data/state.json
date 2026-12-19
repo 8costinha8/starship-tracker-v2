@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T23:25:13.596Z",
+ "lastRunAt": "2026-12-19T23:30:14.697Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134429297074925976",
+ "sinceId": "2134430444959486076",
  "health": {
-  "lastRun": "2026-12-19T23:25:13.596Z",
-  "lastRunMs": 22507,
-  "lastSuccess": "2026-12-19T23:25:13.596Z",
+  "lastRun": "2026-12-19T23:30:14.697Z",
+  "lastRunMs": 2562,
+  "lastSuccess": "2026-12-19T23:30:14.697Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T23:25:13.596Z",
+  "fetchedAt": "2026-12-19T23:30:14.697Z",
   "launches": [
    {
     "flight": 16,
@@ -354,6 +354,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134430444959486076",
+   "url": "https://x.com/VickiCocks15/status/2134430444959486076",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Hmm...SpaceX website still counting down for tomorrow... https://t.co/vvRyIddS7Y",
+   "createdAt": "2026-12-19T23:27:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ8FHEXWgAENDBO.jpg",
+     "width": 1012,
+     "height": 638,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-19",
@@ -3228,7 +3246,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134429230666817943",
+  "all": "2134430444959486076",
   "Blobifie": "2134312047425003597",
   "elonmusk": "2134429297074925976"
  },
