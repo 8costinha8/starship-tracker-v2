@@ -9673,10 +9673,10 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "stacked",
-   "status": "planned",
+   "status": "happening",
    "place": "pad_2",
-   "at": "2026-12-18T15:20:51.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-19T10:45:32.000Z",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {
     "forVehicle": "B23"
@@ -9703,18 +9703,44 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "planned"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134238699231568286",
+     "postedAt": "2026-12-19T10:45:32.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134185833519550718",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ5Wx85WcAArCj2.jpg",
+       "width": 1418,
+       "height": 1085,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T15:30:15.894Z",
-   "updatedAt": "2026-12-19T08:20:32.795Z",
+   "updatedAt": "2026-12-19T10:50:14.173Z",
    "versions": [
     {
      "changedAt": "2026-12-18T15:20:51.000Z",
      "post": "https://x.com/VickiCocks15/status/2133945596604194840",
      "status": "planned",
      "at": "2026-12-18T15:20:51.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-19T10:45:32.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134238699231568286",
+     "status": "happening",
+     "at": "2026-12-19T10:45:32.000Z",
      "windowStart": null,
      "windowEnd": null
     }

@@ -16999,6 +16999,51 @@
      "phase": null
     }
    ]
+  },
+  "2134236122943508895": {
+   "v": 1,
+   "at": "2026-12-19T10:50:14.173Z",
+   "drafts": []
+  },
+  "2134238699231568286": {
+   "v": 1,
+   "at": "2026-12-19T10:50:14.173Z",
+   "drafts": [
+    {
+     "post": "2134238699231568286",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "stacked",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-19T10:45:32.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2134238748330315815": {
+   "v": 1,
+   "at": "2026-12-19T10:50:14.173Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"
