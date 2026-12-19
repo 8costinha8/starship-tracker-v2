@@ -14909,6 +14909,24 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134303024361390398",
+   "url": "https://x.com/SpaceX/status/2134303024361390398",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Full and rapid reusability of rockets is one of the most daunting engineering challenges humanity has ever undertaken, where getting it right will open our pathway to the stars. \n\nWatch \"Don't Panic\" and go alongside the team who is making it possible. https://t.co/epcfM0lcfQ",
+   "createdAt": "2026-12-19T15:01:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134298760054185984/img/tzmwYzw-iBbKaLIx.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
