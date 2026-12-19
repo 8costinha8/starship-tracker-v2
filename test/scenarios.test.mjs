@@ -238,7 +238,7 @@ const RUN = {
   launchDateFromPostsAt: (sc) => assert.equal(core.addLaunchDates(sc.input.post, [], cfg, 16).find((d) => d.type === "launch_date").netAt, sc.expect.netAt),
   displayCardsCase: (sc, ev) => {
     const ph = (p) => (!p ? "none" : p.placeholder ? "placeholder: " + p.placeholder : (p.standard ? "standard: " : "real: ") + p.url);
-    const got = core.displayCards(core.vehicleCards(ev, sc.input.vehicle, cfg), sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.milestone, ph(c.photo)]);
+    const got = core.displayCards(core.vehicleCards(ev, sc.input.vehicle, cfg), sc.input.vehicle, cfg, ev).filter((c) => c.kind !== "next").map((c) => [c.milestone, ph(c.photo)]);
     assert.deepEqual(got, sc.expect.cards);
   },
   generalFromVehiclesCase: (sc, ev) => {

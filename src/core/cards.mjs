@@ -11,20 +11,35 @@ const labelOf = (cfg, milestone) => ((cfg.milestones || {})[milestone] || {}).la
  * The photo a card shows: { url, credit, creditUrl, standard } or { placeholder: text } or null (no photo box).
  * Real photo when its source rank is allowed, else the category's standard photo, else a labelled placeholder.
  */
-export function cardPhoto(card, vehicle, cfg) {
+export function cardPhoto(card, vehicle, cfg, events = []) {
   const R = rulesOf(cfg), cat = catOf(cfg, card.milestone);
   if (card.kind === "next") return null;
   if (cat.photo === "none") return null; // by category: a journey that ends at the pad is Pad activity and gets the pad photo
   const p = card.event && card.event.photo;
   if (p && p.url && (R.realPhotoRanks || [1]).includes(p.rank)) return { ...p, standard: false };
+  // A category can look back (useVehiclePhoto): when the card's own update has no allowed photo, the vehicle's newest allowed photo of that category
+  // (SpaceX's roll-out post, even when it is no card of its own) still beats the standard.
+  const own = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
+  if (own) return { ...own, standard: false };
   const std = (cat.standard || {})[vehicleKind(vehicle)];
   if (std && std.url) return { url: std.url, credit: std.credit || null, creditUrl: null, standard: true };
   return { placeholder: fill(R.placeholder || "{label}", { label: labelOf(cfg, card.milestone) }) };
 }
 
+const milestoneOfType = (cfg, type) => ((cfg.stepById || {})[type] || (cfg.eventTypes || {})[type] || {}).milestone;
+
+/** The newest photo, from the vehicle's own events of this milestone, whose source rank is allowed (config/cards.json > realPhotoRanks). */
+function vehiclePhoto(events, vehicle, milestone, cfg) {
+  const ranks = rulesOf(cfg).realPhotoRanks || [1];
+  const ok = (events || []).filter((e) => e.vehicle === vehicle && e.status !== "cancelled" && milestoneOfType(cfg, e.type) === milestone
+    && e.photo && e.photo.url && ranks.includes(e.photo.rank));
+  ok.sort((a, b) => (Date.parse(b.photo.postedAt) || 0) - (Date.parse(a.photo.postedAt) || 0));
+  return ok[0] ? ok[0].photo : null;
+}
+
 /** A vehicle's Road cards as shown: hidden categories left out (the dashed next card always stays), each card given its display photo. */
-export function displayCards(cards, vehicle, cfg) {
-  return cards.filter((c) => c.kind === "next" || catOf(cfg, c.milestone).show !== false).map((c) => ({ ...c, photo: cardPhoto(c, vehicle, cfg) }));
+export function displayCards(cards, vehicle, cfg, events = []) {
+  return cards.filter((c) => c.kind === "next" || catOf(cfg, c.milestone).show !== false).map((c) => ({ ...c, photo: cardPhoto(c, vehicle, cfg, events) }));
 }
 
 /** Cards whose category moved to the General card (Stacking), one card per category, each line naming its vehicle. */
