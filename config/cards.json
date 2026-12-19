@@ -80,5 +80,16 @@
       { "id": "reentry", "label": "Reentry", "match": [{ "type": "flight_event", "phase": "reentry" }] },
       { "id": "landing", "label": "Landing", "match": [{ "type": "landing", "vehicleKind": "ship" }] }
     ]
+  },
+  "versions": {
+    "_about": "Vehicle version on the log and upcoming cards (Bernardo, 19 Dec 2026, option A). First Launch Library's variant for the flight (llPattern), else this table: a booster or ship is the version of the last row whose first number it has reached (reflights keep their version). Two vehicles of different versions, or no match, show no version. A Launch Library version not in the table sends Bernardo one admin alert; add a row for it when SpaceX gives the first numbers. Hand-written content/flights/N.json blocks still win. src/core/version.mjs.",
+    "enabled": true,
+    "llPattern": "^V\\d+$",
+    "newAlert": "New Starship version: Launch Library lists Flight {n} as {version}. The app now shows it; add its first booster and ship numbers to config/cards.json > versions.",
+    "table": [
+      { "version": "V1", "booster": 7, "ship": 24 },
+      { "version": "V2", "booster": 14, "ship": 33 },
+      { "version": "V3", "booster": 18, "ship": 39 }
+    ]
   }
 }

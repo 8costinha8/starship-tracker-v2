@@ -63,10 +63,10 @@ test("autolog: the outcome: ship lost = partial or failure, ship home = success,
 });
 
 test("autolog: Flight 17's upcoming card uses content/upcoming/17.json, or fixed patterns when it is missing", () => {
-  assert.deepEqual(upcomingFacts({ flight: 17 }, 17, { n: 16, block: "V3" }, cfg), { flight: 17, vehicleLabel: "Vehicle V3", note: "17th test flight of the two-stage Starship launch vehicle." });
+  assert.deepEqual(upcomingFacts({ flight: 17 }, 17, "V3", cfg), { flight: 17, vehicleLabel: "Vehicle V3", note: "17th test flight of the two-stage Starship launch vehicle." });
   const mine = { flight: 17, vehicleLabel: "Vehicle V3", note: "Hand-written" };
   assert.equal(upcomingFacts(mine, 17, null, cfg), mine);
-  assert.deepEqual(upcomingFacts({ flight: 17 }, 17, { block: "V3" }, off), { flight: 17 });
+  assert.deepEqual(upcomingFacts({ flight: 17 }, 17, "V3", off), { flight: 17 });
 });
 
 test("autolog: Launch Library's liftoff has no pad, so the pad comes from Launch Library's record of the flight", () => {

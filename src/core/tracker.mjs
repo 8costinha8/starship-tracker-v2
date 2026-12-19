@@ -20,7 +20,9 @@ export function trackerTile(events, vehicle, cfg, now) {
     const phrase = { caught: "Caught by the tower", splashdown: "Splashed down", lost: "Lost" }[landing.detail && landing.detail.result] || "Back on the ground";
     return { ...base, phrase, place: placeName(cfg, landing.place), since: landing.at };
   }
-  if (mine.find((e) => e.type === "launch" && e.status === "happening")) return { ...base, phrase: "In flight", place: null, since: mine.find((e) => e.type === "launch").at };
+  // Launched (done or happening) and not yet landed: in flight. A done launch is the normal case since Launch Library raises liftoff to done.
+  const launched = mine.find((e) => e.type === "launch" && ["happening", "done"].includes(e.status));
+  if (launched) return { ...base, phrase: "In flight", place: null, since: launched.at };
 
   // Live move that has not expired.
   const mv = cfg.eventTypes.move;

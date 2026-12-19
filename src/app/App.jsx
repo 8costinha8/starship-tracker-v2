@@ -14,8 +14,12 @@ import { daysBetween, daysLabel } from "./format.js";
 import { motion, reduceMotion } from "./theme.js";
 import { storySlots } from "../core/story.mjs";
 import { logFlights, upcomingFacts } from "../core/autolog.mjs";
+import { flightVersion } from "../core/version.mjs";
 import { shownRoad } from "../core/overview.mjs";
 import { cfg } from "./cfg.js";
+
+// The upcoming flight's version: Launch Library, else its vehicle numbers (config/cards.json > versions)
+const upcomingVersion = (live, n) => (live && live.flight === n ? flightVersion(live.ll2, live.vehicles.filter((v) => !v.removed).map((v) => v.id), cfg) : null);
 
 const WIDE = "(min-width: 900px)";
 const { commitDistance: SWIPE_DIST, flickPxPerMs: SWIPE_FLICK, pageSlideMs: SLIDE_MS } = motion.swipe;
@@ -231,7 +235,7 @@ export default function App() {
             </div>
             <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + nextFlight}>{FEED_ICON}</button>
           </header>
-          <UpcomingCard info={upcomingFacts(upcomingInfo(nextFlight), nextFlight, flights[0], cfg)} live={model && model.flights[0]} onOpenLink={goTo} />
+          <UpcomingCard info={upcomingFacts(upcomingInfo(nextFlight), nextFlight, upcomingVersion(model && model.flights[0], nextFlight), cfg)} live={model && model.flights[0]} onOpenLink={goTo} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
           {shownFlights.map((f, i) => (
             <div key={f.n}>
