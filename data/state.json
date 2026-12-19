@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T23:30:14.697Z",
+ "lastRunAt": "2026-12-19T23:35:31.536Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134430444959486076",
+ "sinceId": "2134431442352394612",
  "health": {
-  "lastRun": "2026-12-19T23:30:14.697Z",
-  "lastRunMs": 2562,
-  "lastSuccess": "2026-12-19T23:30:14.697Z",
+  "lastRun": "2026-12-19T23:35:31.536Z",
+  "lastRunMs": 17245,
+  "lastSuccess": "2026-12-19T23:35:31.536Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T23:30:14.697Z",
+  "fetchedAt": "2026-12-19T23:35:31.536Z",
   "launches": [
    {
     "flight": 16,
@@ -372,6 +372,18 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134431161677914284",
+   "url": "https://x.com/NASASpaceflight/status/2134431161677914284",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@asherbphotos Going to be a fair few opportunities!\n\n@asherbphotos: @NASASpaceflight Man, I was just getting back home tonight and was going to go see it tomorrow, guess I’ll wait a little while longer 😢",
+   "createdAt": "2026-12-19T23:30:19.000Z",
+   "inReplyToUserId": "1725849107703468032",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-19",
@@ -3246,7 +3258,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134430444959486076",
+  "all": "2134431442352394612",
   "Blobifie": "2134312047425003597",
   "elonmusk": "2134429297074925976"
  },
