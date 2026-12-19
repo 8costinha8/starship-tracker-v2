@@ -39,7 +39,7 @@ Generous on purpose. Pass if: official account (Elon only with Starship words) O
 - An empty store is seeded from the AI log (`checker.readingRules.seedFromLogAt`).
 
 ## Fixed readers (no AI, `src/core/readers.mjs`, patterns in `words.json > readers`)
-Read from the post's own words: launch days ("NET December 20", a NOTAM's start date, never another NOTAM date), closure notices (status, window), structured "New NOTAM" notices, arrivals and sections ([04-places-wording.md](04-places-wording.md)). Closures with a known window are one closure per window; the newest notice sets the status.
+Read from the post's own words: launch days ("NET December 20", a NOTAM's start date, never another NOTAM date, never a day in a sentence about another rocket such as New Glenn or Falcon 9 unless it also names Starship or a flight number: `words.json > readers.launchDate.otherRockets`; after changing that rule, `node scripts/reread-launch-days.mjs <data dir>` lists what changes in stored launch dates and `--apply` writes it), closure notices (status, window), structured "New NOTAM" notices, arrivals and sections ([04-places-wording.md](04-places-wording.md)). Closures with a known window are one closure per window; the newest notice sets the status.
 
 ## Roundups
 A roundup or recap post (the AI's `recap` flag, or a title in `words.json > recapPosts`; a pattern match beats the AI's "false") can only add a source to an event already recorded. It never creates an event or moves a date; if nothing matches it goes to `review.json > rejected`.
