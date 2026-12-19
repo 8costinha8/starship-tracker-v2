@@ -43,7 +43,7 @@ function padRow(events, cfg, pad) {
   const site = sitePadWork(events, pad); // 14 Dec: only work at the flight's own launch site (from the flight's data)
   // an earlier update that repeats the headline says nothing new (14 Dec)
   const head = site.length ? padWorkText(site[0], cfg) : "";
-  const history = site.slice(1).filter((e) => padWorkText(e, cfg).trim().toLowerCase() !== head.trim().toLowerCase()).map((e) => histLine(padWorkText(e, cfg), e.at, cfg, (e.sources && e.sources[0] && e.sources[0].url) || null));
+  const history = site.slice(1).filter((e) => padWorkText(e, cfg).trim().toLowerCase() !== head.trim().toLowerCase()).map((e) => histLine(padWorkText(e, cfg), e.at, cfg, (e.sources && e.sources[0] && e.sources[0].url) || null, e.atPrecision));
   return site.length ? { kind: "pad", milestone: P.milestone, text: padWorkText(site[0], cfg), date: shortDate(site[0].at), at: site[0].at, event: site[0], history }
     : { kind: "pad", milestone: P.milestone, text: P.none, at: null, history: [] };
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, reduceMotion } from "./theme.js";
-import { T, fill, whenText, mainSource, isX } from "./live.js";
+import { T, fill, whenText, ukTime, shortDate, mainSource, isX } from "./live.js";
 import avatars from "../../public/icons/avatars/index.json";
 
 /** Photo rules (14 Dec): a small logo badge of the photo's credited source, bottom-right; never its name. Unknown -> initial. */
@@ -25,13 +25,22 @@ export function SourceLink({ url }) {
   return <div className="xm-foot post-credit src-link"><a href={url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}><span className="sl-t">{isX(url) ? T.viewOnX : T.viewSource}</span>{LINK}</a></div>;
 }
 
-/** Earlier updates (14 Dec): one item's changes, newest first, each saying what changed and when (config patterns). */
+/** Earlier updates (14 Dec; timeline 19 Dec): one item's changes, newest first. Each row: date over time, a dot on a line, what happened,
+ * and an arrow; the whole row opens its post. Time only when known (hour/minute); a row with no time on record keeps its pattern line. Rows end without a full stop, like the timeline lines. */
+function HistRow({ h }) {
+  const timed = h.at && h.text, body = timed ? <>
+    <span className="bu-when"><b>{shortDate(h.at)}</b>{["hour", "minute"].includes(h.prec || "minute") && <i>{ukTime(h.at)}</i>}</span>
+    <span className="bu-text">{h.text.replace(/\.$/, "")}</span></> : <span className="bu-text bu-only">{h.line}</span>;
+  return <li className={"bu-row" + (timed ? "" : " bu-untimed")}>{h.url
+    ? <a href={h.url} target="_blank" rel="noopener noreferrer" aria-label={(h.line || h.text) + ", " + (isX(h.url) ? T.viewOnX : T.viewSource)}>{body}<span className="bu-go">{LINK}</span></a>
+    : <div className="bu-nolink">{body}</div>}</li>;
+}
 function History({ items }) {
   if (!items || !items.length) return null;
   return (
     <details className="buildup feed-bu" onClick={(e) => e.stopPropagation()}>
       <summary>{T.earlier}</summary>
-      <ul>{items.map((h, i) => <li key={i} className="bu-pill"><div className="bu-text">{h.line}</div>{h.url && <SourceLink url={h.url} />}</li>)}</ul>
+      <ul className="bu-line">{items.map((h, i) => <HistRow key={i} h={h} />)}</ul>
     </details>
   );
 }

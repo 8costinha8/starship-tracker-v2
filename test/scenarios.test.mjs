@@ -294,6 +294,7 @@ const RUN = {
   },
   vehicleCardsHist: (sc, ev) => assert.deepEqual(core.vehicleCards(ev, sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.text, (c.history || []).map((h) => h.line)]), sc.expect.cards),
   generalPad: (sc, ev) => { const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2 || null, []); assert.deepEqual(g.map((c) => c.kind), sc.expect.kinds); const p = g.find((c) => c.kind === "pad"); assert.equal(p.text, sc.expect.text); assert.deepEqual(p.history.map((h) => h.line), sc.expect.history); },
+  historyRows: (sc, ev) => { const g = core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2 || null, []); const p = g.find((c) => c.kind === "pad"); assert.deepEqual(p.history.map((h) => [h.text, h.at, h.prec]), sc.expect.rows); },
   nextLineCases: (sc, ev) => { assert.deepEqual(sc.input.vehicles.map((v) => core.nextLine(ev, v, cfg, sc.now)), sc.expect.lines, "tiles"); assert.deepEqual(core.flightNextLines(ev, sc.input.flight, cfg, sc.now), sc.expect.flight, "card"); },
   flightSiteCases: (sc) => assert.deepEqual(sc.input.cases.map((l) => core.flightSite(l, cfg)), sc.expect.texts),
   launchHistory: (sc, ev) => assert.deepEqual(core.launchDateHistory(ev, sc.input.flight, cfg).map((h) => h.line), sc.expect.lines),

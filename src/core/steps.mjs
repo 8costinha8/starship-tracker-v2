@@ -133,7 +133,7 @@ export function oneCardPerCategory(cards, cfg) {
     const head = heads.get(c.milestone);
     const own = (c.history || []);
     if (!head) { const h = { ...c, history: [...own] }; heads.set(c.milestone, h); out.push(h); continue; }
-    head.history.push(histLine(c.text, c.at, cfg, urlOf(c.event)));
+    head.history.push(histLine(c.text, c.at, cfg, urlOf(c.event), c.event && c.event.atPrecision));
     head.history.push(...own);
   }
   for (const h of heads.values()) {
@@ -167,7 +167,7 @@ function endedTestCards(events, vehicle, states, cfg) {
   return out;
 }
 
-export const histLine = (text, at, cfg, url = null) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: shortDate(at) }), text, at, url });
+export const histLine = (text, at, cfg, url = null, prec = null) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: shortDate(at) }), text, at, prec, url }); // prec: the time is shown only when known (hour/minute)
 const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || null;
 
 /** Pad work text from fixed task names: '{task} at {place}'. */
@@ -207,20 +207,20 @@ export function journeyCards(events, vehicle, cfg) {
     if (!end || end.status !== "done" || P[end.place].site === P[start.place].site) { i = j + 1; continue; }
     const legs = moves.slice(i, j + 1), dest = P[end.place].site;
     const tripVessel = (legs.find((m) => m.detail && m.detail.vessel) || {}).detail; // the barge any leg's post named
-    const items = [{ text: say(J.left, start.place), at: legs[0].at, url: urlOf(start.sources ? start : legs[0]) }];
+    const items = [{ text: say(J.left, start.place), at: legs[0].at, prec: legs[0].atPrecision, url: urlOf(start.sources ? start : legs[0]) }];
     let arrivedInDest = false;
     const departed = new Set();
     for (const m of legs) {
       const p = P[m.place], d = m.detail || {};
-      if (m === end) { items.push({ text: say(J.arrived, m.place), at: m.at, url: urlOf(m) }); break; }
-      if (p.site === dest) { if (m.status === "done" && !arrivedInDest) { arrivedInDest = true; items.push({ text: say(J.arrived, m.place), at: m.at, url: urlOf(m) }); } continue; }
-      if (p.stage === "port" && m.status === "done") { items.push({ text: (d.vessel || (tripVessel && tripVessel.vessel)) ? say(J.loaded, m.place, { vessel: d.vessel || tripVessel.vessel }) : say(J.loadedNoVessel, m.place), at: m.at, url: urlOf(m) }); continue; }
-      if (p.stage === "vessel" && P[d.from] && P[d.from].stage === "port" && !departed.has(d.from)) { departed.add(d.from); items.push({ text: say(J.departed, d.from), at: m.at, url: urlOf(m) }); continue; }
+      if (m === end) { items.push({ text: say(J.arrived, m.place), at: m.at, prec: m.atPrecision, url: urlOf(m) }); break; }
+      if (p.site === dest) { if (m.status === "done" && !arrivedInDest) { arrivedInDest = true; items.push({ text: say(J.arrived, m.place), at: m.at, prec: m.atPrecision, url: urlOf(m) }); } continue; }
+      if (p.stage === "port" && m.status === "done") { items.push({ text: (d.vessel || (tripVessel && tripVessel.vessel)) ? say(J.loaded, m.place, { vessel: d.vessel || tripVessel.vessel }) : say(J.loadedNoVessel, m.place), at: m.at, prec: m.atPrecision, url: urlOf(m) }); continue; }
+      if (p.stage === "vessel" && P[d.from] && P[d.from].stage === "port" && !departed.has(d.from)) { departed.add(d.from); items.push({ text: say(J.departed, d.from), at: m.at, prec: m.atPrecision, url: urlOf(m) }); continue; }
       // roads and other stops: notifications only
     }
     while (items.length > J.maxItems) items.splice(items.length - 2, 1);
     out.push({ kind: "journey", type: "move", milestone: "pad", text: say(J.title, end.place), date: shortDate(end.at), at: end.at, event: end,
-      history: items.reverse().map((x) => histLine(x.text, x.at, cfg, x.url)) });
+      history: items.reverse().map((x) => histLine(x.text, x.at, cfg, x.url, x.prec)) });
     i = j + 1;
   }
   return out;

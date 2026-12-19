@@ -4,7 +4,7 @@ import { shortDate, fill, londonParts } from "./util.mjs";
 const hhmm = (iso) => { const p = londonParts(iso); return String(p.h).padStart(2, "0") + ":" + String(p.mi).padStart(2, "0"); };
 
 /**
- * Launch date history for a flight, newest first: [{ line, when, text, net, eventId }].
+ * Launch date history for a flight, newest first: [{ line, when, text, at, prec, net, eventId, url }].
  * Walks every source of the flight's launch_date events in posting order; a source counts for the day IT named (sources[].net).
  */
 export function launchDateHistory(events, flight, cfg) {
@@ -21,7 +21,7 @@ export function launchDateHistory(events, flight, cfg) {
     const date = shortDate(r.net + "T12:00:00Z"), when = shortDate(r.at);
     const k = prev == null ? "first" : r.net > prev ? "later" : "earlier";
     const time = r.netAt ? hhmm(r.netAt) : null, kk = time ? k + "At" : k; // a post that gave the time shows it
-    out.push({ line: fill(H[kk], { date, when, time }), text: fill(H[k + "Text" + (time ? "At" : "")], { date, time }), when, net: r.net, eventId: r.id, url: r.url });
+    out.push({ line: fill(H[kk], { date, when, time }), text: fill(H[k + "Text" + (time ? "At" : "")], { date, time }), when, at: r.at, prec: "minute", net: r.net, eventId: r.id, url: r.url }); // at = when the source posted it
     prev = r.net;
     seen.add(r.net);
   }
