@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-19T17:20:12.416Z",
+ "lastRunAt": "2026-12-19T18:50:13.721Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134336790047957020",
  "health": {
-  "lastRun": "2026-12-19T17:20:12.416Z",
-  "lastRunMs": 27094,
-  "lastSuccess": "2026-12-19T17:20:12.416Z",
+  "lastRun": "2026-12-19T18:50:13.721Z",
+  "lastRunMs": 2105,
+  "lastSuccess": "2026-12-19T18:50:13.721Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,18 +20,176 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T17:20:12.416Z",
+  "fetchedAt": "2026-12-19T18:35:14.464Z",
   "launches": [
    {
     "flight": 16,
     "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-    "timeline": null,
+    "timeline": [
+     {
+      "what": "GO for Prop Load | Launch director verifies go for propellant load",
+      "minutes": -50
+     },
+     {
+      "what": "Stage 2 LOX Load | Start of liquid oxygen loading in the second stage",
+      "minutes": -36.083333333333336
+     },
+     {
+      "what": "Stage 1 LOX Load | Start of liquid oxygen loading in the first stage",
+      "minutes": -35.88333333333333
+     },
+     {
+      "what": "Stage 2 LNG Load | Start of liquid methane loading in the second stage",
+      "minutes": -34.9
+     },
+     {
+      "what": "Stage 1 LNG Load | Start of liquid methane loading in the first stage",
+      "minutes": -33.916666666666664
+     },
+     {
+      "what": "Engine Chill | Start of engine chilling",
+      "minutes": -21.666666666666668
+     },
+     {
+      "what": "Stage 1 Propellant Load Complete | End of propellant loading in the first stage",
+      "minutes": -2.8333333333333335
+     },
+     {
+      "what": "Stage 2 Propellant Load Complete | End of propellant loading in the second stage",
+      "minutes": -2.1666666666666665
+     },
+     {
+      "what": "GO for Launch | Launch director verifies go for launch",
+      "minutes": -0.5
+     },
+     {
+      "what": "Flame Deflector Activation | Activation of the flame deflector ahead of engine ignition",
+      "minutes": -0.2833333333333333
+     },
+     {
+      "what": "Ignition | Start of the engine ignition sequence",
+      "minutes": -0.05
+     },
+     {
+      "what": "Excitement Guaranteed | Excitement guaranteed",
+      "minutes": 0
+     },
+     {
+      "what": "Liftoff | First upwards movement of the rocket",
+      "minutes": 0
+     },
+     {
+      "what": "Max-Q | Maximum dynamic pressure",
+      "minutes": 0.9666666666666667
+     },
+     {
+      "what": "MECO | Cut-off of the main engine",
+      "minutes": 2.3
+     },
+     {
+      "what": "Stage 2 Separation | Separation of the second stage from the first",
+      "minutes": 2.3333333333333335
+     },
+     {
+      "what": "Booster Boostback Burn Startup | Start of the booster boostback burn",
+      "minutes": 2.4166666666666665
+     },
+     {
+      "what": "Booster Boostback Burn Shutdown | End of the booster boostback burn",
+      "minutes": 3.033333333333333
+     },
+     {
+      "what": "Stage 1 Landing Burn | Start of the first stage landing burn",
+      "minutes": 6.066666666666666
+     },
+     {
+      "what": "Stage 1 Landing | Landing of the first stage",
+      "minutes": 6.483333333333333
+     },
+     {
+      "what": "SECO-1 | First cut-off of the second engine",
+      "minutes": 8.133333333333333
+     },
+     {
+      "what": "Orbital Insertion Burn Start | The spacecraft ignites it's engines to insert itself into orbit",
+      "minutes": 25.933333333333334
+     },
+     {
+      "what": "Orbital Insertion Burn End | The spacecraft cuts its engines after inserting itself into orbit",
+      "minutes": 26.266666666666666
+     },
+     {
+      "what": "Payload Deployment Sequence Start | Start of the payload deployment sequence",
+      "minutes": 34.78333333333333
+     },
+     {
+      "what": "Payload Deployment Sequence End | End of the payload deployment sequence.",
+      "minutes": 75.16666666666667
+     },
+     {
+      "what": "Starship Return Check | Check spacecraft health in case an early abort is needed",
+      "minutes": 87.6
+     },
+     {
+      "what": "Starship Return Check | Check spacecraft health in case an early abort is needed",
+      "minutes": 422.8833333333333
+     },
+     {
+      "what": "Starship Return Check | Check spacecraft health in case an early abort is needed",
+      "minutes": 1238.5333333333333
+     },
+     {
+      "what": "Deorbit Burn Start | Start of the ship's deorbit burn",
+      "minutes": 1295.45
+     },
+     {
+      "what": "Deorbit Burn End | End of the ship's deorbit burn",
+      "minutes": 1295.6166666666666
+     },
+     {
+      "what": "Atmospheric Entry | Start of the atmospheric re-entry",
+      "minutes": 1330.0166666666667
+     },
+     {
+      "what": "Starship Transonic | Starship passing through the transonic regime",
+      "minutes": 1349.1166666666666
+     },
+     {
+      "what": "Starship Subsonic | Starship reaches a subsonic velocity",
+      "minutes": 1349.7833333333333
+     },
+     {
+      "what": "Starship Landing Burn | Start of the Starship orbital stage landing burn",
+      "minutes": 1351.85
+     },
+     {
+      "what": "Landing Flip | Flip maneuver to set the orientation for landing",
+      "minutes": 1351.8666666666666
+     },
+     {
+      "what": "Starship Landing | Landing of the Starship orbital stage",
+      "minutes": 1352.0166666666667
+     },
+     {
+      "what": "Starship Landing | Landing of the Starship orbital stage",
+      "minutes": 1352.1333333333334
+     },
+     {
+      "what": "Starship Catch | Starship is caught by the tower",
+      "minutes": 1352.15
+     }
+    ],
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
     "net": "2026-12-20T21:00:00Z",
     "precision": "minute",
     "status": "Go",
     "pad": "Orbital Launch Pad 2",
-    "location": "SpaceX Starbase, TX, USA"
+    "location": "SpaceX Starbase, TX, USA",
+    "vehicles": {
+     "booster": "B23",
+     "ship": "S43",
+     "at": "2026-12-19T18:50:13.721Z"
+    }
    },
    {
     "flight": 17,
@@ -48,7 +206,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-19T16:50:37.268Z",
+  "fetchedAt": "2026-12-19T18:50:13.721Z",
   "articles": [
    {
     "id": 41513,

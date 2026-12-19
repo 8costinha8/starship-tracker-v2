@@ -10581,6 +10581,48 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ll-f16-booster",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "assignment",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-19T18:50:13.721Z",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "flight": 16,
+    "launchLibrary": true
+   },
+   "certainty": "confirmed",
+   "sources": [],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T18:50:13.721Z",
+   "updatedAt": "2026-12-19T18:50:13.721Z"
+  },
+  {
+   "id": "ll-f16-ship",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "assignment",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-19T18:50:13.721Z",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "flight": 16,
+    "launchLibrary": true
+   },
+   "certainty": "confirmed",
+   "sources": [],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T18:50:13.721Z",
+   "updatedAt": "2026-12-19T18:50:13.721Z"
   }
  ]
 }
