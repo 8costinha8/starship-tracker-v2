@@ -1,5 +1,8 @@
 // Launch Library (max every ll2EveryMinutes) and Spaceflight News (every newsEveryMinutes). Results are cached in state.
 import { ll2Precision } from "../core/dates.mjs";
+import { llVersion, isNewVersion } from "../core/version.mjs";
+import { adminAlert } from "./alert.mjs";
+import { fill } from "../core/util.mjs";
 
 const due = (at, minutes, now) => !at || Date.parse(now) - Date.parse(at) >= minutes * 60000;
 
@@ -26,7 +29,7 @@ export async function refreshLaunchLibrary(state, ctx) {
   const json = await res.json();
   const launches = (json.results || []).map((l) => {
     const m = String(l.name || "").match(/Flight (\d+)/i);
-    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
+    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, version: llVersion(l.rocket && l.rocket.configuration && l.rocket.configuration.variant, ctx.cfg), pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
       location: (l.pad && l.pad.location && l.pad.location.name) || (typeof l.location === "string" ? l.location : null) || null };
   }).filter((l) => l.flight);
   // Never blank known information (14 Dec): an answer without a pad keeps the last known pad and location for that flight.
@@ -36,7 +39,13 @@ export async function refreshLaunchLibrary(state, ctx) {
     if (!l.timeline && old && old.timeline) l.timeline = old.timeline; // never blank a known timeline
     if (!l.pad && old && old.pad) { l.pad = old.pad; l.location = old.location || null; l.padFrom = old.padFrom || (state.ll2 && state.ll2.fetchedAt) || null; }
   }
-  state.ll2 = { fetchedAt: ctx.now, launches, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
+  // Versions stay after a flight leaves the upcoming list, so the archive can still read them; a new one is told to Bernardo once.
+  const versions = { ...((state.ll2 && state.ll2.versions) || {}) };
+  for (const l of launches) if (l.version) {
+    if (isNewVersion(l.version, ctx.cfg) && !Object.values(versions).includes(l.version)) adminAlert(state, fill(ctx.cfg.cards.versions.newAlert, { version: l.version, n: l.flight }), ctx.now);
+    versions[l.flight] = l.version;
+  }
+  state.ll2 = { fetchedAt: ctx.now, launches, versions, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
   return true;
 }
 
