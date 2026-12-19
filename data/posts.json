@@ -15243,6 +15243,25 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134425330660278393",
+   "url": "https://x.com/NASASpaceflight/status/2134425330660278393",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Meanwhile, at KSC. Booster 24 is being lifted off 39A following its Tanking Test, and Blue's Jacklyn is returning to Port Canaveral.\n\nhttps://t.co/2y8guyWyeQ https://t.co/GZaigtoQkd",
+   "createdAt": "2026-12-19T23:07:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134425235847872512/img/TGcg3h6l1xAMoMBq.jpg",
+     "width": 1144,
+     "height": 640,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134425235847872512/vid/avc1/1144x640/deAl8ni_bJvAwWkN.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

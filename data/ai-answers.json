@@ -17859,6 +17859,41 @@
      "phase": null
     }
    ]
+  },
+  "2134425330660278393": {
+   "v": 1,
+   "at": "2026-12-19T23:10:11.618Z",
+   "drafts": [
+    {
+     "post": "2134425330660278393",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "pad_work",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-19T23:07:09.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "removed_from_mount",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

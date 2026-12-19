@@ -10788,6 +10788,54 @@
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
    "updatedAt": "2026-12-19T23:00:15.767Z"
+  },
+  {
+   "id": "ev_1cm08zl",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "pad_work",
+   "status": "happening",
+   "place": "lc39a",
+   "at": "2026-12-19T23:07:09.000Z",
+   "atPrecision": "minute",
+   "flight": 17,
+   "detail": {
+    "task": "removed_from_mount"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2134425330660278393",
+     "postedAt": "2026-12-19T23:07:09.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2134425330660278393",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134425235847872512/img/TGcg3h6l1xAMoMBq.jpg",
+       "width": 1144,
+       "height": 640,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134425235847872512/vid/avc1/1144x640/deAl8ni_bJvAwWkN.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2134425235847872512/img/TGcg3h6l1xAMoMBq.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-19T23:07:09.000Z",
+    "credit": "NASASpaceflight",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2134425330660278393",
+    "width": 1144,
+    "height": 640
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-19T23:10:11.618Z",
+   "updatedAt": "2026-12-19T23:10:11.618Z"
   }
  ]
 }
