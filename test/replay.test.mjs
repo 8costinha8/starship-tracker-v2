@@ -96,5 +96,10 @@ test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster resul
   // Mission end: the catch plus 2 hours archives Flight 16 and builds its log card, though posts read the liftoff as "happening"
   const auto = JSON.parse(readFileSync(join(dir, "data", "data", "flights-auto.json"), "utf8")).flights;
   assert.deepEqual(auto.map((f) => f.flight), [16], "Flight 16 archived into flights-auto");
+  // Each flight phase is its own moment on the record (the log card's photo story), with no push of its own
+  const evs = JSON.parse(readFileSync(join(dir, "data", "data", "archive", "flight-16.json"), "utf8")).events;
+  const phases = evs.filter((e) => e.type === "flight_event").map((e) => e.detail.phase);
+  console.log("# replay phases: " + phases.join(", "));
+  assert.deepEqual(phases, ["hot_staging", "ship_orbit", "payload_deploy", "reentry"], "flight phases kept apart");
   console.log("# replay pushes:\n# " + got.join("\n# "));
 });

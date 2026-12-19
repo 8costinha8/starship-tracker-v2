@@ -62,6 +62,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 8. **Road tiles open the vehicle cards (19 Dec, PR 33, Bernardo's card: push live now, verified live).** Tapping a "Where they are now" tile grows that vehicle's cards out in one panel below; tapping the other switches; everything, General included, starts closed; deep links open what they name (`src/app/panels.js`, `VehicleMorph.jsx`, guide 07 items 3, 4, 6). Checked at iPhone size in Chromium only; Bernardo to check in Safari.
 
+9. **Flight phases stay apart (19 Dec, PR pending, waits on Bernardo's card).** `sameEvent` merged every flight_event within 3 h, so ship in space and payload deploy joined hot staging and the Ship in space story slot stayed empty (and a ship lost after orbit would read Failure, not Partial). A different `detail.phase` is now a different event. Phases still never push and never make a Road card (Bernardo, 19 Dec: in-flight events are notifications only, the story lives on the log card). F15 replay: still 4 pushes; phases on record went from hot staging, reentry to hot staging, ship in space, payload deploy, reentry.
+
 ## 5. What to do next, in order
 
 **Photo rules, next PRs** (spec https://claude.ai/artifact/BGdsUKTW6V19VvRtY1zzNn): photographers' photos within 48 h (`cards.json > realPhotoRanks` to `[1, 2]` plus the window), chopsticks variant for booster pad cards, Raptor dot off the pill (needs a before and after), static fire best frame (costs, ask first), flight log 8-photo story (done 19 Dec). After Flight 16 no log file is needed (PR 23). Display-only ones may ship before Flight 16; checker-touching ones wait until Monday.
