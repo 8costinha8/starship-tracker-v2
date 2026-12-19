@@ -13545,6 +13545,55 @@
           ]
         ]
       }
+    },
+    {
+      "name": "launch date: a day said about another rocket never becomes a Starship launch date, even when the post names a Starship flight elsewhere",
+      "fn": "launchDayRead",
+      "input": {
+        "cases": [
+          {
+            "text": "New Glenn's return to flight is now mid-Feb. https://t.co/Fg5PAafNGE\n\n@SpaceNotices: Per a new CADENA presentation, New Glenn's return to flight (NG-4.1) was delayed to NET February 10 and NG-5 has been delayed to NET March 8.\nStarship Flight 16 remains targeted for December 20\n\nhttps://t.co/Xn8NDAOUuP https://t.co/1eiBwclVku",
+            "postedAt": "2026-12-17T17:28:10Z"
+          },
+          {
+            "text": "Falcon 9 targeting December 22 for Starlink 12-4. Starship Flight 16 still NET December 20.",
+            "postedAt": "2026-12-17T10:00:00Z"
+          },
+          {
+            "text": "Vulcan launch slipped to January 8. Big week ahead at Starbase.",
+            "postedAt": "2026-12-17T10:00:00Z"
+          },
+          {
+            "text": "Starship Flight 16: NET December 16 with Booster 23 and Ship 43.",
+            "postedAt": "2026-12-03T15:28:13Z"
+          },
+          {
+            "text": "Ship 44 v3.1 hardware. Flight 17 NET January 20.",
+            "postedAt": "2026-12-17T10:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "days": [
+          {
+            "net": "2026-12-20",
+            "flight": 16
+          },
+          {
+            "net": "2026-12-20",
+            "flight": 16
+          },
+          null,
+          {
+            "net": "2026-12-16",
+            "flight": 16
+          },
+          {
+            "net": "2027-01-20",
+            "flight": 17
+          }
+        ]
+      }
     }
   ]
 }

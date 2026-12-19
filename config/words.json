@@ -308,6 +308,8 @@
       "noticeContext": "\\bNOTAMs?\\b[^.]{0,40}\\bstart(?:s|ing)?(?:\\s+on)?\\s*$",
       "contextChars": 80,
       "notIn": "\\b(?:road|beach|closures?|delays?|TFRs?)\\b",
+      "otherRockets": "\\b(?:New Glenn|NG-\\d+|Falcon(?:\\s*9|\\s*Heavy)?|Vulcan|Atlas\\s*V|Electron|Neutron|Ariane|Vega|SLS|Artemis|Starliner|(?:Crew|Cargo)\\s*Dragon|Crew-\\d+|Long March|Soyuz|Starlink|Kuiper|Terran|Blue Origin|ULA|Rocket Lab)\\b",
+      "_otherRockets": "19 Dec: a sentence that names another rocket or mission is about that launch, so its days never count, unless the same sentence names Starship or a flight number.",
       "namedDay": {
         "_about": "14 Dec: a launch_date draft stands only when the post names that day: the day number next to its month, an ordinal day, or a numeric date. 'mid-December' names no day."
       }

@@ -14,7 +14,7 @@ function yearFor(month, postedAt) {
 
 /** Sentences with their start offsets (a day is judged within its own sentence). */
 function sentences(text) {
-  const out = []; const re = /[^.!?\n]+[.!?]*/g; let m;
+  const out = []; const re = /(?:[^.!?\n]|[.!?](?=[^\s.!?]))+[.!?]*/g; let m; // "NG-4.1" or "v3.1" does not end a sentence
   while ((m = re.exec(text))) out.push({ s: m[0], i: m.index });
   return out;
 }
@@ -22,15 +22,17 @@ function sentences(text) {
 /**
  * The launch day a post names: { net: 'YYYY-MM-DD', flight: n|null, via: 'context'|'notice' } or null (notice = a NOTAM start date).
  * A day counts when a launch word (readers.launchDate.context) or a notice word (noticeContext) comes up to contextChars
- * before it in the same sentence, and the sentence has no notIn word (road and beach closures list dates too).
+ * before it in the same sentence, and the sentence has no notIn word (road and beach closures list dates too) and names no
+ * other rocket (otherRockets: "New Glenn ... delayed to NET February 10") unless it also names Starship or a flight number.
  */
 export function launchDayOf(text, postedAt, cfg) {
   const R = cfg.words.readers.launchDate, t = String(text || "");
   const ctx = new RegExp(R.context, "i"), notice = new RegExp(R.noticeContext, "i"), notIn = new RegExp(R.notIn, "i");
-  const flightRe = new RegExp(R.flight, "i");
+  const flightRe = new RegExp(R.flight, "i"), other = R.otherRockets ? new RegExp(R.otherRockets, "i") : null;
   const dayRe = new RegExp("\\b" + MONTH + "\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b|\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+" + MONTH + "\\b", "gi");
   for (const { s } of sentences(t)) {
     if (notIn.test(s)) continue;
+    if (other && other.test(s) && !flightRe.test(s) && !/\bstarship\b/i.test(s)) continue; // a day said about another rocket
     dayRe.lastIndex = 0; let m;
     while ((m = dayRe.exec(s))) {
       const month = monthOf(m[1] || m[4]), day = Number(m[2] || m[3]);

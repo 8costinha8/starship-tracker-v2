@@ -269,6 +269,7 @@ const RUN = {
   mergeThenTile: (sc, ev) => { let events = ev; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; const t = core.trackerTile(events, sc.input.vehicle, cfg, sc.now); for (const [k, v] of Object.entries(sc.expect)) assert.equal(t[k], v, k); },
   atAfterMerge: (sc, ev) => { let events = ev; const got = []; for (const d of sc.input.drafts) { const r = core.mergeDraft(events, d, cfg, sc.now); events = r.events; got.push(r.event.at); } assert.deepEqual(got, sc.expect.at); },
   datePill: (sc) => { assert.deepEqual(sc.input.cases.map((l) => core.launchDateRow(l, [], cfg).text), sc.expect.pill, "pill"); assert.deepEqual(sc.input.cases.map((l) => core.launchDateLine(l, [], cfg).text), sc.expect.text, "headline"); },
+  launchDayRead: (sc) => assert.deepEqual(sc.input.cases.map((c) => { const r = core.launchDayOf(c.text, c.postedAt, cfg); return r && { net: r.net, flight: r.flight }; }), sc.expect.days),
   launchDateFromPostsAt: (sc) => assert.equal(core.addLaunchDates(sc.input.post, [], cfg, 16).find((d) => d.type === "launch_date").netAt, sc.expect.netAt),
   displayCardsCase: (sc, ev) => {
     const ph = (p) => (!p ? "none" : p.placeholder ? "placeholder: " + p.placeholder : (p.standard ? "standard: " : "real: ") + p.url);
