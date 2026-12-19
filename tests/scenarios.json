@@ -11181,6 +11181,422 @@
       }
     },
     {
+      "name": "push: the same move told by several sources and events pushes once, and the arrival soon after is silent (Ship 43 to Pad 2 pushed 3 times, 19 Dec)",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-19T06:35:00Z",
+            "prev": null,
+            "ev": {
+              "id": "mv",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "move",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-19T06:21:00Z",
+              "flight": 16,
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            }
+          },
+          {
+            "now": "2026-12-19T06:50:00Z",
+            "prev": {
+              "id": "tp",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "to_pad",
+              "status": "planned",
+              "place": "pad_2",
+              "at": "2026-12-17T20:35:00Z",
+              "flight": 16
+            },
+            "ev": {
+              "id": "tp",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "to_pad",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-19T06:46:00Z",
+              "flight": 16,
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            }
+          },
+          {
+            "now": "2026-12-19T08:20:00Z",
+            "prev": {
+              "id": "tp",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "to_pad",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-19T06:46:00Z",
+              "flight": 16
+            },
+            "ev": {
+              "id": "tp",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "to_pad",
+              "status": "done",
+              "place": "pad_2",
+              "at": "2026-12-19T08:10:00Z",
+              "flight": 16,
+              "detail": {
+                "from": "mega_bay_2"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          "🚚 On the move · Flight 16 | Ship 43 is on the move to Pad 2",
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: a sentence already sent in the last 12 hours is never sent again, whatever event it came from",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-19T10:00:00Z",
+            "prev": null,
+            "ev": {
+              "id": "rc1",
+              "type": "road_closure",
+              "status": "planned",
+              "at": "2026-12-19T09:50:00Z",
+              "flight": 16,
+              "detail": {
+                "forStep": "launch"
+              }
+            }
+          },
+          {
+            "now": "2026-12-19T11:00:00Z",
+            "prev": null,
+            "ev": {
+              "id": "rc2",
+              "type": "road_closure",
+              "status": "planned",
+              "at": "2026-12-19T10:50:00Z",
+              "flight": 16,
+              "detail": {
+                "forStep": "launch"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "count": 1
+      }
+    },
+    {
+      "name": "push: live flight alerts fire once each even when two events tell the same heads-up or result; a correction still goes out",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-21T18:40:00Z",
+            "prev": null,
+            "ev": {
+              "id": "l1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-21T18:36:00Z",
+              "flight": 16,
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/1",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-21T18:45:00Z",
+            "prev": null,
+            "ev": {
+              "id": "l2",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "place": null,
+              "at": "2026-12-21T18:41:00Z",
+              "flight": 16,
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-21T19:35:00Z",
+            "prev": {
+              "id": "l1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-21T18:36:00Z",
+              "flight": 16,
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/1",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                }
+              ]
+            },
+            "ev": {
+              "id": "l1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "place": "pad_2",
+              "at": "2026-12-21T19:32:00Z",
+              "flight": 16,
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/1",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                },
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/3",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "done",
+                  "media": []
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-21T19:40:00Z",
+            "prev": {
+              "id": "l2",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "happening",
+              "place": null,
+              "at": "2026-12-21T18:41:00Z",
+              "flight": 16,
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                }
+              ]
+            },
+            "ev": {
+              "id": "l2",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "place": "pad_2",
+              "at": "2026-12-21T19:33:00Z",
+              "flight": 16,
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                },
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/4",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "done",
+                  "media": []
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-21T19:50:00Z",
+            "prev": {
+              "id": "l1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "place": "pad_2",
+              "at": "2026-12-21T19:32:00Z",
+              "flight": 16,
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/1",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                },
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/3",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "done",
+                  "media": []
+                }
+              ]
+            },
+            "ev": {
+              "id": "l1",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "type": "landing",
+              "status": "done",
+              "rev": 1,
+              "place": "pad_2",
+              "at": "2026-12-21T19:32:00Z",
+              "flight": 16,
+              "detail": {
+                "result": "lost"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/1",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "happening",
+                  "media": []
+                },
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/3",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "done",
+                  "media": []
+                },
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/5",
+                  "postedAt": "2026-12-21T19:00:00Z",
+                  "factTier": "confirmed",
+                  "status": "done",
+                  "media": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expect": {
+        "count": 3,
+        "nullAt": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "name": "recap: each overnight event is listed once, by its latest news (Ship 43 to Pad 2, 19 Dec)",
+      "fn": "recap",
+      "now": "2026-12-19T08:45:00Z",
+      "input": {
+        "lastRecapDay": null,
+        "pushLog": [
+          {
+            "eventId": "mv",
+            "news": "travel|S43|pad_2",
+            "level": "normal",
+            "at": "2026-12-19T06:35:00Z",
+            "body": "Ship 43 is on the move to Pad 2"
+          },
+          {
+            "eventId": "tp",
+            "news": "travel|S43|pad_2",
+            "level": "normal",
+            "at": "2026-12-19T06:50:00Z",
+            "body": "Ship 43 is on the move to Pad 2"
+          },
+          {
+            "eventId": "tp",
+            "news": "travel|S43|pad_2",
+            "level": "normal",
+            "at": "2026-12-19T08:20:00Z",
+            "body": "Ship 43: Rolled out to Pad 2"
+          },
+          {
+            "eventId": "x1",
+            "level": "normal",
+            "at": "2026-12-19T07:00:00Z",
+            "body": "Road closure today for a rollout"
+          },
+          {
+            "eventId": null,
+            "type": "recap",
+            "level": "normal",
+            "at": "2026-12-19T00:10:00Z",
+            "body": "An old recap"
+          }
+        ]
+      },
+      "expect": {
+        "day": "2026-12-19",
+        "body": "Road closure today for a rollout · Ship 43: Rolled out to Pad 2"
+      }
+    },
+    {
       "name": "countdown chip: shows a ticking time to T-0 (T– on Go, NET on TBC), days once over 24 hours, Launching at T-0, nothing when the rule says no countdown",
       "fn": "countdownChipCases",
       "input": {

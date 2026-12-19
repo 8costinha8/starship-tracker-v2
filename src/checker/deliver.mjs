@@ -15,10 +15,10 @@ export function outbox(d, cfg, now) {
   const room = fresh.length > P.maxPerRun ? P.maxPerRun - 1 : fresh.length;
   fresh.forEach((p, i) => (i < room ? send : held).push(p));
   const extra = [];
-  if (held.length) extra.push({ level: "normal", title: P.text.moreTitle, body: fill(P.text.moreBody, { n: held.length }), link: "#/updates" });
+  if (held.length) extra.push({ type: "more", level: "normal", title: P.text.moreTitle, body: fill(P.text.moreBody, { n: held.length }), link: "#/updates" });
   const sent = d.pushes.pushes.filter((p) => p.sent);
   const r = recap(sent, now, st.lastRecapDay || null);
-  if (r && r.push) extra.push(r.push);
+  if (r && r.push) extra.push({ type: "recap", ...r.push });
   const a = st.health && st.health.alert;
   if (a && !a.sent && a.at === now) extra.push({ level: "normal", title: P.text.alertTitle, body: fill(P.text.alertBody, { reason: a.reason }), link: "" });
   return { send, held, extra, recapDay: r ? r.day : null };
@@ -43,7 +43,9 @@ export async function deliver(d, o) {
       if (r === "ok") okOnce = true; else if (r === "gone") gone++; else failed++;
     }
     if (okOnce) sent++;
-    if (box.send.includes(push)) Object.assign(push, { sent: okOnce, sentAt: okOnce ? now : null, note: okOnce ? "sent to admin" : "not delivered" });
+    const result = { sent: okOnce, sentAt: okOnce ? now : null, note: okOnce ? "sent to admin" : "not delivered" };
+    if (box.send.includes(push)) Object.assign(push, result);
+    else if (push.type) d.pushes.pushes.push({ eventId: null, status: "done", rev: 0, ...push, at: now, ...result }); // the recap and 'more updates' are logged too
   }
   for (const p of box.held) Object.assign(p, { held: true, note: "folded into a 'more updates' push" });
   if (box.recapDay) d.state.lastRecapDay = box.recapDay;

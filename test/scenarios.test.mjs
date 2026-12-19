@@ -143,6 +143,17 @@ const RUN = {
     const got = sc.input.cases.map((c) => { const p = core.pushDecision(c.prev && norm(c.prev), norm(c.ev), cfg, { now: sc.now, pushLog: c.pushLog || [] }); return p ? p.level : null; });
     assert.deepEqual(got, sc.expect.levels);
   },
+  pushSequence: (sc) => {
+    const log = [];
+    const got = sc.input.steps.map((s) => {
+      const ev = norm(s.ev), p = core.pushDecision(s.prev && norm(s.prev), ev, cfg, { now: s.now, pushLog: log });
+      if (p) log.push(core.pushLogEntry(ev, p, s.now, cfg));
+      return p ? p.title + " | " + p.body : null;
+    });
+    if (sc.expect.pushes) assert.deepEqual(got, sc.expect.pushes);
+    if (sc.expect.count != null) assert.equal(got.filter(Boolean).length, sc.expect.count, JSON.stringify(got));
+    (sc.expect.nullAt || []).forEach((i) => assert.equal(got[i], null, "step " + i + ": " + got[i]));
+  },
   pushTextCases: (sc) => sc.input.cases.forEach((c, i) => {
     const t = core.pushText(norm(c), cfg, sc.now);
     assert.equal(t.title, sc.expect[i].title, "title " + i); assert.equal(t.body, sc.expect[i].body, "body " + i);
