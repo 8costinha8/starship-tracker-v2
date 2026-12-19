@@ -49,18 +49,19 @@ function PastRoad({ f, open }) {
 /** ONE template for every past flight (guide 11.2). Data: content/flights/N.json. */
 export default function FlightCard({ f, story, open, onTap, onPhotoTap, register, eager }) {
   const name = "Starship Flight " + f.n;
-  const thumb = asset(f.photo.thumb);
+  // automatic cards (core/autolog.mjs) take their thumb from the flight story, or show an empty box
+  const thumb = f.photo.thumbUrl || (f.photo.thumb ? asset(f.photo.thumb) : null);
   const onKey = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(f.n); } };
   // closed: the thumb opens the card like the rest of the header; open: it opens the photo
-  const thumbTap = open ? (e) => { e.stopPropagation(); onPhotoTap(asset(f.photo.gallery[0] || f.photo.thumb), name); } : undefined;
+  const thumbTap = open ? (e) => { e.stopPropagation(); onPhotoTap(f.photo.gallery[0] ? asset(f.photo.gallery[0]) : thumb, name); } : undefined;
   return (
     <article ref={(el) => register(f.n, el)} className={"card" + (open ? " is-open" : "")}>
       <div className="card-head" role="button" tabIndex={0} aria-expanded={open} onClick={() => onTap(f.n)} onKeyDown={onKey}>
-        <PhotoSlot size="thumb" src={thumb} alt={name} onClick={thumbTap} eager={eager} />
+        {thumb ? <PhotoSlot size="thumb" src={thumb} alt={name} onClick={thumbTap} eager={eager} /> : <div className="photo photo-thumb photo-empty" aria-hidden="true" />}
         <div className="info">
           <div className="info-top">
             <div className="title"><span className="t-word">Starship Flight</span> <span className="t-num">{f.n}</span></div>
-            <span className={"pill pill-" + f.outcome}>{OUTCOME[f.outcome]}</span>
+            {f.outcome && <span className={"pill pill-" + f.outcome}>{OUTCOME[f.outcome]}</span>}
           </div>
           <div className="date">{longDate(f.date)}</div>
           <div className="sub">{f.pad + ", " + f.site}</div>
