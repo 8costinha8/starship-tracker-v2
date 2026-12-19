@@ -76,6 +76,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 13. **Stacking is the last yellow next (19 Dec, PR 50, Bernardo: merge).** `steps.json > nextMove.lastStep: "stacked"`: a stacked vehicle has no next line, and launch or wet dress rehearsal are never next (tiles, vehicle cards, upcoming card). Also stops a later "stacking" post re-announcing a vehicle already stacked.
 
 14. **Press glow fills the whole box (19 Dec, PR 52, Bernardo: merge).** Flight cards now shrink and tint as a whole (closed; open cards tint a top band, no scale), and Road section headers reach the section's edges so its rounded clip shapes the tint. CSS only (`styles.css`, `road.css` tail).
+15. **Slim Road header pill (19 Dec, PR 55, Bernardo chose "A with E button" from 5 prototypes).** Road section headers are 52px (was 76px), title 16px, and the Open/Close word is replaced by a chevron in a small round button. Prototypes: `pill-slim/variations.png` in project files.
 
 ## 5. What to do next, in order
 
