@@ -107,7 +107,7 @@ export function generalSection(rows, fromVehicles, cfg) {
     const host = list.find((c) => c.milestone === into), guests = list.filter((c) => c.milestone === from);
     if (!host || !guests.length) continue;
     const dated = [host, ...guests].filter((c) => c.at).sort(byTimeDesc), head = dated[0];
-    const lines = dated.flatMap((c) => [...(c === head ? [] : [histLine(c.text, c.at, cfg, urlOf(c))]), ...(c.history || [])]);
+    const lines = dated.flatMap((c) => [...(c === head ? [] : [histLine(c.text, c.at, cfg, urlOf(c), c.event && c.event.atPrecision)]), ...(c.history || [])]);
     const seen = new Set([head.text.trim().toLowerCase()]);
     const history = lines.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0))
       .filter((h) => { const k = (h.text || h.line || "").trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });

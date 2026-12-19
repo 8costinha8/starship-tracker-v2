@@ -13474,6 +13474,77 @@
         "place": null,
         "since": "2026-12-20T21:02:00Z"
       }
+    },
+    {
+      "name": "earlier updates timeline: each row carries its own time and how exact it is, so a day-only update shows no time",
+      "fn": "historyRows",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-14T21:30:00Z",
+      "input": {
+        "flight": 17,
+        "ll2": {
+          "flight": 17,
+          "pad": "Launch Complex 39A"
+        }
+      },
+      "events": [
+        {
+          "id": "c1",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-12-01T01:36:00Z",
+          "place": "lc39a",
+          "detail": {
+            "task": "chopstick_test"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c1",
+              "postedAt": "2026-12-01T01:36:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "vehicle": null,
+          "type": "pad_work",
+          "status": "done",
+          "at": "2026-11-30T10:00:00Z",
+          "place": "lc39a",
+          "detail": {
+            "task": "deluge_test"
+          },
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/c2",
+              "postedAt": "2026-11-30T10:00:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          ],
+          "atPrecision": "day"
+        }
+      ],
+      "expect": {
+        "rows": [
+          [
+            "Deluge test at LC-39A",
+            "2026-11-30T10:00:00Z",
+            "day"
+          ]
+        ]
+      }
     }
   ]
 }
