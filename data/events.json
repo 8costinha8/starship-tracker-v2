@@ -2339,12 +2339,23 @@
      "photoRank": 4,
      "net": "2026-12-20",
      "netAt": "2026-12-20T21:00:00.000Z"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134257461951389855",
+     "postedAt": "2026-12-19T12:00:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134257461951389855",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-20"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-19T12:05:13.593Z",
    "rev": 3
   },
   {
@@ -7069,12 +7080,22 @@
      ],
      "factTier": "reported",
      "photoRank": 3
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134257461951389855",
+     "postedAt": "2026-12-19T12:00:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134257461951389855",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T15:00:11.214Z",
-   "updatedAt": "2026-12-18T15:45:14.631Z",
+   "updatedAt": "2026-12-19T12:05:13.593Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:48:13.000Z",
@@ -9363,12 +9384,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134257461951389855",
+     "postedAt": "2026-12-19T12:00:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134257461951389855",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T14:00:23.491Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-19T12:05:13.593Z",
    "versions": [
     {
      "changedAt": "2026-12-18T02:26:05.000Z",
@@ -9673,9 +9704,9 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "stacked",
-   "status": "happening",
+   "status": "done",
    "place": "pad_2",
-   "at": "2026-12-19T10:45:32.000Z",
+   "at": "2026-12-19T12:03:19.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -9721,12 +9752,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134258274392502310",
+     "postedAt": "2026-12-19T12:03:19.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134258274392502310",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ5ohIJbQAA5ijg.jpg",
+       "width": 1054,
+       "height": 660,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T15:30:15.894Z",
-   "updatedAt": "2026-12-19T10:50:14.173Z",
+   "updatedAt": "2026-12-19T12:05:13.593Z",
    "versions": [
     {
      "changedAt": "2026-12-18T15:20:51.000Z",
@@ -9741,6 +9790,14 @@
      "post": "https://x.com/Flight2Starship/status/2134238699231568286",
      "status": "happening",
      "at": "2026-12-19T10:45:32.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-19T12:03:19.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2134258274392502310",
+     "status": "done",
+     "at": "2026-12-19T12:03:19.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -9923,12 +9980,30 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134258274392502310",
+     "postedAt": "2026-12-19T12:03:19.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134258274392502310",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ5ohIJbQAA5ijg.jpg",
+       "width": 1054,
+       "height": 660,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T17:00:14.725Z",
-   "updatedAt": "2026-12-18T17:00:14.725Z",
+   "updatedAt": "2026-12-19T12:05:13.593Z",
    "round": 1,
    "versions": [
     {

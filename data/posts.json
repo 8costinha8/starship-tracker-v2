@@ -14751,6 +14751,42 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134238699231568286"
    }
+  },
+  {
+   "id": "2134257461951389855",
+   "url": "https://x.com/StarbaseInfos/status/2134257461951389855",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "📋 Starbase today · Sat, Dec 19\n🏖️ Beach: 2 closures listed, next Dec 20, 10:30 AM → 9:00 PM CT\n🚧 Road: 2 delays listed\n✈️ TFR: 4 active, next Dec 20, 20:45 → 22:55 UTC\n⚓ Marine: Dec 20, 21:00 → 22:55 UTC\n🚀 Next launch: Flight 16 NET Dec 20, 21:00 UTC https://t.co/bg1R0CaZc5",
+   "createdAt": "2026-12-19T12:00:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5n2fIWgAAJVaH.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134258274392502310",
+   "url": "https://x.com/TrackingTheSB/status/2134258274392502310",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 and Booster 23 are now fully stacked ahead of launch targeting Sunday with a 75-minute launch window opening at 3:00 P.M. CST\n\nFollow Our Journey: https://t.co/UqJI1NQiUk \n\n📸 NSF | Starbase Live | https://t.co/PX4wBcpee0  \n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/psHVM9Wo3o",
+   "createdAt": "2026-12-19T12:03:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ5ohIJbQAA5ijg.jpg",
+     "width": 1054,
+     "height": 660,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

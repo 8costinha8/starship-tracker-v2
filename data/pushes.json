@@ -618,6 +618,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-19T10:20:27.716Z"
+  },
+  {
+   "eventId": "ev_x2hk87",
+   "news": "stacked|S43||",
+   "type": "stacked",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking",
+   "body": "Ship 43: Stacked on Pad 2",
+   "link": "#/road//S43",
+   "at": "2026-12-19T12:05:13.593Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-19T12:05:13.593Z"
   }
  ]
 }
