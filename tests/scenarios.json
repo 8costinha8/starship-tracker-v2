@@ -12979,6 +12979,168 @@
         ],
         "updates": []
       }
+    },
+    {
+      "name": "no post pairs a flight: Launch Library's booster and ship fill it, and an unnamed booster post finds its vehicle",
+      "fn": "llVehicles",
+      "now": "2027-03-01T12:00:00Z",
+      "events": [],
+      "input": {
+        "flights": [
+          18
+        ],
+        "launches": [
+          {
+            "flight": 18,
+            "vehicles": {
+              "booster": "B25",
+              "ship": "S45"
+            }
+          }
+        ],
+        "draft": {
+          "type": "move",
+          "status": "done",
+          "vehicleKind": "booster",
+          "place": "pad_2",
+          "at": "2027-03-01T10:00:00Z"
+        }
+      },
+      "expect": {
+        "flights": {
+          "18": [
+            "B25",
+            "S45"
+          ]
+        },
+        "unnamedGoesTo": "B25",
+        "llEvents": 2
+      }
+    },
+    {
+      "name": "a post pairing the flight always beats Launch Library's pair",
+      "fn": "llVehicles",
+      "now": "2027-03-01T12:00:00Z",
+      "events": [
+        {
+          "id": "a-B26",
+          "vehicle": "B26",
+          "vehicleKind": "booster",
+          "type": "assignment",
+          "status": "done",
+          "at": "2027-02-01T00:00:00Z",
+          "flight": 18,
+          "detail": {
+            "flight": 18
+          }
+        }
+      ],
+      "input": {
+        "flights": [
+          18
+        ],
+        "launches": [
+          {
+            "flight": 18,
+            "vehicles": {
+              "booster": "B25",
+              "ship": "S45"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "flights": {
+          "18": [
+            "B26",
+            "S45"
+          ]
+        },
+        "llEvents": 2
+      }
+    },
+    {
+      "name": "Launch Library changes a flight's booster: the fallback moves with it, never doubles",
+      "fn": "llVehicles",
+      "now": "2027-03-01T12:00:00Z",
+      "events": [],
+      "input": {
+        "flights": [
+          18
+        ],
+        "launches": [
+          {
+            "flight": 18,
+            "vehicles": {
+              "booster": "B25",
+              "ship": "S45"
+            }
+          }
+        ],
+        "thenLaunches": [
+          {
+            "flight": 18,
+            "vehicles": {
+              "booster": "B27",
+              "ship": "S45"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "flights": {
+          "18": [
+            "B27",
+            "S45"
+          ]
+        },
+        "llEvents": 2
+      }
+    },
+    {
+      "name": "a vehicle a post put on another flight is not moved by Launch Library",
+      "fn": "llVehicles",
+      "now": "2027-03-01T12:00:00Z",
+      "events": [
+        {
+          "id": "a-B25",
+          "vehicle": "B25",
+          "vehicleKind": "booster",
+          "type": "assignment",
+          "status": "done",
+          "at": "2026-12-01T00:00:00Z",
+          "flight": 17,
+          "detail": {
+            "flight": 17
+          }
+        }
+      ],
+      "input": {
+        "flights": [
+          17,
+          18
+        ],
+        "launches": [
+          {
+            "flight": 18,
+            "vehicles": {
+              "booster": "B25",
+              "ship": "S45"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "flights": {
+          "17": [
+            "B25"
+          ],
+          "18": [
+            "S45"
+          ]
+        },
+        "llEvents": 2
+      }
     }
   ]
 }

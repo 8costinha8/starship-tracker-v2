@@ -50,6 +50,9 @@ More fields, added 14 Dec:
 - `atPrecision: "by"`: a post reports a done test without a date. It joins the one on record, or reads "by {date}" (the post's date). Never use the post date as the event date, or the vehicle's current place.
 - **Versions** (`merge.keepVersions`): events store their versions (status, at, window, when changed). The launch date history is built from them ([04-places-wording.md](04-places-wording.md)).
 
+## Who flies which flight (`fleet()`)
+A flight's booster and ship come from `assignment` events: a post ("Booster 25 for Flight 18"), a seed (`checker.json > seeds`), or, when neither has paired them, Launch Library. Outside the launch window the checker reads one next flight's detailed record at most every `llVehiclesEveryHours` (`feeds.mjs > refreshVehicles`) and keeps one silent assignment per flight and kind (`ll-f<flight>-<kind>`, `detail.launchLibrary`, `fleet.mjs > llAssignments`). `fleet()` ignores it once a post or seed names that vehicle, or that flight's booster or ship. Unnamed posts ("the booster") then resolve through `resolveVehicle()`.
+
 ## Steps: the heart of the app
 
 `config/steps.json` lists every step a vehicle goes through. Each step has:

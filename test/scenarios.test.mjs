@@ -95,6 +95,13 @@ const RUN = {
       assert.equal(p && p.level, sc.expect.lastPush);
     }
   },
+  llVehicles: (sc, ev) => {
+    core.llAssignments(ev, sc.input.launches, sc.input.flights, sc.now);
+    if (sc.input.thenLaunches) core.llAssignments(ev, sc.input.thenLaunches, sc.input.flights, sc.now);
+    for (const [f, ids] of Object.entries(sc.expect.flights)) assert.deepEqual(core.vehiclesForFlight(ev, Number(f)).filter((v) => !v.removed).map((v) => v.id), ids, "Flight " + f);
+    if (sc.input.draft) assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.unnamedGoesTo);
+    assert.equal(ev.filter((e) => e.id && e.id.startsWith("ll-")).length, sc.expect.llEvents);
+  },
   resolveVehicle: (sc, ev) => assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.vehicle),
   photoSequence: (sc) => {
     let e = norm({ id: "p", type: "static_fire", status: "done", at: sc.input.eventAt });
