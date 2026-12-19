@@ -21,7 +21,8 @@
       "useVehiclePhoto": true,
       "standard": {
         "booster": { "url": "images/standard/pad-booster.jpg" },
-        "ship": { "url": "images/standard/pad-ship.jpg", "credit": "mymatrixplug" }
+        "ship": { "url": "images/standard/pad-ship.jpg", "credit": "mymatrixplug" },
+        "general": { "url": "images/standard/pad-general.jpg", "credit": "NASASpaceflight" }
       }
     },
     "move": { "_about": "Moves: no photo, they are mostly notifications or earlier updates.", "photo": "none" },

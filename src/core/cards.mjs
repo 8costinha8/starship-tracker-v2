@@ -29,7 +29,7 @@ export function cardPhoto(card, vehicle, cfg, events = []) {
   // (SpaceX's roll-out post, even when it is no card of its own) still beats the standard.
   const own = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
   if (own) return { ...own, standard: false };
-  const std = (cat.standard || {})[vehicleKind(vehicle)];
+  const std = (cat.standard || {})[vehicle ? vehicleKind(vehicle) : "general"];
   // Standard photo (Bernardo, 19 Dec): the badge shows who took it, but tapping it opens the card's own milestone post.
   const post = mainSource(card.event);
   if (std && std.url) return { url: std.url, credit: std.credit || null, creditUrl: post ? post.url : null, standard: true };
@@ -77,10 +77,11 @@ export function generalSection(rows, fromVehicles, cfg) {
     const seen = new Set([head.text.trim().toLowerCase()]);
     const history = lines.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0))
       .filter((h) => { const k = (h.text || h.line || "").trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
-    const merged = { ...head, kind: host.kind, milestone: into, history, photo: head === host ? host.photo : null };
+    const merged = { ...head, kind: host.kind, milestone: into, history, photo: host.photo ?? null };
     list = list.filter((c) => c.milestone !== from).map((c) => (c === host ? merged : c));
   }
   const order = G.order || [], rank = (c) => { const i = order.indexOf(c.milestone); return i < 0 ? order.length : i; };
-  return list.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => c);
+  return list.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => c)
+    .map((c) => { if (c.photo || c.kind === "next") return c; const p = cardPhoto(c, null, cfg); return p && p.url ? { ...c, photo: p } : c; }); // Pad activity always has a photo: the standard one
 }
 const urlOf = (c) => { const s = c.event && c.event.sources; return (s && s[0] && s[0].url) || null; };
