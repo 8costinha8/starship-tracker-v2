@@ -13998,6 +13998,48 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134077146549158116",
+   "url": "https://x.com/SpaceX/status/2134077146549158116",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Every American deserves access to affordable, reliable high-speed broadband. \n \nNot only is SpaceX providing ubiquitous broadband connectivity in America today, we have agreed to go “above and beyond” and provide it to BEAD-eligible households without taking any taxpayer money. \n\nWhere states opt in, @Starlink will connect hundreds of thousands of BEAD households without federal subsidies and leave those funds for other priorities.",
+   "createdAt": "2026-12-19T00:03:35.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ2-fQuXkAAMEHD.png",
+     "width": 1051,
+     "height": 1374,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ2-fxtXAAAbAUR.png",
+     "width": 1045,
+     "height": 1366,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ2-gXAXIAAcEtA.png",
+     "width": 1053,
+     "height": 1366,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134078752103801180",
+   "url": "https://x.com/VickiCocks15/status/2134078752103801180",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@slippedodin @LabPadre Pez loader box was seen leaving Starfactory, but with Gigabay and/or MB-2 doors mostly closed, we have no way to know for sure...\n\n@slippedodin: @VickiCocks15 @LabPadre Is payload installed?",
+   "createdAt": "2026-12-19T00:09:58.000Z",
+   "inReplyToUserId": "2081109902265815040",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
