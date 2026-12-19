@@ -227,6 +227,14 @@
    "vehicle": "B23",
    "status": "done",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-19T00:00:15.409Z",
+   "post": "https://x.com/VickiCocks15/status/2134073977395966384",
+   "type": "move",
+   "vehicle": "S43",
+   "status": "done",
+   "reason": "move without a destination"
   }
  ],
  "photoReview": [
