@@ -10770,7 +10770,7 @@
    "detail": {
     "official": false
    },
-   "certainty": "reported",
+   "certainty": "confirmed",
    "sources": [
     {
      "handle": "LabPadre",
@@ -10782,12 +10782,34 @@
      "factTier": "reported",
      "photoRank": 3,
      "status": "planned"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134429230666817943",
+     "postedAt": "2026-12-19T23:22:39.000Z",
+     "credit": "elonmusk",
+     "creditUrl": "https://x.com/elonmusk/status/2134415601892540529",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 4,
+     "status": "planned"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2134429297074925976",
+     "postedAt": "2026-12-19T23:22:54.000Z",
+     "credit": "elonmusk",
+     "creditUrl": "https://x.com/elonmusk/status/2134429297074925976",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": null,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
-   "updatedAt": "2026-12-19T23:00:15.767Z"
+   "updatedAt": "2026-12-19T23:25:13.596Z"
   },
   {
    "id": "ev_1cm08zl",

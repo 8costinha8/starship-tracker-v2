@@ -17894,6 +17894,76 @@
      "phase": null
     }
    ]
+  },
+  "2134429230666817943": {
+   "v": 1,
+   "at": "2026-12-19T23:25:13.596Z",
+   "drafts": [
+    {
+     "post": "2134429230666817943",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch",
+     "status": "planned",
+     "place": null,
+     "from": null,
+     "at": "2026-12-19T23:22:39.000Z",
+     "atPrecision": "day",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": false,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2134429297074925976": {
+   "v": 1,
+   "at": "2026-12-19T23:25:13.596Z",
+   "drafts": [
+    {
+     "post": "2134429297074925976",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch",
+     "status": "planned",
+     "place": null,
+     "from": null,
+     "at": "2026-12-19T23:22:54.000Z",
+     "atPrecision": "day",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": true,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
