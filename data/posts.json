@@ -15164,6 +15164,17 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134379847023542734",
+   "url": "https://x.com/NASASpaceflight/status/2134379847023542734",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And YT:\nhttps://t.co/tZ5URwRU1Y",
+   "createdAt": "2026-12-19T20:06:25.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
+   "quoted": null
   }
  ]
 }

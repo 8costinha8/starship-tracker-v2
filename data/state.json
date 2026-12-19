@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T20:05:15.263Z",
+ "lastRunAt": "2026-12-19T20:20:17.303Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134377984869941672",
+ "sinceId": "2134379847023542734",
  "health": {
-  "lastRun": "2026-12-19T20:05:15.263Z",
-  "lastRunMs": 9374,
-  "lastSuccess": "2026-12-19T20:05:15.263Z",
+  "lastRun": "2026-12-19T20:20:17.303Z",
+  "lastRunMs": 1873,
+  "lastSuccess": "2026-12-19T20:20:17.303Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T20:05:15.263Z",
+  "fetchedAt": "2026-12-19T20:20:17.303Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-19T19:35:26.401Z",
+  "fetchedAt": "2026-12-19T20:20:17.303Z",
   "articles": [
    {
     "id": 41513,
@@ -331,6 +331,17 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134379847023542734",
+   "url": "https://x.com/NASASpaceflight/status/2134379847023542734",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And YT:\nhttps://t.co/tZ5URwRU1Y",
+   "createdAt": "2026-12-19T20:06:25.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-19",
@@ -3205,7 +3216,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134377984869941672",
+  "all": "2134379847023542734",
   "Blobifie": "2134312047425003597",
   "elonmusk": "2134322845324808310"
  },
