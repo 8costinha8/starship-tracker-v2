@@ -892,3 +892,9 @@ section.road .callout[data-id=date]:not(:has(.badge-done)) { --c: #BFB7A0 !impor
 section.road .callout[data-id=date]:not(:has(.badge-done)) .callout-name { color: #E8ECF7 !important; }
 section.road .callout[data-id=date] .badge:not(.badge-done) { background: transparent !important; color: #E8E1CC !important; box-shadow: inset 0 0 0 1px rgba(232,225,204,.45) !important; }
 section.road .badge.badge-outline { background: transparent !important; }
+/* Press glow matches the card: the whole card shrinks (closed cards), not just its header, so the tint never shows as a smaller box inside */
+.card-head:active, .card-head.is-pressed { transform: none; }
+.card:not(.is-open):has(> .card-head:active), .card:not(.is-open):has(> .card-head.is-pressed) { transform: scale(.965); transition: transform .08s ease-out; }
+.card:has(> .card-head.is-pressed) > .card-head { background: rgba(255,106,61,.07); }
+.card.is-open > .card-head { border-radius: 22px 22px 0 0; } /* open: the tint is a clean top band, edge to edge */
+@media (prefers-reduced-motion: reduce) { .card:not(.is-open):has(> .card-head:active), .card:not(.is-open):has(> .card-head.is-pressed) { transform: none; } }
