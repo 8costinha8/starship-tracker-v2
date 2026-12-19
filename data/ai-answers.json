@@ -15812,6 +15812,41 @@
      "phase": null
     }
    ]
+  },
+  "2134143454599131608": {
+   "v": 1,
+   "at": "2026-12-19T04:35:11.850Z",
+   "drafts": [
+    {
+     "post": "2134143454599131608",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "move",
+     "status": "done",
+     "place": "mega_bay_2",
+     "from": "masseys",
+     "at": "2026-12-19T04:27:04.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
