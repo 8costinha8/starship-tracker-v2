@@ -634,6 +634,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-19T12:05:13.593Z"
+  },
+  {
+   "eventId": "ev_q7dvit",
+   "news": "stacked|S43|16|",
+   "type": "stacked",
+   "flight": 16,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🗼 Stacking · Flight 16",
+   "body": "Stacking today",
+   "link": "#/road/16/S43",
+   "at": "2026-12-19T17:20:12.416Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-19T17:20:12.416Z"
   }
  ]
 }

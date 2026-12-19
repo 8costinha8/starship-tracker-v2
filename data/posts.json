@@ -15011,6 +15011,27 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2134303024361390398"
    }
+  },
+  {
+   "id": "2134336790047957020",
+   "url": "https://x.com/efraser77/status/2134336790047957020",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Elisar has the full timelapse of S43's rollout last night below, but I just had to post this clip of my tilt shot as it passed CP11.\n\nFlight 16 is NET Sunday! @NASASpaceflight coverage starts at 9AM Central (15:00 UTC) at https://t.co/QEUS8CLtwV https://t.co/j5X5X0cyEs https://t.co/u31eZRbH9S\n\n@ENNEPS: Starship Flight 16 got one step closer, as Ship 43 arrived to Starbase's Launch Pad 2 overnight, joining Booster 23 already waiting for it on the launch mount. The Ship should be stacked on top later today, ahead of their launch (and hopefully return catch), currently just over 35 hours from now. \n@NASASpaceflight | https://t.co/RxPTBtuyLj",
+   "createdAt": "2026-12-19T17:15:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134335927963267072/img/lxjhL5A2bbfgq0hJ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video"
+    }
+   ],
+   "quoted": {
+    "handle": "ENNEPS",
+    "url": "https://x.com/ENNEPS/status/2134223076741001524"
+   }
   }
  ]
 }
