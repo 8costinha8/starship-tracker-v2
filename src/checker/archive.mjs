@@ -1,11 +1,24 @@
-// After a confirmed launch (archiveAfterHours later) the flight's events move to data/archive/flight-N.json.
-// Moved, never deleted. archivedRoad() builds the past card's Road once, into flights-auto.json.
+// When a flight's mission ends, its events move to data/archive/flight-N.json. Moved, never deleted.
+// Bernardo, 19 Dec: the mission ends when the booster AND the ship both have a result (caught, splashed down or lost),
+// then archiveAfterHours more for late corrections; or untilHomeMaxHours after liftoff if a result never comes. archivedRoad() builds the past card's Road once, into flights-auto.json.
 import { hoursBetween } from "../core/util.mjs";
 import { vehiclesForFlight } from "../core/fleet.mjs";
 import { archivedRoad } from "../core/overview.mjs";
 
+/** When the flight's mission ended (ISO), or null while it is still flying. */
+export function missionEndAt(events, launch) {
+  const home = ["booster", "ship"].map((k) => events.find((e) => e.type === "landing" && e.flight === launch.flight && e.status === "done" && e.vehicleKind === k));
+  if (home.every(Boolean)) return home.map((e) => e.at).sort().pop();
+  return null;
+}
+
 export function archiveFlown(d, cfg, now) {
-  const launches = d.events.filter((e) => e.type === "launch" && e.status === "done" && e.certainty === "confirmed" && e.flight && hoursBetween(e.at, now) >= cfg.checker.archiveAfterHours);
+  const due = (l) => {
+    if (hoursBetween(l.at, now) >= cfg.checker.cadence.untilHomeMaxHours) return true;
+    const end = missionEndAt(d.events, l);
+    return Boolean(end) && hoursBetween(end, now) >= cfg.checker.archiveAfterHours;
+  };
+  const launches = d.events.filter((e) => e.type === "launch" && e.status === "done" && e.certainty === "confirmed" && e.flight && due(e));
   const done = [];
   for (const l of launches) {
     if (d.flightsAuto.flights.some((f) => f.flight === l.flight)) continue;
