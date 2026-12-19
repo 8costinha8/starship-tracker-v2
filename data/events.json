@@ -10705,6 +10705,46 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_ykqi10",
+   "vehicle": null,
+   "vehicleKind": "ship",
+   "type": "test_article",
+   "status": "done",
+   "place": "mega_bay_2",
+   "at": "2026-12-19T20:33:55.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "what": "common dome section for ship 47",
+    "notable": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134386770565292327",
+     "postedAt": "2026-12-19T20:33:55.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2134386770565292327",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ7dMmaXsAAtBBp.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-19T20:35:16.446Z",
+   "updatedAt": "2026-12-19T20:35:16.446Z"
   }
  ]
 }

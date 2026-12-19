@@ -139,6 +139,13 @@
    "vehicleKind": "booster",
    "at": "2026-12-18T18:39:09.000Z",
    "post": "https://x.com/SpaceX/status/2133995501670592889"
+  },
+  {
+   "eventId": "ev_ykqi10",
+   "type": "test_article",
+   "vehicleKind": "ship",
+   "at": "2026-12-19T20:33:55.000Z",
+   "post": "https://x.com/VickiCocks15/status/2134386770565292327"
   }
  ],
  "rejected": [
