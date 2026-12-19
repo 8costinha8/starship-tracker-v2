@@ -17435,6 +17435,51 @@
    "v": 1,
    "at": "2026-12-19T15:05:14.031Z",
    "drafts": []
+  },
+  "2134311662190501989": {
+   "v": 1,
+   "at": "2026-12-19T15:50:17.491Z",
+   "drafts": []
+  },
+  "2134312047425003597": {
+   "v": 1,
+   "at": "2026-12-19T15:50:17.491Z",
+   "drafts": []
+  },
+  "2134312744153469345": {
+   "v": 1,
+   "at": "2026-12-19T15:50:17.491Z",
+   "drafts": [
+    {
+     "post": "2134312744153469345",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-19T15:39:46.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": "B23S43",
+     "reason": null,
+     "task": "other",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

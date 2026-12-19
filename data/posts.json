@@ -14941,6 +14941,48 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2134303024361390398"
    }
+  },
+  {
+   "id": "2134311662190501989",
+   "url": "https://x.com/TrackingTheSB/status/2134311662190501989",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "@starshipprojec I see! Cool project!\n\n@starshipprojec: @TrackingTheSB Yes, the avionics will be moved inside, I just tape them on the outside for certain testing as it is easier to do that way.",
+   "createdAt": "2026-12-19T15:35:28.000Z",
+   "inReplyToUserId": "1801304431666819072",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134312047425003597",
+   "url": "https://x.com/Blobifie/status/2134312047425003597",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@TakeOffEspanolo @_Testflight_ I thought the RCS was the thing with the triangles on the booster?\n\n@TakeOffEspanolo: @_Testflight_ @Blobifie You guys dumb, I asked Copilot and she said it moves the flap up and down to fly like a butterfly, and that big thingies are the RCS to maneuver",
+   "createdAt": "2026-12-19T15:37:00.000Z",
+   "inReplyToUserId": "1805550704817324033",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134312744153469345",
+   "url": "https://x.com/VickiCocks15/status/2134312744153469345",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Both Maarvin and Larry, the LR11000 cranes are now down ahead of tomorrow's possible launch of B23S43.\n@LabPadre https://t.co/jXbU64SiQl",
+   "createdAt": "2026-12-19T15:39:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134312608664559616/img/Kt6Hh7frpqMoewz_.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
