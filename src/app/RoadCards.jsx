@@ -1,6 +1,6 @@
 import React from "react";
 import { asset } from "./format.js";
-import { milestoneVars, milestoneRow, reduceMotion } from "./theme.js";
+import { milestoneVars, milestoneRow, milestoneGlows, reduceMotion } from "./theme.js";
 import { T, fill, whenText, ukTime, shortDate, mainSource, isX } from "./live.js";
 import avatars from "../../public/icons/avatars/index.json";
 
@@ -56,7 +56,7 @@ function CardPhoto({ photo }) {
 /** One Road card: next (dashed), done (milestone tint) or plain. Photo 16:9 cover, never padded. */
 export function RoadPost({ c, hl }) {
   const ev = c.event, main = mainSource(ev);
-  const done = (["step", "implied", "event", "journey"].includes(c.kind) || (c.kind === "date" && c.confirmed)) && !c.aborted; // a confirmed launch date glows like the licence
+  const done = (["step", "implied", "event", "journey"].includes(c.kind) || (c.kind === "date" && c.confirmed) || milestoneGlows(c.milestone)) && !c.aborted; // a confirmed launch date glows like the licence
   const date = ev ? whenText(ev.at, ev.atPrecision) : c.date || "";
   const photo = c.photo !== undefined ? c.photo : ev && ev.photo, slim = !(photo && (photo.placeholder || photo.url));
   const link = ev && main && <SourceLink url={main.url} />;

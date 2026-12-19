@@ -31,7 +31,7 @@
     "implied": "Worked out from a later step (see impliedBy)."
   },
   "milestones": {
-    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card. shortLabel is the pill on archived Road boxes; dotVars are extra CSS variables for that milestone's dots and boxes (v1's black Raptor look). doneLabel is the pill on a finished Road row; rowName overrides the label on the upcoming card's overview; iconImage replaces the emoji on that overview.",
+    "_about": "Colour families used for dots, card accents and push title icons. Dots and card accents read these colours. Raptor keeps v1's black dot (with a light ring); its card accent uses accentColour because black cannot glow on a dark card. shortLabel is the pill on archived Road boxes; dotVars are extra CSS variables for that milestone's dots and boxes (v1's black Raptor look). doneLabel is the pill on a finished Road row; rowName overrides the label on the upcoming card's overview; iconImage replaces the emoji on that overview. cardGlow makes the milestone's Road cards always glow in its colour, with Raptor's black chip (Airspace, 19 Dec: silver like Raptor, so yellow only means next).",
     "cryo": {
       "label": "Cryo tests",
       "colour": "#BFE6FF",
@@ -110,7 +110,8 @@
     },
     "airspace": {
       "label": "Airspace",
-      "colour": "#FFC93D",
+      "colour": "#C9D2E6",
+      "cardGlow": true,
       "icon": "✈️",
       "shortLabel": "Airspace"
     }
