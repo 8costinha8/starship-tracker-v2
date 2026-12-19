@@ -1123,6 +1123,8 @@
     "imminentWithinHours": 48,
     "liveSignalCountsForHours": 24,
     "staleAfterHours": 24,
+    "lastStep": "stacked",
+    "_lastStep": "Stacking is the last yellow next (Bernardo, 19 Dec): once a vehicle is stacked it has no next, and no step after it (wet dress rehearsal, launch) is ever next, on tiles, vehicle cards or the upcoming card.",
     "_staleAfterHours": "A planned or started step whose time is more than this many hours in the past, with no newer post, no longer makes the next line (it would say 'on 11 Dec' three days later).",
     "order": [
       "1. Candidates: for each vehicle on the flight, its first core step (by 'order') that is not done/doneBy and has canBeNext=true; plus any optional step with a planned/happening event (announced).",
@@ -1131,7 +1133,8 @@
       "4. Otherwise highest importance wins.",
       "5. Tie: the candidate with the earlier planned time wins; still tied: booster before ship.",
       "6. The flight-level step (flightLevelStep, launch) is next only when no vehicle on the flight has another candidate: launch is never next while a vehicle still has a step before it.",
-      "7. Place rule (goTo): a next step that needs a place kind the vehicle is not at becomes the step that gets it there."
+      "7. Place rule (goTo): a next step that needs a place kind the vehicle is not at becomes the step that gets it there.",
+      "8. lastStep (stacked) ends it: a vehicle that is stacked has no next, and steps after it are never candidates, so launch and wet dress rehearsal are never next."
     ],
     "format": "{vehicle} {stepNext}",
     "formatWhen": "{vehicle} {stepNextWhen}",

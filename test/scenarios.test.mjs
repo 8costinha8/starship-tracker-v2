@@ -46,9 +46,9 @@ const RUN = {
   nextMove: (sc, ev) => {
     const n = core.nextMove(ev, sc.input.flight, cfg, sc.now);
     if (sc.expect.before !== undefined) {
-      assert.equal(n.text, sc.expect.before, "before");
+      assert.equal(n ? n.text : null, sc.expect.before, "before");
       const n2 = core.nextMove([...ev, norm(sc.input.thenAdd)], sc.input.flight, cfg, sc.now);
-      assert.equal(n2.text, sc.expect.after, "after");
+      assert.equal(n2 ? n2.text : null, sc.expect.after, "after");
       return;
     }
     assert.equal(n.text, sc.expect.text);

@@ -13,13 +13,17 @@ const live = (e, now, cfg) => (e.status === "planned" || e.status === "happening
 export function candidates(events, vehicle, cfg, now) {
   const states = stepStates(events, vehicle, cfg);
   const out = [];
+  // Stacking is the last 'next' (Bernardo, 19 Dec): once it is done nothing is next, and no step after it ever is.
+  const last = states[cfg.nextMove.lastStep];
+  if (last && (last.state === "done" || last.state === "doneBy")) return out;
+  const beforeLast = (s) => !last || s.order <= last.order;
   const core = Object.values(states).filter((s) => s.step.kind === "core").sort((a, b) => a.order - b.order);
   // Never point backwards: only steps after the furthest done/doneBy core step can be 'next'.
   const furthest = Math.max(0, ...core.filter((s) => s.state === "done" || s.state === "doneBy").map((s) => s.order));
-  const firstOpen = placeFit(core.find((s) => s.order > furthest && s.step.canBeNext === true && OPEN.has(s.state)), states, events, vehicle, cfg);
+  const firstOpen = placeFit(core.find((s) => s.order > furthest && beforeLast(s) && s.step.canBeNext === true && OPEN.has(s.state)), states, events, vehicle, cfg);
   if (firstOpen) out.push(firstOpen);
   for (const s of Object.values(states)) {
-    if (s === firstOpen) continue;
+    if (s === firstOpen || !beforeLast(s)) continue;
     // Announced = a planned/happening event newer than the last completed round (so a planned 2nd static fire counts).
     const lastDone = s.events.filter((e) => e.status === "done").map((e) => Date.parse(e.at)).sort((a, b) => b - a)[0] || 0;
     // Announced AFTER the last completed round: by when it was posted, not by a planned date a post gave (14 Dec).
