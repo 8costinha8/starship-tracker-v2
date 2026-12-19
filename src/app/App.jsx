@@ -227,7 +227,7 @@ export default function App() {
             </div>
             <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + nextFlight}>{FEED_ICON}</button>
           </header>
-          <UpcomingCard info={upcomingInfo(nextFlight)} live={model && model.flights[0]} story={data && storySlots(data.stories, nextFlight, cfg)} onOpenLink={goTo} onPhotoTap={(src, alt) => setLightbox({ src, alt })} />
+          <UpcomingCard info={upcomingInfo(nextFlight)} live={model && model.flights[0]} onOpenLink={goTo} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
           {shownFlights.map((f, i) => (
             <div key={f.n}>
