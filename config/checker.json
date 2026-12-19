@@ -34,6 +34,8 @@
   "ll2EveryMinutes": 15,
   "ll2LaunchMinutes": 4,
   "timelineEveryMinutes": 60,
+  "llVehiclesEveryHours": 24,
+  "_llVehiclesEveryHours": "Bernardo, Dec: outside the launch window, each next flight's booster and ship are read from Launch Library's detailed record at most this often (one call a run). Used only when no post paired that flight's vehicles; a post always wins. 0 turns it off.",
   "_timelineEveryMinutes": "Bernardo, 18 Dec: in the launch window, the next flight's mission timeline (for the 1-minute windows) is read from its detailed record at most hourly until Launch Library has one.",
   "_ll2LaunchMinutes": "Live flight alerts (18 Dec): on the 5-minute cadence Launch Library is read every run (4 leaves room for timing jitter), so 'Liftoff!' follows its In Flight status within one run. 12 calls an hour, inside its free 15.",
   "newsEveryMinutes": 30,
@@ -61,9 +63,9 @@
       "moreBody": "{n} more updates",
       "alertTitle": "⚠️ Checker problem",
       "alertBody": "{reason}",
-      "testTitle": "Test · 🚀 Flight · Flight 16",
-      "testBody": "Liftoff! Flight 16 is on its way",
-      "testLink": "#/road/16"
+      "testTitle": "Test · 🚀 Flight · Flight {flight}",
+      "testBody": "Liftoff! Flight {flight} is on its way",
+      "testLink": "#/road/{flight}"
     }
   },
   "reviewKeep": 200,

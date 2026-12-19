@@ -228,7 +228,7 @@
       "push": {
         "planned": "silent",
         "happening": "silent",
-        "done": "normal",
+        "done": "silent",
         "aborted": "silent",
         "cancelled": "silent"
       },
@@ -1163,7 +1163,7 @@
         "Failure",
         "Partial Failure"
       ],
-      "_confirmedAfterLiftoff": "From liftoff the date is a fact, not a plan: Launch Library's liftoff statuses count as confirmed too, so the Launch date stays Confirmed (full dot, 6 of 6) and shows the liftoff time (Bernardo, 19 Dec).",
+      "_confirmedAfterLiftoff": "From liftoff the date is a fact, not a plan: Launch Library's liftoff statuses count as confirmed too, so the Launch date stays Confirmed (full dot) and shows the liftoff time (Bernardo, 19 Dec).",
       "pillNet": "NET",
       "pillConfirmed": "Confirmed",
       "_pill": "The Launch date status, the same everywhere (14 Dec): Not yet (empty dot) with no date, NET (half dot) until SpaceX confirms the date and time (status Go, minute precision), then Confirmed (full dot). The status chip is outlined unless confirmed.",
@@ -1260,15 +1260,11 @@
     "_arrivalJoinsTripFrom": "An arrival at a broader place of these kinds (Kennedy Space Center) on the same site as the open trip's destination completes that trip (Booster 24: 'arrived at Kennedy Space Center' = in the Gigabay). An arrival posted after the vehicle set off again is never a repeat of its earlier arrival."
   },
   "progressChip": {
-    "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's six dots so it stays familiar. Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
+    "_about": "The 'Road to Flight N' chip on the upcoming card keeps v1's dots so it stays familiar, minus Raptor (removed from the app, Bernardo, 19 Dec: see cards.json categories.engines). Vehicle milestones are full when every active vehicle on the flight has the step done/doneBy, half when at least one does.",
     "dots": [
       {
         "milestone": "cryo",
         "from": "steps:cryo"
-      },
-      {
-        "milestone": "engines",
-        "from": "steps:engines"
       },
       {
         "milestone": "static",

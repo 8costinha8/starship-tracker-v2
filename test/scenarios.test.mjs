@@ -95,6 +95,13 @@ const RUN = {
       assert.equal(p && p.level, sc.expect.lastPush);
     }
   },
+  llVehicles: (sc, ev) => {
+    core.llAssignments(ev, sc.input.launches, sc.input.flights, sc.now);
+    if (sc.input.thenLaunches) core.llAssignments(ev, sc.input.thenLaunches, sc.input.flights, sc.now);
+    for (const [f, ids] of Object.entries(sc.expect.flights)) assert.deepEqual(core.vehiclesForFlight(ev, Number(f)).filter((v) => !v.removed).map((v) => v.id), ids, "Flight " + f);
+    if (sc.input.draft) assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.unnamedGoesTo);
+    assert.equal(ev.filter((e) => e.id && e.id.startsWith("ll-")).length, sc.expect.llEvents);
+  },
   resolveVehicle: (sc, ev) => assert.equal(core.resolveVehicle(norm(sc.input.draft), ev, sc.input.flights, cfg), sc.expect.vehicle),
   photoSequence: (sc) => {
     let e = norm({ id: "p", type: "static_fire", status: "done", at: sc.input.eventAt });
@@ -414,6 +421,11 @@ const RUN = {
     if (sc.expect.handles) assert.deepEqual([...new Set(trackers.filter((x) => x.net === sc.expect.net).map((x) => x.handle))].sort(), sc.expect.handles);
   },
   archivedRoad: (sc, ev) => assert.deepEqual(core.archivedRoad(ev, sc.input.flight, cfg), sc.expect),
+  raptorRemoved: (sc) => {
+    const r = core.shownRoad(sc.input.road, cfg), ev = eventsOf({ use: ["fleet", "f16"], events: sc.input.events });
+    assert.deepEqual({ done: r.done, count: r.done.length + " of " + (r.total || r.done.length), boxes: r.boxes.map((x) => x.milestone),
+      updates: core.updatesFeed(ev, [16], cfg).flatMap((g) => g.items.filter((i) => i.milestone === "engines").map((i) => i.text)) }, sc.expect);
+  },
   fleetCases: (sc, ev) => {
     const v = core.vehiclesForFlight(ev, sc.input.flight);
     assert.deepEqual(v.map((x) => x.id), sc.expect.order);

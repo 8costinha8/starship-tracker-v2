@@ -4,6 +4,7 @@
 // (a log card and the move to the next flight only once someone adds content/flights/N.json).
 import { fill, ordinal, vehicleName } from "./util.mjs";
 import { flightPad } from "./dates.mjs";
+import { flightVersion } from "./version.mjs";
 
 const conf = (cfg) => (cfg.cards && cfg.cards.autoLog) || null;
 const on = (cfg) => Boolean(conf(cfg) && conf(cfg).enabled);
@@ -39,8 +40,8 @@ export function autoOutcome(log, cfg) {
 
 const placeName = (id, cfg) => (id && cfg.places[id] ? cfg.places[id].name : null);
 
-/** One past-flight card in the content/flights/N.json shape. prev = the card before it (block), info = content/upcoming/N.json. */
-export function autoLogCard(entry, prev, info, slots, cfg) {
+/** One past-flight card in the content/flights/N.json shape. info = content/upcoming/N.json. */
+export function autoLogCard(entry, info, slots, cfg) {
   const A = conf(cfg), log = entry.log, n = entry.flight;
   const pad = placeName(log.pad, cfg), padPlace = log.pad && cfg.places[log.pad];
   const outcome = autoOutcome(log, cfg);
@@ -56,7 +57,7 @@ export function autoLogCard(entry, prev, info, slots, cfg) {
     n, auto: true, date: entry.launchedAt,
     pad: pad || A.padUnknown,
     site: (padPlace && cfg.raw.steps.flightSite.siteNames[padPlace.site]) || "",
-    block: (prev && prev.block) || "",
+    block: entry.version || flightVersion(null, entry.vehicles, cfg) || "",
     booster: vehicle("booster"), ship: vehicle("ship"),
     outcome,
     headline: fill(A.headline[outcome || "none"], { n, pad: pad || A.padUnknown }),
@@ -74,15 +75,14 @@ export function logFlights(written, flightsAuto, slotsOf, infoOf, cfg) {
   const all = [...written];
   const autos = (flightsAuto || []).filter((e) => e.log && e.flight >= conf(cfg).fromFlight && !have.has(e.flight)).sort((a, b) => a.flight - b.flight);
   for (const e of autos) {
-    const prev = all.filter((f) => f.n < e.flight).sort((a, b) => b.n - a.n)[0];
-    all.push(autoLogCard(e, prev, infoOf(e.flight), slotsOf(e.flight), cfg));
+    all.push(autoLogCard(e, infoOf(e.flight), slotsOf(e.flight), cfg));
   }
   return all.sort((a, b) => b.n - a.n);
 }
 
 /** The upcoming card's hand-written facts, or fixed patterns when content/upcoming/N.json is missing. */
-export function upcomingFacts(info, n, prev, cfg) {
+export function upcomingFacts(info, n, version, cfg) {
   if (!on(cfg) || (info && (info.vehicleLabel || info.note))) return info || { flight: n };
   const U = conf(cfg).upcoming;
-  return { flight: n, vehicleLabel: prev && prev.block ? fill(U.vehicleLabel, { block: prev.block }) : null, note: fill(U.note, { nth: ordinal(n) }) };
+  return { flight: n, vehicleLabel: version ? fill(U.vehicleLabel, { block: version }) : null, note: fill(U.note, { nth: ordinal(n) }) };
 }

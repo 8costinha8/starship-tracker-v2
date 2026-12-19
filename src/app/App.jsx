@@ -14,7 +14,12 @@ import { daysBetween, daysLabel } from "./format.js";
 import { motion, reduceMotion } from "./theme.js";
 import { storySlots } from "../core/story.mjs";
 import { logFlights, upcomingFacts } from "../core/autolog.mjs";
+import { flightVersion } from "../core/version.mjs";
+import { shownRoad } from "../core/overview.mjs";
 import { cfg } from "./cfg.js";
+
+// The upcoming flight's version: Launch Library, else its vehicle numbers (config/cards.json > versions)
+const upcomingVersion = (live, n) => (live && live.flight === n ? flightVersion(live.ll2, live.vehicles.filter((v) => !v.removed).map((v) => v.id), cfg) : null);
 
 const WIDE = "(min-width: 900px)";
 const { commitDistance: SWIPE_DIST, flickPxPerMs: SWIPE_FLICK, pageSlideMs: SLIDE_MS } = motion.swipe;
@@ -47,7 +52,7 @@ export default function App() {
   const flights = useMemo(() => logFlights(written, data && data.flightsAuto, (n) => data && storySlots(data.stories, n, cfg), upcomingInfo, cfg), [data]);
   const nextFlight = (flights.length ? flights[0].n : 0) + 1;
   const model = useMemo(() => liveModel(data, nextFlight, now), [data, nextFlight, now]);
-  const shownFlights = useMemo(() => flights.map((f) => { const a = data && data.flightsAuto.find((x) => x.flight === f.n && x.road); return a ? { ...f, road: a.road } : f; }), [data, flights]);
+  const shownFlights = useMemo(() => flights.map((f) => { const a = data && data.flightsAuto.find((x) => x.flight === f.n && x.road); const road = shownRoad(a ? a.road : f.road, cfg); return road === f.road ? f : { ...f, road }; }), [data, flights]);
   // Deep links: #/road/16/B23?m=static_fire&e=<id>, #/updates. A tap on a milestone line goes through the same path.
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
   const goTo = useCallback((link) => {
@@ -230,7 +235,7 @@ export default function App() {
             </div>
             <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + nextFlight}>{FEED_ICON}</button>
           </header>
-          <UpcomingCard info={upcomingFacts(upcomingInfo(nextFlight), nextFlight, flights[0], cfg)} live={model && model.flights[0]} onOpenLink={goTo} />
+          <UpcomingCard info={upcomingFacts(upcomingInfo(nextFlight), nextFlight, upcomingVersion(model && model.flights[0], nextFlight), cfg)} live={model && model.flights[0]} onOpenLink={goTo} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
           {shownFlights.map((f, i) => (
             <div key={f.n}>

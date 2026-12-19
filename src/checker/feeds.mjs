@@ -1,5 +1,8 @@
 // Launch Library (max every ll2EveryMinutes) and Spaceflight News (every newsEveryMinutes). Results are cached in state.
 import { ll2Precision } from "../core/dates.mjs";
+import { llVersion, isNewVersion } from "../core/version.mjs";
+import { adminAlert } from "./alert.mjs";
+import { fill, normaliseVehicle } from "../core/util.mjs";
 
 const due = (at, minutes, now) => !at || Date.parse(now) - Date.parse(at) >= minutes * 60000;
 
@@ -26,7 +29,7 @@ export async function refreshLaunchLibrary(state, ctx) {
   const json = await res.json();
   const launches = (json.results || []).map((l) => {
     const m = String(l.name || "").match(/Flight (\d+)/i);
-    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
+    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, version: llVersion(l.rocket && l.rocket.configuration && l.rocket.configuration.variant, ctx.cfg), pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
       location: (l.pad && l.pad.location && l.pad.location.name) || (typeof l.location === "string" ? l.location : null) || null };
   }).filter((l) => l.flight);
   // Never blank known information (14 Dec): an answer without a pad keeps the last known pad and location for that flight.
@@ -34,9 +37,16 @@ export async function refreshLaunchLibrary(state, ctx) {
   for (const l of launches) {
     const old = before.find((b) => b.flight === l.flight);
     if (!l.timeline && old && old.timeline) l.timeline = old.timeline; // never blank a known timeline
+    if (old && old.vehicles) l.vehicles = old.vehicles; // read from the detailed record (refreshVehicles)
     if (!l.pad && old && old.pad) { l.pad = old.pad; l.location = old.location || null; l.padFrom = old.padFrom || (state.ll2 && state.ll2.fetchedAt) || null; }
   }
-  state.ll2 = { fetchedAt: ctx.now, launches, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
+  // Versions stay after a flight leaves the upcoming list, so the archive can still read them; a new one is told to Bernardo once.
+  const versions = { ...((state.ll2 && state.ll2.versions) || {}) };
+  for (const l of launches) if (l.version) {
+    if (isNewVersion(l.version, ctx.cfg) && !Object.values(versions).includes(l.version)) adminAlert(state, fill(ctx.cfg.cards.versions.newAlert, { version: l.version, n: l.flight }), ctx.now);
+    versions[l.flight] = l.version;
+  }
+  state.ll2 = { fetchedAt: ctx.now, launches, versions, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
   return true;
 }
 
@@ -52,6 +62,31 @@ export async function refreshTimeline(state, ctx, flight) {
   if (!res.ok) { ctx.notes.push("Launch Library timeline HTTP " + res.status); return false; }
   l.timeline = timelineOf(await res.json());
   return Boolean(l.timeline);
+}
+
+/** Launch Library's booster and ship serials ("Booster 23", "S43") -> { booster: "B23", ship: "S43" } (null when it names none). */
+export function vehiclesOf(l) {
+  const r = (l && l.rocket) || {};
+  const list = (x) => (Array.isArray(x) ? x : x ? [x] : []);
+  const booster = list(r.launcher_stage).map((s) => normaliseVehicle(s.launcher && s.launcher.serial_number)).find((v) => v && v[0] === "B") || null;
+  const ship = list(r.spacecraft_stage).map((s) => normaliseVehicle(s.spacecraft && s.spacecraft.serial_number)).find((v) => v && v[0] === "S") || null;
+  return booster || ship ? { booster, ship } : null;
+}
+
+/** Outside the launch window: one next flight's booster and ship from its detailed record, each flight at most every llVehiclesEveryHours (one call a run). */
+export async function refreshVehicles(state, ctx, flights) {
+  const api = ctx.cfg.raw.sources.apis.launchLibrary, hours = ctx.cfg.checker.llVehiclesEveryHours;
+  if (ctx.launchWindow || !hours || !api.detailUrl || !state.ll2) return false;
+  const l = (state.ll2.launches || []).find((x) => flights.includes(x.flight) && x.id && due(x.vehicles && x.vehicles.at, hours * 60, ctx.now));
+  if (!l) return false;
+  const res = await ctx.fetch(api.detailUrl.replace("{id}", l.id), { headers: { accept: "application/json" } });
+  ctx.usage.ll2Calls++;
+  if (!res.ok) { ctx.notes.push("Launch Library vehicles HTTP " + res.status); return false; }
+  const json = await res.json(), v = vehiclesOf(json);
+  if (!l.timeline) l.timeline = timelineOf(json); // same record: saves the timeline call later
+  const old = l.vehicles || {};
+  l.vehicles = { booster: (v && v.booster) || old.booster || null, ship: (v && v.ship) || old.ship || null, at: ctx.now }; // never blank a known serial
+  return Boolean(v);
 }
 
 export async function refreshNews(state, ctx) {
