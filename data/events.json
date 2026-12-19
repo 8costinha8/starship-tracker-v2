@@ -10445,7 +10445,7 @@
    "detail": {
     "forVehicle": "S43"
    },
-   "certainty": "reported",
+   "certainty": "confirmed",
    "sources": [
     {
      "handle": "TrackingTheSB",
@@ -10482,12 +10482,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2134415601892540529",
+     "postedAt": "2026-12-19T22:28:29.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134363928826159404",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T10:20:27.716Z",
-   "updatedAt": "2026-12-19T11:50:30.701Z",
+   "updatedAt": "2026-12-19T22:30:35.350Z",
    "versions": [
     {
      "changedAt": "2026-12-19T10:19:40.000Z",

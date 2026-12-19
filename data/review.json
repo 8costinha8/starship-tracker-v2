@@ -252,6 +252,14 @@
    "vehicle": null,
    "status": "planned",
    "reason": "move without a vehicle"
+  },
+  {
+   "at": "2026-12-19T22:30:35.350Z",
+   "post": "https://x.com/elonmusk/status/2134415601892540529",
+   "type": "move",
+   "vehicle": null,
+   "status": "happening",
+   "reason": "move without a destination"
   }
  ],
  "photoReview": [
