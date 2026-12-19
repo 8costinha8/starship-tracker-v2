@@ -37,8 +37,13 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
   const [openMap, setOpenMap] = useState({});
   const [hl, setHl] = useState(null);
   const [tile, setTile] = useState({ flight: null, id: null }); // the open tile panel, per flight
+  const [gen, setGen] = useState(0); // bumps to rebuild the cards folded
   const updates = route && route.page === "updates";
   const ready = !!model;
+  // Every page and flight opens clean: fold tiles, sections and earlier updates when you move away.
+  const fold = () => { setOpenMap({}); setTile({ flight: null, id: null }); setGen((g) => g + 1); };
+  useEffect(fold, [updates]); // runs before the deep-link effect below, so a linked card still opens
+  useEffect(() => { if (!shown && !wide) { fold(); setSel(0); } }, [shown]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!ready || !route || route.page !== "road") return;
     const i = model.flights.findIndex((f) => f.flight === route.flight);
@@ -78,10 +83,10 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
           <span />
         </header>
         <div className="feed-list">
-          {!ready ? <p className="rtf-soon">{T.loading}</p> : updates ? <UpdatesList groups={model.updates} flight={flight} onRoad={() => onRoute({ page: "road" })} /> : <>
+          {!ready ? <p className="rtf-soon">{T.loading}</p> : updates ? <UpdatesList key={gen} groups={model.updates} flight={flight} onRoad={() => onRoute({ page: "road" })} /> : <React.Fragment key={gen}>
             <div className="flight-switch" role="tablist">
               {model.flights.map((f, i) => (
-                <button key={f.flight} type="button" role="tab" aria-selected={i === sel} className={"fs-seg" + (i === sel ? " on" : "")} onClick={() => setSel(i)}>
+                <button key={f.flight} type="button" role="tab" aria-selected={i === sel} className={"fs-seg" + (i === sel ? " on" : "")} onClick={() => { if (i !== sel) { setSel(i); fold(); } }}>
                   {fill(T.flightTab, { flight: f.flight })}
                 </button>
               ))}
@@ -108,7 +113,7 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
               {fm.general.map((g, i) => <RoadPost key={i} c={generalCard(g)} />)}
             </Section>
             <button type="button" className="all-upd" onClick={() => onRoute({ page: "updates" })}>{T.allUpdates}</button>
-          </>}
+          </React.Fragment>}
         </div>
       </div>
     </aside>

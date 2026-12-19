@@ -43,6 +43,7 @@ export default function App() {
   const [feedOpen, setFeedOpen] = useState(false);
   const [feedOn, setFeedOn] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [logGen, setLogGen] = useState(0); // bumps to rebuild the log folded
   const wide = useMedia(WIDE);
   // Live record (Phase 4): one model for the upcoming card, its overview, the Road page and the Updates page.
   const data = useLiveData();
@@ -71,6 +72,13 @@ export default function App() {
   const blocked = aboutOpen || !!lightbox;
   const closeAbout = useCallback(() => setAboutOpen(false), []);
   const closeLightbox = useCallback(() => setLightbox(null), []);
+
+  // Every page opens clean (phone): once the Road page covers the log, fold every open card, drawer and list.
+  useEffect(() => {
+    if (!feedOpen || wide) return;
+    const t = setTimeout(() => { pending.current = null; setOpenId(null); setLogGen((g) => g + 1); }, SLIDE_MS + 30);
+    return () => clearTimeout(t);
+  }, [feedOpen, wide]);
 
   const register = (n, el) => { if (el) cardEls.current[n] = el; };
   // One card open at a time. Tapping the open card closes it in place.
@@ -235,6 +243,7 @@ export default function App() {
             </div>
             <button className="round-btn feed-btn" onClick={openRoad} aria-label={"Open Road to Flight " + nextFlight}>{FEED_ICON}</button>
           </header>
+          <React.Fragment key={logGen}>
           <UpcomingCard info={upcomingFacts(upcomingInfo(nextFlight), nextFlight, upcomingVersion(model && model.flights[0], nextFlight), cfg)} live={model && model.flights[0]} onOpenLink={goTo} />
           {since !== null && <Connector dashed label={daysLabel(since) + " since the last flight"} />}
           {shownFlights.map((f, i) => (
@@ -243,6 +252,7 @@ export default function App() {
               {i < flights.length - 1 && <Connector label={daysLabel(daysBetween(flights[i + 1].date, f.date))} />}
             </div>
           ))}
+          </React.Fragment>
           <p className="end">That's every flight so far.</p>
         </div>
         <RoadPage flight={nextFlight} model={model} wide={wide} shown={feedOn} onBack={closeRoad} scrollRef={feedScroll} route={route} now={now}
