@@ -650,6 +650,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-19T17:20:12.416Z"
+  },
+  {
+   "eventId": "ev_1rfm7i2",
+   "news": "travel|S44|pad_2",
+   "type": "move",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Ship 44 is on the move to Pad 2",
+   "link": "#/road/16/S44",
+   "at": "2026-12-19T19:05:13.002Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-19T19:05:13.002Z"
   }
  ]
 }

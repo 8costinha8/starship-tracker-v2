@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T18:50:13.721Z",
+ "lastRunAt": "2026-12-19T19:05:13.002Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134336790047957020",
+ "sinceId": "2134363928826159404",
  "health": {
-  "lastRun": "2026-12-19T18:50:13.721Z",
-  "lastRunMs": 2105,
-  "lastSuccess": "2026-12-19T18:50:13.721Z",
+  "lastRun": "2026-12-19T19:05:13.002Z",
+  "lastRunMs": 26590,
+  "lastSuccess": "2026-12-19T19:05:13.002Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T18:35:14.464Z",
+  "fetchedAt": "2026-12-19T19:05:13.002Z",
   "launches": [
    {
     "flight": 16,
@@ -183,6 +183,7 @@
     "net": "2026-12-20T21:00:00Z",
     "precision": "minute",
     "status": "Go",
+    "version": "V3",
     "pad": "Orbital Launch Pad 2",
     "location": "SpaceX Starbase, TX, USA",
     "vehicles": {
@@ -199,10 +200,20 @@
     "net": "2027-01-31T00:00:00Z",
     "precision": "month",
     "status": "TBD",
+    "version": "V3",
     "pad": "Launch Complex 39A Starship Pad",
-    "location": "Kennedy Space Center, FL, USA"
+    "location": "Kennedy Space Center, FL, USA",
+    "vehicles": {
+     "booster": "B24",
+     "ship": "S44",
+     "at": "2026-12-19T19:05:13.002Z"
+    }
    }
   ],
+  "versions": {
+   "16": "V3",
+   "17": "V3"
+  },
   "timelineAt": null
  },
  "news": {
@@ -308,6 +319,18 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2134303024361390398"
    }
+  },
+  {
+   "id": "2134362757667623243",
+   "url": "https://x.com/NASASpaceflight/status/2134362757667623243",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@BCCarCounters Looking forward to this!\n\n@BCCarCounters: Just saw #DunePartThree - Jesus Christ what a masterpiece",
+   "createdAt": "2026-12-19T18:58:30.000Z",
+   "inReplyToUserId": "1290748611387695106",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-19",
@@ -3182,7 +3205,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134336790047957020",
+  "all": "2134363928826159404",
   "Blobifie": "2134312047425003597",
   "elonmusk": "2134322845324808310"
  },
