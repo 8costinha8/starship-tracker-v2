@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: sudo apt-get install -y -qq ffmpeg > /dev/null
-      - run: node scripts/best-frame.mjs probe-frames 2131794819584491979
+      - run: node scripts/best-frame.mjs probe-frames 2131794819584491979=https://video.twimg.com/amplify_video/2131794209266892800/vid/avc1/3840x2160/6xaqqtXvWaMqUq-e.mp4
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
       - run: |

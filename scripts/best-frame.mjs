@@ -37,21 +37,26 @@ export async function videoUrl(id) {
   return mp4[0]?.url || null;
 }
 
-// Scores one grey frame (Uint8 pixels, width w). Higher is better.
+// Scores one frame (RGB pixels, width w). A static fire's best moment is the
+// most visible flame: orange-yellow pixels, in a sharp, well exposed frame.
+// Smoke alone is white, so it does not count as flame.
 export function scoreFrame(px, w) {
-  const h = px.length / w;
-  let sum = 0, bright = 0;
-  for (const v of px) { sum += v; if (v > 200) bright++; }
-  const mean = sum / px.length;
-  let lap = 0, n = 0;
-  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-    const i = y * w + x;
-    const d = 4 * px[i] - px[i - 1] - px[i + 1] - px[i - w] - px[i + w];
-    lap += d * d; n++;
+  const n = px.length / 3, h = n / w, grey = new Float32Array(n);
+  let sum = 0, fire = 0;
+  for (let i = 0; i < n; i++) {
+    const r = px[3 * i], g = px[3 * i + 1], b = px[3 * i + 2];
+    grey[i] = 0.299 * r + 0.587 * g + 0.114 * b; sum += grey[i];
+    if (r > 190 && g > 70 && g < 215 && b < 150 && r - b > 90) fire++;
   }
-  const sharp = lap / n;
+  const mean = sum / n;
+  let lap = 0, m = 0;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const i = y * w + x, d = 4 * grey[i] - grey[i - 1] - grey[i + 1] - grey[i - w] - grey[i + w];
+    lap += d * d; m++;
+  }
+  const sharp = lap / m, flame = fire / n;
   const exposure = mean < 35 || mean > 225 ? 0.2 : 1;
-  return { mean, sharp, bright: bright / px.length, score: Math.sqrt(sharp) * exposure * (1 + 2 * Math.min(bright / px.length, 0.25)) };
+  return { mean, sharp, flame, score: (flame + 0.002) * Math.sqrt(sharp) * exposure };
 }
 
 export function pickBest(scores) {
@@ -61,15 +66,16 @@ export function pickBest(scores) {
   return best;
 }
 
-async function run(outDir, id) {
-  const url = await videoUrl(id);
+async function run(outDir, arg) {
+  const [id, direct] = arg.split("=");
+  const url = direct || await videoUrl(id);
   if (!url) return { id, error: "no video" };
   const file = join(tmpdir(), `${id}.mp4`);
   writeFileSync(file, Buffer.from(await (await fetch(url)).arrayBuffer()));
-  const raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf", `fps=${FPS},scale=${W}:-2,format=gray`, "-f", "rawvideo", "-"], { maxBuffer: 1 << 28 });
+  const raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf", `fps=${FPS},scale=${W}:-2,format=rgb24`, "-f", "rawvideo", "-"], { maxBuffer: 1 << 28 });
   const probe = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf", `scale=${W}:-2`, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "ppm", "-"]);
   const h = Number(probe.toString("latin1").split(/\s+/)[2]);
-  const size = W * h, scores = [];
+  const size = W * h * 3, scores = [];
   for (let o = 0; o + size <= raw.length; o += size) scores.push(scoreFrame(raw.subarray(o, o + size), W));
   const best = pickBest(scores), at = best / FPS;
   execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", file, "-frames:v", "1", "-q:v", "2", join(outDir, `${id}.jpg`)]);
