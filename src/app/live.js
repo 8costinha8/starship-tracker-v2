@@ -41,7 +41,7 @@ function flightModel(events, state, f, now) {
   const dateLine = core.launchDateLine(ll2, trackers, cfg);
   const vehicles = core.vehiclesForFlight(events, f).map((v) => {
     const next = v.removed ? null : core.vehicleNext(events, v.id, cfg, now);
-    const cards = core.displayCards(core.vehicleCards(events, v.id, cfg, next), v.id, cfg);
+    const cards = core.displayCards(core.vehicleCards(events, v.id, cfg, next), v.id, cfg, events);
     return { ...v, count: core.updateCount(cards, cfg), name: core.vehicleName(v.id), tile: core.trackerTile(events, v.id, cfg, now), nextLine: v.removed ? null : core.nextLine(events, v.id, cfg, now), cards };
   });
   const ids = vehicles.map((v) => v.id);

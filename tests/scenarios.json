@@ -12129,6 +12129,90 @@
       "expect": [
         null
       ]
+    },
+    {
+      "name": "photos: a booster's pad card shows SpaceX's roll-out photo even when a newer pad update has none or a photographer's",
+      "fn": "displayCardsCase",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-18T20:00:00Z",
+      "input": {
+        "vehicle": "B24"
+      },
+      "events": [
+        {
+          "id": "b24-pw",
+          "type": "pad_work",
+          "vehicle": "B24",
+          "status": "done",
+          "at": "2026-12-18T12:00:00Z",
+          "place": "lc39a",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/tower.jpg",
+            "rank": 2,
+            "credit": "Photographer",
+            "postedAt": "2026-12-18T12:00:00Z"
+          }
+        },
+        {
+          "id": "b24-rollout",
+          "type": "to_pad",
+          "vehicle": "B24",
+          "status": "done",
+          "at": "2026-12-18T00:29:00Z",
+          "place": "lc39a",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/spacex-mount.jpg",
+            "rank": 1,
+            "credit": "SpaceX",
+            "postedAt": "2026-12-18T01:21:00Z"
+          }
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "pad",
+            "real: https://pbs.twimg.com/media/spacex-mount.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "photos: with no SpaceX photo for the pad, a booster's pad card falls back to the standard, never to a photographer's",
+      "fn": "displayCardsCase",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-18T20:00:00Z",
+      "input": {
+        "vehicle": "B24"
+      },
+      "events": [
+        {
+          "id": "b24-pw2",
+          "type": "pad_work",
+          "vehicle": "B24",
+          "status": "done",
+          "at": "2026-12-18T12:00:00Z",
+          "place": "lc39a",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/tower.jpg",
+            "rank": 2,
+            "credit": "Photographer",
+            "postedAt": "2026-12-18T12:00:00Z"
+          }
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "pad",
+            "standard: images/standard/pad-booster.jpg"
+          ]
+        ]
+      }
     }
   ]
 }

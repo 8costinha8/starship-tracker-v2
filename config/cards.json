@@ -17,7 +17,8 @@
       }
     },
     "pad": {
-      "_about": "Boosters: SpaceX's own post wins when there is one (rank 1); Bernardo's chopsticks photo is the fallback.",
+      "_about": "Boosters: SpaceX's own post wins when there is one (rank 1), even when the card's own update has no photo or the roll-out post is no card (useVehiclePhoto); Bernardo's photo of a booster on the pad is the fallback.",
+      "useVehiclePhoto": true,
       "standard": {
         "booster": { "url": "images/standard/pad-booster.jpg" },
         "ship": { "url": "images/standard/pad-ship.jpg", "credit": "mymatrixplug" }
