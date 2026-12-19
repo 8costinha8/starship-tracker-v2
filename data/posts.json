@@ -14927,6 +14927,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134304496172093661",
+   "url": "https://x.com/NASASpaceflight/status/2134304496172093661",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "New episode is out: https://t.co/EzPZTaGTNR\n\n@SpaceX: Full and rapid reusability of rockets is one of the most daunting engineering challenges humanity has ever undertaken, where getting it right will open our pathway to the stars. \n\nWatch \"Don't Panic\" and go alongside the team who is making it possible. https://t.co/epcfM0lcfQ",
+   "createdAt": "2026-12-19T15:07:00.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134303024361390398"
+   }
   }
  ]
 }

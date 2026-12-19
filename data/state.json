@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-19T15:05:14.031Z",
+ "lastRunAt": "2026-12-19T15:20:15.451Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134303024361390398",
+ "sinceId": "2134304496172093661",
  "health": {
-  "lastRun": "2026-12-19T15:05:14.031Z",
-  "lastRunMs": 4252,
-  "lastSuccess": "2026-12-19T15:05:14.031Z",
+  "lastRun": "2026-12-19T15:20:15.451Z",
+  "lastRunMs": 1043,
+  "lastSuccess": "2026-12-19T15:20:15.451Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-19T14:50:22.056Z",
+  "fetchedAt": "2026-12-19T15:20:15.451Z",
   "launches": [
    {
     "flight": 16,
@@ -122,7 +122,22 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2134304496172093661",
+   "url": "https://x.com/NASASpaceflight/status/2134304496172093661",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "New episode is out: https://t.co/EzPZTaGTNR\n\n@SpaceX: Full and rapid reusability of rockets is one of the most daunting engineering challenges humanity has ever undertaken, where getting it right will open our pathway to the stars. \n\nWatch \"Don't Panic\" and go alongside the team who is making it possible. https://t.co/epcfM0lcfQ",
+   "createdAt": "2026-12-19T15:07:00.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134303024361390398"
+   }
+  }
+ ],
  "droppedCheckDay": "2026-12-19",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -2995,7 +3010,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134303024361390398",
+  "all": "2134304496172093661",
   "Blobifie": "2134275228327149995",
   "elonmusk": "2133993902692548961"
  },
