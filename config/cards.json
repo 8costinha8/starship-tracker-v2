@@ -26,7 +26,7 @@
       }
     },
     "move": { "_about": "Moves: no photo, they are mostly notifications or earlier updates.", "photo": "none" },
-    "engines": { "_about": "Raptor: removed from the vehicle cards (Bernardo, 18 Dec).", "show": false },
+    "engines": { "_about": "Raptor: removed from the vehicle cards (Bernardo, 18 Dec), then from the whole app (19 Dec). removed: no Road pill dot or overview row (steps.json progressChip.dots), no Updates line, no box on past Road cards, no push.", "show": false, "removed": true },
     "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card, inside the Pad activity card (general.joins).", "show": false, "home": "general" },
     "flight": { "_about": "Launch and Landing leave the vehicle cards; their photos belong to the flight log.", "show": false, "home": "flightLog" }
   },

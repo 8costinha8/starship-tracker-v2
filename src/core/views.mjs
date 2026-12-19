@@ -5,6 +5,7 @@ import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine, flightPad, dateConfirmed } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
 import { currentPlace } from "./moves.mjs";
+import { removedCategory } from "./cards.mjs";
 import { launchDateHistory } from "./history.mjs";
 
 /**
@@ -73,6 +74,7 @@ export function updatesFeed(events, flights, cfg) {
     if (!cfg.stepById[e.type] && !extra.has(e.type)) continue; // completed milestones only (config steps.json > updates)
     const step = cfg.stepById[e.type];
     const def = cfg.eventTypes[e.type];
+    if (removedCategory(cfg, (step || def || {}).milestone)) continue; // a category taken out of the app (Raptor, 19 Dec)
     if (step && e.status === "done" && e.vehicle) {
       const k = `${e.vehicle}|${e.type}`;
       rounds[k] = (rounds[k] || 0) + 1;

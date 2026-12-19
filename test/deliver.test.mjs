@@ -72,15 +72,15 @@ test("alerts: an alert from an earlier run is not sent once the checker is worki
   assert.equal(box.extra.length, 0);
 });
 
-test("test push: one fixed message to admin phones only, nothing without the key", async () => {
+test("test push: names the next flight, not a fixed one; one fixed message to admin phones only, nothing without the key", async () => {
   const { testPush } = await import("../src/checker/test-push.mjs");
   const f = fakeFirebase(["phoneA"]);
-  const r = await testPush({ cfg, env: { FIREBASE_SERVICE_ACCOUNT: SA }, fetch: f.fetch });
+  const r = await testPush({ cfg, env: { FIREBASE_SERVICE_ACCOUNT: SA }, fetch: f.fetch, flight: 17 });
   assert.equal(r.ok, true);
   assert.equal(f.queries[0].structuredQuery.where.fieldFilter.value.stringValue, "admin");
   assert.equal(f.sent.length, 1);
-  assert.equal(f.sent[0].webpush.notification.title, "Test · 🚀 Flight · Flight 16");
-  assert.equal(f.sent[0].webpush.notification.body, "Liftoff! Flight 16 is on its way");
+  assert.equal(f.sent[0].webpush.notification.title, "Test · 🚀 Flight · Flight 17");
+  assert.equal(f.sent[0].webpush.notification.body, "Liftoff! Flight 17 is on its way");
   assert.equal((await testPush({ cfg, env: {}, fetch: f.fetch })).ok, false);
 });
 
