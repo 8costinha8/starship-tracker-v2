@@ -232,6 +232,12 @@ button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer;
 .general-gap { margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .vx-in .vx-head, .vx-in .vx-feed > * { animation: none; } }
 /* Press glow fills the whole box: the header reaches the section's edges, and the section's rounded clip shapes it */
-.feed-section.rfs > .feed-pill { margin: -16px -12px; padding: 16px 12px; width: calc(100% + 24px); min-height: calc(var(--tap) + 32px); }
-.feed-section.rfs.is-open > .feed-pill { margin-bottom: 0; }
+/* Slim header pill (19 Dec, option "A with E button"): 52px, title left, chevron in a small round button */
+.feed-section.rfs { padding: 0 12px; border-radius: 18px; }
+.feed-section.rfs.is-open { padding-bottom: 16px; }
+.feed-section.rfs > .feed-pill { margin: 0 -12px; padding: 0 12px 0 18px; width: calc(100% + 24px); min-height: 52px; }
+.feed-section.rfs > .feed-pill .feed-pill-title { font-size: 16px; }
+.feed-section.rfs > .feed-pill .feed-pill-action { width: 28px; height: 28px; gap: 0; border-radius: 50%; background: rgba(255,255,255,.06); justify-content: center; }
+.feed-section.rfs > .feed-pill .feed-pill-action svg { width: 15px; height: 15px; }
+.feed-section.rfs .rfs-feed { margin-top: 0; }
 .feed-pill:active, .feed-pill.is-pressed { background-color: rgba(255,106,61,.07); }

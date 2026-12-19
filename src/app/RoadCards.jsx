@@ -68,7 +68,7 @@ export function Section({ id, title, pill, count, open, onToggle, children }) {
         <span className="feed-pill-title">{title}</span>
         {pill && <span className="badge badge-none sec-pill">{pill}</span>}
         <span className="road-count">{count}</span>
-        <span className="feed-pill-action">{open ? T.close : T.open}{CHEVRON(open)}</span>
+        <span className="feed-pill-action" aria-hidden="true">{CHEVRON(open)}</span>
       </button>
       <div className={"deck-wrap" + (open ? " open" : "") + (reduceMotion() ? " deck-no-motion" : " deck-animate")} aria-hidden={!open}>
         <div className="deck-inner"><div className="rfs-feed">{children}</div></div>
