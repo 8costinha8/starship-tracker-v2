@@ -18,7 +18,7 @@ import { loadData, gitCommit } from "./store.mjs";
 const inWindow = (d, now) => ((d.fast && d.fast.windows) || []).some((w) => Date.parse(w.from) <= Date.parse(now) && Date.parse(now) <= Date.parse(w.to));
 const milestoneKey = (cfg, type) => ((cfg.stepById || {})[type] || (cfg.eventTypes || {})[type] || {}).milestone || "other";
 
-/** The updates still waiting for a frame: [{ id, video, mode, event }], newest first, at most maxPerRun. d.frames: frames.json. */
+/** The updates and flight log story slots still waiting for a frame: [{ id, video, mode, event }], newest first, at most maxPerRun. d.frames: frames.json. */
 export function frameCandidates(d, cfg) {
   const R = (cfg.cards && cfg.cards.frameRules) || {}, done = d.frames || {};
   const videos = new Map();
@@ -32,6 +32,17 @@ export function frameCandidates(d, cfg) {
     if (mode === "none" || !videos.has(p.url)) continue;
     seen.add(id);
     out.push({ id, video: videos.get(p.url), mode, event: ev.id });
+  }
+  // flight log photo story (cards.json > flightStory): every filled slot is shown, so any rank; scored by slot
+  for (const story of Object.values((d.flightsAuto && d.flightsAuto.stories) || {}).sort((a, b) => b.flight - a.flight)) {
+    for (const slot of story.slots || []) {
+      const p = slot.photo, id = p && videoThumbId(p.url);
+      if (!id || done[id] || seen.has(id) || !videos.has(p.url)) continue;
+      const mode = (R.bySlot || {})[slot.id] || R.default || "clear";
+      if (mode === "none") continue;
+      seen.add(id);
+      out.push({ id, video: videos.get(p.url), mode, event: "story-" + story.flight + "-" + slot.id });
+    }
   }
   return out.slice(0, R.maxPerRun ?? 2);
 }

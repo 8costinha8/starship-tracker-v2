@@ -95,3 +95,14 @@ test("clear mode picks the sharp frame; flame mode prefers the frame with flame"
   assert.ok(scoreFrame(edgy, w, "clear").score > scoreFrame(flat, w, "clear").score);
   assert.ok(scoreFrame(fire.map((v, i) => (Math.floor(i / 3) % 3 ? v : 0)), w, "flame").score > scoreFrame(edgy, w, "flame").score);
 });
+
+test("flight log story slots with a video get a frame too, scored by slot, and the strip shows it", async () => {
+  const { applyStoryFrames } = await import("../src/core/cards.mjs");
+  const story = { flight: 16, slots: [{ id: "rollout", photo: { url: vthumb("61"), rank: 3 } }, { id: "liftoff", photo: { url: vthumb("62"), rank: 4 } }, { id: "climbing", photo: null }] };
+  const d = data([], [post("61"), post("62")], { flightsAuto: { stories: { 16: story } } });
+  assert.deepEqual(frameCandidates(d, full).map((c) => [c.id, c.mode]), [["61", "clear"], ["62", "flame"]]);
+  await updateFrames(d, full, { dataDir: mkdtempSync(join(tmpdir(), "fr-")), now: "2026-12-21T11:00:00Z", notes: [], pick: async () => ({ at: 2 }) });
+  const shown = applyStoryFrames(d.flightsAuto.stories, d.frames, "https://data/");
+  assert.equal(shown[16].slots[1].photo.url, "https://data/frames/62.jpg");
+  assert.equal(shown[16].slots[2].photo, null);
+});

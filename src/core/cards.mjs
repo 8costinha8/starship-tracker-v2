@@ -35,10 +35,18 @@ export const videoThumbId = (url) => ((url && /amplify_video_thumb\/(\d+)\//.exe
  */
 export function applyFrames(events, frames, base) {
   if (!frames || !Object.keys(frames).length) return events;
-  return events.map((ev) => {
-    const p = ev.photo, id = p && videoThumbId(p.url), f = id && frames[id];
-    return f && !f.failed ? { ...ev, photo: { ...p, url: `${base}frames/${id}.jpg`, videoThumb: p.url } } : ev;
-  });
+  return events.map((ev) => { const photo = framed(ev.photo, frames, base); return photo === ev.photo ? ev : { ...ev, photo }; });
+}
+
+/** The same for the flight log photo story (flights-auto.json > stories). */
+export function applyStoryFrames(stories, frames, base) {
+  if (!frames || !stories || !Object.keys(frames).length) return stories;
+  return Object.fromEntries(Object.entries(stories).map(([k, s]) => [k, { ...s, slots: (s.slots || []).map((x) => ({ ...x, photo: framed(x.photo, frames, base) })) }]));
+}
+
+function framed(p, frames, base) {
+  const id = p && videoThumbId(p.url), f = id && frames[id];
+  return f && !f.failed ? { ...p, url: `${base}frames/${id}.jpg`, videoThumb: p.url } : p;
 }
 
 /**
