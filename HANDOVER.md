@@ -62,7 +62,9 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 8. **Road tiles open the vehicle cards (19 Dec, PR 33, Bernardo's card: push live now, verified live).** Tapping a "Where they are now" tile grows that vehicle's cards out in one panel below; tapping the other switches; everything, General included, starts closed; deep links open what they name (`src/app/panels.js`, `VehicleMorph.jsx`, guide 07 items 3, 4, 6). Checked at iPhone size in Chromium only; Bernardo to check in Safari.
 
-9. **Flights with no vehicle posts (19 Dec, Bernardo's yes: push now).** When no post or seed pairs a next flight's booster and ship, the checker fills them from Launch Library's detailed record (once a day per flight, outside the launch window, silent; a post always wins). Unnamed posts then find their vehicle. See `guide/03-events-steps.md` > Who flies which flight. Flights 16 and 17 already match the seeds, so nothing visible changed.
+9. **Raptor removed from the app (19 Dec, PR 38, Bernardo: merge).** `cards.json categories.engines.removed` plus the dot gone from `steps.json progressChip.dots`: no Raptor dot or overview row (pill reads 5 of 5), no Raptor boxes on past Road cards (`shownRoad`, Flights 1-15 too), no Updates line, and its push is silent. The step stays for implied logic.
+
+10. **Flights with no vehicle posts (19 Dec, Bernardo's yes: push now).** When no post or seed pairs a next flight's booster and ship, the checker fills them from Launch Library's detailed record (once a day per flight, outside the launch window, silent; a post always wins). Unnamed posts then find their vehicle. See `guide/03-events-steps.md` > Who flies which flight. Flights 16 and 17 already match the seeds, so nothing visible changed.
 
 ## 5. What to do next, in order
 

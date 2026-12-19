@@ -420,6 +420,11 @@ const RUN = {
     if (sc.expect.handles) assert.deepEqual([...new Set(trackers.filter((x) => x.net === sc.expect.net).map((x) => x.handle))].sort(), sc.expect.handles);
   },
   archivedRoad: (sc, ev) => assert.deepEqual(core.archivedRoad(ev, sc.input.flight, cfg), sc.expect),
+  raptorRemoved: (sc) => {
+    const r = core.shownRoad(sc.input.road, cfg), ev = eventsOf({ use: ["fleet", "f16"], events: sc.input.events });
+    assert.deepEqual({ done: r.done, count: r.done.length + " of " + (r.total || r.done.length), boxes: r.boxes.map((x) => x.milestone),
+      updates: core.updatesFeed(ev, [16], cfg).flatMap((g) => g.items.filter((i) => i.milestone === "engines").map((i) => i.text)) }, sc.expect);
+  },
   fleetCases: (sc, ev) => {
     const v = core.vehiclesForFlight(ev, sc.input.flight);
     assert.deepEqual(v.map((x) => x.id), sc.expect.order);
