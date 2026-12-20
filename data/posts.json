@@ -16140,6 +16140,47 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134695961465164027",
+   "url": "https://x.com/NASASpaceflight/status/2134695961465164027",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch &amp; Booster Catch Attempt https://t.co/HnIKJc8pKk",
+   "createdAt": "2026-12-20T17:02:32.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2134695980561830150",
+   "url": "https://x.com/NASASpaceflight/status/2134695980561830150",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch &amp; Booster Catch Attempt https://t.co/v5sfHljgsv",
+   "createdAt": "2026-12-20T17:02:37.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2134696039198408893",
+   "url": "https://x.com/VickiCocks15/status/2134696039198408893",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Chopsticks to launch position! Weather not looking ideal...yet...but I guess we at least get a launch rehearsal if it doesn't clear.\n@LabPadre https://t.co/RymijtYrZE",
+   "createdAt": "2026-12-20T17:02:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134695844116930560/img/AppWLoXu_VnLstOD.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134695844116930560/vid/avc1/1280x720/MdBIvGBrTbdJvBs_.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
