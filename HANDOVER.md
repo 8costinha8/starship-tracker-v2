@@ -87,6 +87,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 16. **Slim Updates rows and glowing button (19 Dec, Bernardo chose 2b from prototypes).** The Updates page shows each update as a slim row: a coloured left edge for the category, the category word (no emoji, normal case) lined up with the text, then time and View on X on the right. The Road to Flight / All updates button has a soft blue glow so it reads as a button. CSS only, `src/app/road.css` (`.upd-row`, `.all-upd`). Prototypes in project files `road-pill/`.
 
 17. **Stacked photo and photographers' stills (20 Dec, PR 69 live, PR 70).** A Stacked headline on the General card shows the full-stack photo (`images/standard/stack-general.jpg`, NSF via Flight2Starship, Bernardo picked it). PR 70: `realPhotoRanks` `[1, 2]` with `stillsOnlyRanks: [2]` (photographers' video frames stay out until a fog/darkness score exists; frames.json stores no score yet); lower rank wins, also against the pad look-back. Explainer: https://claude.ai/artifact/RxsqnBSbBAyGZcKfm4ZGQq.
+- **Tap anywhere on a card (20 Dec, PR 71, Bernardo's card: merge now, verified live).** A Road or Updates card with Earlier updates opens or closes them on a tap anywhere; one without opens its post; each Earlier updates row and View on X keep their own link (`cardTap` in RoadCards.jsx). Tap areas: project files `card-tap/tap-areas.png`.
 
 ## 5. What to do next, in order
 
