@@ -9544,15 +9544,16 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "planned",
-   "place": null,
-   "at": "2026-12-20T16:30:00.000Z",
+   "status": "happening",
+   "place": "highway_4",
+   "at": "2026-12-20T16:39:13.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "forStep": "launch",
     "statusFrom": "post",
-    "windowStart": "2026-12-20T16:30:00.000Z"
+    "windowStart": "2026-12-20T16:30:00.000Z",
+    "forVehicle": "S43"
    },
    "certainty": "reported",
    "sources": [
@@ -9575,18 +9576,70 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134689525297217998",
+     "postedAt": "2026-12-20T16:36:58.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134689525297217998",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ_woVQWYAAS_RU.jpg",
+       "width": 614,
+       "height": 341,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134690093210194324",
+     "postedAt": "2026-12-20T16:39:13.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134687215263617253",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ_xUvOWMAA49TC.jpg",
+       "width": 938,
+       "height": 534,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T14:00:23.491Z",
-   "updatedAt": "2026-12-19T12:05:13.593Z",
+   "updatedAt": "2026-12-20T16:40:11.270Z",
    "versions": [
     {
      "changedAt": "2026-12-18T02:26:05.000Z",
      "post": "https://x.com/StarbaseInfos/status/2133750618892235193",
      "status": "planned",
      "at": "2026-12-20T16:30:00.000Z",
+     "windowStart": "2026-12-20T16:30:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T16:36:58.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2134689525297217998",
+     "status": "happening",
+     "at": "2026-12-20T16:36:58.000Z",
+     "windowStart": "2026-12-20T16:30:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T16:39:13.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134690093210194324",
+     "status": "happening",
+     "at": "2026-12-20T16:39:13.000Z",
      "windowStart": "2026-12-20T16:30:00.000Z",
      "windowEnd": null
     }
@@ -11763,6 +11816,56 @@
    "photoLock": false,
    "createdAt": "2026-12-20T16:30:13.632Z",
    "updatedAt": "2026-12-20T16:30:13.632Z"
+  },
+  {
+   "id": "ev_rswdwk",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-20T16:35:12.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "task": "chopstick_test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134689083871965582",
+     "postedAt": "2026-12-20T16:35:12.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134689083871965582",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ_wYg_WsAAqP09.jpg",
+       "width": 688,
+       "height": 559,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134690093210194324",
+     "postedAt": "2026-12-20T16:39:13.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134687215263617253",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T16:40:11.270Z",
+   "updatedAt": "2026-12-20T16:40:11.270Z"
   }
  ]
 }

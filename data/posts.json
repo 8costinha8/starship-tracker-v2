@@ -16047,6 +16047,63 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134658654809030956"
    }
+  },
+  {
+   "id": "2134689083871965582",
+   "url": "https://x.com/TrackingTheSB/status/2134689083871965582",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The chopsticks have released Ship 43 and have moved into launch position ahead of today’s attempt.\n\nFollow Our Journey: https://t.co/b1ZNQAwhGM\n\n📸NSF | Starbase Live | https://t.co/PX4wBcoGos\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/gt0UCiddJs",
+   "createdAt": "2026-12-20T16:35:12.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_wYg_WsAAqP09.jpg",
+     "width": 688,
+     "height": 559,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134689525297217998",
+   "url": "https://x.com/TrackingTheSB/status/2134689525297217998",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The road has also been closed ahead of Starship Flight 16. It is planned to open later tonight then close again tomorrow for Ship 43’s catch attempt.\n\nFollow Our Journey: https://t.co/hEaXIxm5QJ\n\n📸NSF | Starbase Live | https://t.co/CAVBNbMLAt\n\n#Tracking ⁠#Starship #Starbase #SpaceX",
+   "createdAt": "2026-12-20T16:36:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_woVQWYAAS_RU.jpg",
+     "width": 614,
+     "height": 341,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134690093210194324",
+   "url": "https://x.com/Flight2Starship/status/2134690093210194324",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "The road has been closed for Starship Flight 16!!!\n\n📸NSF https://t.co/qypBQrZvCH https://t.co/5PfBo0BW12\n\n@Flight2Starship: The chopsticks have been moved into the launch and catch position ahead of flight!!\n\n📸NSF https://t.co/v5zA7y3nmF https://t.co/xCfimt6UVa",
+   "createdAt": "2026-12-20T16:39:13.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_xUvOWMAA49TC.jpg",
+     "width": 938,
+     "height": 534,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134687215263617253"
+   }
   }
  ]
 }
