@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T23:45:15.677Z",
+ "lastRunAt": "2026-12-20T23:50:17.393Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134797015779619222",
+ "sinceId": "2134797618987581571",
  "health": {
-  "lastRun": "2026-12-20T23:45:15.677Z",
-  "lastRunMs": 4503,
-  "lastSuccess": "2026-12-20T23:45:15.677Z",
+  "lastRun": "2026-12-20T23:50:17.393Z",
+  "lastRunMs": 1790,
+  "lastSuccess": "2026-12-20T23:50:17.393Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T23:45:15.677Z",
+  "fetchedAt": "2026-12-20T23:50:17.393Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T23:20:17.262Z",
+  "fetchedAt": "2026-12-20T23:50:17.393Z",
   "articles": [
    {
     "id": 41516,
@@ -373,6 +373,30 @@
    "text": "@WR4NYGov Sure\n\n@WR4NYGov: @CSI_Starbase New boyfriend, but not public yet?",
    "createdAt": "2026-12-20T23:44:05.000Z",
    "inReplyToUserId": "108365454",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134797313860362305",
+   "url": "https://x.com/CSI_Starbase/status/2134797313860362305",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@Thisguyhere85 …thanks\n\n@Thisguyhere85: @CSI_Starbase You will be strong and brave as a woman.",
+   "createdAt": "2026-12-20T23:45:16.000Z",
+   "inReplyToUserId": "1374930337558630402",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134797618987581571",
+   "url": "https://x.com/CSI_Starbase/status/2134797618987581571",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@thejackbeyer Thanks for understanding lol\n\n@thejackbeyer: @CSI_Starbase https://t.co/EoO7hI7dMh",
+   "createdAt": "2026-12-20T23:46:29.000Z",
+   "inReplyToUserId": "290710248",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3250,7 +3274,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134797015779619222",
+  "all": "2134797618987581571",
   "Blobifie": "2134767906881937481",
   "elonmusk": "2134756778826990060"
  },
