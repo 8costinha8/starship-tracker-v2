@@ -872,6 +872,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T21:30:15.322Z"
+  },
+  {
+   "eventId": "ev_zmqa2",
+   "news": "return_for_work|B24|17|",
+   "type": "return_for_work",
+   "flight": 17,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🛰️ Update · Flight 17",
+   "body": "Back at Gigabay for engine_work",
+   "link": "#/road/17/B24",
+   "at": "2026-12-20T21:35:13.742Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T21:35:13.742Z"
   }
  ]
 }

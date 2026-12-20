@@ -2422,12 +2422,25 @@
      "photoRank": 4,
      "net": "2026-12-21",
      "status": "planned"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+     "postedAt": "2026-12-20T21:33:53.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-21",
+     "netAt": "2026-12-21T21:00:00.000Z",
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-20T21:25:14.767Z",
+   "updatedAt": "2026-12-20T21:35:13.742Z",
    "rev": 3
   },
   {
@@ -12019,9 +12032,9 @@
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "return_for_work",
-   "status": "planned",
+   "status": "done",
    "place": "gigabay_florida",
-   "at": "2026-12-20T14:35:50.000Z",
+   "at": "2026-12-20T21:32:22.000Z",
    "atPrecision": "minute",
    "flight": 17,
    "detail": {
@@ -12040,12 +12053,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2134763865586139202",
+     "postedAt": "2026-12-20T21:32:22.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2134763865586139202",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T14:36:58.268Z",
-   "updatedAt": "2026-12-20T14:36:58.268Z"
+   "updatedAt": "2026-12-20T21:35:13.742Z"
   },
   {
    "id": "ev_8z0ztz",
@@ -12381,6 +12405,17 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "aborted"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+     "postedAt": "2026-12-20T21:33:53.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "aborted"
     }
    ],
    "photo": {
@@ -12394,7 +12429,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-20T18:55:28.445Z",
-   "updatedAt": "2026-12-20T21:30:15.322Z",
+   "updatedAt": "2026-12-20T21:35:13.742Z",
    "versions": [
     {
      "changedAt": "2026-12-20T18:50:57.000Z",
@@ -12989,6 +13024,53 @@
      "post": "https://x.com/SpaceX/status/2134762953823904135",
      "status": "planned",
      "at": "2026-12-21T21:00:00.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_10c1uy0",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "tanking_test",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-20T21:33:53.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+     "postedAt": "2026-12-20T21:33:53.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaA0xDZWMAAQpys.jpg",
+       "width": 662,
+       "height": 490,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T21:35:13.742Z",
+   "updatedAt": "2026-12-20T21:35:13.742Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T21:33:53.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134764246433239070",
+     "status": "happening",
+     "at": "2026-12-20T21:33:53.000Z",
      "windowStart": null,
      "windowEnd": null
     }

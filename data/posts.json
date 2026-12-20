@@ -17147,6 +17147,47 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134763865586139202",
+   "url": "https://x.com/efraser77/status/2134763865586139202",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@Blobifie https://t.co/7AbPfZCHDB\n\n@Blobifie: Booster 24 has been returned to the gigabay to have its engines, the LVSA, ICPS spacer, OSA, and orion stacked atop it ahead of Artemis III next year!! https://t.co/JLLw98b6Vl https://t.co/rAjneWcSwn",
+   "createdAt": "2026-12-20T21:32:22.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HaA0au9bgAAn8vB.jpg",
+     "width": 480,
+     "height": 270,
+     "type": "animated_gif",
+     "video": "https://video.twimg.com/tweet_video/HaA0au9bgAAn8vB.mp4"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134764246433239070",
+   "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Aborted during propellant load and SpaceX now targeting tomorrow Monday December 21st for Starship’s 16th flight. The 75-minute launch window opens at 3:00pm CT.\n\n📸NSF https://t.co/7lTQp9mui9 https://t.co/JTusI0MKDU\n\n@Flight2Starship: Propellant load of the Super Heavy booster and Starship is now underway!!!\n\n📸SpaceX https://t.co/NEPfVORAa8 https://t.co/USMJknxxSK",
+   "createdAt": "2026-12-20T21:33:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA0xDZWMAAQpys.jpg",
+     "width": 662,
+     "height": 490,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134749509208985677"
+   }
   }
  ]
 }
