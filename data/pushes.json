@@ -792,22 +792,6 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T09:50:12.996Z"
-  },
-  {
-   "eventId": "ev_1klut8p",
-   "news": null,
-   "type": "launch",
-   "flight": 16,
-   "status": "happening",
-   "rev": 0,
-   "level": "big",
-   "title": "🚀 Flight · Flight 16",
-   "body": "Liftoff! Flight 16 is on its way",
-   "link": "#/updates",
-   "at": "2026-12-20T17:05:15.007Z",
-   "sent": true,
-   "note": "sent to admin",
-   "sentAt": "2026-12-20T17:05:15.007Z"
   }
  ]
 }
