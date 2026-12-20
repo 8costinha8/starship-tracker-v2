@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T23:43:44.608Z",
+ "lastRunAt": "2026-12-20T23:45:15.677Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134796856324735061",
+ "sinceId": "2134797015779619222",
  "health": {
-  "lastRun": "2026-12-20T23:43:44.608Z",
-  "lastRunMs": 7715,
-  "lastSuccess": "2026-12-20T23:43:44.608Z",
+  "lastRun": "2026-12-20T23:45:15.677Z",
+  "lastRunMs": 4503,
+  "lastSuccess": "2026-12-20T23:45:15.677Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T23:40:16.074Z",
+  "fetchedAt": "2026-12-20T23:45:15.677Z",
   "launches": [
    {
     "flight": 16,
@@ -361,6 +361,18 @@
    "text": "@MadeInBot I bet the vehicle would be fine, but as you've seen with the SpaceX documentaries, they really like the data they get from the long range trackers, and cloud is not good for that.\n\n@MadeInBot: @NASASpaceflight Think they'll still go for it if POV stays around 55 percent?",
    "createdAt": "2026-12-20T17:53:15.000Z",
    "inReplyToUserId": "341678126",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134797015779619222",
+   "url": "https://x.com/CSI_Starbase/status/2134797015779619222",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@WR4NYGov Sure\n\n@WR4NYGov: @CSI_Starbase New boyfriend, but not public yet?",
+   "createdAt": "2026-12-20T23:44:05.000Z",
+   "inReplyToUserId": "108365454",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3238,7 +3250,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134796856324735061",
+  "all": "2134797015779619222",
   "Blobifie": "2134767906881937481",
   "elonmusk": "2134756778826990060"
  },
