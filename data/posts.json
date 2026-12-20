@@ -15492,6 +15492,30 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2134153867235623108"
    }
+  },
+  {
+   "id": "2134501887626129518",
+   "url": "https://x.com/Blobifie/status/2134501887626129518",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Welcome back Booster 7 ❤️‍🩹 https://t.co/fpVarFQLKV",
+   "createdAt": "2026-12-20T04:11:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ9GEe_aAAA4czi.png",
+     "width": 880,
+     "height": 791,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ9GGO2aAAAPbJH.jpg",
+     "width": 2048,
+     "height": 1362,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
