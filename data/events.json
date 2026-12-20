@@ -11638,6 +11638,92 @@
    "photoLock": false,
    "createdAt": "2026-12-20T14:36:58.268Z",
    "updatedAt": "2026-12-20T14:36:58.268Z"
+  },
+  {
+   "id": "ev_8z0ztz",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-22T15:15:00.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "statusFrom": "post",
+    "windowStart": "2026-12-22T15:15:00.000Z"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134678231726846202",
+     "postedAt": "2026-12-20T15:52:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134678231726846202",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T15:55:14.109Z",
+   "updatedAt": "2026-12-20T15:55:14.109Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T15:52:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134678231726846202",
+     "status": "planned",
+     "at": "2026-12-22T15:15:00.000Z",
+     "windowStart": "2026-12-22T15:15:00.000Z",
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_m14au",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-23T15:15:00.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "statusFrom": "post",
+    "windowStart": "2026-12-23T15:15:00.000Z"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134678236374175947",
+     "postedAt": "2026-12-20T15:52:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134678236374175947",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T15:55:14.109Z",
+   "updatedAt": "2026-12-20T15:55:14.109Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T15:52:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134678236374175947",
+     "status": "planned",
+     "at": "2026-12-23T15:15:00.000Z",
+     "windowStart": "2026-12-23T15:15:00.000Z",
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

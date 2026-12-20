@@ -15990,6 +15990,42 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2134535148200960227"
    }
+  },
+  {
+   "id": "2134678231726846202",
+   "url": "https://x.com/StarbaseInfos/status/2134678231726846202",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🏖️ NEW · Boca Chica Beach closure\n🕒 Dec 22, 9:15 AM → 9:00 PM CT\n🌐 Dec 22, 15:15 → Dec 23, 03:00 UTC\n⏳ Starts in 1d 23h\nBeach closures usually signal testing or a launch attempt.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/2dBOmBdbvZ",
+   "createdAt": "2026-12-20T15:52:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_mijMWoAA15Tw.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134678236374175947",
+   "url": "https://x.com/StarbaseInfos/status/2134678236374175947",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🏖️ NEW · Boca Chica Beach closure\n🕒 Dec 23, 9:15 AM → 9:00 PM CT\n🌐 Dec 23, 15:15 → Dec 24, 03:00 UTC\n⏳ Starts in 2d 23h\nBeach closures usually signal testing or a launch attempt.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/PNisxwuPes",
+   "createdAt": "2026-12-20T15:52:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_mi1wXMAAr7Cg.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
