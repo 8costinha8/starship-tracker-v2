@@ -12191,6 +12191,66 @@
    "photoLock": false,
    "createdAt": "2026-12-20T20:01:00.947Z",
    "updatedAt": "2026-12-20T20:01:00.947Z"
+  },
+  {
+   "id": "ev_jr10ky",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "launch",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T20:10:27.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134743252410814863",
+     "postedAt": "2026-12-20T20:10:27.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134743252410814863",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:11:18.116Z",
+   "updatedAt": "2026-12-20T20:11:18.116Z"
+  },
+  {
+   "id": "ev_1nk9nxd",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "launch",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T20:10:27.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134743252410814863",
+     "postedAt": "2026-12-20T20:10:27.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134743252410814863",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:11:18.116Z",
+   "updatedAt": "2026-12-20T20:11:18.116Z"
   }
  ]
 }

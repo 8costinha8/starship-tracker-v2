@@ -20241,6 +20241,70 @@
      "phase": null
     }
    ]
+  },
+  "2134743252410814863": {
+   "v": 1,
+   "at": "2026-12-20T20:11:18.116Z",
+   "drafts": [
+    {
+     "post": "2134743252410814863",
+     "photoOfThis": false,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "launch",
+     "status": "planned",
+     "place": null,
+     "from": null,
+     "at": "2026-12-20T20:10:27.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2134743252410814863",
+     "photoOfThis": false,
+     "vehicle": "B23",
+     "vehicleKind": "booster",
+     "type": "launch",
+     "status": "planned",
+     "place": null,
+     "from": null,
+     "at": "2026-12-20T20:10:27.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
