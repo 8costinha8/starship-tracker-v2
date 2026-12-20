@@ -9409,20 +9409,39 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2134486387630219721",
+     "postedAt": "2026-12-20T03:09:46.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2134486387630219721",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134479105554833408/img/IT5iLIE2c5u1gBkK.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134479105554833408/vid/avc1/1280x720/j6nWkXDh4m8H9Xbg.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "done"
     }
    ],
    "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2134201113167663104/img/lOVeStENEflfOIge.jpg",
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2134479105554833408/img/IT5iLIE2c5u1gBkK.jpg",
     "rank": 2,
-    "postedAt": "2026-12-19T08:18:36.000Z",
+    "postedAt": "2026-12-20T03:09:46.000Z",
     "credit": "RGVaerialphotos",
-    "creditUrl": "https://x.com/RGVaerialphotos/status/2134201721253658801",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2134486387630219721",
     "width": 3840,
     "height": 2160
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-19T17:20:12.416Z",
+   "updatedAt": "2026-12-20T03:10:14.144Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",
@@ -9928,12 +9947,39 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2134486387630219721",
+     "postedAt": "2026-12-20T03:09:46.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2134486387630219721",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134479105554833408/img/IT5iLIE2c5u1gBkK.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134479105554833408/vid/avc1/1280x720/j6nWkXDh4m8H9Xbg.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "done"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2134479105554833408/img/IT5iLIE2c5u1gBkK.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-20T03:09:46.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2134486387630219721",
+    "width": 3840,
+    "height": 2160
+   },
    "photoLock": false,
    "createdAt": "2026-12-18T15:30:15.894Z",
-   "updatedAt": "2026-12-19T14:35:16.857Z",
+   "updatedAt": "2026-12-20T03:10:14.144Z",
    "versions": [
     {
      "changedAt": "2026-12-18T15:20:51.000Z",
@@ -10976,6 +11022,40 @@
    "photoLock": false,
    "createdAt": "2026-12-20T01:25:16.558Z",
    "updatedAt": "2026-12-20T01:25:16.558Z"
+  },
+  {
+   "id": "ev_1fp93qe",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_date",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T21:00:00.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "net": "2026-12-20",
+    "official": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2134485340354203960",
+     "postedAt": "2026-12-20T03:05:36.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2134485340354203960",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "net": "2026-12-20",
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T03:10:14.144Z",
+   "updatedAt": "2026-12-20T03:10:14.144Z"
   }
  ]
 }

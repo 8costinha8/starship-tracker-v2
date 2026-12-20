@@ -15439,6 +15439,37 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134485340354203960",
+   "url": "https://x.com/NASASpaceflight/status/2134485340354203960",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@dpoddolphinpro @SpaceX Let the Falcon folk watch the Starship launch!\n\n@dpoddolphinpro: Sunday, Dec 20th, @SpaceX is targeting two launches just 33 seconds apart:\n\n20:59:27 UTC - Falcon 9 Starlink 15-21 / Vandenberg\n21:00:00 UTC - Starship Starlink 31-3 / Starbase https://t.co/VYLyKZNkUB",
+   "createdAt": "2026-12-20T03:05:36.000Z",
+   "inReplyToUserId": "1005528783598837764",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134486387630219721",
+   "url": "https://x.com/RGVaerialphotos/status/2134486387630219721",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Timelapse of Ship 43 arriving at the Launch Site and being stacked onto Booster 23 last night.\n\nT-18 hours https://t.co/pGbhMvuX3q",
+   "createdAt": "2026-12-20T03:09:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134479105554833408/img/IT5iLIE2c5u1gBkK.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134479105554833408/vid/avc1/1280x720/j6nWkXDh4m8H9Xbg.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
