@@ -15539,6 +15539,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134523213031870877",
+   "url": "https://x.com/StarbaseInfos/status/2134523213031870877",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ CANCELLED · Starbase road delay\nPad to Production\nWas: Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\nRemoved from the city's list before the window started.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/1lyPKZ85Ww",
+   "createdAt": "2026-12-20T05:36:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ9ZjRhWUAAR8GR.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

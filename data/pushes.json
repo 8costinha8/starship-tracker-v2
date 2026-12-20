@@ -714,6 +714,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T04:10:14.584Z"
+  },
+  {
+   "eventId": "ev_nk6216",
+   "news": null,
+   "type": "road_closure",
+   "flight": null,
+   "status": "cancelled",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure",
+   "body": "Road closure today cancelled",
+   "link": "#/updates",
+   "at": "2026-12-20T05:40:16.731Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T05:40:16.731Z"
   }
  ]
 }
