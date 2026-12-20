@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-20T07:45:13.259Z",
+ "lastRunAt": "2026-12-20T08:30:16.037Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134554415595950306",
  "health": {
-  "lastRun": "2026-12-20T07:45:13.259Z",
-  "lastRunMs": 13049,
-  "lastSuccess": "2026-12-20T07:45:13.259Z",
+  "lastRun": "2026-12-20T08:30:16.037Z",
+  "lastRunMs": 24471,
+  "lastSuccess": "2026-12-20T08:30:16.037Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T07:45:13.259Z",
+  "fetchedAt": "2026-12-20T08:30:16.037Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T07:20:34.904Z",
+  "fetchedAt": "2026-12-20T08:30:16.037Z",
   "articles": [
    {
     "id": 41514,
@@ -298,137 +298,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2134304496172093661",
-   "url": "https://x.com/NASASpaceflight/status/2134304496172093661",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "New episode is out: https://t.co/EzPZTaGTNR\n\n@SpaceX: Full and rapid reusability of rockets is one of the most daunting engineering challenges humanity has ever undertaken, where getting it right will open our pathway to the stars. \n\nWatch \"Don't Panic\" and go alongside the team who is making it possible. https://t.co/epcfM0lcfQ",
-   "createdAt": "2026-12-19T15:07:00.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": {
-    "handle": "SpaceX",
-    "url": "https://x.com/SpaceX/status/2134303024361390398"
-   }
-  },
-  {
-   "id": "2134322845324808310",
-   "url": "https://x.com/elonmusk/status/2134322845324808310",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "Next episode of the @SpaceX documentary: Catching the Ship! https://t.co/0rE9iIhPNi\n\n@SpaceX: Full and rapid reusability of rockets is one of the most daunting engineering challenges humanity has ever undertaken, where getting it right will open our pathway to the stars. \n\nWatch \"Don't Panic\" and go alongside the team who is making it possible. https://t.co/epcfM0lcfQ",
-   "createdAt": "2026-12-19T16:19:54.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": {
-    "handle": "SpaceX",
-    "url": "https://x.com/SpaceX/status/2134303024361390398"
-   }
-  },
-  {
-   "id": "2134362757667623243",
-   "url": "https://x.com/NASASpaceflight/status/2134362757667623243",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@BCCarCounters Looking forward to this!\n\n@BCCarCounters: Just saw #DunePartThree - Jesus Christ what a masterpiece",
-   "createdAt": "2026-12-19T18:58:30.000Z",
-   "inReplyToUserId": "1290748611387695106",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134379847023542734",
-   "url": "https://x.com/NASASpaceflight/status/2134379847023542734",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "And YT:\nhttps://t.co/tZ5URwRU1Y",
-   "createdAt": "2026-12-19T20:06:25.000Z",
-   "inReplyToUserId": "21292523",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2134424427047616618",
-   "url": "https://x.com/NASASpaceflight/status/2134424427047616618",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@brotherdarul @elonmusk It does make sense given Sunday's forecast.\n\n@brotherdarul: @NASASpaceflight @elonmusk Elon's out here breaking news, I guess.",
-   "createdAt": "2026-12-19T23:03:33.000Z",
-   "inReplyToUserId": "1586007364301426690",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134430444959486076",
-   "url": "https://x.com/VickiCocks15/status/2134430444959486076",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "Hmm...SpaceX website still counting down for tomorrow... https://t.co/vvRyIddS7Y",
-   "createdAt": "2026-12-19T23:27:28.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HZ8FHEXWgAENDBO.jpg",
-     "width": 1012,
-     "height": 638,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2134431161677914284",
-   "url": "https://x.com/NASASpaceflight/status/2134431161677914284",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@asherbphotos Going to be a fair few opportunities!\n\n@asherbphotos: @NASASpaceflight Man, I was just getting back home tonight and was going to go see it tomorrow, guess I’ll wait a little while longer 😢",
-   "createdAt": "2026-12-19T23:30:19.000Z",
-   "inReplyToUserId": "1725849107703468032",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134528652817895782",
-   "url": "https://x.com/CSI_Starbase/status/2134528652817895782",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "It’s a weird feeling when you have something in the works but can’t talk about it.",
-   "createdAt": "2026-12-20T05:57:43.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2134539376784982415",
-   "url": "https://x.com/CSI_Starbase/status/2134539376784982415",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@Arkshol93 It does\n\n@Arkshol93: @CSI_Starbase Idk if this counts as vagueposting tbh",
-   "createdAt": "2026-12-20T06:40:19.000Z",
-   "inReplyToUserId": "1487536091020382220",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134539426885988521",
-   "url": "https://x.com/CSI_Starbase/status/2134539426885988521",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@SeanChTw Doubt that lol\n\n@SeanChTw: @CSI_Starbase I know what it is.",
-   "createdAt": "2026-12-20T06:40:31.000Z",
-   "inReplyToUserId": "1447160151962750977",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-19",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-20",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
