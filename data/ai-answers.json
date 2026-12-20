@@ -19933,6 +19933,76 @@
      "phase": null
     }
    ]
+  },
+  "2134733556551434434": {
+   "v": 1,
+   "at": "2026-12-20T19:35:15.677Z",
+   "drafts": [
+    {
+     "post": "2134733556551434434",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "planned",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-20T19:31:55.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2134734172568924500": {
+   "v": 1,
+   "at": "2026-12-20T19:35:15.677Z",
+   "drafts": [
+    {
+     "post": "2134734172568924500",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-20T19:34:22.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "tank_farm",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

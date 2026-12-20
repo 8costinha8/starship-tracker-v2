@@ -16354,6 +16354,45 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134690093210194324"
    }
+  },
+  {
+   "id": "2134733556551434434",
+   "url": "https://x.com/Blobifie/status/2134733556551434434",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "We are just 1.5 hours away from launch and spaceX has confirmed they are still go despite there being only a 45% chance of launching today! https://t.co/hdn1Ofg6Wd https://t.co/XLq5NapRB8\n\n@Blobifie: The sun has risen on starbase ahead of Starship's 16th flight!!\n\nThough you wouldnt know because you cant see jack shit 😭 https://t.co/tazuzLfIXc https://t.co/bN6w5EtBEU",
+   "createdAt": "2026-12-20T19:31:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAYr9wbYAAxHw7.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134635340522831955"
+   }
+  },
+  {
+   "id": "2134734172568924500",
+   "url": "https://x.com/TrackingTheSB/status/2134734172568924500",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The Tank Farm is spooling up ahead of launch today at 3:01 PM CST.\n\nFollow Our Journey: https://t.co/UqJI1NQiUk\n\n📸 NSF | Space Coast Live | https://t.co/8fLDANceJU\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/8FPWNYIV1H",
+   "createdAt": "2026-12-20T19:34:22.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAXr1abEAAH3cv.jpg",
+     "width": 988,
+     "height": 576,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
