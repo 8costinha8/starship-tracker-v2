@@ -20750,6 +20750,51 @@
      "phase": null
     }
    ]
+  },
+  "2134750199331635670": {
+   "v": 1,
+   "at": "2026-12-20T20:40:13.454Z",
+   "drafts": []
+  },
+  "2134750340537065903": {
+   "v": 1,
+   "at": "2026-12-20T20:40:13.454Z",
+   "drafts": [
+    {
+     "post": "2134750340537065903",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "tanking_test",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-20T20:38:37.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2134750602529775668": {
+   "v": 1,
+   "at": "2026-12-20T20:40:13.454Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

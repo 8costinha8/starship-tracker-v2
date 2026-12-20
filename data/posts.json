@@ -16732,6 +16732,56 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134745296114475334"
    }
+  },
+  {
+   "id": "2134750199331635670",
+   "url": "https://x.com/Blobifie/status/2134750199331635670",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@skylynyan You gotta go back after launch and watch it because it was like a movie trailer\n\n@skylynyan: @Blobifie i missed it 💔",
+   "createdAt": "2026-12-20T20:38:03.000Z",
+   "inReplyToUserId": "1996343166107262976",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134750340537065903",
+   "url": "https://x.com/NASASpaceflight/status/2134750340537065903",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Here we go, prop loading in work!\n\nhttps://t.co/XNLB6fFEbB https://t.co/nZyvgbT3mK",
+   "createdAt": "2026-12-20T20:38:37.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134750290976862208/img/LRxA3O4y3zp2izxm.jpg",
+     "width": 1344,
+     "height": 756,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134750290976862208/vid/avc1/1344x756/igXj5J_C4nG71UPF.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134750602529775668",
+   "url": "https://x.com/SpaceX/status/2134750602529775668",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Several of the Raptor engines that returned on Starship 42 have already been fired again at our McGregor test site to gather data about reuse https://t.co/MN3HAoOq9R",
+   "createdAt": "2026-12-20T20:39:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134750528110301184/img/d56Ts-avparCYLjF.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134750528110301184/vid/avc1/1280x720/x7JC6K6TFeRREhbP.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
