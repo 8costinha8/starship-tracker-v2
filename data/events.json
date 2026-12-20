@@ -12152,12 +12152,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2134745911121281220",
+     "postedAt": "2026-12-20T20:21:01.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2134745911121281220",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T18:55:28.445Z",
-   "updatedAt": "2026-12-20T20:19:16.875Z",
+   "updatedAt": "2026-12-20T20:21:26.052Z",
    "versions": [
     {
      "changedAt": "2026-12-20T18:50:57.000Z",

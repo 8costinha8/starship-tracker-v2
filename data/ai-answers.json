@@ -20484,6 +20484,41 @@
    "v": 1,
    "at": "2026-12-20T20:19:16.875Z",
    "drafts": []
+  },
+  "2134745911121281220": {
+   "v": 1,
+   "at": "2026-12-20T20:21:26.052Z",
+   "drafts": [
+    {
+     "post": "2134745911121281220",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "tanking_test",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-20T20:21:01.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

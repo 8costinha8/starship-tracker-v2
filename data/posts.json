@@ -16631,6 +16631,24 @@
    ],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134745911121281220",
+   "url": "https://x.com/RGVaerialphotos/status/2134745911121281220",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "SpaceX is go for prop load. T-50 minutes.\n\nJoin our live coverage at https://t.co/lY8XAksVQz https://t.co/Yuq6wrcX6Z",
+   "createdAt": "2026-12-20T20:21:01.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAj3K8WIAA8O7t.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
