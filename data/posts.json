@@ -16678,6 +16678,25 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134749114353009114",
+   "url": "https://x.com/SpaceX/status/2134749114353009114",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Building off the first ever successful return and catch of Starship, this flight will attempt to return and catch both Starship and the Super Heavy booster at the launch site https://t.co/iPc6KLAWik",
+   "createdAt": "2026-12-20T20:33:45.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134748909507371008/img/8Y5x5HGrwyV40PyF.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134748909507371008/vid/avc1/1280x720/8z-PxV0dQkXQ9AIa.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

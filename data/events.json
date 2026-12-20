@@ -12429,6 +12429,38 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_jrqfab",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "mission_plan",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T20:33:45.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "what": "catch both Starship and booster"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134749114353009114",
+     "postedAt": "2026-12-20T20:33:45.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134749114353009114",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:34:24.892Z",
+   "updatedAt": "2026-12-20T20:34:24.892Z"
   }
  ]
 }
