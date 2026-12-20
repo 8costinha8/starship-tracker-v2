@@ -16572,6 +16572,24 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2134709791477952657"
    }
+  },
+  {
+   "id": "2134744848553202063",
+   "url": "https://x.com/Blobifie/status/2134744848553202063",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Starship teams be like \"yeah thats good enough visibility for a catch, go ahead with the launch!\" https://t.co/XxXbJ43nE7",
+   "createdAt": "2026-12-20T20:16:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAjAGYacAEXugs.png",
+     "width": 1102,
+     "height": 718,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
