@@ -18647,6 +18647,41 @@
      "phase": null
     }
    ]
+  },
+  "2134554415595950306": {
+   "v": 1,
+   "at": "2026-12-20T07:45:13.259Z",
+   "drafts": [
+    {
+     "post": "2134554415595950306",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "happening",
+     "place": "production_site",
+     "from": "masseys",
+     "at": "2026-12-20T05:59:00.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
