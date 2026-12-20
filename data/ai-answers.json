@@ -20934,6 +20934,46 @@
      "phase": null
     }
    ]
+  },
+  "2134751975048925265": {
+   "v": 1,
+   "at": "2026-12-20T20:50:11.447Z",
+   "drafts": [
+    {
+     "post": "2134751975048925265",
+     "photoOfThis": true,
+     "vehicle": "B23",
+     "vehicleKind": "booster",
+     "type": "landing",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-20T20:45:07.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": "lost",
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2134752616223773053": {
+   "v": 1,
+   "at": "2026-12-20T20:50:11.447Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

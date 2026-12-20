@@ -16855,6 +16855,43 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134751975048925265",
+   "url": "https://x.com/Blobifie/status/2134751975048925265",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The booster team watching the sky light up over pad-2 as B23 starts its landing burn only to see chunks of metal rain out of the clouds (This is their 6th V3 booster failure) https://t.co/YJL8g7Ta8H",
+   "createdAt": "2026-12-20T20:45:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134751357588709377/img/5MQoDrMtLeRr1hne.jpg",
+     "width": 1080,
+     "height": 768,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134751357588709377/vid/avc1/1012x720/pzpqiAtgvK7sAnBt.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134752616223773053",
+   "url": "https://x.com/TrackingTheSB/status/2134752616223773053",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 23’s liquid methane (CH4) tank has a visible frost line.\n\nAlso, Ship 43's liquid methane (CH4) tank has a visible frost line, meaning all four main tanks aboard the Flight 16 stack are actively being loaded.\n\nFollow Our Journey: https://t.co/hEaXIxmDGh\n\n📸NSF | Starbase Live | https://t.co/CAVBNbNjq1\n\n#Tracking ⁠#Starship #Starbase #SpaceX",
+   "createdAt": "2026-12-20T20:47:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAqDB4W8AAz2nh.jpg",
+     "width": 655,
+     "height": 314,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
