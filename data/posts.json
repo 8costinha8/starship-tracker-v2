@@ -15746,6 +15746,43 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134254619446407282"
    }
+  },
+  {
+   "id": "2134586185267724737",
+   "url": "https://x.com/LabPadre/status/2134586185267724737",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "Booster 24 rolled back to the Florida Gigabay https://t.co/8yxKvxCaYS",
+   "createdAt": "2026-12-20T09:46:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/ext_tw_video_thumb/2134586174341566464/pu/img/nolDJzRy9BlJtnqu.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/ext_tw_video/2134586174341566464/pu/vid/avc1/1280x720/tPrRz6Z7llo6cRns.mp4?tag=12"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134586631071969591",
+   "url": "https://x.com/StarbaseInfos/status/2134586631071969591",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Starbase road delay\nMasseys to Production\nWas: Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\nRemoved from the city's list 11 min before the scheduled end.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/DYCtiqJiEf",
+   "createdAt": "2026-12-20T09:48:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ-TOsLXoAAKcpM.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

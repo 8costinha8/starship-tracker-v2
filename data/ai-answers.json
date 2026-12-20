@@ -18796,6 +18796,76 @@
      "phase": null
     }
    ]
+  },
+  "2134586185267724737": {
+   "v": 1,
+   "at": "2026-12-20T09:50:12.996Z",
+   "drafts": [
+    {
+     "post": "2134586185267724737",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "done",
+     "place": "gigabay_florida",
+     "from": null,
+     "at": "2026-12-20T09:46:19.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2134586631071969591": {
+   "v": 1,
+   "at": "2026-12-20T09:50:12.996Z",
+   "drafts": [
+    {
+     "post": "2134586631071969591",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "cancelled",
+     "place": "production_site",
+     "from": "masseys",
+     "at": "2026-12-20T09:48:06.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

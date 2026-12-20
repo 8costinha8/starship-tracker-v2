@@ -10379,9 +10379,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "happening",
+   "status": "done",
    "place": "production_site",
-   "at": "2026-12-20T05:59:00.000Z",
+   "at": "2026-12-20T09:48:06.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -10508,12 +10508,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134586631071969591",
+     "postedAt": "2026-12-20T09:48:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134586631071969591",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ-TOsLXoAAKcpM.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T02:20:13.282Z",
-   "updatedAt": "2026-12-20T07:45:13.259Z",
+   "updatedAt": "2026-12-20T09:50:12.996Z",
    "versions": [
     {
      "changedAt": "2026-12-19T02:08:05.000Z",
@@ -10568,6 +10586,14 @@
      "post": "https://x.com/StarbaseInfos/status/2134530256333627741",
      "status": "happening",
      "at": "2026-12-20T05:59:00.000Z",
+     "windowStart": "2026-12-20T05:59:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T09:48:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134586631071969591",
+     "status": "done",
+     "at": "2026-12-20T09:48:06.000Z",
      "windowStart": "2026-12-20T05:59:00.000Z",
      "windowEnd": null
     }
@@ -11327,9 +11353,9 @@
    "vehicle": "B24",
    "vehicleKind": "booster",
    "type": "move",
-   "status": "happening",
+   "status": "done",
    "place": "gigabay_florida",
-   "at": "2026-12-20T07:22:54.000Z",
+   "at": "2026-12-20T09:46:19.000Z",
    "atPrecision": "minute",
    "flight": 17,
    "detail": {
@@ -11355,18 +11381,45 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2134586185267724737",
+     "postedAt": "2026-12-20T09:46:19.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2134586185267724737",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/ext_tw_video_thumb/2134586174341566464/pu/img/nolDJzRy9BlJtnqu.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/ext_tw_video/2134586174341566464/pu/vid/avc1/1280x720/tPrRz6Z7llo6cRns.mp4?tag=12"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T07:25:10.904Z",
-   "updatedAt": "2026-12-20T07:25:10.904Z",
+   "updatedAt": "2026-12-20T09:50:12.996Z",
    "versions": [
     {
      "changedAt": "2026-12-20T07:22:54.000Z",
      "post": "https://x.com/efraser77/status/2134550090295718392",
      "status": "happening",
      "at": "2026-12-20T07:22:54.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T09:46:19.000Z",
+     "post": "https://x.com/LabPadre/status/2134586185267724737",
+     "status": "done",
+     "at": "2026-12-20T09:46:19.000Z",
      "windowStart": null,
      "windowEnd": null
     }

@@ -776,6 +776,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T09:30:12.763Z"
+  },
+  {
+   "eventId": "ev_1c84g71",
+   "news": "travel|B24|gigabay_florida",
+   "type": "move",
+   "flight": 17,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 17",
+   "body": "Booster 24 arrived at Gigabay",
+   "link": "#/road/17/B24",
+   "at": "2026-12-20T09:50:12.996Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T09:50:12.996Z"
   }
  ]
 }
