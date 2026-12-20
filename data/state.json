@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T19:50:14.742Z",
+ "lastRunAt": "2026-12-20T20:00:15.250Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134737537792876785",
+ "sinceId": "2134740220591677848",
  "health": {
-  "lastRun": "2026-12-20T19:50:14.742Z",
-  "lastRunMs": 4129,
-  "lastSuccess": "2026-12-20T19:50:14.742Z",
+  "lastRun": "2026-12-20T20:00:15.250Z",
+  "lastRunMs": 28307,
+  "lastSuccess": "2026-12-20T20:00:15.250Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T19:50:14.742Z",
+  "fetchedAt": "2026-12-20T20:00:15.250Z",
   "launches": [
    {
     "flight": 16,
@@ -180,7 +180,7 @@
      }
     ],
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-    "net": "2026-12-20T21:01:29Z",
+    "net": "2026-12-20T21:10:45Z",
     "precision": "second",
     "status": "Go",
     "version": "V3",
@@ -3238,7 +3238,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134737537792876785",
+  "all": "2134740220591677848",
   "Blobifie": "2134733556551434434",
   "elonmusk": "2134429297074925976"
  },

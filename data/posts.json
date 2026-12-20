@@ -16430,6 +16430,31 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134739827387994426",
+   "url": "https://x.com/NASASpaceflight/status/2134739827387994426",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Now 15:10 Central. 10 mins into the window. https://t.co/SrzM4Qa8MV\n\n@TrackingTheSB: The Tank Farm is spooling up ahead of launch today at 3:01 PM CST.\n\n📸 NSF | Starbase Live | https://t.co/PX4wBcoGos\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/odMZZvZ6k5",
+   "createdAt": "2026-12-20T19:56:51.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "TrackingTheSB",
+    "url": "https://x.com/TrackingTheSB/status/2134734669849473152"
+   }
+  },
+  {
+   "id": "2134740220591677848",
+   "url": "https://x.com/SpaceX/status/2134740220591677848",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Now targeting 3:10 p.m. CT for Starship Flight 16. Webcast will go live ~40 minutes ahead of liftoff → https://t.co/aG34jzWMHu",
+   "createdAt": "2026-12-20T19:58:24.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
