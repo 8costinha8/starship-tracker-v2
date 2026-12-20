@@ -12795,12 +12795,23 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "done"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2134756778826990060",
+     "postedAt": "2026-12-20T21:04:12.000Z",
+     "credit": "elonmusk",
+     "creditUrl": "https://x.com/elonmusk/status/2134756778826990060",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": null,
+     "status": "cancelled"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T20:55:13.586Z",
-   "updatedAt": "2026-12-20T20:55:13.586Z",
+   "updatedAt": "2026-12-20T21:05:16.083Z",
    "versions": [
     {
      "changedAt": "2026-12-20T20:52:06.000Z",

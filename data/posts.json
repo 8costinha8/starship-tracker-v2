@@ -17031,6 +17031,31 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134756613772951662",
+   "url": "https://x.com/Blobifie/status/2134756613772951662",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Looks like spaceX has been taking some of S42's tiles and replacing them with new ones 😭 https://t.co/Y7vOM6yFy7\n\n@TheAstroN8: Hey there, 42! https://t.co/JczJSqRgQB",
+   "createdAt": "2026-12-20T21:03:33.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "TheAstroN8",
+    "url": "https://x.com/TheAstroN8/status/2134680586120036647"
+   }
+  },
+  {
+   "id": "2134756778826990060",
+   "url": "https://x.com/elonmusk/status/2134756778826990060",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Postponing Starship launch to tomorrow. \n\nSeveral issues today, including questionable weather, some ships too close to flight path and launchpad glitches, make it prudent to push the date.",
+   "createdAt": "2026-12-20T21:04:12.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
