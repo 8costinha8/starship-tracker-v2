@@ -16782,6 +16782,79 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134750987311267919",
+   "url": "https://x.com/TrackingTheSB/status/2134750987311267919",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 23’s liquid oxygen (LOX) tank has a visible frost line beginning the propellant loading process on both vehicles.\n\nFollow Our Journey: https://t.co/b1ZNQAwPwk\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/MPynzCvB0T",
+   "createdAt": "2026-12-20T20:41:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAopzNWYAEbtkj.jpg",
+     "width": 652,
+     "height": 313,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134751559422550370",
+   "url": "https://x.com/LabPadre/status/2134751559422550370",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "At T-00:36:33 SpaceX has started propellant loading onto the Starship vehicle, beginning with LOX loading on Booster 23. 📸 Rover 3.0 Cam https://t.co/3ObErvgiek",
+   "createdAt": "2026-12-20T20:43:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaApOxfWQAAm7MC.jpg",
+     "width": 1919,
+     "height": 1079,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134751670328336630",
+   "url": "https://x.com/SpaceX/status/2134751670328336630",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "The Super Heavy booster supporting the first Starship launch in Florida arrived in the Space Coast earlier this month. Learn how teams in Florida are preparing to launch the world’s most powerful rocket https://t.co/xmB7duGxgl",
+   "createdAt": "2026-12-20T20:43:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134749209605570561/img/PjBZQg2qRFZgfQth.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134749209605570561/vid/avc1/1280x720/IAt9E09I4wMp7HDx.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134751934569709857",
+   "url": "https://x.com/TrackingTheSB/status/2134751934569709857",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43's liquid oxygen (LOX) tank has a visible frost line.\n\nFollow Our Journey: https://t.co/b1ZNQAwPwk\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/cjFziYgLty",
+   "createdAt": "2026-12-20T20:44:57.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaApZ6_XQAAXQdD.jpg",
+     "width": 658,
+     "height": 364,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
