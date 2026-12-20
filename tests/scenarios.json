@@ -13696,6 +13696,76 @@
           }
         ]
       }
+    },
+    {
+      "name": "guards: a livestream title hours before T-0 is not liftoff",
+      "fn": "guardCases",
+      "now": "2026-12-20T17:05:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "launchNet": "2026-12-20T21:01:29Z",
+        "cases": [
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-20T17:02:32Z"
+          },
+          {
+            "type": "launch",
+            "status": "done",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-20T17:02:32Z"
+          },
+          {
+            "type": "launch",
+            "status": "planned",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-20T17:02:32Z"
+          },
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 17,
+            "place": "pad_2",
+            "at": "2026-12-20T17:02:32Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "guards: liftoff near T-0 is merged",
+      "fn": "guardCases",
+      "now": "2026-12-20T20:50:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "launchNet": "2026-12-20T21:01:29Z",
+        "cases": [
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-20T20:49:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          false
+        ]
+      }
     }
   ]
 }
