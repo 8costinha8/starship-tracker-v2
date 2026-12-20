@@ -17200,6 +17200,39 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134767600584581142",
+   "url": "https://x.com/Blobifie/status/2134767600584581142",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Starship is now venting ahead of its planned explosion https://t.co/8kB53CRBqf https://t.co/UTfRMubGek\n\n@Blobifie: The vehicles frost lines havent moved an inch except for the boosters methane tank??? 😭 https://t.co/ZJkHvWtPtn https://t.co/II0nChk4iF",
+   "createdAt": "2026-12-20T21:47:12.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA3vvpbYAA9KF-.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134761699823768021"
+   }
+  },
+  {
+   "id": "2134767906881937481",
+   "url": "https://x.com/Blobifie/status/2134767906881937481",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Echo5550 soucce is barbique sawce to put on saucse roll\n\n@Echo5550: This means S42 will be transported to Florida to fly on top of B24 as the first stack departing from Florida.\n\nMy source? Idk what that is https://t.co/DU9ZDL3qNQ",
+   "createdAt": "2026-12-20T21:48:25.000Z",
+   "inReplyToUserId": "1744529279201824768",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
