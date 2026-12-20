@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { BACK_ICON } from "./Header.jsx";
-import { Section, RoadPost, Chip, SourceLink } from "./RoadCards.jsx";
+import { Section, RoadPost, Chip, SourceLink, cardTap } from "./RoadCards.jsx";
 import { milestoneVars, reduceMotion } from "./theme.js";
 import { T, fill, agoText, ukTime, mainSource } from "./live.js";
 import { sinceLabel } from "../core/index.mjs";
@@ -19,7 +19,7 @@ function UpdatesList({ groups, onRoad, flight }) {
         <React.Fragment key={g.day}>
           <div className="fdiv"><span><b>{g.day}</b></span></div>
           {g.items.map((it, i) => (
-            <article key={i} className="post post-done upd-row" style={milestoneVars(it.milestone)} data-entry={it.event ? it.event.id : undefined}>
+            <article key={i} onClick={cardTap} className="post post-done upd-row post-tap" style={milestoneVars(it.milestone)} data-entry={it.event ? it.event.id : undefined}>
               <div className="post-top"><Chip milestone={it.milestone} /><span className="post-date">{ukTime(it.at)}</span></div>
               <p className="post-text">{it.text}</p>
               <div className="card-foot"><SourceLink url={(mainSource(it.event) || {}).url} /></div>

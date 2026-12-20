@@ -25,6 +25,16 @@ export function SourceLink({ url }) {
   return <div className="xm-foot post-credit src-link"><a href={url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}><span className="sl-t">{isX(url) ? T.viewOnX : T.viewSource}</span>{LINK}</a></div>;
 }
 
+/** Tap anywhere on a card (20 Dec, Bernardo): opens or closes its Earlier updates, or opens its post when it has none.
+ * Links, the Earlier updates word and the list keep their own taps (the list stops its clicks from reaching the card). */
+export function cardTap(e) {
+  if (e.target.closest("a, summary") || (window.getSelection && String(window.getSelection()))) return;
+  const d = e.currentTarget.querySelector("details.feed-bu");
+  if (d) { d.open = !d.open; return; }
+  const a = e.currentTarget.querySelector(".src-link a");
+  if (a) a.click();
+}
+
 /** Earlier updates (14 Dec; timeline 19 Dec): one item's changes, newest first. Each row: date over time, a dot on a line, what happened,
  * and an arrow; the whole row opens its post. Time only when known (hour/minute); a row with no time on record keeps its pattern line. Rows end without a full stop, like the timeline lines. */
 function HistRow({ h }) {
@@ -59,9 +69,9 @@ export function RoadPost({ c, hl }) {
   const done = (["step", "implied", "event", "journey"].includes(c.kind) || c.confirmed) && !c.aborted; // General cards glow once their news is in: date confirmed, licence granted, airspace notice posted (19 Dec)
   const date = ev ? whenText(ev.at, ev.atPrecision) : c.date || "";
   const photo = c.photo !== undefined ? c.photo : ev && ev.photo, slim = !(photo && (photo.placeholder || photo.url));
-  const link = ev && main && <SourceLink url={main.url} />;
+  const link = ev && main && <SourceLink url={main.url} />, tap = !!(link || (c.history && c.history.length));
   return (
-    <article className={"post" + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (slim ? " post-slim" + (c.history && c.history.length && !date ? " slim-bu-top" : "") : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
+    <article onClick={tap ? cardTap : undefined} className={"post" + (tap ? " post-tap" : "") + (c.kind === "next" ? " post-next" : done ? " post-done" : "") + (slim ? " post-slim" + (c.history && c.history.length && !date ? " slim-bu-top" : "") : "") + (hl ? " hl" : "")} style={milestoneVars(c.milestone, done)}
       data-ms={c.milestone} data-step={c.type || undefined} data-entry={ev ? ev.id : undefined}>
       <div className="post-top"><Chip milestone={c.milestone} />{date && <span className="post-date">{date}</span>}</div>
       {slim ? <>

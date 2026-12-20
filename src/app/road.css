@@ -255,3 +255,4 @@ button.rev-pill { font: inherit; text-align: left; width: 100%; cursor: pointer;
 .post-slim > .slim-foot > .buildup.feed-bu { margin-top: 0; }
 .st .post-slim > .slim-foot > .buildup.feed-bu > summary { min-height: 24px; font-size: 12.5px; }
 .st .post-slim.slim-bu-top > .slim-foot > .buildup.feed-bu > summary { position: absolute; top: 11px; right: 12px; padding: 0; }
+.post.post-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
