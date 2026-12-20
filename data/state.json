@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T17:05:15.007Z",
+ "lastRunAt": "2026-12-20T17:07:26.704Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134696039198408893",
+ "sinceId": "2134696873201951105",
  "health": {
-  "lastRun": "2026-12-20T17:05:15.007Z",
-  "lastRunMs": 26589,
-  "lastSuccess": "2026-12-20T17:05:15.007Z",
+  "lastRun": "2026-12-20T17:07:26.704Z",
+  "lastRunMs": 466,
+  "lastSuccess": "2026-12-20T17:07:26.704Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -322,6 +322,17 @@
      "type": "photo"
     }
    ],
+   "quoted": null
+  },
+  {
+   "id": "2134696873201951105",
+   "url": "https://x.com/NASASpaceflight/status/2134696873201951105",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And YT:\nhttps://t.co/XNLB6fF6m3",
+   "createdAt": "2026-12-20T17:06:09.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
    "quoted": null
   }
  ],
@@ -3197,7 +3208,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134696039198408893",
+  "all": "2134696873201951105",
   "Blobifie": "2134659041452564507",
   "elonmusk": "2134429297074925976"
  },
