@@ -15383,6 +15383,62 @@
     "handle": "RocketRanchTX",
     "url": "https://x.com/RocketRanchTX/status/2134399333025878337"
    }
+  },
+  {
+   "id": "2134458996128121208",
+   "url": "https://x.com/efraser77/status/2134458996128121208",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Starbase holiday parade, caught but the one and only @CeaserG33 https://t.co/1Mk5SzCoZy",
+   "createdAt": "2026-12-20T01:20:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134458802602971136/img/MFaToZw7tvfTpaUE.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134458802602971136/vid/avc1/1280x720/rPT7FFZh6Gw0piU4.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134459230656864631",
+   "url": "https://x.com/SpaceX/status/2134459230656864631",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "SpaceX Cape team has conducted the first propellant loading operation with Super Heavy Booster 24 on the Starship pad at LC-39A. The booster will now return to the Gigabay in Florida for engine installs ahead of a planned static fire in January https://t.co/13DVCL5V00",
+   "createdAt": "2026-12-20T01:21:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134458485278404608/img/y9mVmST8SppzTU9H.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134458485278404608/vid/avc1/1280x720/OyqN3s7TC8If4vTG.mp4"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ8esvrWoAAAMss.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ8euVkXkAAGC7x.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HZ8ewHeWYAAsECQ.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

@@ -8477,12 +8477,57 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134459230656864631",
+     "postedAt": "2026-12-20T01:21:51.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134459230656864631",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134458485278404608/img/y9mVmST8SppzTU9H.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134458485278404608/vid/avc1/1280x720/OyqN3s7TC8If4vTG.mp4"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ8esvrWoAAAMss.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ8euVkXkAAGC7x.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HZ8ewHeWYAAsECQ.jpg",
+       "width": 3000,
+       "height": 2000,
+       "type": "photo"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "done"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2134458485278404608/img/y9mVmST8SppzTU9H.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-20T01:21:51.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2134459230656864631",
+    "width": 1920,
+    "height": 1080
+   },
    "photoLock": false,
    "createdAt": "2026-12-17T09:15:13.992Z",
-   "updatedAt": "2026-12-20T00:35:12.511Z",
+   "updatedAt": "2026-12-20T01:25:16.558Z",
    "versions": [
     {
      "changedAt": "2026-12-17T09:04:08.000Z",
@@ -10898,6 +10943,39 @@
    "photoLock": false,
    "createdAt": "2026-12-19T23:10:11.618Z",
    "updatedAt": "2026-12-19T23:10:11.618Z"
+  },
+  {
+   "id": "ev_1ikth0s",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "return_for_work",
+   "status": "planned",
+   "place": "gigabay_florida",
+   "at": "2026-12-20T01:21:51.000Z",
+   "atPrecision": "by",
+   "flight": 17,
+   "detail": {
+    "from": "lc39a",
+    "reason": "engine_work"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134459230656864631",
+     "postedAt": "2026-12-20T01:21:51.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134459230656864631",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T01:25:16.558Z",
+   "updatedAt": "2026-12-20T01:25:16.558Z"
   }
  ]
 }
