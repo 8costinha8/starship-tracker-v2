@@ -888,6 +888,38 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T21:35:13.742Z"
+  },
+  {
+   "eventId": "ev_2rmjp7",
+   "news": null,
+   "type": "road_closure",
+   "flight": 16,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure · Flight 16",
+   "body": "Road closure tomorrow for a launch",
+   "link": "#/updates",
+   "at": "2026-12-20T22:10:31.036Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T22:10:31.036Z"
+  },
+  {
+   "eventId": "ev_7h2eai",
+   "news": null,
+   "type": "airspace_notice",
+   "flight": 16,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "✈️ Airspace · Flight 16",
+   "body": "Airspace closures posted tomorrow for a launch",
+   "link": "#/updates",
+   "at": "2026-12-20T22:10:31.036Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T22:10:31.036Z"
   }
  ]
 }

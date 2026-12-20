@@ -2435,12 +2435,25 @@
      "net": "2026-12-21",
      "netAt": "2026-12-21T21:00:00.000Z",
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "postedAt": "2026-12-20T22:07:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-21",
+     "netAt": "2026-12-21T21:00:00.000Z",
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-20T21:35:13.742Z",
+   "updatedAt": "2026-12-20T22:10:31.036Z",
    "rev": 3
   },
   {
@@ -13134,6 +13147,133 @@
      "post": "https://x.com/Flight2Starship/status/2134764246433239070",
      "status": "happening",
      "at": "2026-12-20T21:33:53.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1qxecn8",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-20T22:07:05.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "postedAt": "2026-12-20T22:07:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T22:10:31.036Z",
+   "updatedAt": "2026-12-20T22:10:31.036Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T22:07:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "status": "happening",
+     "at": "2026-12-20T22:07:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_2rmjp7",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-21",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "postedAt": "2026-12-20T22:07:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T22:10:31.036Z",
+   "updatedAt": "2026-12-20T22:10:31.036Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T22:07:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "status": "planned",
+     "at": "2026-12-21",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_7h2eai",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "airspace_notice",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-21",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "postedAt": "2026-12-20T22:07:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T22:10:31.036Z",
+   "updatedAt": "2026-12-20T22:10:31.036Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T22:07:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134772603667485132",
+     "status": "planned",
+     "at": "2026-12-21",
      "windowStart": null,
      "windowEnd": null
     }
