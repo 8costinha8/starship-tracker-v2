@@ -9581,7 +9581,7 @@
    "type": "road_closure",
    "status": "happening",
    "place": "highway_4",
-   "at": "2026-12-20T16:39:13.000Z",
+   "at": "2026-12-20T18:50:57.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -9659,12 +9659,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "postedAt": "2026-12-20T18:50:57.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134690093210194324",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T14:00:23.491Z",
-   "updatedAt": "2026-12-20T16:55:15.010Z",
+   "updatedAt": "2026-12-20T18:55:28.445Z",
    "versions": [
     {
      "changedAt": "2026-12-18T02:26:05.000Z",
@@ -9687,6 +9698,14 @@
      "post": "https://x.com/Flight2Starship/status/2134690093210194324",
      "status": "happening",
      "at": "2026-12-20T16:39:13.000Z",
+     "windowStart": "2026-12-20T16:30:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T18:50:57.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "status": "happening",
+     "at": "2026-12-20T18:50:57.000Z",
      "windowStart": "2026-12-20T16:30:00.000Z",
      "windowEnd": null
     }
@@ -11976,6 +11995,46 @@
    "photoLock": false,
    "createdAt": "2026-12-20T17:05:15.007Z",
    "updatedAt": "2026-12-20T17:05:15.007Z"
+  },
+  {
+   "id": "ev_c1l48u",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "tanking_test",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-20T18:50:57.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "postedAt": "2026-12-20T18:50:57.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134690093210194324",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T18:55:28.445Z",
+   "updatedAt": "2026-12-20T18:55:28.445Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T18:50:57.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "status": "happening",
+     "at": "2026-12-20T18:50:57.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

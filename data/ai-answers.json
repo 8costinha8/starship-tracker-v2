@@ -19869,6 +19869,70 @@
      "phase": null
     }
    ]
+  },
+  "2134723247027474670": {
+   "v": 1,
+   "at": "2026-12-20T18:55:28.445Z",
+   "drafts": [
+    {
+     "post": "2134723247027474670",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "tanking_test",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-20T18:50:57.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2134723247027474670",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "happening",
+     "place": "highway_4",
+     "from": null,
+     "at": "2026-12-20T18:50:57.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

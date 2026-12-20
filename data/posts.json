@@ -16333,6 +16333,27 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134723247027474670",
+   "url": "https://x.com/Flight2Starship/status/2134723247027474670",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "The Orbital Tank Farm is spooling up ahead of propellant load as we approach T-2 hours!!\n\n📸NSF https://t.co/373dGGdJLR https://t.co/hPwhFqY6jP\n\n@Flight2Starship: The road has been closed for Starship Flight 16!!!\n\n📸NSF https://t.co/qypBQrZvCH https://t.co/5PfBo0BW12",
+   "createdAt": "2026-12-20T18:50:57.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAPemJXgAAmMCB.jpg",
+     "width": 999,
+     "height": 577,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134690093210194324"
+   }
   }
  ]
 }
