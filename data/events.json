@@ -11735,9 +11735,10 @@
    "flight": null,
    "detail": {
     "forStep": "launch",
-    "state": "go"
+    "state": "go",
+    "official": true
    },
-   "certainty": "reported",
+   "certainty": "confirmed",
    "sources": [
     {
      "handle": "Flight2Starship",
@@ -11749,12 +11750,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134706778231476651",
+     "postedAt": "2026-12-20T17:45:31.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134705458241806509",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T14:35:14.253Z",
-   "updatedAt": "2026-12-20T14:35:14.253Z",
+   "updatedAt": "2026-12-20T17:50:19.281Z",
    "versions": [
     {
      "changedAt": "2026-12-20T14:34:18.000Z",
