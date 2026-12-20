@@ -21328,6 +21328,46 @@
      "phase": null
     }
    ]
+  },
+  "2134758763546472817": {
+   "v": 1,
+   "at": "2026-12-20T21:15:13.110Z",
+   "drafts": []
+  },
+  "2134759403836633399": {
+   "v": 1,
+   "at": "2026-12-20T21:15:13.110Z",
+   "drafts": [
+    {
+     "post": "2134759403836633399",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-20T21:14:38.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "scrub",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

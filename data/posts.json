@@ -17056,6 +17056,32 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134758763546472817",
+   "url": "https://x.com/VickiCocks15/status/2134758763546472817",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@DLaneBreckenri1 @LabPadre Yeah, but it's not the launch itself...it's the imaging apparently.\n\n@DLaneBreckenri1: @VickiCocks15 @LabPadre The weather looks fine for a Vandy launch. I expect a launch today.",
+   "createdAt": "2026-12-20T21:12:05.000Z",
+   "inReplyToUserId": "1345168796915531777",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134759403836633399",
+   "url": "https://x.com/VickiCocks15/status/2134759403836633399",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Secretly pleased due a delay getting home...though would have only missed the launch itself...shoulda caught boostback onwards. https://t.co/R7QunUKMvs\n\n@elonmusk: Postponing Starship launch to tomorrow. \n\nSeveral issues today, including questionable weather, some ships too close to flight path and launchpad glitches, make it prudent to push the date.",
+   "createdAt": "2026-12-20T21:14:38.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2134756778826990060"
+   }
   }
  ]
 }
