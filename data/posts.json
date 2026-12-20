@@ -16697,6 +16697,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134749388601962623",
+   "url": "https://x.com/StarshipGazer/status/2134749388601962623",
+   "handle": "StarshipGazer",
+   "authorId": "1348638512267079683",
+   "text": "The official SpaceX Starship Flight 16 broadcast is live: https://t.co/nyFxYajZlu\n\n@SpaceX: Watch Starship Flight 16 https://t.co/aG34jzWeRW",
+   "createdAt": "2026-12-20T20:34:50.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134747854916702574"
+   }
   }
  ]
 }
