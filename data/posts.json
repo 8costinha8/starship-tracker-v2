@@ -17395,6 +17395,18 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134796856324735061",
+   "url": "https://x.com/CSI_Starbase/status/2134796856324735061",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@wvmattz This is at the start of prop load.  Doubt it’s related\n\n@wvmattz: This could be the cause of today's Starship Flight 16 scrub!  Check out the bottom of the launch mount... we don't think there should be a vent there... Obviously, without confirmation from SpaceX, we may never know for sure, but we've never seen this specific vent in the past, so the likeliest candidate!\n\n@NASASpaceflight",
+   "createdAt": "2026-12-20T23:43:27.000Z",
+   "inReplyToUserId": "551871917",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
