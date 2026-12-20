@@ -56,6 +56,8 @@
     "_about": "Phase 5. send: off = record only; admin = send to role 'admin' phones only (Bernardo). Public pushes stay off. More than maxPerRun news pushes in one run (a catch-up after a blind spell) fold the rest into one 'more updates' push.",
     "send": "admin",
     "maxPerRun": 3,
+    "earlyLiftoff": true,
+    "_earlyLiftoff": "Bernardo, 20 Dec: Launch Library's Liftoff push is sent and saved before X and the AI are read, so a slow or stuck X or AI cannot delay it. false = send it with the rest at the end of the run.",
     "siteUrl": "https://8costinha8.github.io/starship-tracker-v2/",
     "icon": "icons/icon-v20261114c-192.png",
     "text": {

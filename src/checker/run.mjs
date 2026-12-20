@@ -18,7 +18,7 @@ import { archiveFlown } from "./archive.mjs";
 import { autoFlown } from "../core/autolog.mjs";
 import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
-import { deliver } from "./deliver.mjs";
+import { deliver, deliverEarly } from "./deliver.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
 import { seedAnswers, visibleLines, diffVisible } from "./answers.mjs";
@@ -77,7 +77,11 @@ export async function runChecker(o) {
       await refreshVehicles(st, feeds, nextFlights).catch((e) => notes.push("Launch Library vehicles: " + e.message));
       llAssignments(d.events, st.ll2 && st.ll2.launches, nextFlights, now); // before the posts: unnamed ones can then find their vehicle
       if (feeds.launchWindow) await refreshTimeline(st, feeds, nextFlights[0]).catch((e) => notes.push("Launch Library timeline: " + e.message));
-      mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
+      const lifted = mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
+      if (lifted && cfg.checker.pushes.earlyLiftoff && !dryRun && !bump && !seeding) { // sent and saved now, before X and the AI
+        const save = async (msg) => { writeData(dataDir, d); return commit(msg); };
+        await deliverEarly(d, { cfg, env, fetch, now, notes, save }).then((r) => { usage.pushesSent += r.sent || 0; }).catch((e) => notes.push("early pushes: " + String(e.message || e).slice(0, 200)));
+      }
       const x = await fetchPosts({ cfg, token: env.X_BEARER_TOKEN, sinceId: st.sinceId, sinceIds: st.sinceIds, vehicles: activeVehicles(d.events, nextFlights), fetch });
       usage.xCalls += x.calls; usage.xPosts += x.read; countReposts(usage, x.posts);
       keepSeen(d, x.posts, cfg);
@@ -119,7 +123,7 @@ export async function runChecker(o) {
     notes.push("reading rules: " + changes.status + ", " + visible.length + " visible differences");
   } else if (ok && d.aiAnswers.rulesVersion == null) d.aiAnswers.rulesVersion = RR.version;
   if (!dryRun && !seeding && mode === "run") {
-    try { const r = await deliver(d, { cfg, env, fetch, now, notes }); usage.pushesSent = r.sent; }
+    try { const r = await deliver(d, { cfg, env, fetch, now, notes }); usage.pushesSent += r.sent || 0; }
     catch (e) { notes.push("pushes: " + String(e.message || e).slice(0, 200)); }
   }
   const h = (st.health = st.health || {});

@@ -20,7 +20,7 @@ every 15 min (5 min near a launch, 1 min in launch-night windows)    GitHub Acti
 App (GitHub Pages, built with Vite) reads data -> src/core views -> screens
 ```
 
-Liftoff is the exception to step 1's order: Launch Library's In Flight status is merged before X is read, so the liftoff push still goes out if X or the AI fails ([06-pushes.md](06-pushes.md)).
+Liftoff is the exception to step 1's order: Launch Library's In Flight status is merged before X is read, and its push is sent and saved right away, so it goes out on time even if X or the AI is slow or fails ([06-pushes.md](06-pushes.md)).
 
 ## File map
 
