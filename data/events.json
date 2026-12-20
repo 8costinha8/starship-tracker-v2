@@ -7227,12 +7227,48 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134762034843517052",
+     "postedAt": "2026-12-20T21:25:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134762034843517052",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAywgqW8AEk3LM.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134762039591489781",
+     "postedAt": "2026-12-20T21:25:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134762039591489781",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAyw0hXwAEj-Ck.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T15:00:11.214Z",
-   "updatedAt": "2026-12-20T21:25:14.767Z",
+   "updatedAt": "2026-12-20T21:30:15.322Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:48:13.000Z",
@@ -12261,13 +12297,16 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "tanking_test",
-   "status": "happening",
+   "status": "aborted",
    "place": "pad_2",
-   "at": "2026-12-20T18:50:57.000Z",
+   "at": "2026-12-20T21:28:44.000Z",
    "atPrecision": "minute",
    "flight": 16,
-   "detail": {},
-   "certainty": "reported",
+   "detail": {
+    "forStep": "tanking_test",
+    "official": true
+   },
+   "certainty": "confirmed",
    "sources": [
     {
      "handle": "Flight2Starship",
@@ -12331,6 +12370,17 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134762953823904135",
+     "postedAt": "2026-12-20T21:28:44.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "aborted"
     }
    ],
    "photo": {
@@ -12344,13 +12394,21 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-20T18:55:28.445Z",
-   "updatedAt": "2026-12-20T20:40:13.454Z",
+   "updatedAt": "2026-12-20T21:30:15.322Z",
    "versions": [
     {
      "changedAt": "2026-12-20T18:50:57.000Z",
      "post": "https://x.com/Flight2Starship/status/2134723247027474670",
      "status": "happening",
      "at": "2026-12-20T18:50:57.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T21:28:44.000Z",
+     "post": "https://x.com/SpaceX/status/2134762953823904135",
+     "status": "aborted",
+     "at": "2026-12-20T21:28:44.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -12887,6 +12945,50 @@
      "post": "https://x.com/NASASpaceflight/status/2134754084150476816",
      "status": "done",
      "at": "2026-12-20T20:53:30.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_4khz8m",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-21T21:00:00.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch",
+    "official": true,
+    "state": "scrub"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134762953823904135",
+     "postedAt": "2026-12-20T21:28:44.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T21:30:15.322Z",
+   "updatedAt": "2026-12-20T21:30:15.322Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T21:28:44.000Z",
+     "post": "https://x.com/SpaceX/status/2134762953823904135",
+     "status": "planned",
+     "at": "2026-12-21T21:00:00.000Z",
      "windowStart": null,
      "windowEnd": null
     }

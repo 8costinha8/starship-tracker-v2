@@ -17100,6 +17100,53 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134762034843517052",
+   "url": "https://x.com/StarbaseInfos/status/2134762034843517052",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ REMOVED · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\nWas: Dec 20, 20:45 → 22:55 UTC\nFDC 6/4159 is no longer on the FAA list.\nCan mean the planned test or launch attempt has moved.\nSource: FAA\n#Starship #Starbase https://t.co/IwuInHFB5L",
+   "createdAt": "2026-12-20T21:25:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAywgqW8AEk3LM.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134762039591489781",
+   "url": "https://x.com/StarbaseInfos/status/2134762039591489781",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ REMOVED · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\nWas: Dec 21, 19:08 → 22:29 UTC\nFDC 6/4156 is no longer on the FAA list.\nCan mean the planned test or launch attempt has moved.\nSource: FAA\n#Starship #Starbase https://t.co/pFvymI0yo6",
+   "createdAt": "2026-12-20T21:25:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAyw0hXwAEj-Ck.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134762953823904135",
+   "url": "https://x.com/SpaceX/status/2134762953823904135",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "During propellant load for Flight 16, we experienced a significant leak in our ground side propellant system and flight controllers called an abort to the operation. We expect to complete repairs quickly and are targeting our next launch attempt tomorrow. Weather is significantly improved for a launch attempt on Monday, Dec. 21 and we will have the same 75-minute launch window that opens at 3:00 p.m. CT.",
+   "createdAt": "2026-12-20T21:28:44.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
