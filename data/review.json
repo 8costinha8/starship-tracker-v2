@@ -268,6 +268,14 @@
    "vehicle": "B24",
    "status": "done",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-20T20:04:32.392Z",
+   "post": "https://x.com/LabPadre/status/2134741675389911113",
+   "type": "launch",
+   "vehicle": null,
+   "status": "happening",
+   "reason": "liftoff before the launch window"
   }
  ],
  "photoReview": [
