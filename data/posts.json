@@ -15968,6 +15968,28 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134581606849618263"
    }
+  },
+  {
+   "id": "2134659041452564507",
+   "url": "https://x.com/Blobifie/status/2134659041452564507",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 24 has been returned to the gigabay to have its engines, the LVSA, ICPS spacer, OSA, and orion stacked atop it ahead of Artemis III next year!! https://t.co/JLLw98b6Vl https://t.co/rAjneWcSwn\n\n@Blobifie: Booster Ship SN24 is now leaving LC-39A and returning to the gigabay ahead of being broken over and returned to starbase for launch on starship's 16th flight tomorrow! https://t.co/BCqR6kR96x https://t.co/604Ew9QFCJ",
+   "createdAt": "2026-12-20T14:35:50.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134658786715639808/img/WsEwNri8VEDI3OqE.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134658786715639808/vid/avc1/1280x720/en3z6J0QbPFoq5T4.mp4?tag=14"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134535148200960227"
+   }
   }
  ]
 }

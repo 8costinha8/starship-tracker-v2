@@ -19089,6 +19089,70 @@
      "phase": null
     }
    ]
+  },
+  "2134659041452564507": {
+   "v": 1,
+   "at": "2026-12-20T14:36:58.268Z",
+   "drafts": [
+    {
+     "post": "2134659041452564507",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "happening",
+     "place": "gigabay_florida",
+     "from": "lc39a",
+     "at": "2026-12-20T14:35:50.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2134659041452564507",
+     "photoOfThis": false,
+     "vehicle": "B24",
+     "vehicleKind": "booster",
+     "type": "return_for_work",
+     "status": "planned",
+     "place": "gigabay_florida",
+     "from": "lc39a",
+     "at": "2026-12-20T14:35:50.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": "engine_work",
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

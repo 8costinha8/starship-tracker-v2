@@ -11458,12 +11458,30 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134659041452564507",
+     "postedAt": "2026-12-20T14:35:50.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134535148200960227",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134658786715639808/img/WsEwNri8VEDI3OqE.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134658786715639808/vid/avc1/1280x720/en3z6J0QbPFoq5T4.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T07:25:10.904Z",
-   "updatedAt": "2026-12-20T11:55:13.517Z",
+   "updatedAt": "2026-12-20T14:36:58.268Z",
    "versions": [
     {
      "changedAt": "2026-12-20T07:22:54.000Z",
@@ -11587,6 +11605,39 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_zmqa2",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "return_for_work",
+   "status": "planned",
+   "place": "gigabay_florida",
+   "at": "2026-12-20T14:35:50.000Z",
+   "atPrecision": "minute",
+   "flight": 17,
+   "detail": {
+    "from": "lc39a",
+    "reason": "engine_work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134659041452564507",
+     "postedAt": "2026-12-20T14:35:50.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134535148200960227",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T14:36:58.268Z",
+   "updatedAt": "2026-12-20T14:36:58.268Z"
   }
  ]
 }
