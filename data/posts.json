@@ -15631,6 +15631,42 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134547874872451380",
+   "url": "https://x.com/StarbaseInfos/status/2134547874872451380",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Starbase road delay\nPad to Production\nWas: Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\nRemoved from the city's list 2h 45 before the scheduled end.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/qNN6WYPNd0",
+   "createdAt": "2026-12-20T07:14:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ9v-xQWcAAwQmJ.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134547880710963462",
+   "url": "https://x.com/StarbaseInfos/status/2134547880710963462",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Starbase road delay\nMasseys to Production\nWas: Dec 19, 11:59 PM → Dec 20, 4:00 AM CT\nRemoved from the city's list 2h 45 before the scheduled end.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/Kj6Im39cPu",
+   "createdAt": "2026-12-20T07:14:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ9v_JWXMAA6KaL.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
