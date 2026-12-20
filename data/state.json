@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T06:40:33.414Z",
+ "lastRunAt": "2026-12-20T06:45:16.932Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134539376784982415",
+ "sinceId": "2134539426885988521",
  "health": {
-  "lastRun": "2026-12-20T06:40:33.414Z",
-  "lastRunMs": 1353,
-  "lastSuccess": "2026-12-20T06:40:33.414Z",
+  "lastRun": "2026-12-20T06:45:16.932Z",
+  "lastRunMs": 7240,
+  "lastSuccess": "2026-12-20T06:45:16.932Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T06:40:33.414Z",
+  "fetchedAt": "2026-12-20T06:45:16.932Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T06:15:15.142Z",
+  "fetchedAt": "2026-12-20T06:45:16.932Z",
   "articles": [
    {
     "id": 41514,
@@ -411,6 +411,18 @@
    "text": "@Arkshol93 It does\n\n@Arkshol93: @CSI_Starbase Idk if this counts as vagueposting tbh",
    "createdAt": "2026-12-20T06:40:19.000Z",
    "inReplyToUserId": "1487536091020382220",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134539426885988521",
+   "url": "https://x.com/CSI_Starbase/status/2134539426885988521",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@SeanChTw Doubt that lol\n\n@SeanChTw: @CSI_Starbase I know what it is.",
+   "createdAt": "2026-12-20T06:40:31.000Z",
+   "inReplyToUserId": "1447160151962750977",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3288,7 +3300,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134539376784982415",
+  "all": "2134539426885988521",
   "Blobifie": "2134535148200960227",
   "elonmusk": "2134429297074925976"
  },
