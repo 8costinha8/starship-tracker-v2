@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T17:07:26.704Z",
+ "lastRunAt": "2026-12-20T17:11:14.907Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134696873201951105",
+ "sinceId": "2134698033245724755",
  "health": {
-  "lastRun": "2026-12-20T17:07:26.704Z",
-  "lastRunMs": 466,
-  "lastSuccess": "2026-12-20T17:07:26.704Z",
+  "lastRun": "2026-12-20T17:11:14.907Z",
+  "lastRunMs": 472,
+  "lastSuccess": "2026-12-20T17:11:14.907Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T17:05:15.007Z",
+  "fetchedAt": "2026-12-20T17:10:20.483Z",
   "launches": [
    {
     "flight": 16,
@@ -333,6 +333,24 @@
    "createdAt": "2026-12-20T17:06:09.000Z",
    "inReplyToUserId": "21292523",
    "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2134698033245724755",
+   "url": "https://x.com/VickiCocks15/status/2134698033245724755",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The road is closed, the beach is closed and the heli-support team are in place with fuel...\n@LabPadre https://t.co/ilx1lmmnCe",
+   "createdAt": "2026-12-20T17:10:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_4aXrWsAEFwb7.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
    "quoted": null
   }
  ],
@@ -3208,7 +3226,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134696873201951105",
+  "all": "2134698033245724755",
   "Blobifie": "2134659041452564507",
   "elonmusk": "2134429297074925976"
  },
