@@ -18866,6 +18866,46 @@
      "phase": null
     }
    ]
+  },
+  "2134617498720903624": {
+   "v": 1,
+   "at": "2026-12-20T11:55:13.517Z",
+   "drafts": []
+  },
+  "2134617862824174020": {
+   "v": 1,
+   "at": "2026-12-20T11:55:13.517Z",
+   "drafts": [
+    {
+     "post": "2134617862824174020",
+     "photoOfThis": true,
+     "vehicle": "B24",
+     "vehicleKind": null,
+     "type": "move",
+     "status": "done",
+     "place": "gigabay_florida",
+     "from": null,
+     "at": "2026-12-20T11:52:12.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

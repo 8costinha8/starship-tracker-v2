@@ -11400,12 +11400,30 @@
      "factTier": "reported",
      "photoRank": 3,
      "status": "done"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2134617862824174020",
+     "postedAt": "2026-12-20T11:52:12.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2134617862824174020",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134617734784724993/img/oC7jy9PnhwzO79nf.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134617734784724993/vid/avc1/1280x720/ZrDAv8BOykdWrez3.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T07:25:10.904Z",
-   "updatedAt": "2026-12-20T09:50:12.996Z",
+   "updatedAt": "2026-12-20T11:55:13.517Z",
    "versions": [
     {
      "changedAt": "2026-12-20T07:22:54.000Z",
