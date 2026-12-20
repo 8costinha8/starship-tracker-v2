@@ -824,6 +824,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T20:22:16.791Z"
+  },
+  {
+   "eventId": "ev_1lnl36",
+   "news": null,
+   "type": "launch_status",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚀 Flight · Flight 16",
+   "body": "Flight 16 is holding",
+   "link": "#/updates",
+   "at": "2026-12-20T20:55:13.586Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T20:55:13.586Z"
   }
  ]
 }
