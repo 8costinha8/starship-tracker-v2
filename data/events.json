@@ -11978,7 +11978,8 @@
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "task": "chopstick_test"
+    "task": "chopstick_test",
+    "forStep": "launch"
    },
    "certainty": "reported",
    "sources": [
@@ -12011,12 +12012,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134734669849473152",
+     "postedAt": "2026-12-20T19:36:21.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134734669849473152",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAXr1abEAAH3cv.jpg",
+       "width": 988,
+       "height": 576,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T17:05:15.007Z",
-   "updatedAt": "2026-12-20T19:35:15.677Z"
+   "updatedAt": "2026-12-20T19:40:12.769Z"
   },
   {
    "id": "ev_c1l48u",

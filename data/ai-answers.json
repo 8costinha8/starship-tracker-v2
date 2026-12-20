@@ -20003,6 +20003,41 @@
      "phase": null
     }
    ]
+  },
+  "2134734669849473152": {
+   "v": 1,
+   "at": "2026-12-20T19:40:12.769Z",
+   "drafts": [
+    {
+     "post": "2134734669849473152",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-20T19:36:21.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": null,
+     "reason": null,
+     "task": "tank_farm",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
