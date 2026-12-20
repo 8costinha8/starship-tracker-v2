@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T14:20:13.252Z",
+ "lastRunAt": "2026-12-20T14:35:14.253Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134655043953713198",
+ "sinceId": "2134658654809030956",
  "health": {
-  "lastRun": "2026-12-20T14:20:13.252Z",
-  "lastRunMs": 5195,
-  "lastSuccess": "2026-12-20T14:20:13.252Z",
+  "lastRun": "2026-12-20T14:35:14.253Z",
+  "lastRunMs": 17482,
+  "lastSuccess": "2026-12-20T14:35:14.253Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T14:20:13.252Z",
+  "fetchedAt": "2026-12-20T14:35:14.253Z",
   "launches": [
    {
     "flight": 16,
@@ -217,8 +217,15 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T13:55:32.308Z",
+  "fetchedAt": "2026-12-20T14:35:14.253Z",
   "articles": [
+   {
+    "id": 41516,
+    "title": "Live coverage: SpaceX attempts full rocket recovery with Starship Flight 16",
+    "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/",
+    "site": "Spaceflight Now",
+    "publishedAt": "2026-12-20T14:24:25Z"
+   },
    {
     "id": 41514,
     "title": "Starship Flight 16 set for launch with double catch attempt at Starbase",
@@ -3190,7 +3197,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134629715532976298",
+  "all": "2134658654809030956",
   "Blobifie": "2134655043953713198",
   "elonmusk": "2134429297074925976"
  },

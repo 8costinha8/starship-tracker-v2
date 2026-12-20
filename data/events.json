@@ -10807,7 +10807,8 @@
    "detail": {
     "forStep": "launch",
     "forVehicle": "B23S43",
-    "task": "other"
+    "task": "other",
+    "what": "Detonation Suppression System tested"
    },
    "certainty": "reported",
    "sources": [
@@ -10828,12 +10829,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134658654809030956",
+     "postedAt": "2026-12-20T14:34:18.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134581606849618263",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ_Uus9XgAEjrap.jpg",
+       "width": 668,
+       "height": 593,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T15:50:17.491Z",
-   "updatedAt": "2026-12-19T15:50:17.491Z"
+   "updatedAt": "2026-12-20T14:35:14.253Z"
   },
   {
    "id": "ev_q7dvit",
@@ -11525,6 +11544,49 @@
    "photoLock": false,
    "createdAt": "2026-12-20T13:10:36.307Z",
    "updatedAt": "2026-12-20T13:10:36.307Z"
+  },
+  {
+   "id": "ev_1bn7g8k",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "planned",
+   "place": "pad_2",
+   "at": "2026-12-20T21:00:00.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {
+    "forStep": "launch",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134658654809030956",
+     "postedAt": "2026-12-20T14:34:18.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134581606849618263",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T14:35:14.253Z",
+   "updatedAt": "2026-12-20T14:35:14.253Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T14:34:18.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134658654809030956",
+     "status": "planned",
+     "at": "2026-12-20T21:00:00.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

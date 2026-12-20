@@ -15947,6 +15947,27 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134658654809030956",
+   "url": "https://x.com/Flight2Starship/status/2134658654809030956",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Approaching T-6 hours\n\nThe Pad 2 Detonation Suppression System has been tested ahead of flight.\n\n📸NSF https://t.co/Jyi6uT2DAp https://t.co/UklSQZtPxt\n\n@Flight2Starship: Under T-12 hours, Starship leaves Earth as soon as 3pm CT.\n\n📸NSF https://t.co/L7Vj2m0mqx https://t.co/srAOTCcnuO",
+   "createdAt": "2026-12-20T14:34:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_Uus9XgAEjrap.jpg",
+     "width": 668,
+     "height": 593,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134581606849618263"
+   }
   }
  ]
 }
