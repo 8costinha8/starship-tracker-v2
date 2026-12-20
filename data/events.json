@@ -10974,7 +10974,7 @@
    "vehicleKind": null,
    "type": "launch",
    "status": "planned",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-19T22:55:36.000Z",
    "atPrecision": "by",
    "flight": 16,
@@ -11015,12 +11015,23 @@
      "factTier": "confirmed",
      "photoRank": null,
      "status": "planned"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134579672046502076",
+     "postedAt": "2026-12-20T09:20:27.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134275228327149995",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
-   "updatedAt": "2026-12-19T23:25:13.596Z"
+   "updatedAt": "2026-12-20T09:25:11.461Z"
   },
   {
    "id": "ev_1cm08zl",
