@@ -12090,12 +12090,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134740778412822651",
+     "postedAt": "2026-12-20T20:00:37.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T18:55:28.445Z",
-   "updatedAt": "2026-12-20T18:55:28.445Z",
+   "updatedAt": "2026-12-20T20:01:00.947Z",
    "versions": [
     {
      "changedAt": "2026-12-20T18:50:57.000Z",
@@ -12106,6 +12117,80 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_bkvr34",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "launch",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-20T20:00:37.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134740778412822651",
+     "postedAt": "2026-12-20T20:00:37.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAfbCAWIAAb2Os.jpg",
+       "width": 1005,
+       "height": 569,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:01:00.947Z",
+   "updatedAt": "2026-12-20T20:01:00.947Z"
+  },
+  {
+   "id": "ev_1osgqmp",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "launch",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-20T20:00:37.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134740778412822651",
+     "postedAt": "2026-12-20T20:00:37.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134723247027474670",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAfbCAWIAAb2Os.jpg",
+       "width": 1005,
+       "height": 569,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:01:00.947Z",
+   "updatedAt": "2026-12-20T20:01:00.947Z"
   }
  ]
 }

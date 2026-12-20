@@ -16455,6 +16455,27 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134740778412822651",
+   "url": "https://x.com/Flight2Starship/status/2134740778412822651",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Ship 43 &amp; Booster 23 now counting down to liftoff at 3:10pm CT.\n\nT-1 hour and 10 minutes\n\n📸NSF https://t.co/7ZQqEDPY71 https://t.co/lt5osoNOaE\n\n@Flight2Starship: The Orbital Tank Farm is spooling up ahead of propellant load as we approach T-2 hours!!\n\n📸NSF https://t.co/373dGGdJLR https://t.co/hPwhFqY6jP",
+   "createdAt": "2026-12-20T20:00:37.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAfbCAWIAAb2Os.jpg",
+     "width": 1005,
+     "height": 569,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134723247027474670"
+   }
   }
  ]
 }
