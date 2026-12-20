@@ -11270,6 +11270,17 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134709791477952657",
+     "postedAt": "2026-12-20T17:57:29.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134709791477952657",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
     }
    ],
    "photo": {
@@ -11283,7 +11294,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
-   "updatedAt": "2026-12-20T17:17:28.507Z"
+   "updatedAt": "2026-12-20T18:00:14.780Z"
   },
   {
    "id": "ev_1cm08zl",

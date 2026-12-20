@@ -16315,6 +16315,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134709791477952657",
+   "url": "https://x.com/SpaceX/status/2134709791477952657",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Starship Flight 16 is set to launch later today during a 75-minute launch window that opens at 3:00 p.m. CT. Live coverage of the mission starts ~40 minutes before launch. Teams are monitoring weather conditions which are currently 45% favorable for liftoff → https://t.co/SlIMVziBwU",
+   "createdAt": "2026-12-20T17:57:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaADJTbWMAAuiC4.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
