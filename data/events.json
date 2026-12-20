@@ -11273,6 +11273,56 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1c84g71",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "happening",
+   "place": "gigabay_florida",
+   "at": "2026-12-20T07:22:54.000Z",
+   "atPrecision": "minute",
+   "flight": 17,
+   "detail": {
+    "from": "lc39a"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2134550090295718392",
+     "postedAt": "2026-12-20T07:22:54.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2134550090295718392",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134549826000027648/img/78h_ih-epItGcoFc.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134549826000027648/vid/avc1/1280x720/vGjizPpSyvJv-0jr.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T07:25:10.904Z",
+   "updatedAt": "2026-12-20T07:25:10.904Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T07:22:54.000Z",
+     "post": "https://x.com/efraser77/status/2134550090295718392",
+     "status": "happening",
+     "at": "2026-12-20T07:22:54.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
