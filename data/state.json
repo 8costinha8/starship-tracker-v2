@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-20T04:25:15.522Z",
+ "lastRunAt": "2026-12-20T04:40:34.749Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134504402346299395",
  "health": {
-  "lastRun": "2026-12-20T04:25:15.522Z",
-  "lastRunMs": 11317,
-  "lastSuccess": "2026-12-20T04:25:15.522Z",
+  "lastRun": "2026-12-20T04:40:34.749Z",
+  "lastRunMs": 2075,
+  "lastSuccess": "2026-12-20T04:40:34.749Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T04:25:15.522Z",
+  "fetchedAt": "2026-12-20T04:40:34.749Z",
   "launches": [
    {
     "flight": 16,
@@ -217,8 +217,15 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T04:10:14.584Z",
+  "fetchedAt": "2026-12-20T04:40:34.749Z",
   "articles": [
+   {
+    "id": 41514,
+    "title": "Starship Flight 16 set for launch with double catch attempt at Starbase",
+    "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-catch-ship-booster/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-12-20T04:17:49Z"
+   },
    {
     "id": 41513,
     "title": "Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A",
