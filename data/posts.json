@@ -15586,6 +15586,27 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134535148200960227",
+   "url": "https://x.com/Blobifie/status/2134535148200960227",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster Ship SN24 is now leaving LC-39A and returning to the gigabay ahead of being broken over and returned to starbase for launch on starship's 16th flight tomorrow! https://t.co/BCqR6kR96x https://t.co/604Ew9QFCJ\n\n@Blobifie: Ship 24 has been lifted off of the LC-39A OLM after having only completed a single partial tanking test.\n\nIt will now be returned to the gigabay to have its engines installed ahead of a static fire in january next year! https://t.co/bfkOeLA8az https://t.co/gDhsgDNfEs",
+   "createdAt": "2026-12-20T06:23:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ9kQE3aEAAzH5Y.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134501335869554735"
+   }
   }
  ]
 }

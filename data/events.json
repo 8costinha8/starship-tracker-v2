@@ -11159,12 +11159,29 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134535148200960227",
+     "postedAt": "2026-12-20T06:23:31.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134501335869554735",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ9kQE3aEAAzH5Y.jpg",
+       "width": 1349,
+       "height": 759,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T04:10:14.584Z",
-   "updatedAt": "2026-12-20T04:10:14.584Z",
+   "updatedAt": "2026-12-20T06:25:31.564Z",
    "versions": [
     {
      "changedAt": "2026-12-20T04:09:10.000Z",
