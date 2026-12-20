@@ -666,6 +666,54 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-19T19:05:13.002Z"
+  },
+  {
+   "eventId": "ev_pfuq5t",
+   "news": "travel|S24|gigabay_florida",
+   "type": "move",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move",
+   "body": "Ship 24 arrived at Gigabay",
+   "link": "#/road//S24",
+   "at": "2026-12-20T04:10:14.584Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T04:10:14.584Z"
+  },
+  {
+   "eventId": "ev_1e96aqp",
+   "news": "tanking_test|S24||1",
+   "type": "tanking_test",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests",
+   "body": "Ship 24: Completed a propellant loading test at LC-39A",
+   "link": "#/road//S24",
+   "at": "2026-12-20T04:10:14.584Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T04:10:14.584Z"
+  },
+  {
+   "eventId": "ev_mwq0j7",
+   "news": "static_fire|S24||",
+   "type": "static_fire",
+   "flight": null,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "💥 Static fires",
+   "body": "Ship 24 static fire on 1 Jan",
+   "link": "#/road//S24",
+   "at": "2026-12-20T04:10:14.584Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T04:10:14.584Z"
   }
  ]
 }

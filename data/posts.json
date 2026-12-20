@@ -15470,6 +15470,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134501335869554735",
+   "url": "https://x.com/Blobifie/status/2134501335869554735",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 24 has been lifted off of the LC-39A OLM after having only completed a single partial tanking test.\n\nIt will now be returned to the gigabay to have its engines installed ahead of a static fire in january next year! https://t.co/bfkOeLA8az https://t.co/gDhsgDNfEs\n\n@Blobifie: Booster 24 completed its first Floridian tanking test and the first booster tanking operation at LC-39A! https://t.co/kY6gjR9i2H https://t.co/BAubx8nJkH",
+   "createdAt": "2026-12-20T04:09:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134501139056132097/img/DNWz1Owy9aEN2A-7.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134501139056132097/vid/avc1/1280x720/woy16bMLdAD3K--F.mp4?tag=14"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134153867235623108"
+   }
   }
  ]
 }
