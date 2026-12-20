@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-20T16:40:11.270Z",
+ "lastRunAt": "2026-12-20T16:50:16.194Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134690093210194324",
  "health": {
-  "lastRun": "2026-12-20T16:40:11.270Z",
-  "lastRunMs": 24235,
-  "lastSuccess": "2026-12-20T16:40:11.270Z",
+  "lastRun": "2026-12-20T16:50:16.194Z",
+  "lastRunMs": 1787,
+  "lastSuccess": "2026-12-20T16:50:16.194Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T16:40:11.270Z",
+  "fetchedAt": "2026-12-20T16:50:16.194Z",
   "launches": [
    {
     "flight": 16,
@@ -180,8 +180,8 @@
      }
     ],
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-    "net": "2026-12-20T21:00:00Z",
-    "precision": "minute",
+    "net": "2026-12-20T21:01:29Z",
+    "precision": "second",
     "status": "Go",
     "version": "V3",
     "pad": "Orbital Launch Pad 2",
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T16:15:30.018Z",
+  "fetchedAt": "2026-12-20T16:50:16.194Z",
   "articles": [
    {
     "id": 41516,
