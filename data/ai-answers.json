@@ -18098,6 +18098,41 @@
      "phase": null
     }
    ]
+  },
+  "2134448053415186914": {
+   "v": 1,
+   "at": "2026-12-20T00:40:13.868Z",
+   "drafts": [
+    {
+     "post": "2134448053415186914",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "licence",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-20T00:37:26.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
