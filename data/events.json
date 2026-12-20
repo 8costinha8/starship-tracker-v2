@@ -5703,12 +5703,22 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "postedAt": "2026-12-20T22:31:32.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T23:00:09.520Z",
-   "updatedAt": "2026-12-17T06:45:09.600Z",
+   "updatedAt": "2026-12-20T22:35:31.322Z",
    "versions": [
     {
      "changedAt": "2026-12-14T22:59:44.000Z",
@@ -8341,6 +8351,16 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "postedAt": "2026-12-20T22:31:32.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -8354,7 +8374,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T03:45:34.515Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-20T22:35:31.322Z",
    "versions": [
     {
      "changedAt": "2026-12-17T03:37:02.000Z",
@@ -8449,6 +8469,16 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "postedAt": "2026-12-20T22:31:32.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -8462,7 +8492,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T06:15:12.808Z",
-   "updatedAt": "2026-12-17T14:00:10.964Z",
+   "updatedAt": "2026-12-20T22:35:31.322Z",
    "versions": [
     {
      "changedAt": "2026-12-17T06:08:53.000Z",
@@ -10661,6 +10691,16 @@
      ],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "postedAt": "2026-12-20T22:31:32.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -10674,7 +10714,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-18T18:45:12.883Z",
-   "updatedAt": "2026-12-18T18:45:12.883Z",
+   "updatedAt": "2026-12-20T22:35:31.322Z",
    "versions": [
     {
      "changedAt": "2026-12-18T18:39:09.000Z",
@@ -11459,12 +11499,22 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "planned"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "postedAt": "2026-12-20T22:31:32.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2134778757743353956",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
-   "updatedAt": "2026-12-20T09:25:11.461Z"
+   "updatedAt": "2026-12-20T22:35:31.322Z"
   },
   {
    "id": "ev_1cm08zl",
