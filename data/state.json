@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T17:50:19.281Z",
+ "lastRunAt": "2026-12-20T17:55:14.778Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134706778231476651",
+ "sinceId": "2134708725508153501",
  "health": {
-  "lastRun": "2026-12-20T17:50:19.281Z",
-  "lastRunMs": 19327,
-  "lastSuccess": "2026-12-20T17:50:19.281Z",
+  "lastRun": "2026-12-20T17:55:14.778Z",
+  "lastRunMs": 4766,
+  "lastSuccess": "2026-12-20T17:55:14.778Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T17:50:19.281Z",
+  "fetchedAt": "2026-12-20T17:55:14.778Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-20T17:21:19.359Z",
+  "fetchedAt": "2026-12-20T17:55:14.778Z",
   "articles": [
    {
     "id": 41516,
@@ -352,6 +352,18 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134708725508153501",
+   "url": "https://x.com/NASASpaceflight/status/2134708725508153501",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@MadeInBot I bet the vehicle would be fine, but as you've seen with the SpaceX documentaries, they really like the data they get from the long range trackers, and cloud is not good for that.\n\n@MadeInBot: @NASASpaceflight Think they'll still go for it if POV stays around 55 percent?",
+   "createdAt": "2026-12-20T17:53:15.000Z",
+   "inReplyToUserId": "341678126",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-20",
@@ -3226,7 +3238,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134706778231476651",
+  "all": "2134708725508153501",
   "Blobifie": "2134659041452564507",
   "elonmusk": "2134429297074925976"
  },
