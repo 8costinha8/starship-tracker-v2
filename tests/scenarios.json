@@ -11953,7 +11953,7 @@
       ]
     },
     {
-      "name": "photos: a SpaceX photo replaces the standard; a photographer's photo does not yet",
+      "name": "photos: a SpaceX photo replaces the standard; so does a photographer's still photo",
       "fn": "displayCardsCase",
       "use": [
         "fleet"
@@ -11995,6 +11995,57 @@
           [
             "static",
             "real: https://pbs.twimg.com/media/sf.jpg"
+          ],
+          [
+            "cryo",
+            "real: https://pbs.twimg.com/media/cryo.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "photos: a photographer's video frame does not replace the standard (fog and dark frames), SpaceX's does",
+      "fn": "displayCardsCase",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-09T12:00:00Z",
+      "input": {
+        "vehicle": "S43"
+      },
+      "events": [
+        {
+          "id": "s43-sf2",
+          "type": "static_fire",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-12-05T16:15:00Z",
+          "place": "masseys",
+          "photo": {
+            "url": "https://pbs.twimg.com/amplify_video_thumb/1111/img/y.jpg",
+            "rank": 1,
+            "credit": "SpaceX"
+          }
+        },
+        {
+          "id": "s43-cryo2",
+          "type": "cryo",
+          "vehicle": "S43",
+          "status": "done",
+          "at": "2026-10-26T10:00:00Z",
+          "place": "masseys",
+          "photo": {
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2134479105554833408/img/x.jpg",
+            "rank": 2,
+            "credit": "RGVaerialphotos"
+          }
+        }
+      ],
+      "expect": {
+        "cards": [
+          [
+            "static",
+            "real: https://pbs.twimg.com/amplify_video_thumb/1111/img/y.jpg"
           ],
           [
             "cryo",
@@ -12049,7 +12100,7 @@
           ],
           "photo": {
             "url": "https://pbs.twimg.com/media/cryo.jpg",
-            "rank": 2,
+            "rank": 3,
             "credit": "RGVaerialphotos",
             "creditUrl": "https://x.com/RGVaerialphotos/status/222"
           }
@@ -12916,7 +12967,7 @@
       }
     },
     {
-      "name": "photos: with no SpaceX photo for the pad, a booster's pad card falls back to the standard, never to a photographer's",
+      "name": "photos: with no SpaceX photo for the pad, a booster's pad card shows a photographer's still photo over the standard",
       "fn": "displayCardsCase",
       "use": [
         "fleet"
@@ -12945,7 +12996,7 @@
         "cards": [
           [
             "pad",
-            "standard: images/standard/pad-booster.jpg"
+            "real: https://pbs.twimg.com/media/tower.jpg"
           ]
         ]
       }

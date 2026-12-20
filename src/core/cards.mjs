@@ -58,11 +58,13 @@ export function cardPhoto(card, vehicle, cfg, events = []) {
   if (card.kind === "next") return null;
   if (cat.photo === "none") return null; // by category: a journey that ends at the pad is Pad activity and gets the pad photo
   const p = card.event && card.event.photo;
-  if (p && p.url && (R.realPhotoRanks || [1]).includes(p.rank)) return { ...withFrame(p, cfg), standard: false };
+  const mine = p && p.url && photoAllowed(p, cfg) ? p : null;
   // A category can look back (useVehiclePhoto): when the card's own update has no allowed photo, the vehicle's newest allowed photo of that category
   // (SpaceX's roll-out post, even when it is no card of its own) still beats the standard.
-  const own = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
-  if (own) return { ...withFrame(own, cfg), standard: false };
+  // Lower rank wins (SpaceX beats a photographer); a tie keeps the card's own photo.
+  const back = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
+  const best = mine && (!back || mine.rank <= back.rank) ? mine : back;
+  if (best) return { ...withFrame(best, cfg), standard: false };
   const std = (cat.standard || {})[vehicle ? vehicleKind(vehicle) : "general"];
   // Standard photo (Bernardo, 19 Dec): the badge shows who took it, but tapping it opens the card's own milestone post.
   const post = mainSource(card.event);
@@ -70,14 +72,18 @@ export function cardPhoto(card, vehicle, cfg, events = []) {
   return { placeholder: fill(R.placeholder || "{label}", { label: labelOf(cfg, card.milestone) }) };
 }
 
+/** A stored photo may replace the standard when its rank is in realPhotoRanks; ranks in stillsOnlyRanks only with a still photo, never a video frame (Bernardo, 20 Dec). */
+const photoAllowed = (p, cfg) => { const R = rulesOf(cfg);
+  if (!(R.realPhotoRanks || [1]).includes(p.rank)) return false;
+  return !((R.stillsOnlyRanks || []).includes(p.rank) && (p.videoThumb || videoThumbId(p.url))); };
+
 const milestoneOfType = (cfg, type) => ((cfg.stepById || {})[type] || (cfg.eventTypes || {})[type] || {}).milestone;
 
-/** The newest photo, from the vehicle's own events of this milestone, whose source rank is allowed (config/cards.json > realPhotoRanks). */
+/** The newest photo, from the vehicle's own events of this milestone, that may replace the standard (photoAllowed). */
 function vehiclePhoto(events, vehicle, milestone, cfg) {
-  const ranks = rulesOf(cfg).realPhotoRanks || [1];
   const ok = (events || []).filter((e) => e.vehicle === vehicle && e.status !== "cancelled" && milestoneOfType(cfg, e.type) === milestone
-    && e.photo && e.photo.url && ranks.includes(e.photo.rank));
-  ok.sort((a, b) => (Date.parse(b.photo.postedAt) || 0) - (Date.parse(a.photo.postedAt) || 0));
+    && e.photo && e.photo.url && photoAllowed(e.photo, cfg));
+  ok.sort((a, b) => a.photo.rank - b.photo.rank || (Date.parse(b.photo.postedAt) || 0) - (Date.parse(a.photo.postedAt) || 0));
   return ok[0] ? ok[0].photo : null;
 }
 
