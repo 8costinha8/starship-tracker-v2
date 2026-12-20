@@ -260,6 +260,14 @@
    "vehicle": null,
    "status": "happening",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-20T00:35:12.511Z",
+   "post": "https://x.com/VickiCocks15/status/2134446631605186907",
+   "type": "move",
+   "vehicle": "B24",
+   "status": "done",
+   "reason": "move without a destination"
   }
  ],
  "photoReview": [
