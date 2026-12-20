@@ -75,7 +75,7 @@ export async function processPosts(d, posts, ctx) {
   recordPushes(d, touched, firstPrev, ctx);
 }
 
-/** Live flight alerts: Launch Library's liftoff merges like a post (core/live.mjs), then the same push rules. */
+/** Live flight alerts: Launch Library's liftoff merges like a post (core/live.mjs), then the same push rules. Returns how many pushes it recorded. */
 export function mergeLiftoff(d, ll2Launches, ctx) {
   const { cfg, now } = ctx, firstPrev = new Map(), touched = new Map();
   for (const m of liftoffDrafts(d.events, ll2Launches, ctx.nextFlights[0], cfg, now)) {
@@ -85,7 +85,9 @@ export function mergeLiftoff(d, ll2Launches, ctx) {
     if (!firstPrev.has(r.event.id)) firstPrev.set(r.event.id, r.prev);
     touched.set(r.event.id, r.event);
   }
+  const before = ctx.stats.pushesRecorded;
   if (touched.size) recordPushes(d, touched, firstPrev, ctx);
+  return ctx.stats.pushesRecorded - before;
 }
 
 function recordPushes(d, touched, firstPrev, ctx) {

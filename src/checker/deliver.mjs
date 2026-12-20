@@ -8,9 +8,10 @@ import { serviceAccount, accessToken, tokensFor, sendOne } from "./firebase.mjs"
  * Builds what to send this run. Pure, so it can be tested.
  * News is this run's recorded pushes; past the burst limit the rest fold into one "more updates" push.
  */
-export function outbox(d, cfg, now) {
+export function outbox(d, cfg, now, early = false) {
   const P = cfg.checker.pushes, st = d.state;
   const fresh = d.pushes.pushes.filter((p) => p.at === now && !p.sent && !p.held);
+  if (early) return { send: fresh, held: [], extra: [], recapDay: null }; // liftoff only: no fold, recap or alert
   const send = [], held = [];
   const room = fresh.length > P.maxPerRun ? P.maxPerRun - 1 : fresh.length;
   fresh.forEach((p, i) => (i < room ? send : held).push(p));
@@ -25,10 +26,10 @@ export function outbox(d, cfg, now) {
 }
 
 export async function deliver(d, o) {
-  const { cfg, env, fetch, now, notes } = o;
+  const { cfg, env, fetch, now, notes, early = false } = o;
   const P = cfg.checker.pushes;
   if (P.send !== "admin") return { sent: 0 };
-  const box = outbox(d, cfg, now);
+  const box = outbox(d, cfg, now, early);
   if (!box.send.length && !box.extra.length) return { sent: 0 };
   const sa = serviceAccount(env.FIREBASE_SERVICE_ACCOUNT);
   if (!sa) { notes.push("pushes: FIREBASE_SERVICE_ACCOUNT missing or unreadable, nothing sent"); return { sent: 0 }; }
@@ -53,4 +54,15 @@ export async function deliver(d, o) {
   if (a && !a.sent && phones.length && box.extra.some((x) => x.title === P.text.alertTitle)) a.sent = true;
   notes.push(`pushes: ${sent} of ${all.length} sent to ${phones.length} admin phone(s)` + (gone ? `, ${gone} gone` : "") + (failed ? `, ${failed} failed` : ""));
   return { sent, phones: phones.length, gone, failed };
+}
+
+/**
+ * Liftoff first (Bernardo, 20 Dec): Launch Library's liftoff push is sent before X and the AI are read, so a slow or
+ * hanging X or AI can't hold it up, and saved at once (save), so a run that later fails or hangs never sends it twice.
+ * Off switch: checker.json > pushes.earlyLiftoff.
+ */
+export async function deliverEarly(d, o) {
+  const r = await deliver(d, { ...o, early: true });
+  if (r.sent) await o.save("checker: liftoff sent");
+  return r;
 }
