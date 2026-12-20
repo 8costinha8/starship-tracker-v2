@@ -15783,6 +15783,24 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134605173465153846",
+   "url": "https://x.com/Flight2Starship/status/2134605173465153846",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "T-10 HOURS https://t.co/7o6QeQUIGk",
+   "createdAt": "2026-12-20T11:01:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ-kFlLWMAAG9Ht.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

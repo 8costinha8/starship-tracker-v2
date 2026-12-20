@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-20T11:00:13.256Z",
+ "lastRunAt": "2026-12-20T11:05:41.624Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134586631071969591",
+ "sinceId": "2134605173465153846",
  "health": {
-  "lastRun": "2026-12-20T11:00:13.256Z",
-  "lastRunMs": 24776,
-  "lastSuccess": "2026-12-20T11:00:13.256Z",
+  "lastRun": "2026-12-20T11:05:41.624Z",
+  "lastRunMs": 910,
+  "lastSuccess": "2026-12-20T11:05:41.624Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-20T11:00:13.256Z",
+  "fetchedAt": "2026-12-20T11:05:41.624Z",
   "launches": [
    {
     "flight": 16,
@@ -298,7 +298,26 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2134605173465153846",
+   "url": "https://x.com/Flight2Starship/status/2134605173465153846",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "T-10 HOURS https://t.co/7o6QeQUIGk",
+   "createdAt": "2026-12-20T11:01:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ-kFlLWMAAG9Ht.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  }
+ ],
  "droppedCheckDay": "2026-12-20",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3171,7 +3190,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134586631071969591",
+  "all": "2134605173465153846",
   "Blobifie": "2134579672046502076",
   "elonmusk": "2134429297074925976"
  },
