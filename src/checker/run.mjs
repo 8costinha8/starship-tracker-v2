@@ -64,7 +64,7 @@ export async function runChecker(o) {
   const dryRun = env.DRY_RUN === "1" || mode === "dry-run";
   const bump = d.aiAnswers.rulesVersion != null && d.aiAnswers.rulesVersion !== RR.version;
   const snap = structuredClone(d), visBefore = bump || dryRun ? visibleLines(d, cfg, now) : null;
-  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
+  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, launchNet: launchNetOf(st, nextFlights[0]), ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
   let ok = true, error = null;
   try {
     if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
@@ -73,6 +73,7 @@ export async function runChecker(o) {
       if (!env.X_BEARER_TOKEN) throw new ProviderFault("X_BEARER_TOKEN is not set");
       const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
+      ctx.launchNet = launchNetOf(st, nextFlights[0]); // fresh NET: a post can't call liftoff hours before it
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
       await refreshVehicles(st, feeds, nextFlights).catch((e) => notes.push("Launch Library vehicles: " + e.message));
       llAssignments(d.events, st.ll2 && st.ll2.launches, nextFlights, now); // before the posts: unnamed ones can then find their vehicle
@@ -161,3 +162,9 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+
+/** Launch Library's NET for the next flight, so a post can't call liftoff hours early (guards.mjs). */
+function launchNetOf(st, flight) {
+  const l = ((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight);
+  return (l && l.net) || null;
+}
