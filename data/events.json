@@ -11724,6 +11724,45 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1vmdu8p",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-20T16:27:47.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "task": "chopstick_test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134687215263617253",
+     "postedAt": "2026-12-20T16:27:47.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134658654809030956",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HZ_utHeXwAAD9yB.jpg",
+       "width": 1098,
+       "height": 1079,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T16:30:13.632Z",
+   "updatedAt": "2026-12-20T16:30:13.632Z"
   }
  ]
 }

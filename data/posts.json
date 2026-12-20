@@ -16026,6 +16026,27 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134687215263617253",
+   "url": "https://x.com/Flight2Starship/status/2134687215263617253",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "The chopsticks have been moved into the launch and catch position ahead of flight!!\n\n📸NSF https://t.co/v5zA7y3nmF https://t.co/xCfimt6UVa\n\n@Flight2Starship: Approaching T-6 hours\n\nThe Pad 2 Detonation Suppression System has been tested ahead of flight.\n\n📸NSF https://t.co/Jyi6uT2DAp https://t.co/UklSQZtPxt",
+   "createdAt": "2026-12-20T16:27:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HZ_utHeXwAAD9yB.jpg",
+     "width": 1098,
+     "height": 1079,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134658654809030956"
+   }
   }
  ]
 }
