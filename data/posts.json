@@ -16411,6 +16411,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134737537792876785",
+   "url": "https://x.com/NASASpaceflight/status/2134737537792876785",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "For those wondering how big the Ship is on Starship: https://t.co/rHo6txUvuF",
+   "createdAt": "2026-12-20T19:47:45.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134737509879873536/img/QGXqnRT8k55kCndT.jpg",
+     "width": 1472,
+     "height": 832,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134737509879873536/vid/avc1/1272x720/qSoDKhgdGQtYbqbF.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
