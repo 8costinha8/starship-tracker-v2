@@ -808,6 +808,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T20:01:00.947Z"
+  },
+  {
+   "eventId": "ev_whhg8q",
+   "news": null,
+   "type": "road_closure",
+   "flight": 16,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚧 Road closure · Flight 16",
+   "body": "Road closure today for a launch",
+   "link": "#/updates",
+   "at": "2026-12-20T20:22:16.791Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-20T20:22:16.791Z"
   }
  ]
 }

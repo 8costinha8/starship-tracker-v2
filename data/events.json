@@ -2385,12 +2385,24 @@
      "photoRank": 4,
      "net": "2026-12-20",
      "netAt": "2026-12-20T21:01:00.000Z"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "postedAt": "2026-12-20T20:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-20",
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-20T17:00:12.759Z",
+   "updatedAt": "2026-12-20T20:22:16.791Z",
    "rev": 3
   },
   {
@@ -7168,12 +7180,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "postedAt": "2026-12-20T20:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T15:00:11.214Z",
-   "updatedAt": "2026-12-20T16:55:15.010Z",
+   "updatedAt": "2026-12-20T20:22:16.791Z",
    "versions": [
     {
      "changedAt": "2026-12-16T14:48:13.000Z",
@@ -11804,12 +11827,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "postedAt": "2026-12-20T20:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T14:35:14.253Z",
-   "updatedAt": "2026-12-20T20:19:16.875Z",
+   "updatedAt": "2026-12-20T20:22:16.791Z",
    "versions": [
     {
      "changedAt": "2026-12-20T14:34:18.000Z",
@@ -12349,6 +12383,48 @@
      "post": "https://x.com/SpaceX/status/2134744035348943200",
      "status": "planned",
      "at": "2026-12-20T20:13:34.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_whhg8q",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "postedAt": "2026-12-20T20:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:22:16.791Z",
+   "updatedAt": "2026-12-20T20:22:16.791Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T20:22:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2134746182207341010",
+     "status": "planned",
+     "at": "2026-12-20",
      "windowStart": null,
      "windowEnd": null
     }
