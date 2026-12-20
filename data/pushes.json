@@ -746,6 +746,20 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T07:25:10.904Z"
+  },
+  {
+   "eventId": null,
+   "status": "done",
+   "rev": 0,
+   "type": "recap",
+   "level": "normal",
+   "title": "☀️ Overnight at Starbase",
+   "body": "Ship 24 arrived at Gigabay · Ship 24: Completed a propellant loading test at LC-39A · Ship 24 static fire on 1 Jan and 2 more",
+   "link": "#/updates",
+   "at": "2026-12-20T08:45:34.845Z",
+   "sent": true,
+   "sentAt": "2026-12-20T08:45:34.845Z",
+   "note": "sent to admin"
   }
  ]
 }
