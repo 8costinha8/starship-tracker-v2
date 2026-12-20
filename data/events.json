@@ -12350,15 +12350,17 @@
   },
   {
    "id": "ev_14p86m9",
-   "vehicle": null,
+   "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "tanking_test",
-   "status": "planned",
+   "status": "happening",
    "place": null,
-   "at": "2026-12-20T20:13:34.000Z",
+   "at": "2026-12-20T20:35:19.000Z",
    "atPrecision": "minute",
    "flight": 16,
-   "detail": {},
+   "detail": {
+    "forStep": "tanking_test"
+   },
    "certainty": "confirmed",
    "sources": [
     {
@@ -12371,18 +12373,44 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "planned"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "postedAt": "2026-12-20T20:35:19.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134745296114475334",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAnXGHWQAAwyk2.jpg",
+       "width": 2048,
+       "height": 1155,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T20:14:14.769Z",
-   "updatedAt": "2026-12-20T20:14:14.769Z",
+   "updatedAt": "2026-12-20T20:36:15.544Z",
    "versions": [
     {
      "changedAt": "2026-12-20T20:13:34.000Z",
      "post": "https://x.com/SpaceX/status/2134744035348943200",
      "status": "planned",
      "at": "2026-12-20T20:13:34.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T20:35:19.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "status": "happening",
+     "at": "2026-12-20T20:35:19.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -12461,6 +12489,55 @@
    "photoLock": false,
    "createdAt": "2026-12-20T20:34:24.892Z",
    "updatedAt": "2026-12-20T20:34:24.892Z"
+  },
+  {
+   "id": "ev_3j3ehj",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "tanking_test",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-20T20:35:19.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "forStep": "tanking_test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "postedAt": "2026-12-20T20:35:19.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134745296114475334",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAnXGHWQAAwyk2.jpg",
+       "width": 2048,
+       "height": 1155,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:36:15.544Z",
+   "updatedAt": "2026-12-20T20:36:15.544Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T20:35:19.000Z",
+     "post": "https://x.com/Flight2Starship/status/2134749509208985677",
+     "status": "happening",
+     "at": "2026-12-20T20:35:19.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

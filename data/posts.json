@@ -16711,6 +16711,27 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2134747854916702574"
    }
+  },
+  {
+   "id": "2134749509208985677",
+   "url": "https://x.com/Flight2Starship/status/2134749509208985677",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Propellant load of the Super Heavy booster and Starship is now underway!!!\n\n📸SpaceX https://t.co/NEPfVORAa8 https://t.co/USMJknxxSK\n\n@Flight2Starship: Ship 43 and Booster 23 are GO for propellant loading!!!\n\n📸NSF https://t.co/NpEm1xThei https://t.co/RhJNljEi3R",
+   "createdAt": "2026-12-20T20:35:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAnXGHWQAAwyk2.jpg",
+     "width": 2048,
+     "height": 1155,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134745296114475334"
+   }
   }
  ]
 }
