@@ -16518,6 +16518,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134743503775174755",
+   "url": "https://x.com/NASASpaceflight/status/2134743503775174755",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16: T-60 mins to the latest T-0.\n\nhttps://t.co/XNLB6fF6m3 https://t.co/vaMLLdkORp",
+   "createdAt": "2026-12-20T20:11:27.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134743450176077824/img/PtXZs7uLb4GWS5i5.jpg",
+     "width": 1336,
+     "height": 752,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134743450176077824/vid/avc1/1336x752/P3oP8gQ0664W7eQ1.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
