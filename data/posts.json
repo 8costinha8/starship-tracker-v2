@@ -16590,6 +16590,47 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134745296114475334",
+   "url": "https://x.com/Flight2Starship/status/2134745296114475334",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Ship 43 and Booster 23 are GO for propellant loading!!!\n\n📸NSF https://t.co/NpEm1xThei https://t.co/RhJNljEi3R\n\n@Flight2Starship: Ship 43 &amp; Booster 23 now counting down to liftoff at 3:10pm CT.\n\nT-1 hour and 10 minutes\n\n📸NSF https://t.co/7ZQqEDPY71 https://t.co/lt5osoNOaE",
+   "createdAt": "2026-12-20T20:18:34.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAjiCRWUAArA92.jpg",
+     "width": 955,
+     "height": 567,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134740778412822651"
+   }
+  },
+  {
+   "id": "2134745390041952522",
+   "url": "https://x.com/Blobifie/status/2134745390041952522",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@skylynyan Exciting views of Super Heavy Booster 23 coming through the clouds! https://t.co/ydjoPjofr1\n\n@skylynyan: @Blobifie SN15 larp",
+   "createdAt": "2026-12-20T20:18:57.000Z",
+   "inReplyToUserId": "1996343166107262976",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134745254008143872/img/1Yk1euXy32JqbkuM.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134745254008143872/vid/avc1/1280x720/VOHTjE2IRuWJpK5Y.mp4?tag=14"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

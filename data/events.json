@@ -11786,12 +11786,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134745296114475334",
+     "postedAt": "2026-12-20T20:18:34.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134740778412822651",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaAjiCRWUAArA92.jpg",
+       "width": 955,
+       "height": 567,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T14:35:14.253Z",
-   "updatedAt": "2026-12-20T20:14:14.769Z",
+   "updatedAt": "2026-12-20T20:19:16.875Z",
    "versions": [
     {
      "changedAt": "2026-12-20T14:34:18.000Z",
@@ -12123,12 +12141,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2134745296114475334",
+     "postedAt": "2026-12-20T20:18:34.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134740778412822651",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T18:55:28.445Z",
-   "updatedAt": "2026-12-20T20:01:00.947Z",
+   "updatedAt": "2026-12-20T20:19:16.875Z",
    "versions": [
     {
      "changedAt": "2026-12-20T18:50:57.000Z",
