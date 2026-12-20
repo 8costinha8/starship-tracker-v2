@@ -16210,6 +16210,42 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134699532776607749",
+   "url": "https://x.com/NASASpaceflight/status/2134699532776607749",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16 - LIVE:\nX and YT: https://t.co/XNLB6fF6m3 https://t.co/LED9sZDjP9\n\n@NASASpaceflight: SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch &amp; Booster Catch Attempt https://t.co/v5sfHljgsv",
+   "createdAt": "2026-12-20T17:16:44.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2134695980561830150"
+   }
+  },
+  {
+   "id": "2134699628566024256",
+   "url": "https://x.com/NASASpaceflight/status/2134699628566024256",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16 - LIVE:\nX and YT: https://t.co/XNLB6fF6m3 https://t.co/488Vpc6LQ0 https://t.co/LED9sZDjP9\n\n@NASASpaceflight: SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch &amp; Booster Catch Attempt https://t.co/v5sfHljgsv",
+   "createdAt": "2026-12-20T17:17:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134699598610313216/img/PH5Vv5SEqF-vgHIv.jpg",
+     "width": 1472,
+     "height": 820,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134699598610313216/vid/avc1/1292x720/NovOiYH2M0_nR-7f.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2134695980561830150"
+   }
   }
  ]
 }

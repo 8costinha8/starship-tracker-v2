@@ -11240,12 +11240,50 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2134699532776607749",
+     "postedAt": "2026-12-20T17:16:44.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2134695980561830150",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2134699628566024256",
+     "postedAt": "2026-12-20T17:17:06.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2134695980561830150",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2134699598610313216/img/PH5Vv5SEqF-vgHIv.jpg",
+       "width": 1472,
+       "height": 820,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2134699598610313216/vid/avc1/1292x720/NovOiYH2M0_nR-7f.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2134699598610313216/img/PH5Vv5SEqF-vgHIv.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-20T17:17:06.000Z",
+    "credit": "NASASpaceflight",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2134695980561830150",
+    "width": 1472,
+    "height": 820
+   },
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
-   "updatedAt": "2026-12-20T17:05:15.007Z"
+   "updatedAt": "2026-12-20T17:17:28.507Z"
   },
   {
    "id": "ev_1cm08zl",
