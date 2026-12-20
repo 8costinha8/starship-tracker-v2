@@ -291,7 +291,7 @@ const RUN = {
     if (sc.expect.photoUrl) assert.equal(g[0].photo.url, sc.expect.photoUrl); else assert.equal(g[0].photo, sc.expect.photo);
   },
   generalFromVehiclesCase: (sc, ev) => {
-    const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && c.photo.placeholder]);
+    const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && (c.photo.placeholder || c.photo.url)]);
     assert.deepEqual(got, sc.expect.cards);
   },
   vehicleCardsHist: (sc, ev) => assert.deepEqual(core.vehicleCards(ev, sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.text, (c.history || []).map((h) => h.line)]), sc.expect.cards),

@@ -111,7 +111,9 @@ export function generalSection(rows, fromVehicles, cfg) {
     const seen = new Set([head.text.trim().toLowerCase()]);
     const history = lines.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0))
       .filter((h) => { const k = (h.text || h.line || "").trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
-    const merged = { ...head, kind: host.kind, milestone: into, history, photo: host.photo ?? null };
+    // The headline's own photo (a Stacked headline shows the full stack), else the host's (Bernardo, 20 Dec).
+    const own = head === host ? null : cardPhoto(head, null, cfg), photo = own && own.url ? own : host.photo ?? null;
+    const merged = { ...head, kind: host.kind, milestone: into, history, photo };
     list = list.filter((c) => c.milestone !== from).map((c) => (c === host ? merged : c));
   }
   const order = G.order || [], rank = (c) => { const i = order.indexOf(c.milestone); return i < 0 ? order.length : i; };

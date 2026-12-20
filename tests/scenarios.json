@@ -12147,7 +12147,7 @@
       }
     },
     {
-      "name": "general: Stacking joins the General card, one card naming each vehicle, with a placeholder photo",
+      "name": "general: Stacking joins the General card, one card naming each vehicle, with the full-stack photo",
       "fn": "generalFromVehiclesCase",
       "use": [
         "fleet",
@@ -12207,7 +12207,7 @@
           [
             "stack",
             "Ship 43: Stacked on Pad 2",
-            "Stacking photo to come"
+            "images/standard/stack-general.jpg"
           ]
         ]
       }
@@ -12951,7 +12951,7 @@
       }
     },
     {
-      "name": "general: Pad activity is one card on top, Stacking folds into it as earlier updates, newest first",
+      "name": "general: Pad activity is one card on top, Stacking folds into it as earlier updates, newest first, and a Stacked headline shows the full-stack photo",
       "fn": "generalSectionCase",
       "use": [
         "fleet",
@@ -13040,11 +13040,11 @@
         ],
         "text": "Ship 43: Stacked on Pad 2",
         "history": 2,
-        "photoUrl": "images/standard/pad-general.jpg"
+        "photoUrl": "images/standard/stack-general.jpg"
       }
     },
     {
-      "name": "general: Pad activity always has the standard pad photo when no real photo exists",
+      "name": "general: Pad activity always has a standard photo when no real photo exists (the full stack when Stacked is newest)",
       "fn": "generalSectionCase",
       "use": [
         "fleet",
@@ -13133,7 +13133,7 @@
         ],
         "text": "Ship 43: Stacked on Pad 2",
         "history": 2,
-        "photoUrl": "images/standard/pad-general.jpg"
+        "photoUrl": "images/standard/stack-general.jpg"
       }
     },
     {
