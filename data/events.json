@@ -11775,12 +11775,23 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134743907699450094",
+     "postedAt": "2026-12-20T20:13:03.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134733556551434434",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T14:35:14.253Z",
-   "updatedAt": "2026-12-20T20:12:19.423Z",
+   "updatedAt": "2026-12-20T20:14:14.769Z",
    "versions": [
     {
      "changedAt": "2026-12-20T14:34:18.000Z",
@@ -12262,6 +12273,46 @@
    "photoLock": false,
    "createdAt": "2026-12-20T20:11:18.116Z",
    "updatedAt": "2026-12-20T20:11:18.116Z"
+  },
+  {
+   "id": "ev_14p86m9",
+   "vehicle": null,
+   "vehicleKind": "ship",
+   "type": "tanking_test",
+   "status": "planned",
+   "place": null,
+   "at": "2026-12-20T20:13:34.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {},
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134744035348943200",
+     "postedAt": "2026-12-20T20:13:34.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134709791477952657",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-20T20:14:14.769Z",
+   "updatedAt": "2026-12-20T20:14:14.769Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-20T20:13:34.000Z",
+     "post": "https://x.com/SpaceX/status/2134744035348943200",
+     "status": "planned",
+     "at": "2026-12-20T20:13:34.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

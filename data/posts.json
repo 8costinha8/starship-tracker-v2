@@ -16537,6 +16537,41 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134743907699450094",
+   "url": "https://x.com/Blobifie/status/2134743907699450094",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "1 hour untill the worst launch ever https://t.co/myyFo0vuph https://t.co/AVIXp48lPP\n\n@Blobifie: We are just 1.5 hours away from launch and spaceX has confirmed they are still go despite there being only a 45% chance of launching today! https://t.co/hdn1Ofg6Wd https://t.co/XLq5NapRB8",
+   "createdAt": "2026-12-20T20:13:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaAiMxwbAAAf8a-.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134733556551434434"
+   }
+  },
+  {
+   "id": "2134744035348943200",
+   "url": "https://x.com/SpaceX/status/2134744035348943200",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Go for propellant load. Teams will soon begin loading Starship with ~12 million pounds of liquid oxygen and liquid methane https://t.co/Kq9R8fkODi\n\n@SpaceX: Starship Flight 16 is set to launch later today during a 75-minute launch window that opens at 3:00 p.m. CT. Live coverage of the mission starts ~40 minutes before launch. Teams are monitoring weather conditions which are currently 45% favorable for liftoff → https://t.co/SlIMVziBwU",
+   "createdAt": "2026-12-20T20:13:34.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134709791477952657"
+   }
   }
  ]
 }
