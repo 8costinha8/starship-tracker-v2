@@ -17233,6 +17233,96 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134770814360662235",
+   "url": "https://x.com/LabPadre/status/2134770814360662235",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚨 New NOTAM B6038/26 — Mexico FIR\nDec 22 2026, 13:14 CST – Jan 8 2027, 16:29 CST\nSFC – UNL https://t.co/4xFgvlgR3C",
+   "createdAt": "2026-12-20T21:59:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA6vjuWwAAcUlx.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134770820517966219",
+   "url": "https://x.com/LabPadre/status/2134770820517966219",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🚨 New NOTAM B6039/26 — Mexico FIR\nDec 22 2026, 13:19 CST – Jan 8 2027, 16:29 CST\nSFC – UNL https://t.co/7n3J8m5PTp",
+   "createdAt": "2026-12-20T22:00:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA6v5zWIAAIIRs.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134770842483511730",
+   "url": "https://x.com/StarbaseInfos/status/2134770842483511730",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Boca Chica Beach closure\nWas: Dec 20, 10:30 AM → 9:00 PM CT\nRemoved from the city's list 4h 59 before the scheduled end.\nCan mean the planned test or launch attempt has moved.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/zs7WbJcB2J",
+   "createdAt": "2026-12-20T22:00:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA6xMIXUAA9jol.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134770849215352900",
+   "url": "https://x.com/StarbaseInfos/status/2134770849215352900",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✈️ NEW · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\n🌐 Dec 22, 20:45 → 22:55 UTC\n🕒 Dec 22, 2:45 PM → 4:55 PM CT\n⏳ Starts in 1d 22h\nAltitude: From the surface  up to Unlimited\nFDC 6/4613\nSource: FAA\n#Starship #Starbase https://t.co/1pMzc7zr0j",
+   "createdAt": "2026-12-20T22:00:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA6xlWXoAAWS6P.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2134770854026166571",
+   "url": "https://x.com/StarbaseInfos/status/2134770854026166571",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✈️ NEW · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\n🌐 Dec 23, 19:08 → 22:29 UTC\n🕒 Dec 23, 1:08 PM → 4:29 PM CT\n⏳ Starts in 2d 21h\nAltitude: From the surface  up to Unlimited\nFDC 6/4612\nSource: FAA\n#Starship #Starbase https://t.co/Xn04qN8TJB",
+   "createdAt": "2026-12-20T22:00:08.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaA6x4wXUAAlqaJ.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
