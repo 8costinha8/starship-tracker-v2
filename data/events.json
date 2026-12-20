@@ -13207,9 +13207,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "launch_status",
-   "status": "happening",
+   "status": "done",
    "place": null,
-   "at": "2026-12-20T22:07:05.000Z",
+   "at": "2026-12-20T22:54:06.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -13228,18 +13228,37 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2134784434020970699",
+     "postedAt": "2026-12-20T22:54:06.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2134784434020970699",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T22:10:31.036Z",
-   "updatedAt": "2026-12-20T22:10:31.036Z",
+   "updatedAt": "2026-12-20T22:55:13.564Z",
    "versions": [
     {
      "changedAt": "2026-12-20T22:07:05.000Z",
      "post": "https://x.com/StarbaseInfos/status/2134772603667485132",
      "status": "happening",
      "at": "2026-12-20T22:07:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-20T22:54:06.000Z",
+     "post": "https://x.com/efraser77/status/2134784434020970699",
+     "status": "done",
+     "at": "2026-12-20T22:54:06.000Z",
      "windowStart": null,
      "windowEnd": null
     }
