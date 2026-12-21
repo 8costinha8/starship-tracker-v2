@@ -13698,6 +13698,21 @@
       }
     },
     {
+      "name": "guards: no flight phase or landing for the next flight before it lifts off",
+      "fn": "guardCases",
+      "now": "2026-12-20T20:46:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "launchHappened": false,
+        "cases": [
+          { "type": "flight_event", "status": "happening", "vehicle": "S43", "flight": 16, "at": "2026-12-20T13:07:26Z", "detail": { "phase": "ship_orbit" } },
+          { "type": "landing", "status": "done", "vehicle": "B23", "flight": 16, "at": "2026-12-20T20:45:07Z", "detail": { "result": "lost" } },
+          { "type": "landing", "status": "done", "vehicle": "B22", "flight": 15, "at": "2026-12-20T20:45:07Z", "detail": { "result": "splashdown" } }
+        ]
+      },
+      "expect": { "rejected": [true, true, false] }
+    },
+    {
       "name": "guards: a countdown post naming the vehicles but no flight is not liftoff",
       "fn": "guardCases",
       "now": "2026-12-20T20:01:00Z",
