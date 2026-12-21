@@ -14844,20 +14844,72 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135127151821365660",
+     "postedAt": "2026-12-21T21:35:56.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135127151821365660",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135126942898909184/img/cHw2LTv7LMIWI9Q-.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135126942898909184/vid/avc1/1280x720/7_1V0v-pU3njWr88.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135127741146313011",
+     "postedAt": "2026-12-21T21:38:16.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135126878206017799",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF_Rg2aAAAbyR7.jpg",
+       "width": 1618,
+       "height": 910,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaF_T3EbIAAnwKT.jpg",
+       "width": 1618,
+       "height": 910,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2135127761740050755",
+     "postedAt": "2026-12-21T21:38:21.000Z",
+     "credit": "cb_doge",
+     "creditUrl": "https://x.com/cb_doge/status/2135126462990782660",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": null
     }
    ],
    "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2135123404650938368/img/QfFcSIbDT3CslVjh.jpg",
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135126942898909184/img/cHw2LTv7LMIWI9Q-.jpg",
     "rank": 2,
-    "postedAt": "2026-12-21T21:21:10.000Z",
-    "credit": "NASASpaceflight",
-    "creditUrl": "https://x.com/NASASpaceflight/status/2135123436489891973",
-    "width": 1168,
-    "height": 652
+    "postedAt": "2026-12-21T21:35:56.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2135127151821365660",
+    "width": 3840,
+    "height": 2160
    },
    "photoLock": false,
    "createdAt": "2026-12-21T21:21:18.876Z",
-   "updatedAt": "2026-12-21T21:35:13.549Z",
+   "updatedAt": "2026-12-21T21:40:13.812Z",
    "round": 1
   },
   {
@@ -14972,6 +15024,74 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:30:14.359Z",
    "updatedAt": "2026-12-21T21:30:14.359Z"
+  },
+  {
+   "id": "ev_1sa6obf-2",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:37:33.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "ship_orbit",
+    "engines": 1,
+    "allEngines": false
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135127558652055678",
+     "postedAt": "2026-12-21T21:37:33.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135123780771147897",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF_Ky3bkAE08dd.jpg",
+       "width": 1618,
+       "height": 910,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135127636913377552",
+     "postedAt": "2026-12-21T21:37:52.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135127636913377552",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135127581535907840/img/OHH_oWb77MnQJjol.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135127581535907840/vid/avc1/1280x720/vP9umhacnvUfncZQ.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "planned"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135127581535907840/img/OHH_oWb77MnQJjol.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-21T21:37:52.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2135127636913377552",
+    "width": 3840,
+    "height": 2160
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:40:13.812Z",
+   "updatedAt": "2026-12-21T21:40:13.812Z"
   }
  ]
 }
