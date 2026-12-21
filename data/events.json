@@ -12831,7 +12831,7 @@
    "vehicleKind": "ship",
    "type": "tanking_test",
    "status": "happening",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-20T20:35:19.000Z",
    "atPrecision": "minute",
    "flight": 16,
@@ -12897,12 +12897,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135109823377355017",
+     "postedAt": "2026-12-21T20:27:04.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T20:14:14.769Z",
-   "updatedAt": "2026-12-20T20:45:14.122Z",
+   "updatedAt": "2026-12-21T20:30:14.609Z",
    "versions": [
     {
      "changedAt": "2026-12-20T20:13:34.000Z",
@@ -13002,7 +13013,7 @@
    "vehicleKind": "booster",
    "type": "tanking_test",
    "status": "happening",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-20T20:35:19.000Z",
    "atPrecision": "minute",
    "flight": 16,
@@ -13064,12 +13075,23 @@
      "factTier": "reported",
      "photoRank": 3,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135109823377355017",
+     "postedAt": "2026-12-21T20:27:04.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T20:36:15.544Z",
-   "updatedAt": "2026-12-20T20:45:14.122Z",
+   "updatedAt": "2026-12-21T20:30:14.609Z",
    "versions": [
     {
      "changedAt": "2026-12-20T20:35:19.000Z",
@@ -13824,7 +13846,7 @@
    "vehicleKind": null,
    "type": "launch_status",
    "status": "happening",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-21T20:11:58.000Z",
    "atPrecision": "minute",
    "flight": 16,
@@ -13880,6 +13902,28 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2135109424926589173",
+     "postedAt": "2026-12-21T20:25:29.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2135109424926589173",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "happening"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2135109466072957273",
+     "postedAt": "2026-12-21T20:25:39.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135106194687570190",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -13893,7 +13937,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T20:29:21.294Z",
-   "updatedAt": "2026-12-21T20:29:21.298Z",
+   "updatedAt": "2026-12-21T20:30:14.609Z",
    "versions": [
     {
      "changedAt": "2026-12-21T20:11:58.000Z",
