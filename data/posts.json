@@ -20051,6 +20051,82 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135137118473035847",
+   "url": "https://x.com/SpaceX/status/2135137118473035847",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Views from orbit powered by @Starlink https://t.co/DrjZgYouCY",
+   "createdAt": "2026-12-21T22:15:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135137032624099328/img/ovzMVCnMh4oHjEmu.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135137032624099328/vid/avc1/1280x720/zXyT7PLBm8wNF96E.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135137262505808163",
+   "url": "https://x.com/Blobifie/status/2135137262505808163",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@almighty_dcx Nah theres small vents just under the payload bay door https://t.co/kul3PkVzYs\n\n@almighty_dcx: @Blobifie It’s vomiting out of the payload bay https://t.co/iiOJQmlT0e",
+   "createdAt": "2026-12-21T22:16:06.000Z",
+   "inReplyToUserId": "1975055005276344320",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGH_LxagAALIrA.jpg",
+     "width": 2048,
+     "height": 1366,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135137485835718954",
+   "url": "https://x.com/Blobifie/status/2135137485835718954",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@kennerado Theres vents for the CH4 tank just under the payload bay and the views we've gotten inside have shown us that theres nothing leaking inside the payload bay https://t.co/5ufbwIyINK\n\n@kennerado: @Blobifie hopefully, well they are still deploying so it looks ok so far",
+   "createdAt": "2026-12-21T22:17:00.000Z",
+   "inReplyToUserId": "44008263",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGIGDTbEAAQ33i.jpg",
+     "width": 2048,
+     "height": 1366,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135137509294391367",
+   "url": "https://x.com/CSI_Starbase/status/2135137509294391367",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "That’s quite a lot of ice venting out of the ship! Hopefully that’s an intentional operation and not the sign of some sort of propellant leak https://t.co/EML1O9SVQX",
+   "createdAt": "2026-12-21T22:17:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135137432651939840/img/RcuUbisYpItdU-Ku.jpg",
+     "width": 2796,
+     "height": 1290,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135137432651939840/vid/avc1/1560x720/NnWLXwDKuLoiXEU7.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
