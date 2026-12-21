@@ -17893,6 +17893,25 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135060178697674755",
+   "url": "https://x.com/NASASpaceflight/status/2135060178697674755",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "MUCH better weather at Starbase today for Starship Flight 16:\nhttps://t.co/yJJL6xg3lL https://t.co/1NWRYjAK7h",
+   "createdAt": "2026-12-21T17:09:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135060146946453504/img/nxSyQVfghVcZlgen.jpg",
+     "width": 1168,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135060146946453504/vid/avc1/1168x656/IDvSgonU_9-zqbFC.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
