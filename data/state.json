@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-21T08:20:13.723Z",
+ "lastRunAt": "2026-12-21T08:30:12.516Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134908741472653660",
  "health": {
-  "lastRun": "2026-12-21T08:20:13.723Z",
-  "lastRunMs": 1474,
-  "lastSuccess": "2026-12-21T08:20:13.723Z",
+  "lastRun": "2026-12-21T08:30:12.516Z",
+  "lastRunMs": 37352,
+  "lastSuccess": "2026-12-21T08:30:12.516Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T08:20:13.723Z",
+  "fetchedAt": "2026-12-21T08:30:12.516Z",
   "launches": [
    {
     "flight": 16,
@@ -305,182 +305,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2134605173465153846",
-   "url": "https://x.com/Flight2Starship/status/2134605173465153846",
-   "handle": "Flight2Starship",
-   "authorId": "1745055764064911361",
-   "text": "T-10 HOURS https://t.co/7o6QeQUIGk",
-   "createdAt": "2026-12-20T11:01:47.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HZ-kFlLWMAAG9Ht.jpg",
-     "width": 1920,
-     "height": 1280,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2134696873201951105",
-   "url": "https://x.com/NASASpaceflight/status/2134696873201951105",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "And YT:\nhttps://t.co/XNLB6fF6m3",
-   "createdAt": "2026-12-20T17:06:09.000Z",
-   "inReplyToUserId": "21292523",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2134698033245724755",
-   "url": "https://x.com/VickiCocks15/status/2134698033245724755",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "The road is closed, the beach is closed and the heli-support team are in place with fuel...\n@LabPadre https://t.co/ilx1lmmnCe",
-   "createdAt": "2026-12-20T17:10:46.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HZ_4aXrWsAEFwb7.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2134708725508153501",
-   "url": "https://x.com/NASASpaceflight/status/2134708725508153501",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@MadeInBot I bet the vehicle would be fine, but as you've seen with the SpaceX documentaries, they really like the data they get from the long range trackers, and cloud is not good for that.\n\n@MadeInBot: @NASASpaceflight Think they'll still go for it if POV stays around 55 percent?",
-   "createdAt": "2026-12-20T17:53:15.000Z",
-   "inReplyToUserId": "341678126",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134797015779619222",
-   "url": "https://x.com/CSI_Starbase/status/2134797015779619222",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@WR4NYGov Sure\n\n@WR4NYGov: @CSI_Starbase New boyfriend, but not public yet?",
-   "createdAt": "2026-12-20T23:44:05.000Z",
-   "inReplyToUserId": "108365454",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134797313860362305",
-   "url": "https://x.com/CSI_Starbase/status/2134797313860362305",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@Thisguyhere85 …thanks\n\n@Thisguyhere85: @CSI_Starbase You will be strong and brave as a woman.",
-   "createdAt": "2026-12-20T23:45:16.000Z",
-   "inReplyToUserId": "1374930337558630402",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134797618987581571",
-   "url": "https://x.com/CSI_Starbase/status/2134797618987581571",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@thejackbeyer Thanks for understanding lol\n\n@thejackbeyer: @CSI_Starbase https://t.co/EoO7hI7dMh",
-   "createdAt": "2026-12-20T23:46:29.000Z",
-   "inReplyToUserId": "290710248",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134825989754810693",
-   "url": "https://x.com/Blobifie/status/2134825989754810693",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "@Kirby__283 @skylynyan Nah its so they can test the tiles\n\n@Kirby__283: @skylynyan @Blobifie Probably practicing refurbishment ops?",
-   "createdAt": "2026-12-21T01:39:13.000Z",
-   "inReplyToUserId": "770715132833837058",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134868503731839094",
-   "url": "https://x.com/CSI_Starbase/status/2134868503731839094",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators How bout you go to your full time job and work for free the entire week without complaining.\n\n@CyberJunk2049: @Erdayastronaut @YouTubeCreators Please don’t complain about the times you earn less money because this distracts from your perceived main goal to followers. You are already financiallyOkay. Don’t ruin what you have already build via greed. Sincerely, a fan.",
-   "createdAt": "2026-12-21T04:28:09.000Z",
-   "inReplyToUserId": "1344598386327105537",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134869467108987008",
-   "url": "https://x.com/CSI_Starbase/status/2134869467108987008",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators And have you ever worked a day for free?\n\n@CyberJunk2049: @CSI_Starbase @Erdayastronaut @YouTubeCreators I have been a Welder for 35 years 😂",
-   "createdAt": "2026-12-21T04:31:59.000Z",
-   "inReplyToUserId": "1344598386327105537",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134869634981748780",
-   "url": "https://x.com/CSI_Starbase/status/2134869634981748780",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators If not then you are greedy AF",
-   "createdAt": "2026-12-21T04:32:39.000Z",
-   "inReplyToUserId": "108167190",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2134870685206143420",
-   "url": "https://x.com/CSI_Starbase/status/2134870685206143420",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators You sound ignorant lol.  Thats impossible\n\n@CyberJunk2049: @CSI_Starbase @Erdayastronaut @YouTubeCreators I raised a child for free, unlike you 😎",
-   "createdAt": "2026-12-21T04:36:49.000Z",
-   "inReplyToUserId": "1344598386327105537",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2134872707032576182",
-   "url": "https://x.com/CSI_Starbase/status/2134872707032576182",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators You claimed them on your taxes https://t.co/haGNi8Wa5b\n\n@CyberJunk2049: @CSI_Starbase @Erdayastronaut @YouTubeCreators Of course it does 😂😂😂 https://t.co/btyQ3qr196",
-   "createdAt": "2026-12-21T04:44:52.000Z",
-   "inReplyToUserId": "1344598386327105537",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HaCXaX_asAA-2VR.jpg",
-     "width": 1062,
-     "height": 1280,
-     "type": "photo"
-    }
-   ],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-20",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-21",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
