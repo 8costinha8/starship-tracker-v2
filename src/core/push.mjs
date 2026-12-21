@@ -24,6 +24,7 @@ export function pushDecision(prev, ev, cfg, ctx) {
   const bestSent = Math.max(0, ...sentForEvent.map((p) => statusRank(cfg, p.status)));
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
   if (sameNewsSent(ev, cfg, ctx)) return null; // another event or source already told this news
+  if (quotesOldNews(ev, cfg, ctx)) return null; // a new post quoting news another event already has
   const needsTrust = (def.pushNeedsTrust || []).includes(ev.status);
   if (needsTrust && !trustedResult(ev, cfg)) return null; // a result needs SpaceX or two core trackers
   const nowTrusted = needsTrust && prev && prev.status === ev.status && !trustedResult(prev, cfg);
@@ -42,11 +43,21 @@ export function pushDecision(prev, ev, cfg, ctx) {
 /** What a push is about, so several events or sources telling the same news count once (steps.json > pushDedupe). */
 export function newsKey(ev, cfg) {
   const D = cfg.raw.steps.pushDedupe;
-  if (!D || !ev || !ev.vehicle || !ev.type) return null;
-  const group = Object.keys(D.groups).find((g) => D.groups[g].types.includes(ev.type)) || ev.type;
+  if (!D || !ev || !ev.type) return null;
+  const group = newsGroup(ev, D);
   const fields = (D.groups[group] && D.groups[group].keyFields) || D.keyFields;
+  if (fields.includes("vehicle") && !ev.vehicle) return null;
   return [group, ...fields.map((f) => ev[f] ?? "")].join("|");
 }
+
+/** The news group of an event: a group listing its type, or a member matching its type, status and launch state; else its own type. */
+function newsGroup(ev, D) {
+  const st = ev.detail && ev.detail.state;
+  const hit = (m) => m.type === ev.type && (!m.status || m.status === ev.status) && (!m.state || m.state === st);
+  return Object.keys(D.groups).find((g) => (D.groups[g].types || []).includes(ev.type) || (D.groups[g].members || []).some(hit)) || ev.type;
+}
+
+const leads = (ev, D) => { const g = D.groups[newsGroup(ev, D)]; return !!g && (g.members || []).some((m) => m.lead && m.type === ev.type); };
 
 /** The push log line for a decision, the same in the checker and the tests. */
 export function pushLogEntry(ev, p, now, cfg) {
@@ -62,9 +73,19 @@ function sameNewsSent(ev, cfg, ctx) {
   const group = D.groups[key.split("|")[0]] || {};
   const same = ctx.pushLog.filter((p) => (p.news === key || p.eventId === ev.id) && within(p, ctx, cfg));
   const rank = statusRank(cfg, ev.status);
-  if (same.some((p) => p.eventId !== ev.id && statusRank(cfg, p.status) >= rank)) return true;
+  if (same.some((p) => p.eventId !== ev.id && (group.anyStatus || statusRank(cfg, p.status) >= rank))) return true;
+  if (group.members && !leads(ev, D) && (ctx.events || []).some((e) => e.id !== ev.id && leads(e, D) && newsKey(e, cfg) === key && within({ at: e.updatedAt || e.createdAt || ctx.now }, ctx, cfg))) return true; // the lead tells it (the scrub, not the stopped load)
   const quiet = group.quietArrivalHours;
   return !!quiet && ev.status === "done" && same.some((p) => p.status === "happening" && hoursBetween(p.at, ctx.now) < quiet);
+}
+
+/** Every source for this status is a post quoting another post, and that quoted post already told the same news on another event: old news, no push. */
+function quotesOldNews(ev, cfg, ctx) {
+  const D = cfg.raw.steps.pushDedupe, key = newsKey(ev, cfg) || ev.type;
+  if (!D || !ctx.events) return false;
+  const own = (ev.sources || []).filter((s) => !s.status || s.status === ev.status);
+  const told = (url) => ctx.events.some((e) => e.id !== ev.id && (newsKey(e, cfg) || e.type) === key && (e.sources || []).some((s) => s.url === url && (s.status || e.status) === ev.status));
+  return own.length > 0 && own.every((s) => s.creditUrl && s.creditUrl !== s.url && told(s.creditUrl));
 }
 
 function applyRules(level, prev, ev, cfg) {
