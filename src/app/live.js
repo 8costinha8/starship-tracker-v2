@@ -13,8 +13,9 @@ const pad = (n) => String(n).padStart(2, "0");
 /** '15:36' in London time. */
 export const ukTime = (iso) => { const p = core.londonParts(iso); return pad(p.h) + ":" + pad(p.mi); };
 /** '5 Dec · 16:15' (London) when the time is known to the hour or better, else '5 Dec'. */
-export const whenText = (iso, precision) => (["hour", "minute"].includes(precision || "minute") ? core.shortDate(iso) + " · " + ukTime(iso) : core.shortDate(iso));
+export const whenText = (iso, precision) => (["hour", "minute"].includes(precision || "minute") ? core.shortDate(iso) + " · " + ukTime(iso) : core.dayLabel(iso, precision));
 export const shortDate = core.shortDate;
+export const dayLabel = core.dayLabel;
 /** '2h ago' from config/app.json > text.ago. */
 export function agoText(iso, now) {
   const a = T.ago, min = Math.max(0, Math.round((Date.parse(now) - Date.parse(iso)) / 60000));

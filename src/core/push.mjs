@@ -135,7 +135,7 @@ export function pushText(ev, cfg, now) {
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
-  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: ev.at ? relativeWhen(ev.at, now) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
+  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: d.windowStart ? relativeWhen(d.windowStart, now) : ev.at ? relativeWhen(ev.at, now, ev.atPrecision) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
   let tpl = (ev.rev && w.moved) || w[ev.status] || w.done || "";
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
   const link = ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates";
