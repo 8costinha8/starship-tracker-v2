@@ -17709,6 +17709,28 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2134985628345327700",
+   "url": "https://x.com/NASASpaceflight/status/2134985628345327700",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Dragon successfully relocated. https://t.co/2VdaFK9MwE https://t.co/ieBvXS8Emf\n\n@SpaceX: Docking confirmed!",
+   "createdAt": "2026-12-21T12:13:34.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134985602625847297/img/KQVFq8BaLm2LXqJ3.jpg",
+     "width": 1520,
+     "height": 852,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134985602625847297/vid/avc1/1284x720/jDxpI_OtlSG_3G09.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134984552179261783"
+   }
   }
  ]
 }
