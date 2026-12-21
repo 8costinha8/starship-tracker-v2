@@ -18666,6 +18666,24 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135120583540998394",
+   "url": "https://x.com/TrackingTheSB/status/2135120583540998394",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Both stages are fully fueled ahead of flight.\n\nFollow Our Journey: https://t.co/b1ZNQAwhGM\n\n📸NSF | Starbase Live | https://t.co/PX4wBcoGos\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/BiH4792n09",
+   "createdAt": "2026-12-21T21:09:50.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF407XXgAElE4M.jpg",
+     "width": 905,
+     "height": 448,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
