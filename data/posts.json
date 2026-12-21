@@ -18891,6 +18891,43 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135122087765573746",
+   "url": "https://x.com/CSI_Starbase/status/2135122087765573746",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "After a short hold, we have liftoff!! https://t.co/C8vUYIwGlx",
+   "createdAt": "2026-12-21T21:15:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135121989501423616/img/retHJ8-Hk1VBpHZQ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135121989501423616/vid/avc1/1280x720/C3OegYC-iqXfKojc.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135122101082140936",
+   "url": "https://x.com/LabPadre/status/2135122101082140936",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "T+0:00:58 The Starship vehicle has just passed Max-Q, the point of maximum dynamic pressure on the vehicle during its flight! https://t.co/B8N64Fbiq3",
+   "createdAt": "2026-12-21T21:15:52.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6PERWoAAu6m4.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

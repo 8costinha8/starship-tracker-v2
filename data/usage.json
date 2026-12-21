@@ -25265,6 +25265,28 @@
    "pushesSent": 1,
    "ok": true,
    "ms": 10257
+  },
+  {
+   "at": "2026-12-21T21:16:15.867Z",
+   "mode": "run",
+   "xCalls": 3,
+   "xPosts": 2,
+   "xRepostReads": 0,
+   "aiCalls": 1,
+   "inputTokens": 3016,
+   "outputTokens": 1623,
+   "reasoningTokens": 1202,
+   "ll2Calls": 0,
+   "newsCalls": 0,
+   "posts": 2,
+   "passed": 2,
+   "drafts": 2,
+   "merged": 2,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "pushesSent": 0,
+   "ok": true,
+   "ms": 14492
   }
  ],
  "days": {
@@ -25353,14 +25375,14 @@
    "newsCalls": 44
   },
   "2026-12-21": {
-   "runs": 268,
-   "xCalls": 804,
-   "xPosts": 87,
+   "runs": 269,
+   "xCalls": 807,
+   "xPosts": 89,
    "xRepostReads": 0,
-   "aiCalls": 46,
-   "inputTokens": 137981,
-   "outputTokens": 44111,
-   "reasoningTokens": 33038,
+   "aiCalls": 47,
+   "inputTokens": 140997,
+   "outputTokens": 45734,
+   "reasoningTokens": 34240,
    "ll2Calls": 255,
    "newsCalls": 39
   }

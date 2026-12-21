@@ -12117,10 +12117,10 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "launch",
-   "status": "planned",
+   "status": "happening",
    "place": "pad_2",
-   "at": "2026-12-21T21:00:00.000Z",
-   "atPrecision": "hour",
+   "at": "2026-12-21T21:15:49.000Z",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {},
    "certainty": "reported",
@@ -12146,12 +12146,31 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "CSI_Starbase",
+     "url": "https://x.com/CSI_Starbase/status/2135122087765573746",
+     "postedAt": "2026-12-21T21:15:49.000Z",
+     "credit": "CSI_Starbase",
+     "creditUrl": "https://x.com/CSI_Starbase/status/2135122087765573746",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135121989501423616/img/retHJ8-Hk1VBpHZQ.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135121989501423616/vid/avc1/1280x720/C3OegYC-iqXfKojc.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T09:30:12.763Z",
-   "updatedAt": "2026-12-21T08:30:12.516Z"
+   "updatedAt": "2026-12-21T21:16:15.867Z"
   },
   {
    "id": "ev_1bn7g8k",
@@ -14313,6 +14332,45 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1x1phg0",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:15:52.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "phase": "ascent"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2135122101082140936",
+     "postedAt": "2026-12-21T21:15:52.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2135122101082140936",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF6PERWoAAu6m4.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:16:15.867Z",
+   "updatedAt": "2026-12-21T21:16:15.867Z"
   }
  ]
 }
