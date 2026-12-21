@@ -6,7 +6,7 @@ import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine, launchDateRow, flightPad } from "./dates.mjs";
 import { generalCards, progressChip, sitePadWork } from "./views.mjs";
 import { launchDateHistory } from "./history.mjs";
-import { removedCategory } from "./cards.mjs";
+import { removedCategory, fullStack } from "./cards.mjs";
 
 const STATE = { full: "done", half: "progress", empty: "none" };
 const isDone = (s) => s && (s.state === "done" || s.state === "doneBy");
@@ -69,6 +69,8 @@ export function overviewRows(events, flight, cfg, now, ll2) {
 function padWorkSummary(events, active, W, cfg, ll2) {
   // 14 Dec (Bernardo): the pill's Pad activity is site pad work only (a vehicle's pad work lives on its Road card).
   const P = cfg.eventTypes.pad_work, S = P.summary, pad = flightPad(ll2, cfg);
+  const full = stackOf(events, active, cfg);
+  if (full) return full.text + "."; // the same final line as the General card (Bernardo, 21 Dec)
   const site = sitePadWork(events, pad, cfg);
   if (!site.length) return W.none;
   const tasks = [];
@@ -78,6 +80,9 @@ function padWorkSummary(events, active, W, cfg, ll2) {
   const list = names.length > 1 ? names.slice(0, -1).join(S.comma) + S.and + names[names.length - 1] : names[0];
   return fill(S.part, { tasks: list.charAt(0).toUpperCase() + list.slice(1), place: cfg.places[pad].name }) + ".";
 }
+
+/** The flight's full stack (cards.mjs fullStack), or null. */
+const stackOf = (events, active, cfg) => active.map((v) => fullStack(events, v, vehicleCards(events, v, cfg), cfg)).find(Boolean) || null;
 
 const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || null;
 
@@ -101,11 +106,14 @@ function subCards(events, active, m, flight, cfg, ll2 = null) {
   if (m === cfg.eventTypes.pad_work.milestone) {
     const pad = flightPad(ll2, cfg);
     const site = sitePadWork(events, pad, cfg);
-    if (site.length) groups.push({ vehicle: cfg.places[pad].name, items: site.map((e) => item(padWorkText(e, cfg), e.at, roadLink(flight, "general", "pad_work", e.id), urlOf(e))) });
+    const full = stackOf(events, active, cfg);
+    const items = site.map((e) => item(padWorkText(e, cfg), e.at, roadLink(flight, "general", "pad_work", e.id), urlOf(e)));
+    if (full) items.push({ ...item(full.text, full.at, roadLink(flight, "general", "stacked", full.event && full.event.id), urlOf(full.event)), final: true }); // stays on top, like the card
+    if (items.length) groups.push({ vehicle: pad ? cfg.places[pad].name : "", items });
   }
   const t = (i) => Date.parse(i.at) || 0;
-  for (const g of groups) g.items.sort((x, y) => t(y) - t(x));
-  return groups.filter((g) => g.items.length).sort((x, y) => t(y.items[0]) - t(x.items[0])).map((g) => ({ vehicle: g.vehicle, items: g.items.map(({ at, ...i }) => i) }));
+  for (const g of groups) g.items.sort((x, y) => !!y.final - !!x.final || t(y) - t(x));
+  return groups.filter((g) => g.items.length).sort((x, y) => t(y.items[0]) - t(x.items[0])).map((g) => ({ vehicle: g.vehicle, items: g.items.map(({ at, final, ...i }) => i) }));
 }
 
 /**

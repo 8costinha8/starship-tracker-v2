@@ -1049,13 +1049,19 @@
         "lifted_onto_mount": "Lifted onto the launch mount",
         "removed_from_mount": "Removed from the launch mount",
         "pusher_test": "Pusher test",
-        "fit_check": "Fit check"
+        "fit_check": "Fit check",
+        "quick_disconnect_test": "Quick disconnect test",
+        "suppression_test": "Detonation suppression test",
+        "structure_removed": "Service structure removed"
       },
       "_vehicles": "Pad work for a vehicle (forVehicle) with a milestone (forStep) is that milestone card's earlier update; with no milestone it is a Pad activity card. Site-wide pad work (no vehicle) is the General card's Pad row, with its own history.",
       "none": "No pad work posted yet",
       "taskPatterns": {
         "_about": "14 Dec: when the AI leaves task 'other', the post's own words pick the task by these patterns (first match wins). No AI wording on screen.",
         "chopstick_test": "\\bchopsticks?\\b[^.!?,\\n]{0,60}\\b(?:tests?|tested|testing|cycl(?:e|es|ed|ing))\\b|\\b(?:tests?|tested|testing|cycl(?:es|ed|ing))\\b[^.!?,\\n]{0,40}\\bchopsticks?\\b",
+        "quick_disconnect_test": "\\b(?:[BS]QDs?|quick disconnects?)\\b[^.!?,'’\\n]{0,45}\\b(?:tests?|tested|testing)\\b|\\b(?:tested|testing)\\b[^.!?,\\n]{0,40}\\b(?:[BS]QDs?|quick disconnects?)\\b",
+        "suppression_test": "\\bsuppression system\\b[^.!?\\n]{0,40}\\b(?:tests?|tested|testing)\\b|\\b(?:tested|testing)\\b[^.!?\\n]{0,40}\\bsuppression system\\b",
+        "structure_removed": "\\bservice structure\\b[^.!?\\n]{0,40}\\b(?:removed|moved (?:away|from))\\b",
         "deluge_test": "\\bdeluge\\b",
         "lifted_onto_mount": "\\blifted (?:on)?to the (?:launch )?mount\\b",
         "removed_from_mount": "\\b(?:removed|lifted off) (?:from )?the (?:launch )?mount\\b",
@@ -1075,14 +1081,26 @@
         "comma": ", "
       },
       "wordsRequired": [
-        "chopstick_test"
+        "chopstick_test",
+        "mount_work"
       ],
+      "wordsWin": [
+        "quick_disconnect_test",
+        "suppression_test",
+        "structure_removed"
+      ],
+      "_wordsWin": "21 Dec: when the post's own words match one of these exact patterns, it is that task whatever the AI picked (a service structure moved away had been read as 'removed from the launch mount').",
       "_wordsRequired": "21 Dec: these tasks stand only when the post's own words match their taskPattern, even when the AI picked them. 'Chopsticks are now in the launch and catch position' is not a test.",
       "cardTasks": {
-        "_about": "21 Dec (Bernardo): the pad work worth showing. site = the General card's Pad activity and the pill (no vehicle); vehicle = a vehicle's own Pad activity card. Everything else (tank farm, tower and mount work, unnamed work, chopsticks moved into position) stays on record but is never shown.",
+        "_about": "21 Dec (Bernardo): the pad work worth showing. site = the General card's Pad activity and the pill (no vehicle); vehicle = a vehicle's own Pad activity card. Everything else (tank farm, unnamed work, chopsticks moved into position) stays on record but is never shown.",
         "site": [
           "deluge_test",
-          "chopstick_test"
+          "chopstick_test",
+          "quick_disconnect_test",
+          "suppression_test",
+          "structure_removed",
+          "tower_work",
+          "mount_work"
         ],
         "vehicle": [
           "chopstick_test",

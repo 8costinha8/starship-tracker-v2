@@ -1,6 +1,6 @@
 // Screen helpers built on the core rules. Still pure: the app passes events, cfg, now and the cached Launch Library answer.
 import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen, londonParts } from "./util.mjs";
-import { stepStates, stepSentence, padWorkText, padWorkShown, histLine } from "./steps.mjs";
+import { stepStates, stepSentence, padWorkText, padWorkShown, padVehicle, histLine } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine, flightPad, dateConfirmed } from "./dates.mjs";
 import { recordText, recordShown } from "./wording.mjs";
@@ -36,7 +36,7 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
 
 /** The General card's Pad row (14 Dec): site-wide pad work worth showing (no vehicle, cardTasks), the newest as the text, all of it as its history. */
 export function sitePadWork(events, pad, cfg) {
-  return events.filter((e) => e.type === "pad_work" && !e.vehicle && !(e.detail && e.detail.forVehicle) && padWorkShown(e, cfg) && pad && e.place === pad).sort(byTimeDesc);
+  return events.filter((e) => e.type === "pad_work" && !padVehicle(e) && padWorkShown(e, cfg) && pad && e.place === pad).sort(byTimeDesc);
 }
 function padRow(events, cfg, pad) {
   const P = cfg.eventTypes.pad_work;

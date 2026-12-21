@@ -12884,7 +12884,7 @@
         "cards": [
           [
             "stack",
-            "Ship 43: Stacked on Pad 2",
+            "Starship fully stacked on Pad 2",
             "images/standard/stack-general.jpg"
           ]
         ]
@@ -13722,7 +13722,7 @@
           "licence",
           "airspace"
         ],
-        "text": "Ship 43: Stacked on Pad 2",
+        "text": "Starship fully stacked on Pad 2",
         "history": 2,
         "photoUrl": "images/standard/stack-general.jpg"
       }
@@ -13815,7 +13815,7 @@
           "licence",
           "airspace"
         ],
-        "text": "Ship 43: Stacked on Pad 2",
+        "text": "Starship fully stacked on Pad 2",
         "history": 2,
         "photoUrl": "images/standard/stack-general.jpg"
       }
@@ -16595,6 +16595,91 @@
                 }
               ]
             }
+          ],
+          [
+            {
+              "id": "p-del",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-05T21:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "b-stk",
+              "type": "stacked",
+              "vehicle": "B23",
+              "status": "done",
+              "at": "2026-12-18T17:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/b-stk",
+                  "postedAt": "2026-12-18T17:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-stk",
+              "type": "stacked",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-19T12:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-stk",
+                  "postedAt": "2026-12-19T12:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-dss",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-20T14:34:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "suppression_test",
+                "forVehicle": "B23S43"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            }
           ]
         ]
       },
@@ -16613,7 +16698,7 @@
             ]
           ],
           [
-            "Ship 43: Stacked on Pad 2",
+            "Starship fully stacked on Pad 2",
             "images/standard/stack-general.jpg",
             [
               "Chopstick test at Pad 2",
@@ -16631,19 +16716,37 @@
             ]
           ],
           [
-            "Ship 43: Stacked on Pad 2",
+            "Starship fully stacked on Pad 2",
             "images/standard/stack-general.jpg",
             [
               "Chopstick test at Pad 2",
               "Booster 23: Stacked on Pad 2",
               "Deluge test at Pad 2"
             ]
+          ],
+          [
+            "Starship fully stacked on Pad 2",
+            "images/standard/stack-general.jpg",
+            [
+              "Detonation suppression test at Pad 2",
+              "Booster 23: Stacked on Pad 2",
+              "Deluge test at Pad 2"
+            ]
           ]
-        ]
+        ],
+        "pills": [
+          "Deluge test at Pad 2.",
+          "Deluge test at Pad 2.",
+          "Starship fully stacked on Pad 2.",
+          "Chopstick test and deluge test at Pad 2.",
+          "Starship fully stacked on Pad 2.",
+          "Starship fully stacked on Pad 2."
+        ],
+        "pillTop": "Starship fully stacked on Pad 2."
       }
     },
     {
-      "name": "pad work: a chopstick test needs the post to say test; chopsticks in launch position, releasing a vehicle or lifting it is not a test, even when the AI says so",
+      "name": "pad work: the post's own words name the task; chopsticks in launch position is not a test, a quoted post never counts, and a quick disconnect test, suppression test or service structure removal gets its own name",
       "fn": "padTaskCase",
       "input": {
         "cases": [
@@ -16670,6 +16773,34 @@
           {
             "text": "Chopstick testing under way at LC-39A",
             "task": "chopstick_test"
+          },
+          {
+            "text": "The BQDs at Pad-2 have retracted and extended as a test.",
+            "task": "other"
+          },
+          {
+            "text": "The Pad 2 Detonation Suppression System has been tested ahead of flight.",
+            "task": "other"
+          },
+          {
+            "text": "The chopsticks have been moved into the launch and catch position ahead of flight!!\n\n@Flight2Starship: The Pad 2 Detonation Suppression System has been tested ahead of flight.",
+            "task": "chopstick_test"
+          },
+          {
+            "text": "The Service Structure has, indeed, been removed from LM-2 this morning.",
+            "task": "removed_from_mount"
+          },
+          {
+            "text": "The Launch Mount Service Structure has been moved from next to LM-2 towards the D1 gate.",
+            "task": "removed_from_mount"
+          },
+          {
+            "text": "The Booster is now supported by the BQDs, keeping her healthy prior to launch.",
+            "task": "mount_work"
+          },
+          {
+            "text": "Booster 24 has been removed from the launch mount at Historic Launch Complex 39A.",
+            "task": "removed_from_mount"
           }
         ]
       },
@@ -16680,7 +16811,14 @@
           "other",
           "chopstick_test",
           "chopstick_test",
-          "chopstick_test"
+          "chopstick_test",
+          "quick_disconnect_test",
+          "suppression_test",
+          "other",
+          "structure_removed",
+          "structure_removed",
+          "other",
+          "removed_from_mount"
         ]
       }
     },
