@@ -15264,6 +15264,72 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1pciaf",
+   "vehicle": null,
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-21T22:29:39.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "phase": "payload_deploy"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135140670046351585",
+     "postedAt": "2026-12-21T22:29:39.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135140670046351585",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGLDzsW0AE_qmQ.jpg",
+       "width": 955,
+       "height": 535,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135140756843069584",
+     "postedAt": "2026-12-21T22:30:00.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135140756843069584",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135140692196204544/img/UBrbyW863FNbTRVv.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135140692196204544/vid/avc1/1280x720/It1VFzC2Pcagqq9S.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "done"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135140692196204544/img/UBrbyW863FNbTRVv.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-21T22:30:00.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2135140756843069584",
+    "width": 3840,
+    "height": 2160
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-21T22:30:15.636Z",
+   "updatedAt": "2026-12-21T22:30:15.636Z"
   }
  ]
 }
