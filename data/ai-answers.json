@@ -23330,6 +23330,51 @@
    "v": 1,
    "at": "2026-12-21T20:20:14.406Z",
    "drafts": []
+  },
+  "2135108190799122584": {
+   "v": 1,
+   "at": "2026-12-21T20:25:37.176Z",
+   "drafts": [
+    {
+     "post": "2135108190799122584",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-21T20:20:35.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "tanking_test",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135108248332050464": {
+   "v": 1,
+   "at": "2026-12-21T20:25:37.176Z",
+   "drafts": []
+  },
+  "2135108976769683668": {
+   "v": 1,
+   "at": "2026-12-21T20:25:37.176Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

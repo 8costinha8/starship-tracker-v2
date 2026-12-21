@@ -18250,6 +18250,46 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135108190799122584",
+   "url": "https://x.com/TrackingTheSB/status/2135108190799122584",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "SpaceX has polled “GO” for propellant load ahead of Flight 16! https://t.co/q2FPkA03wR\n\n@SpaceX: Go for propellant load. Liftoff is targeted for 3:10 p.m. CT https://t.co/PfzJ3KCHsr",
+   "createdAt": "2026-12-21T20:20:35.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135106194687570190"
+   }
+  },
+  {
+   "id": "2135108248332050464",
+   "url": "https://x.com/VickiCocks15/status/2135108248332050464",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Let's Goooo! https://t.co/KD0JYnbRBS\n\n@SpaceX: Go for propellant load. Liftoff is targeted for 3:10 p.m. CT https://t.co/PfzJ3KCHsr",
+   "createdAt": "2026-12-21T20:20:49.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135106194687570190"
+   }
+  },
+  {
+   "id": "2135108976769683668",
+   "url": "https://x.com/Blobifie/status/2135108976769683668",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@br3nn3nfoto Wild that i managed to catch you walking past from the corner of my eye lmao 😭\n\n@br3nn3nfoto: @Blobifie I’m actually crying 😭 diabolical snipe https://t.co/X7ZKaiy84D",
+   "createdAt": "2026-12-21T20:23:43.000Z",
+   "inReplyToUserId": "1410682292050092034",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
