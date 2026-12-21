@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T04:05:14.752Z",
+ "lastRunAt": "2026-12-21T04:30:16.710Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134825989754810693",
+ "sinceId": "2134868503731839094",
  "health": {
-  "lastRun": "2026-12-21T04:05:14.752Z",
-  "lastRunMs": 1782,
-  "lastSuccess": "2026-12-21T04:05:14.752Z",
+  "lastRun": "2026-12-21T04:30:16.710Z",
+  "lastRunMs": 5649,
+  "lastSuccess": "2026-12-21T04:30:16.710Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T04:05:14.752Z",
+  "fetchedAt": "2026-12-21T04:30:16.710Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T03:45:18.487Z",
+  "fetchedAt": "2026-12-21T04:20:30.909Z",
   "articles": [
    {
     "id": 41516,
@@ -409,6 +409,18 @@
    "text": "@Kirby__283 @skylynyan Nah its so they can test the tiles\n\n@Kirby__283: @skylynyan @Blobifie Probably practicing refurbishment ops?",
    "createdAt": "2026-12-21T01:39:13.000Z",
    "inReplyToUserId": "770715132833837058",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134868503731839094",
+   "url": "https://x.com/CSI_Starbase/status/2134868503731839094",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators How bout you go to your full time job and work for free the entire week without complaining.\n\n@CyberJunk2049: @Erdayastronaut @YouTubeCreators Please don’t complain about the times you earn less money because this distracts from your perceived main goal to followers. You are already financiallyOkay. Don’t ruin what you have already build via greed. Sincerely, a fan.",
+   "createdAt": "2026-12-21T04:28:09.000Z",
+   "inReplyToUserId": "1344598386327105537",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3286,7 +3298,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134819664278462908",
+  "all": "2134868503731839094",
   "Blobifie": "2134825989754810693",
   "elonmusk": "2134756778826990060"
  },
