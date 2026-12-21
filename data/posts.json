@@ -18027,6 +18027,45 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135077970457026792",
+   "url": "https://x.com/Flight2Starship/status/2135077970457026792",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Chopsticks are now in the launch and catch position ahead of flight. Starship now targetting liftoff at 3:10pm CT.\n\n📸NSF https://t.co/SEiZtIx0ja https://t.co/3CZR9SOQhM\n\n@Flight2Starship: The road has been closed for today’s Starship launch attempt!! \n\n📸NSF https://t.co/5Xkl8VYstA https://t.co/pxj9RMoj4l",
+   "createdAt": "2026-12-21T18:20:30.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFSGMwWgAE8rpR.jpg",
+     "width": 696,
+     "height": 473,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2135056261968208019"
+   }
+  },
+  {
+   "id": "2135078373365801284",
+   "url": "https://x.com/StarbaseInfos/status/2135078373365801284",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚀 Starship Flight 16 · launch signals\n🔄 Date moved, was Dec 21, 21:01 UTC\nNET Dec 21, 21:10 UTC (3:10 PM CT) · T-2h 48\n✅ Beach closure: Dec 21\n✅ Airspace TFR: FDC 6/4157\n✅ Marine hazard area: NAVAREA IV 2026/26\n3/3 official signals in\n#Starship #Starbase https://t.co/t1NqTpum2D",
+   "createdAt": "2026-12-21T18:22:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFSd2iXMAAGsR1.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

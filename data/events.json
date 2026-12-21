@@ -2484,12 +2484,24 @@
      "photoRank": 4,
      "net": "2026-12-21",
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "postedAt": "2026-12-21T18:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "net": "2026-12-21",
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-14T22:14:54.747Z",
-   "updatedAt": "2026-12-21T13:55:17.389Z",
+   "updatedAt": "2026-12-21T18:25:14.137Z",
    "rev": 3
   },
   {
@@ -9951,7 +9963,7 @@
    "type": "road_closure",
    "status": "happening",
    "place": null,
-   "at": "2026-12-21T17:31:08.000Z",
+   "at": "2026-12-21T18:20:30.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -10006,12 +10018,41 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "postedAt": "2026-12-21T18:20:30.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135056261968208019",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaFSGMwWgAE8rpR.jpg",
+       "width": 696,
+       "height": 473,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "postedAt": "2026-12-21T18:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T14:00:23.491Z",
-   "updatedAt": "2026-12-21T17:35:16.817Z",
+   "updatedAt": "2026-12-21T18:25:14.137Z",
    "versions": [
     {
      "changedAt": "2026-12-18T02:26:06.000Z",
@@ -10034,6 +10075,14 @@
      "post": "https://x.com/TrackingTheSB/status/2135065546458853776",
      "status": "happening",
      "at": "2026-12-21T17:31:08.000Z",
+     "windowStart": "2026-12-21T15:15:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-21T18:20:30.000Z",
+     "post": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "status": "happening",
+     "at": "2026-12-21T18:20:30.000Z",
      "windowStart": "2026-12-21T15:15:00.000Z",
      "windowEnd": null
     }
@@ -13391,9 +13440,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "airspace_notice",
-   "status": "planned",
+   "status": "happening",
    "place": null,
-   "at": "2026-12-21T13:52:07.000Z",
+   "at": "2026-12-21T18:22:06.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -13423,12 +13472,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "postedAt": "2026-12-21T18:22:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T22:10:31.036Z",
-   "updatedAt": "2026-12-21T13:55:17.389Z",
+   "updatedAt": "2026-12-21T18:25:14.137Z",
    "versions": [
     {
      "changedAt": "2026-12-20T22:07:05.000Z",
@@ -13443,6 +13503,14 @@
      "post": "https://x.com/StarbaseInfos/status/2135010428572795287",
      "status": "planned",
      "at": "2026-12-21T13:52:07.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-21T18:22:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2135078373365801284",
+     "status": "happening",
+     "at": "2026-12-21T18:22:06.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -13634,6 +13702,45 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1uq9jdr",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-21T18:20:30.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "task": "chopstick_test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "postedAt": "2026-12-21T18:20:30.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135056261968208019",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaFSGMwWgAE8rpR.jpg",
+       "width": 696,
+       "height": 473,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T18:25:14.137Z",
+   "updatedAt": "2026-12-21T18:25:14.137Z"
   }
  ]
 }
