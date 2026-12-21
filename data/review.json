@@ -283,6 +283,22 @@
    "vehicle": null,
    "status": "happening",
    "reason": "liftoff before the launch window"
+  },
+  {
+   "at": "2026-12-21T17:00:14.713Z",
+   "post": "https://x.com/NASASpaceflight/status/2135057228411408893",
+   "type": "launch",
+   "vehicle": null,
+   "status": "happening",
+   "reason": "liftoff before the launch window"
+  },
+  {
+   "at": "2026-12-21T17:00:14.713Z",
+   "post": "https://x.com/NASASpaceflight/status/2135057253002547356",
+   "type": "launch",
+   "vehicle": null,
+   "status": "happening",
+   "reason": "liftoff before the launch window"
   }
  ],
  "photoReview": [
