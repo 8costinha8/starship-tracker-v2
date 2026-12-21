@@ -13705,12 +13705,45 @@
         "lastFlownFlight": 15,
         "launchHappened": false,
         "cases": [
-          { "type": "flight_event", "status": "happening", "vehicle": "S43", "flight": 16, "at": "2026-12-20T13:07:26Z", "detail": { "phase": "ship_orbit" } },
-          { "type": "landing", "status": "done", "vehicle": "B23", "flight": 16, "at": "2026-12-20T20:45:07Z", "detail": { "result": "lost" } },
-          { "type": "landing", "status": "done", "vehicle": "B22", "flight": 15, "at": "2026-12-20T20:45:07Z", "detail": { "result": "splashdown" } }
+          {
+            "type": "flight_event",
+            "status": "happening",
+            "vehicle": "S43",
+            "flight": 16,
+            "at": "2026-12-20T13:07:26Z",
+            "detail": {
+              "phase": "ship_orbit"
+            }
+          },
+          {
+            "type": "landing",
+            "status": "done",
+            "vehicle": "B23",
+            "flight": 16,
+            "at": "2026-12-20T20:45:07Z",
+            "detail": {
+              "result": "lost"
+            }
+          },
+          {
+            "type": "landing",
+            "status": "done",
+            "vehicle": "B22",
+            "flight": 15,
+            "at": "2026-12-20T20:45:07Z",
+            "detail": {
+              "result": "splashdown"
+            }
+          }
         ]
       },
-      "expect": { "rejected": [true, true, false] }
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          false
+        ]
+      }
     },
     {
       "name": "guards: a countdown post naming the vehicles but no flight is not liftoff",
@@ -13720,12 +13753,39 @@
         "lastFlownFlight": 15,
         "launchNet": "2026-12-20T21:10:45Z",
         "cases": [
-          { "type": "launch", "status": "happening", "vehicle": "S43", "flight": null, "place": "pad_2", "at": "2026-12-20T20:00:37Z" },
-          { "type": "launch", "status": "happening", "vehicle": "B23", "flight": null, "place": "pad_2", "at": "2026-12-20T20:00:37Z" },
-          { "type": "launch", "status": "planned", "vehicle": "S43", "flight": null, "place": "pad_2", "at": "2026-12-20T20:00:37Z" }
+          {
+            "type": "launch",
+            "status": "happening",
+            "vehicle": "S43",
+            "flight": null,
+            "place": "pad_2",
+            "at": "2026-12-20T20:00:37Z"
+          },
+          {
+            "type": "launch",
+            "status": "happening",
+            "vehicle": "B23",
+            "flight": null,
+            "place": "pad_2",
+            "at": "2026-12-20T20:00:37Z"
+          },
+          {
+            "type": "launch",
+            "status": "planned",
+            "vehicle": "S43",
+            "flight": null,
+            "place": "pad_2",
+            "at": "2026-12-20T20:00:37Z"
+          }
         ]
       },
-      "expect": { "rejected": [true, true, false] }
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          false
+        ]
+      }
     },
     {
       "name": "guards: a livestream title hours before T-0 is not liftoff",
@@ -14393,6 +14453,134 @@
       },
       "expect": {
         "count": 1
+      }
+    },
+    {
+      "name": "push: every vehicle push says who in plain words, ids never reach the phone, and a push naming nobody is not sent ('Back at Gigabay for engine_work', 20 Dec)",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-20T21:35:00Z",
+            "ev": {
+              "id": "r1",
+              "vehicle": "B24",
+              "type": "return_for_work",
+              "status": "done",
+              "place": "gigabay",
+              "at": "2026-12-20T21:20:00Z",
+              "flight": null,
+              "detail": {
+                "reason": "engine_work"
+              }
+            }
+          },
+          {
+            "now": "2026-12-20T21:35:00Z",
+            "ev": {
+              "id": "r2",
+              "vehicle": null,
+              "type": "return_for_work",
+              "status": "done",
+              "place": "gigabay",
+              "at": "2026-12-20T21:20:00Z",
+              "flight": null,
+              "detail": {
+                "reason": "repairs"
+              }
+            }
+          },
+          {
+            "now": "2026-12-20T21:35:00Z",
+            "ev": {
+              "id": "r3",
+              "vehicle": "S43",
+              "type": "return_for_work",
+              "status": "done",
+              "place": "gigabay",
+              "at": "2026-12-20T21:20:00Z",
+              "flight": null,
+              "detail": {
+                "reason": "tile_work"
+              }
+            }
+          },
+          {
+            "now": "2026-12-19T10:20:00Z",
+            "ev": {
+              "id": "s1",
+              "vehicle": null,
+              "type": "stacked",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-19T10:00:00Z",
+              "flight": 16
+            }
+          },
+          {
+            "now": "2026-12-19T10:20:00Z",
+            "ev": {
+              "id": "s2",
+              "vehicle": "B23",
+              "type": "stacked",
+              "status": "happening",
+              "place": "pad_2",
+              "at": "2026-12-19T10:00:00Z",
+              "flight": 17
+            }
+          },
+          {
+            "now": "2026-12-20T21:30:00Z",
+            "ev": {
+              "id": "t1",
+              "vehicle": null,
+              "type": "tanking_test",
+              "status": "aborted",
+              "place": "pad_1",
+              "at": "2026-12-20T21:20:00Z",
+              "flight": 16
+            }
+          },
+          {
+            "now": "2026-12-18T18:45:00Z",
+            "ev": {
+              "id": "p1",
+              "vehicle": null,
+              "type": "to_pad",
+              "status": "happening",
+              "place": "pad_1",
+              "at": "2026-12-18T18:30:00Z",
+              "flight": null
+            }
+          },
+          {
+            "now": "2026-12-18T14:00:00Z",
+            "ev": {
+              "id": "w1",
+              "vehicle": null,
+              "type": "pad_work",
+              "status": "done",
+              "place": "mega_bay_2",
+              "at": "2026-12-18T13:00:00Z",
+              "flight": null,
+              "detail": {
+                "task": "other"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          "🛰️ Update | Booster 24: Back at Gigabay for engine work",
+          null,
+          null,
+          "🗼 Stacking · Flight 16 | Stacking under way at Pad 2",
+          "🗼 Stacking · Flight 17 | Booster 23: Stacking under way at Pad 2",
+          "❄️ Cryo tests · Flight 16 | Loading test stopped early",
+          null,
+          null
+        ]
       }
     }
   ]
