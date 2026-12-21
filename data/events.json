@@ -11742,6 +11742,25 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135125488930861553",
+     "postedAt": "2026-12-21T21:29:19.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135125488930861553",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135125334110666752/img/udlGoLKjKOxfj_3e.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135125334110666752/vid/avc1/1280x720/qXSzsgzhAcN1gy48.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -14841,6 +14860,24 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135141294397890811",
+     "postedAt": "2026-12-21T22:32:08.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135134944112656839",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGLlZPaoAAQ8OX.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -14923,52 +14960,6 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:25:13.607Z",
    "updatedAt": "2026-12-21T21:25:13.607Z"
-  },
-  {
-   "id": "ev_pc7i9o",
-   "vehicle": "S44",
-   "vehicleKind": "ship",
-   "type": "launch",
-   "status": "happening",
-   "place": "pad_2",
-   "at": "2026-12-21T21:29:19.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "RGVaerialphotos",
-     "url": "https://x.com/RGVaerialphotos/status/2135125488930861553",
-     "postedAt": "2026-12-21T21:29:19.000Z",
-     "credit": "RGVaerialphotos",
-     "creditUrl": "https://x.com/RGVaerialphotos/status/2135125488930861553",
-     "media": [
-      {
-       "url": "https://pbs.twimg.com/amplify_video_thumb/2135125334110666752/img/udlGoLKjKOxfj_3e.jpg",
-       "width": 3840,
-       "height": 2160,
-       "type": "video",
-       "video": "https://video.twimg.com/amplify_video/2135125334110666752/vid/avc1/1280x720/qXSzsgzhAcN1gy48.mp4"
-      }
-     ],
-     "factTier": "reported",
-     "photoRank": 2,
-     "status": "happening"
-    }
-   ],
-   "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2135125334110666752/img/udlGoLKjKOxfj_3e.jpg",
-    "rank": 2,
-    "postedAt": "2026-12-21T21:29:19.000Z",
-    "credit": "RGVaerialphotos",
-    "creditUrl": "https://x.com/RGVaerialphotos/status/2135125488930861553",
-    "width": 3840,
-    "height": 2160
-   },
-   "photoLock": false,
-   "createdAt": "2026-12-21T21:30:14.359Z",
-   "updatedAt": "2026-12-21T21:30:14.359Z"
   },
   {
    "id": "ev_1sa6obf-2",
@@ -15437,46 +15428,6 @@
    "photoLock": false,
    "createdAt": "2026-12-21T22:35:17.650Z",
    "updatedAt": "2026-12-21T22:35:17.650Z"
-  },
-  {
-   "id": "ev_pxsi32",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "landing",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-21T22:32:08.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {
-    "result": "caught"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2135141294397890811",
-     "postedAt": "2026-12-21T22:32:08.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2135134944112656839",
-     "media": [
-      {
-       "url": "https://pbs.twimg.com/media/HaGLlZPaoAAQ8OX.jpg",
-       "width": 1989,
-       "height": 1119,
-       "type": "photo"
-      }
-     ],
-     "factTier": "reported",
-     "photoRank": 4,
-     "status": "done"
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-21T22:35:17.650Z",
-   "updatedAt": "2026-12-21T22:35:17.650Z",
-   "round": 2
   }
  ]
 }
