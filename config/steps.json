@@ -1520,6 +1520,13 @@
     "enabled": true,
     "fromHours": 3,
     "toHours": 2,
+    "_shipHours": "The same quiet applies from shipHours before the ship's 1-minute windows (checker.json > cadence.fast) until shipHours after them.",
+    "shipHours": 1,
+    "shipWindows": [
+      "deorbit",
+      "shipLanding",
+      "shipComing"
+    ],
     "types": [
       "launch",
       "landing",
