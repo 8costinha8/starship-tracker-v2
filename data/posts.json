@@ -17912,6 +17912,43 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135065546458853776",
+   "url": "https://x.com/TrackingTheSB/status/2135065546458853776",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The road is closed ahead of Starship Flight 16's second launch attempt.\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/rm2fkzAmCO",
+   "createdAt": "2026-12-21T17:31:08.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFGyFzWsAAuARq.jpg",
+     "width": 937,
+     "height": 406,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135065981819232423",
+   "url": "https://x.com/VickiCocks15/status/2135065981819232423",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "There's our Pad Clear parade! Let's do this!! All of it!\n@LabPadre https://t.co/uTv39XSV3V",
+   "createdAt": "2026-12-21T17:32:52.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135065868761444354/img/eR9Njiw4wXmUDK2Y.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135065868761444354/vid/avc1/1280x720/wM9ZEiO7Z6AeCwE8.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
