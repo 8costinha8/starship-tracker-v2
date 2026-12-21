@@ -18231,6 +18231,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135107832009609516",
+   "url": "https://x.com/NASASpaceflight/status/2135107832009609516",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "May your GSE be free of leaks. https://t.co/DrCuUJiM7I",
+   "createdAt": "2026-12-21T20:19:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135107809607811072/img/pvY1-0Rsz93Z4XQv.jpg",
+     "width": 1160,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135107809607811072/vid/avc1/1160x648/SrLPJKIKLkYXHiHU.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

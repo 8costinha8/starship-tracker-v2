@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T20:15:14.140Z",
+ "lastRunAt": "2026-12-21T20:20:14.406Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135106557100671360",
+ "sinceId": "2135107832009609516",
  "health": {
-  "lastRun": "2026-12-21T20:15:14.140Z",
-  "lastRunMs": 21301,
-  "lastSuccess": "2026-12-21T20:15:14.140Z",
+  "lastRun": "2026-12-21T20:20:14.406Z",
+  "lastRunMs": 7210,
+  "lastSuccess": "2026-12-21T20:20:14.406Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T20:15:14.140Z",
+  "fetchedAt": "2026-12-21T20:20:14.406Z",
   "launches": [
    {
     "flight": 16,
@@ -217,8 +217,15 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T19:45:14.365Z",
+  "fetchedAt": "2026-12-21T20:20:14.406Z",
   "articles": [
+   {
+    "id": 41524,
+    "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+    "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+    "site": "NASA",
+    "publishedAt": "2026-12-21T19:56:24Z"
+   },
    {
     "id": 41516,
     "title": "Live coverage: SpaceX attempts full rocket recovery with Starship Flight 16",
@@ -295,13 +302,6 @@
     "url": "https://www.nasaspaceflight.com/2026/11/launch-preview-11092026/",
     "site": "NASASpaceflight",
     "publishedAt": "2026-11-09T22:37:05Z"
-   },
-   {
-    "id": 40762,
-    "title": "Starship Flight 15, a dual catch attempt, awaits FAA green light",
-    "url": "https://www.nasaspaceflight.com/2026/11/starship-flight-15-awaits-faa/",
-    "site": "NASASpaceflight",
-    "publishedAt": "2026-11-06T15:31:51Z"
    }
   ]
  },
@@ -3227,7 +3227,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135106557100671360",
+  "all": "2135107832009609516",
   "Blobifie": "2135027611277701485",
   "elonmusk": "2134756778826990060"
  },
