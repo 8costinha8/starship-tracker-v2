@@ -60,8 +60,9 @@
     "_earlyLiftoff": "Bernardo, 20 Dec: Launch Library's Liftoff push is sent and saved before X and the AI are read, so a slow or stuck X or AI cannot delay it. false = send it with the rest at the end of the run.",
     "dateChange": {
       "enabled": true,
-      "_about": "Bernardo, 21 Dec: one push when Launch Library moves the next flight's launch date or time, with the new line in UK time, as the Launch date row shows it. A same-day move needs minMinutes; a new value must be seen on two Launch Library reads in a row. A new next flight starts quietly. No push from liftoff on (skipStatuses). false = off.",
-      "minMinutes": 60,
+      "_about": "Bernardo, 21 Dec: one push when Launch Library moves the next flight's launch date or time, with the new line in UK time, as the Launch date row shows it. Every change of the shown date or time (minMinutes or more), kept calm: at most one per calmHours per flight, the latest date goes out when the gap is up (Bernardo's plan card, 21 Dec). A new value must be seen on two Launch Library reads in a row. A new next flight starts quietly. No push from liftoff on (skipStatuses). false = off.",
+      "minMinutes": 1,
+      "calmHours": 3,
       "level": "big",
       "skipStatuses": ["In Flight", "Success", "Failure", "Partial Failure"],
       "title": "{icon} {label} · Flight {flight}",

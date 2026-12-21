@@ -31,18 +31,19 @@ export function dateNewsKind(was, now, C) {
  * @param fetchedAt  when Launch Library was last read (two different reads must agree)
  * @returns { memo, push } push is null or { level, title, body, link, kind }
  */
-export function dateNews(launch, memo, cfg, fetchedAt, quiet = false) {
+export function dateNews(launch, memo, cfg, fetchedAt, quiet = false, now = fetchedAt) {
   const C = cfg.checker.pushes.dateChange;
   if (!C || !C.enabled || !launch || !launch.net) return { memo, push: null };
   if ((C.skipStatuses || []).includes(launch.status)) return { memo, push: null }; // lifted off: the flight alerts take over
-  const now = dateShown(launch, cfg);
-  if (!memo || memo.flight !== launch.flight || quiet) return { memo: { flight: launch.flight, shown: now, pending: null }, push: null }; // new flight: start quietly
-  const kind = dateNewsKind(memo.shown, now, C);
+  const cur = dateShown(launch, cfg);
+  if (!memo || memo.flight !== launch.flight || quiet) return { memo: { flight: launch.flight, shown: cur, pending: null, pushedAt: null }, push: null }; // new flight: start quietly
+  const kind = dateNewsKind(memo.shown, cur, C);
   if (!kind) return { memo: { ...memo, pending: null }, push: null };
   const p = memo.pending;
-  if (!p || p.net !== now.net || p.line !== now.line) return { memo: { ...memo, pending: { net: now.net, line: now.line, at: fetchedAt } }, push: null };
+  if (!p || p.net !== cur.net || p.line !== cur.line) return { memo: { ...memo, pending: { net: cur.net, line: cur.line, at: fetchedAt } }, push: null };
   if (p.at === fetchedAt) return { memo, push: null }; // the same read again: wait for the next one
+  if (memo.pushedAt && Date.parse(now) - Date.parse(memo.pushedAt) < C.calmHours * 3600000) return { memo, push: null }; // kept calm: the latest date goes out when the gap is up
   const m = cfg.milestones.date || {};
-  const vars = { flight: launch.flight, line: now.line, icon: m.icon || "", label: m.label || "" };
-  return { memo: { flight: launch.flight, shown: now, pending: null }, push: { kind, level: C.level, title: fill(C.title, vars), body: fill(C.text[kind], vars), link: fill(C.link, vars) } };
+  const vars = { flight: launch.flight, line: cur.line, icon: m.icon || "", label: m.label || "" };
+  return { memo: { flight: launch.flight, shown: cur, pending: null, pushedAt: now }, push: { kind, level: C.level, title: fill(C.title, vars), body: fill(C.text[kind], vars), link: fill(C.link, vars) } };
 }
