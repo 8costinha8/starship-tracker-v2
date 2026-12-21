@@ -25,9 +25,13 @@ export function pushDecision(prev, ev, cfg, ctx) {
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
   if (sameNewsSent(ev, cfg, ctx)) return null; // another event or source already told this news
   if (quotesOldNews(ev, cfg, ctx)) return null; // a new post quoting news another event already has
-  const needsTrust = (def.pushNeedsTrust || []).includes(ev.status);
-  if (needsTrust && !trustedResult(ev, cfg)) return null; // a result needs SpaceX or two core trackers
-  const nowTrusted = needsTrust && prev && prev.status === ev.status && !trustedResult(prev, cfg);
+  const night = launchNight(cfg, ctx);
+  if (night && !night.types.includes(ev.type)) return null; // launch night: only the launch itself
+  const nightTrust = !!night && night.needsTrust.includes(ev.type);
+  const needsTrust = nightTrust || (def.pushNeedsTrust || []).includes(ev.status);
+  const trusted = (e) => trustedResult(nightTrust ? sameStatus(e) : e, cfg);
+  if (needsTrust && !trusted(ev)) return null; // a result needs SpaceX or two core trackers
+  const nowTrusted = needsTrust && prev && prev.status === ev.status && !trusted(prev);
   if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted) return null; // only new sources, no news
   if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
@@ -87,6 +91,17 @@ function quotesOldNews(ev, cfg, ctx) {
   const told = (url) => ctx.events.some((e) => e.id !== ev.id && (newsKey(e, cfg) || e.type) === key && (e.sources || []).some((s) => s.url === url && (s.status || e.status) === ev.status));
   return own.length > 0 && own.every((s) => s.creditUrl && s.creditUrl !== s.url && told(s.creditUrl));
 }
+
+/** steps.json > launchNight, while now is inside its hours around Launch Library's NET for the next flight; else null. */
+function launchNight(cfg, ctx) {
+  const N = cfg.raw.steps.launchNight;
+  if (!N || !N.enabled || !ctx.launchNet) return null;
+  const h = hoursBetween(ctx.now, ctx.launchNet); // hours still to go
+  return h <= N.fromHours && h >= -N.toHours ? N : null;
+}
+
+/** Every source counts for the event's status: a scrub told as 'happening' by one and 'planned' (the retry) by another is one scrub. */
+const sameStatus = (e) => ({ ...e, sources: (e.sources || []).map((x) => ({ ...x, status: e.status })) });
 
 function applyRules(level, prev, ev, cfg) {
   const d = ev.detail || {};
