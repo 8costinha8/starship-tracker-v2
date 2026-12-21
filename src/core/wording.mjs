@@ -21,7 +21,7 @@ export function recordText(def, e, cfg, opts = {}) {
     task: label(def.tasks, d.task, "other"),
     reason: label(def.reasons, d.reason, null),
     purpose: purposeOf(cfg, d.forStep),
-    when: opts.now ? relativeWhen(d.windowStart || e.at, opts.now) : "",
+    when: opts.now ? (d.windowStart ? relativeWhen(d.windowStart, opts.now) : relativeWhen(e.at, opts.now, e.atPrecision)) : "",
     date: d.net ? shortDate(d.net + "T12:00:00Z") : "",
   });
 }

@@ -808,8 +808,8 @@
         "cancelled": "normal"
       },
       "wording": {
-        "planned": "Airspace closures posted {when} for a {purpose}",
-        "cancelled": "Airspace closures {when} lifted",
+        "planned": "Airspace closures posted for a {purpose} {when}",
+        "cancelled": "Airspace closures lifted for the {purpose} {when}",
         "latest": "Closures for a {purpose} on {date}",
         "none": "No closures posted yet"
       },

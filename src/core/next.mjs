@@ -47,7 +47,7 @@ function placeFit(s, states, events, vehicle, cfg) {
 function describe(events, vehicle, s, cfg, now) {
   const nm = cfg.nextMove;
   const plannedEv = s.events.filter((e) => live(e, now, cfg) && e.at).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0] || null;
-  const plannedSoon = plannedEv && (plannedEv.status === "happening" || (hoursBetween(now, plannedEv.at) <= nm.imminentWithinHours && hoursBetween(now, plannedEv.at) >= -6));
+  const plannedSoon = plannedEv && plannedEv.atPrecision !== "month" && (plannedEv.status === "happening" || (hoursBetween(now, plannedEv.at) <= nm.imminentWithinHours && hoursBetween(now, plannedEv.at) >= -6));
   const myFlight = (fleet(events)[vehicle] || {}).flight;
   const signal = events.find((e) => isSignalFor(e, vehicle, s.step.id, cfg, myFlight) && hoursBetween(e.at, now) <= nm.liveSignalCountsForHours && hoursBetween(e.at, now) >= -nm.imminentWithinHours);
   const imminent = Boolean(plannedSoon || signal);

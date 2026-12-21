@@ -1,5 +1,5 @@
 // Step states and record cards for ONE vehicle. Everything is derived from events + steps.json.
-import { byTimeAsc, byTimeDesc, vehicleKind, ordinal, numberWord, shortDate, fill, vehicleName } from "./util.mjs";
+import { byTimeAsc, byTimeDesc, vehicleKind, ordinal, numberWord, shortDate, dayLabel, fill, vehicleName } from "./util.mjs";
 import { wordingOf, orderOf } from "./config.mjs";
 
 const isDone = (e) => e.status === "done";
@@ -167,7 +167,7 @@ function endedTestCards(events, vehicle, states, cfg) {
   return out;
 }
 
-export const histLine = (text, at, cfg, url = null, prec = null) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: shortDate(at) }), text, at, prec, url }); // prec: the time is shown only when known (hour/minute)
+export const histLine = (text, at, cfg, url = null, prec = null) => ({ line: fill(cfg.raw.steps.historyLine, { text, date: dayLabel(at, prec) }), text, at, prec, url }); // prec: the time is shown only when known (hour/minute)
 const urlOf = (e) => (e && e.sources && e.sources[0] && e.sources[0].url) || null;
 
 /** Pad work text from fixed task names: '{task} at {place}'. */

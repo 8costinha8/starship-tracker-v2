@@ -13766,6 +13766,49 @@
           false
         ]
       }
+    },
+    {
+      "name": "push: an airspace notice says what the closures are for, then when (\"posted for a launch tomorrow\", not \"posted tomorrow\")",
+      "fn": "pushText",
+      "now": "2026-12-20T22:10:00Z",
+      "input": {
+        "ev": {
+          "id": "a",
+          "type": "airspace_notice",
+          "status": "planned",
+          "at": "2026-12-21",
+          "atPrecision": "day",
+          "detail": {
+            "forStep": "launch"
+          }
+        }
+      },
+      "expect": {
+        "title": "✈️ Airspace",
+        "body": "Airspace closures posted for a launch tomorrow"
+      }
+    },
+    {
+      "name": "push: a date given only as a month is said as the month, never the 1st (\"static fire in January\", Blobifie 20 Dec)",
+      "fn": "pushText",
+      "now": "2026-12-20T04:10:00Z",
+      "input": {
+        "ev": {
+          "id": "m",
+          "vehicle": "S24",
+          "type": "static_fire",
+          "status": "planned",
+          "place": "gigabay_florida",
+          "at": "2027-01-01T00:00:00.000Z",
+          "atPrecision": "month",
+          "flight": null,
+          "detail": {}
+        }
+      },
+      "expect": {
+        "title": "💥 Static fires",
+        "body": "Ship 24 static fire in January"
+      }
     }
   ]
 }
