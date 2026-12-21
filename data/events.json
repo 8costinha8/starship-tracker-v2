@@ -14737,6 +14737,50 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:19:12.993Z",
    "updatedAt": "2026-12-21T21:19:12.993Z"
+  },
+  {
+   "id": "ev_ivp6ud",
+   "vehicle": null,
+   "vehicleKind": "booster",
+   "type": "launch_status",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:19:05.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "forStep": "landing",
+    "forVehicle": "booster",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135122913447628918",
+     "postedAt": "2026-12-21T21:19:05.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135122913447628918",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:20:21.088Z",
+   "updatedAt": "2026-12-21T21:20:21.088Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-21T21:19:05.000Z",
+     "post": "https://x.com/NASASpaceflight/status/2135122913447628918",
+     "status": "happening",
+     "at": "2026-12-21T21:19:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

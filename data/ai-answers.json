@@ -24611,6 +24611,41 @@
      "phase": "booster_boostback"
     }
    ]
+  },
+  "2135122913447628918": {
+   "v": 1,
+   "at": "2026-12-21T21:20:21.088Z",
+   "drafts": [
+    {
+     "post": "2135122913447628918",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": "booster",
+     "type": "launch_status",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T21:19:05.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "landing",
+     "forVehicle": "booster",
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
