@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:00:12.543Z",
+ "lastRunAt": "2026-12-21T21:05:29.807Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135117743645130858",
+ "sinceId": "2135119342614245502",
  "health": {
-  "lastRun": "2026-12-21T21:00:12.543Z",
-  "lastRunMs": 24257,
-  "lastSuccess": "2026-12-21T21:00:12.543Z",
+  "lastRun": "2026-12-21T21:05:29.807Z",
+  "lastRunMs": 28954,
+  "lastSuccess": "2026-12-21T21:05:29.807Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T21:00:12.543Z",
+  "fetchedAt": "2026-12-21T21:05:29.807Z",
   "launches": [
    {
     "flight": 16,
@@ -352,6 +352,17 @@
      "video": "https://video.twimg.com/amplify_video/2135065868761444354/vid/avc1/1280x720/wM9ZEiO7Z6AeCwE8.mp4?tag=14"
     }
    ],
+   "quoted": null
+  },
+  {
+   "id": "2135119139295330492",
+   "url": "https://x.com/RGVaerialphotos/status/2135119139295330492",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "https://t.co/nFMuXxs97D",
+   "createdAt": "2026-12-21T21:04:06.000Z",
+   "inReplyToUserId": "752724282925412352",
+   "media": [],
    "quoted": null
   }
  ],
@@ -3227,8 +3238,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135117743645130858",
-  "Blobifie": "2135116227693736304",
+  "all": "2135119342614245502",
+  "Blobifie": "2135118250384273469",
   "elonmusk": "2135109466072957273"
  },
  "lastRecapDay": "2026-12-21",
