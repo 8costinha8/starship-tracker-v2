@@ -15428,6 +15428,45 @@
    "photoLock": false,
    "createdAt": "2026-12-21T22:35:17.650Z",
    "updatedAt": "2026-12-21T22:35:17.650Z"
+  },
+  {
+   "id": "ev_1dtqffs",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-21T22:47:19.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "task": "quick_disconnect_test"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2135145115509309642",
+     "postedAt": "2026-12-21T22:47:19.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2135145115509309642",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGPKwaWwAAyElZ.jpg",
+       "width": 1919,
+       "height": 1079,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T22:50:14.038Z",
+   "updatedAt": "2026-12-21T22:50:14.038Z"
   }
  ]
 }

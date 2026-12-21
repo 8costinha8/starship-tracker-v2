@@ -20315,6 +20315,24 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135140836912619865"
    }
+  },
+  {
+   "id": "2135145115509309642",
+   "url": "https://x.com/LabPadre/status/2135145115509309642",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "The quick disconnects have connected to Booster 23 to offload the remaining propellant. 📸 Rover 3 Cam https://t.co/EJy0BkeNrh",
+   "createdAt": "2026-12-21T22:47:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGPKwaWwAAyElZ.jpg",
+     "width": 1919,
+     "height": 1079,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
