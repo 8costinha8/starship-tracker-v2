@@ -1243,6 +1243,12 @@
     },
     "_closures": "Road closures with a known window (read from the notice itself, see words.json > readers.closure) are the same closure only when their windows start within closureWindowHours; otherwise the time window above applies.",
     "closureWindowHours": 1,
+    "sameDetail": {
+      "launch_status": [
+        "state"
+      ]
+    },
+    "_sameDetail": "Two reports of this type are the same event only when these details are equal (missing counts as different). 21 Dec: '60 minutes to launch' (go) joined the 20 Dec scrub, whose retry time was an hour away, and pushed 'Flight 16 scrubbed for today'.",
     "moveIsStep": {
       "to_pad": "pad"
     },

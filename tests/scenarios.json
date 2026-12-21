@@ -15606,6 +15606,70 @@
           null
         ]
       }
+    },
+    {
+      "name": "merge: a 'go for launch' post never joins yesterday's scrub ('60 minutes to launch' pushed a scrub, 21 Dec); a second scrub post still does",
+      "fn": "locationRecap",
+      "now": "2026-12-21T20:15:14Z",
+      "events": [
+        {
+          "id": "ls_scrub",
+          "vehicle": null,
+          "vehicleKind": null,
+          "type": "launch_status",
+          "flight": 16,
+          "status": "planned",
+          "place": "pad_2",
+          "at": "2026-12-21T21:00:00Z",
+          "atPrecision": "hour",
+          "certainty": "confirmed",
+          "detail": {
+            "forStep": "launch",
+            "state": "scrub"
+          },
+          "sources": []
+        }
+      ],
+      "input": {
+        "drafts": [
+          {
+            "type": "launch_status",
+            "status": "happening",
+            "flight": 16,
+            "at": "2026-12-21T20:11:58Z",
+            "detail": {
+              "forStep": "launch",
+              "state": "go"
+            }
+          },
+          {
+            "type": "launch_status",
+            "status": "happening",
+            "flight": 16,
+            "at": "2026-12-21T20:11:58Z",
+            "detail": {
+              "forStep": "launch"
+            }
+          },
+          {
+            "type": "launch_status",
+            "status": "planned",
+            "flight": 16,
+            "at": "2026-12-21T21:00:00Z",
+            "detail": {
+              "forStep": "launch",
+              "state": "scrub"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "created": [
+          true,
+          true,
+          false
+        ]
+      }
     }
   ]
 }
