@@ -111,3 +111,35 @@ export function countdownChip(ll2, cfg, now = Date.now(), liftoffIso = null) {
   const s = Math.max(0, Math.floor((Date.parse(ll2.net) - at) / 1000));
   return { tag: C.countdownTags[name] || C.countdownTags.default, value: s === 0 ? C.countdownAtZero : clock(s) };
 }
+
+/** Both stages of the flight have a result (caught, splashed down or lost): the mission is over. */
+export const missionHome = (events, flight) => ["booster", "ship"].every((k) => (events || []).some((e) => e.type === "landing" && e.flight === flight && e.status === "done" && e.vehicleKind === k));
+
+/** Which stream the Watch live badge opens (config/steps.json > dates.watch.streams), from Launch Library's vid_urls for this flight.
+ *  Only streams for this attempt count (live now, or not ended and starting no earlier than attemptHours before T-0), so a scrubbed
+ *  day's streams never show. SpaceX's own stream once it is live; until then NASASpaceflight's; then SpaceX's not yet live; else null. */
+export function pickStream(vids, ll2, cfg, now = Date.now(), webcastLive = false) {
+  const S = cfg.raw.steps.dates.watch.streams, at = typeof now === "number" ? now : Date.parse(now), t = ll2 && ll2.net ? Date.parse(ll2.net) : NaN;
+  const ms = (x) => (x ? Date.parse(x) : NaN);
+  const ok = (v) => v && /^https:\/\//.test(v.url || "") && (v.live || (!(ms(v.end_time) <= at) && !(ms(v.start_time) < t - S.attemptHours * 3600000)));
+  const list = (vids || []).filter(ok), typeOf = (v) => (v.type && (v.type.name || v.type)) || "", pub = (v) => (v.publisher && (v.publisher.name || v.publisher)) || "";
+  const official = list.filter((v) => S.officialTypes.includes(typeOf(v)) && S.officialSources.includes(String(v.source || "").toLowerCase()));
+  const offLive = official.find((v) => v.live || (webcastLive && ms(v.start_time) <= at));
+  if (offLive) return offLive.url;
+  const backup = list.filter((v) => S.backupPublishers.includes(pub(v))).sort((a, b) => Number(Boolean(b.live)) - Number(Boolean(a.live)));
+  if (backup.length) return backup[0].url;
+  return official.length ? official[0].url : null;
+}
+
+/** v1's Watch live badge on the upcoming card (config/steps.json > dates.watch). null = hidden (no real date yet, or both stages home).
+ *  Otherwise { active, live, url }: active = a working link (from leadMinutes before T-0 to trailHours after, or any time after liftoff);
+ *  live = red, unless Launch Library says Hold, TBD or TBC (link still works, badge stays neutral). url = pickStream, else SpaceX on X. */
+export function watchBadge(ll2, cfg, now = Date.now(), liftoffIso = null, home = false, vids = null, webcastLive = false) {
+  const W = cfg.raw.steps.dates.watch, at = typeof now === "number" ? now : Date.parse(now);
+  const t = ll2 && ll2.net ? Date.parse(ll2.net) : NaN, prec = String((ll2 && ll2.precision) || "").toLowerCase();
+  if (home || Number.isNaN(t) || !W.shownPrecisions.includes(prec)) return null;
+  const name = ll2.status && (typeof ll2.status === "object" ? ll2.status.name : ll2.status);
+  const flying = Boolean(liftoffIso) || cfg.raw.steps.liveFlight.liftoffStatuses.includes(name);
+  const active = flying || (W.timedPrecisions.includes(prec) && at >= t - W.leadMinutes * 60000 && at <= t + W.trailHours * 3600000);
+  return { active, live: active && (flying || !W.heldStatuses.includes(name)), url: pickStream(vids, ll2, cfg, at, webcastLive) || W.url };
+}

@@ -30,6 +30,7 @@ export function agoText(iso, now) {
 /** Main link of a record card: the photo's own post, else the first (earliest) source. */
 export const mainSource = core.mainSource;
 export const countdownChip = (ll2, now, liftoff) => core.countdownChip(ll2, cfg, now, liftoff);
+export const watchBadge = (ll2, now, liftoff, home, vids, webcastLive) => core.watchBadge(ll2, cfg, now, liftoff, home, vids, webcastLive);
 export const isX = (url) => /^https?:\/\/(x|twitter)\.com\//i.test(url || "");
 
 function flightModel(events, state, f, now) {
@@ -56,6 +57,7 @@ function flightModel(events, state, f, now) {
     dateRow: core.dateRowShown(core.chipState(ll2, dateLine, cfg, now), cfg),
     liftoff: core.liftoffTime(events, ll2, f, cfg),
     countdown: core.countdownChip(ll2, cfg, now, core.liftoffTime(events, ll2, f, cfg)) !== null,
+    home: core.missionHome(events, f),
   };
 }
 
