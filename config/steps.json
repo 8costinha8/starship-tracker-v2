@@ -1472,11 +1472,12 @@
     "correctionTitle": "Correction · {title}"
   },
   "pushDedupe": {
-    "_about": "One push per piece of news, however many events or sources tell it (push.mjs newsKey). News is matched on meaning: the same group, vehicle and the fields below. Within windowHours, a push is skipped when the same news already went out at the same or a higher status, or when the exact same sentence was already sent. In a group with quietArrivalHours, the arrival ('done') is silent when its 'on the move' push went out less than that many hours before. Types not listed are their own group. A correction (rev) of the same event is still news. The 08:45 recap lists each piece of news once, by its latest sentence.",
+    "_about": "One push per piece of news, however many events or sources tell it (push.mjs newsKey). News is matched on meaning: the same group, vehicle and the fields below. Within windowHours, a push is skipped when the same news already went out at the same or a higher status, or when the exact same sentence was already sent. In a group with quietArrivalHours, the arrival ('done') is silent when its 'on the move' push went out less than that many hours before. Types not listed are their own group. A correction (rev) of the same event is still news. The 08:45 recap lists each piece of news once, by its latest sentence. A group can list members (type, optional status and launch state) instead of types; with anyStatus any push of that news counts; a lead member speaks for the group, so the others stay silent while its event is on record. A post that only quotes another post never pushes news that the quoted post already gave another event.",
     "windowHours": 12,
     "keyFields": ["vehicle", "flight", "round"],
     "groups": {
-      "travel": { "types": ["move", "to_pad"], "keyFields": ["vehicle", "place"], "quietArrivalHours": 2 }
+      "travel": { "types": ["move", "to_pad"], "keyFields": ["vehicle", "place"], "quietArrivalHours": 2 },
+      "scrub": { "_about": "A propellant load stopped on launch day is the scrub: one push per flight, SpaceX's scrub wording wins (Flight 16 scrub pushed twice, 20 Dec).", "members": [{ "type": "launch_status", "state": "scrub", "lead": true }, { "type": "tanking_test", "status": "aborted" }], "keyFields": ["flight"], "anyStatus": true }
     }
   },
   "liveFlight": {

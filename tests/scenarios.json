@@ -13796,6 +13796,604 @@
           false
         ]
       }
+    },
+    {
+      "name": "push: a propellant load stopped on launch day and the scrub are one push, the scrub's, when both arrive in one run (Flight 16 scrub pushed twice, 20 Dec)",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-20T21:30:00Z",
+            "prev": null,
+            "ev": {
+              "id": "ab",
+              "type": "tanking_test",
+              "status": "aborted",
+              "place": "pad_2",
+              "at": "2026-12-20T21:28:44Z",
+              "flight": 16,
+              "certainty": "confirmed",
+              "detail": {
+                "forStep": "tanking_test",
+                "official": true
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2134762953823904135",
+                  "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                  "status": "aborted",
+                  "factTier": "confirmed"
+                },
+                {
+                  "handle": "Flight2Starship",
+                  "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                  "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                  "status": "aborted",
+                  "factTier": "reported"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ab",
+                "type": "tanking_test",
+                "status": "aborted",
+                "place": "pad_2",
+                "at": "2026-12-20T21:28:44Z",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "tanking_test",
+                  "official": true
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "aborted",
+                    "factTier": "confirmed"
+                  },
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              },
+              {
+                "id": "sc",
+                "type": "launch_status",
+                "status": "planned",
+                "at": "2026-12-21T21:00:00Z",
+                "atPrecision": "hour",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "launch",
+                  "official": true,
+                  "state": "scrub"
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "planned",
+                    "factTier": "confirmed"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T21:30:00Z",
+            "prev": null,
+            "ev": {
+              "id": "sc",
+              "type": "launch_status",
+              "status": "planned",
+              "at": "2026-12-21T21:00:00Z",
+              "atPrecision": "hour",
+              "flight": 16,
+              "certainty": "confirmed",
+              "detail": {
+                "forStep": "launch",
+                "official": true,
+                "state": "scrub"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2134762953823904135",
+                  "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                  "status": "planned",
+                  "factTier": "confirmed"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ab",
+                "type": "tanking_test",
+                "status": "aborted",
+                "place": "pad_2",
+                "at": "2026-12-20T21:28:44Z",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "tanking_test",
+                  "official": true
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "aborted",
+                    "factTier": "confirmed"
+                  },
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              },
+              {
+                "id": "sc",
+                "type": "launch_status",
+                "status": "planned",
+                "at": "2026-12-21T21:00:00Z",
+                "atPrecision": "hour",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "launch",
+                  "official": true,
+                  "state": "scrub"
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "planned",
+                    "factTier": "confirmed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "nullAt": [
+          0
+        ],
+        "count": 1
+      }
+    },
+    {
+      "name": "push: a scrub after a stopped propellant load already pushed is not pushed again, and the other way round",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-20T21:30:00Z",
+            "prev": null,
+            "ev": {
+              "id": "ab",
+              "type": "tanking_test",
+              "status": "aborted",
+              "place": "pad_2",
+              "at": "2026-12-20T21:28:44Z",
+              "flight": 16,
+              "certainty": "confirmed",
+              "detail": {
+                "forStep": "tanking_test",
+                "official": true
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2134762953823904135",
+                  "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                  "status": "aborted",
+                  "factTier": "confirmed"
+                },
+                {
+                  "handle": "Flight2Starship",
+                  "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                  "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                  "status": "aborted",
+                  "factTier": "reported"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ab",
+                "type": "tanking_test",
+                "status": "aborted",
+                "place": "pad_2",
+                "at": "2026-12-20T21:28:44Z",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "tanking_test",
+                  "official": true
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "aborted",
+                    "factTier": "confirmed"
+                  },
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T21:35:00Z",
+            "prev": null,
+            "ev": {
+              "id": "sc2",
+              "type": "launch_status",
+              "status": "planned",
+              "at": "2026-12-21T21:00:00Z",
+              "atPrecision": "hour",
+              "flight": 16,
+              "certainty": "confirmed",
+              "detail": {
+                "forStep": "launch",
+                "official": true,
+                "state": "scrub"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2134762953823904135",
+                  "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                  "status": "planned",
+                  "factTier": "confirmed"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ab",
+                "type": "tanking_test",
+                "status": "aborted",
+                "place": "pad_2",
+                "at": "2026-12-20T21:28:44Z",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "tanking_test",
+                  "official": true
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "aborted",
+                    "factTier": "confirmed"
+                  },
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-21T12:00:00Z",
+            "prev": null,
+            "ev": {
+              "id": "ab2",
+              "type": "tanking_test",
+              "status": "aborted",
+              "place": "pad_2",
+              "at": "2026-12-21T11:58:00Z",
+              "flight": 17,
+              "certainty": "confirmed",
+              "detail": {
+                "forStep": "tanking_test",
+                "official": true
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2134762953823904135",
+                  "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                  "status": "aborted",
+                  "factTier": "confirmed"
+                },
+                {
+                  "handle": "Flight2Starship",
+                  "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                  "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                  "status": "aborted",
+                  "factTier": "reported"
+                }
+              ]
+            },
+            "events": []
+          },
+          {
+            "now": "2026-12-21T12:05:00Z",
+            "prev": null,
+            "ev": {
+              "id": "sc3",
+              "type": "launch_status",
+              "status": "planned",
+              "at": "2026-12-21T21:00:00Z",
+              "atPrecision": "hour",
+              "flight": 17,
+              "certainty": "confirmed",
+              "detail": {
+                "forStep": "launch",
+                "official": true,
+                "state": "scrub"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2134762953823904135",
+                  "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                  "status": "planned",
+                  "factTier": "confirmed"
+                }
+              ]
+            },
+            "events": []
+          }
+        ]
+      },
+      "expect": {
+        "nullAt": [
+          1,
+          3
+        ],
+        "count": 2
+      }
+    },
+    {
+      "name": "push: a post quoting news another event already has never pushes it again (Flight2Starship quoted the abort, pushed again 21 Dec 09:50)",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-21T09:50:00Z",
+            "prev": null,
+            "ev": {
+              "id": "qt",
+              "type": "tanking_test",
+              "status": "aborted",
+              "vehicleKind": "booster",
+              "place": "pad_2",
+              "at": "2026-12-21T09:48:49Z",
+              "flight": 16,
+              "sources": [
+                {
+                  "handle": "Flight2Starship",
+                  "url": "https://x.com/Flight2Starship/status/2134949202107285747",
+                  "creditUrl": "https://x.com/Flight2Starship/status/2134764246433239070",
+                  "status": "aborted",
+                  "factTier": "reported"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ab",
+                "type": "tanking_test",
+                "status": "aborted",
+                "place": "pad_2",
+                "at": "2026-12-20T21:28:44Z",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "tanking_test",
+                  "official": true
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "aborted",
+                    "factTier": "confirmed"
+                  },
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              },
+              {
+                "id": "sc",
+                "type": "launch_status",
+                "status": "planned",
+                "at": "2026-12-21T21:00:00Z",
+                "atPrecision": "hour",
+                "flight": 16,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "launch",
+                  "official": true,
+                  "state": "scrub"
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/2134762953823904135",
+                    "creditUrl": "https://x.com/SpaceX/status/2134762953823904135",
+                    "status": "planned",
+                    "factTier": "confirmed"
+                  }
+                ]
+              },
+              {
+                "id": "qt",
+                "type": "tanking_test",
+                "status": "aborted",
+                "vehicleKind": "booster",
+                "place": "pad_2",
+                "at": "2026-12-21T09:48:49Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134949202107285747",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          null
+        ]
+      }
+    },
+    {
+      "name": "push: a post quoting nothing still pushes a stopped propellant load",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-21T09:50:00Z",
+            "prev": null,
+            "ev": {
+              "id": "ow",
+              "type": "tanking_test",
+              "status": "aborted",
+              "vehicleKind": "booster",
+              "place": "pad_2",
+              "at": "2026-12-21T09:48:49Z",
+              "flight": 16,
+              "sources": [
+                {
+                  "handle": "Flight2Starship",
+                  "url": "https://x.com/Flight2Starship/status/2134949202107285747",
+                  "creditUrl": "https://x.com/Flight2Starship/status/2134949202107285747",
+                  "status": "aborted",
+                  "factTier": "reported"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ow",
+                "type": "tanking_test",
+                "status": "aborted",
+                "vehicleKind": "booster",
+                "place": "pad_2",
+                "at": "2026-12-21T09:48:49Z",
+                "flight": 16,
+                "sources": [
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134949202107285747",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134949202107285747",
+                    "status": "aborted",
+                    "factTier": "reported"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "count": 1
+      }
+    },
+    {
+      "name": "push: a post quoting a post that told other news still pushes",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-21T09:50:00Z",
+            "prev": null,
+            "ev": {
+              "id": "q2",
+              "type": "tanking_test",
+              "status": "aborted",
+              "vehicleKind": "booster",
+              "place": "pad_2",
+              "at": "2026-12-21T09:48:49Z",
+              "flight": 17,
+              "sources": [
+                {
+                  "handle": "Flight2Starship",
+                  "url": "https://x.com/Flight2Starship/status/2134949202107285747",
+                  "creditUrl": "https://x.com/Flight2Starship/status/2134764246433239070",
+                  "status": "aborted",
+                  "factTier": "reported"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "ab",
+                "type": "tanking_test",
+                "status": "aborted",
+                "place": "pad_2",
+                "at": "2026-12-20T21:28:44Z",
+                "flight": 17,
+                "certainty": "confirmed",
+                "detail": {
+                  "forStep": "tanking_test",
+                  "official": true
+                },
+                "sources": [
+                  {
+                    "handle": "Flight2Starship",
+                    "url": "https://x.com/Flight2Starship/status/2134764246433239070",
+                    "creditUrl": "https://x.com/Flight2Starship/status/2134749509208985677",
+                    "status": "happening",
+                    "factTier": "reported"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "count": 1
+      }
     }
   ]
 }
