@@ -14781,6 +14781,46 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_guz85l",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "landing",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-21T21:21:00.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "result": "caught"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2135123392638353764",
+     "postedAt": "2026-12-21T21:21:00.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2135123392638353764",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF7aT9XEAAIsaM.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:21:18.876Z",
+   "updatedAt": "2026-12-21T21:21:18.876Z",
+   "round": 1
   }
  ]
 }
