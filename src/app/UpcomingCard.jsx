@@ -3,7 +3,7 @@ import Dots from "./Dots.jsx";
 import { asset } from "./format.js";
 import { cfg } from "./cfg.js";
 import { milestoneVars, milestoneRow, roadStatusLabel } from "./theme.js";
-import { T, countdownChip, watchBadge } from "./live.js";
+import { T, countdownChip, isElapsedChip, watchBadge } from "./live.js";
 import { useStreams } from "./streams.js";
 
 const CHEV = <svg className="road-chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -53,7 +53,7 @@ function Countdown({ ll2, liftoff }) {
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
   const c = countdownChip(ll2, now, liftoff);
   if (!c) return null;
-  return <div className="cd"><span className="cd-tag">{c.tag}</span><span className="cd-val">{c.value}</span></div>;
+  return <div className={"cd" + (isElapsedChip(c) ? " cd-elapsed" : "")}><span className="cd-tag">{c.tag}</span><span className="cd-val">{c.value}</span></div>;
 }
 
 /** v1's Watch live badge, top right: gray until 2 hours before T-0, then a red link to this flight's stream: NASASpaceflight's until SpaceX's own is live (config/steps.json > dates.watch). */

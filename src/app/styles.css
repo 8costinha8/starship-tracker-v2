@@ -751,6 +751,8 @@ html.v-browser, html.v-standalone, html.v-browser body, html.v-standalone body {
    44 pt tap targets: the visual shrinks, the hit area does not (an invisible ::after pads the Watch live button and the Road bar to 44 px). */
 .next .cd { font-size: 12px; border-radius: 9px; box-shadow: none; }
 .next .cd-tag, .next .cd-inflight .cd-tag-live { padding: 4px 8px; font-size: 12px; background-image: none !important; background: rgba(255,255,255,.12) !important; color: #FFD3C0 !important; }
+/* T+ means the flight is on: jade tag (Bernardo picked H, 21 Dec). T– keeps the neutral tag. */
+.next .cd-elapsed .cd-tag { background: #4C7C67 !important; color: #E0F8EA !important; }
 .next .cd-inflight .cd-tag-live { animation: inflight-pulse-b 1.4s ease-in-out infinite; }
 @keyframes inflight-pulse-b { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
 .next .cd-val { padding: 4px 9px; font-size: 12.5px; }
