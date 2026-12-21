@@ -11848,6 +11848,123 @@
       }
     },
     {
+      "name": "watch live badge: red link to the stream from 60 min before T-0 (shown at T-50 on 20 Dec), gray before, neutral on hold, on after liftoff until both stages are home, hidden with no real date",
+      "fn": "watchBadgeCases",
+      "input": {
+        "cases": [
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "Go"
+            },
+            "now": "2026-12-21T20:10:00Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "Go"
+            },
+            "now": "2026-12-21T14:00:00Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "Hold"
+            },
+            "now": "2026-12-21T20:30:00Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "In Flight"
+            },
+            "now": "2026-12-21T21:05:00Z",
+            "liftoff": "2026-12-21T21:01:35Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "Success"
+            },
+            "now": "2026-12-22T19:30:00Z",
+            "liftoff": "2026-12-21T21:01:35Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "Success"
+            },
+            "now": "2026-12-22T21:00:00Z",
+            "liftoff": "2026-12-21T21:01:35Z",
+            "home": true
+          },
+          {
+            "ll2": {
+              "net": "2027-01-31T00:00:00Z",
+              "precision": "month",
+              "status": "TBD"
+            },
+            "now": "2027-01-30T23:30:00Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T00:00:00Z",
+              "precision": "day",
+              "status": "Go"
+            },
+            "now": "2026-12-21T00:10:00Z"
+          },
+          {
+            "ll2": null,
+            "now": "2026-12-21T20:10:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "badges": [
+          {
+            "active": true,
+            "live": true,
+            "url": "https://x.com/SpaceX"
+          },
+          {
+            "active": false,
+            "live": false,
+            "url": "https://x.com/SpaceX"
+          },
+          {
+            "active": true,
+            "live": false,
+            "url": "https://x.com/SpaceX"
+          },
+          {
+            "active": true,
+            "live": true,
+            "url": "https://x.com/SpaceX"
+          },
+          {
+            "active": true,
+            "live": true,
+            "url": "https://x.com/SpaceX"
+          },
+          null,
+          null,
+          {
+            "active": false,
+            "live": false,
+            "url": "https://x.com/SpaceX"
+          },
+          null
+        ]
+      }
+    },
+    {
       "name": "countdown chip: shows a ticking time to T-0 (T– on Go, NET on TBC), days once over 24 hours, Launching at T-0, nothing when the rule says no countdown",
       "fn": "countdownChipCases",
       "input": {

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Dots from "./Dots.jsx";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, roadStatusLabel } from "./theme.js";
-import { T, countdownChip } from "./live.js";
+import { T, countdownChip, watchBadge } from "./live.js";
 
 const CHEV = <svg className="road-chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
@@ -54,6 +54,16 @@ function Countdown({ ll2, liftoff }) {
   return <div className="cd"><span className="cd-tag">{c.tag}</span><span className="cd-val">{c.value}</span></div>;
 }
 
+/** v1's Watch live badge, top right: gray until 60 min before T-0, then a red link to the stream (config/steps.json > dates.watch). */
+function WatchLive({ ll2, liftoff, home }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(id); }, []);
+  const w = watchBadge(ll2, now, liftoff, home);
+  if (!w) return null;
+  const Tag = w.active ? "a" : "span", link = w.active ? { href: w.url, target: "_blank", rel: "noopener noreferrer" } : {};
+  return <Tag className={"watch-badge" + (w.live ? " watch-badge-live" : "")} {...link}><span className="watch-dot" />{T.watchLive}</Tag>;
+}
+
 /**
  * The upcoming flight (v1 hero look): Date, Site, Vehicle, the description, then the 'Road to Flight N' pill and its overview.
  * Site comes from Launch Library (flightSite), never hand-written. A short yellow next line sits under the description (Bernardo, 14 Dec).
@@ -65,7 +75,7 @@ export default function UpcomingCard({ info, live, onOpenLink }) {
   const names = live ? live.vehicles.filter((v) => !v.removed).map((v) => v.name).join(", ") : "";
   return (
     <section className="next" aria-label={"Next flight: Flight " + n}>
-      <div className="next-top">{live && live.countdown ? <Countdown ll2={live.ll2} liftoff={live.liftoff} /> : <div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span></div>}</div>
+      <div className="next-top">{live && live.countdown ? <Countdown ll2={live.ll2} liftoff={live.liftoff} /> : <div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span></div>}{live && <WatchLive ll2={live.ll2} liftoff={live.liftoff} home={live.home} />}</div>
       <div className="next-title"><span className="t-word">Starship Flight</span><span className="t-num">{n}</span></div>
       <dl className="facts">
         {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}</dd></>}

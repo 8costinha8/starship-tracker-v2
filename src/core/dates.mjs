@@ -111,3 +111,19 @@ export function countdownChip(ll2, cfg, now = Date.now(), liftoffIso = null) {
   const s = Math.max(0, Math.floor((Date.parse(ll2.net) - at) / 1000));
   return { tag: C.countdownTags[name] || C.countdownTags.default, value: s === 0 ? C.countdownAtZero : clock(s) };
 }
+
+/** Both stages of the flight have a result (caught, splashed down or lost): the mission is over. */
+export const missionHome = (events, flight) => ["booster", "ship"].every((k) => (events || []).some((e) => e.type === "landing" && e.flight === flight && e.status === "done" && e.vehicleKind === k));
+
+/** v1's Watch live badge on the upcoming card (config/steps.json > dates.watch). null = hidden (no real date yet, or both stages home).
+ *  Otherwise { active, live, url }: active = a working link (from leadMinutes before T-0 to trailHours after, or any time after liftoff);
+ *  live = red, unless Launch Library says Hold, TBD or TBC (link still works, badge stays neutral). */
+export function watchBadge(ll2, cfg, now = Date.now(), liftoffIso = null, home = false) {
+  const W = cfg.raw.steps.dates.watch, at = typeof now === "number" ? now : Date.parse(now);
+  const t = ll2 && ll2.net ? Date.parse(ll2.net) : NaN, prec = String((ll2 && ll2.precision) || "").toLowerCase();
+  if (home || Number.isNaN(t) || !W.shownPrecisions.includes(prec)) return null;
+  const name = ll2.status && (typeof ll2.status === "object" ? ll2.status.name : ll2.status);
+  const flying = Boolean(liftoffIso) || cfg.raw.steps.liveFlight.liftoffStatuses.includes(name);
+  const active = flying || (W.timedPrecisions.includes(prec) && at >= t - W.leadMinutes * 60000 && at <= t + W.trailHours * 3600000);
+  return { active, live: active && (flying || !W.heldStatuses.includes(name)), url: W.url };
+}

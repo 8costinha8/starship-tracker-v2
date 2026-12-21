@@ -1202,6 +1202,15 @@
       "elapsedTag": "T+",
       "_elapsed": "From liftoff the chip counts up from the liftoff time (dates.mjs > liftoffTime: Launch Library's net once it says In Flight, else the launch on record) with a T+ tag, until the flight moves to the log (Bernardo, 19 Dec).",
       "_countdown": "The chip counts down, as v1 did, when Launch Library gives an hour or better, the status is Go or TBC, and the launch is within countdownWithinDays (Bernardo, 18 Dec). The Date row then shows, so the date appears once. Confirmed (full dot) still needs status Go."
+    },
+    "watch": {
+      "_about": "v1's Watch live badge, top right of the upcoming card (Bernardo, 21 Dec: it was missing on 20 Dec at T-50 min). Gray once Launch Library gives a day or better; a red link to SpaceX on X from leadMinutes before T-0 to trailHours after, and all the time after liftoff until both stages are home. Hold, TBD or TBC keep it gray but tappable, as v1.",
+      "leadMinutes": 60,
+      "trailHours": 4,
+      "url": "https://x.com/SpaceX",
+      "shownPrecisions": ["day", "hour", "minute", "second"],
+      "timedPrecisions": ["hour", "minute", "second"],
+      "heldStatuses": ["Hold", "TBD", "TBC"]
     }
   },
   "merge": {
