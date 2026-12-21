@@ -18085,6 +18085,31 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135083035099889709",
+   "url": "https://x.com/TrackingTheSB/status/2135083035099889709",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The tank farm is waking up more ahead of today's launch attempt.",
+   "createdAt": "2026-12-21T18:40:38.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135084154891173900",
+   "url": "https://x.com/SpaceX/status/2135084154891173900",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Every child receiving these shares owns a piece of the company building their future.\n \nEvery launch, every @Starlink satellite, every advancement of super intelligence with @Grok, and every step toward making life multiplanetary — they have a stake in it.\n \nThe next generation won’t just watch the future being built. They’ll own part of it → https://t.co/qNpRcSN1Me\n\n@elonmusk: https://t.co/Xf1e8tJFNN",
+   "createdAt": "2026-12-21T18:45:05.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2135049933073821958"
+   }
   }
  ]
 }
