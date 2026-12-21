@@ -18706,6 +18706,24 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135121292944916817",
+   "url": "https://x.com/Blobifie/status/2135121292944916817",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Imagine the booster aborts the catch because the prop was too warm after the hold 😭 https://t.co/NvHGxGEZ6I",
+   "createdAt": "2026-12-21T21:12:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF5bk3bEAAhYPj.jpg",
+     "width": 1973,
+     "height": 1110,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
