@@ -22798,6 +22798,81 @@
      "phase": null
     }
    ]
+  },
+  "2135073489887330545": {
+   "v": 1,
+   "at": "2026-12-21T18:05:14.457Z",
+   "drafts": []
+  },
+  "2135073511781851268": {
+   "v": 1,
+   "at": "2026-12-21T18:05:14.457Z",
+   "drafts": [
+    {
+     "post": "2135073511781851268",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "planned",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-21T21:02:47.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": "S43",
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135073812135956841": {
+   "v": 1,
+   "at": "2026-12-21T18:05:14.457Z",
+   "drafts": [
+    {
+     "post": "2135073812135956841",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "launch_status",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-21T18:03:59.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

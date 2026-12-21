@@ -13143,14 +13143,15 @@
    "vehicleKind": null,
    "type": "launch_status",
    "status": "planned",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-21T21:00:00.000Z",
    "atPrecision": "hour",
    "flight": 16,
    "detail": {
     "forStep": "launch",
     "official": true,
-    "state": "scrub"
+    "state": "scrub",
+    "forVehicle": "S43"
    },
    "certainty": "confirmed",
    "sources": [
@@ -13164,12 +13165,23 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "planned"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135073511781851268",
+     "postedAt": "2026-12-21T18:02:47.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135073511781851268",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T21:30:15.322Z",
-   "updatedAt": "2026-12-20T21:30:15.322Z",
+   "updatedAt": "2026-12-21T18:05:14.457Z",
    "versions": [
     {
      "changedAt": "2026-12-20T21:28:44.000Z",
@@ -13557,6 +13569,56 @@
      "post": "https://x.com/Flight2Starship/status/2134949202107285747",
      "status": "aborted",
      "at": "2026-12-21T09:48:49.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1u2ce3n",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "launch_status",
+   "status": "happening",
+   "place": "pad_2",
+   "at": "2026-12-21T18:03:59.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "forStep": "launch",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135073812135956841",
+     "postedAt": "2026-12-21T18:03:59.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135073812135956841",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaFOLNEW0AAllTn.jpg",
+       "width": 938,
+       "height": 451,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T18:05:14.457Z",
+   "updatedAt": "2026-12-21T18:05:14.457Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-21T18:03:59.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2135073812135956841",
+     "status": "happening",
+     "at": "2026-12-21T18:03:59.000Z",
      "windowStart": null,
      "windowEnd": null
     }
