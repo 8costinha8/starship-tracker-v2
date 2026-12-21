@@ -65,7 +65,7 @@ export function cardPhoto(card, vehicle, cfg, events = []) {
   const back = cat.useVehiclePhoto ? vehiclePhoto(events, vehicle, card.milestone, cfg) : null;
   const best = mine && (!back || mine.rank <= back.rank) ? mine : back;
   if (best) return { ...withFrame(best, cfg), standard: false };
-  const std = (cat.standard || {})[vehicle ? vehicleKind(vehicle) : "general"];
+  const S = cat.standard || {}, std = vehicle ? S[vehicleKind(vehicle)] : S[card.photoKind] || S.general;
   // Standard photo (Bernardo, 19 Dec): the badge shows who took it, but tapping it opens the card's own milestone post.
   const post = mainSource(card.event);
   if (std && std.url) return { url: std.url, credit: std.credit || null, creditUrl: post ? post.url : null, standard: true };
@@ -92,18 +92,32 @@ export function displayCards(cards, vehicle, cfg, events = []) {
   return cards.filter((c) => c.kind === "next" || catOf(cfg, c.milestone).show !== false).map((c) => ({ ...c, photo: cardPhoto(c, vehicle, cfg, events) }));
 }
 
-/** Cards whose category moved to the General card (Stacking), one card per category, each line naming its vehicle. */
-export function generalFromVehicles(vehicles, cfg) {
+/** cards.json general.finalStack: this vehicle's Stacked card is the full stack, until it leaves that pad before launch. */
+function isFinalStack(card, vehicle, events, cfg) {
+  const kind = (rulesOf(cfg).general || {}).finalStack;
+  if (!kind || vehicleKind(vehicle) !== kind || card.type !== "stacked") return false;
+  if (!card.event) return card.kind === "implied"; // no Stacked post, but it launched
+  if (card.event.status !== "done") return false;
+  const t = (e) => Date.parse(e.at), after = events.filter((e) => e.vehicle === vehicle && t(e) > t(card.event) && ["done", "happening"].includes(e.status));
+  const flew = Math.min(...after.filter((e) => e.type === "launch").map(t));
+  return !after.some((e) => ["move", "to_pad", "return_for_work"].includes(e.type) && e.place !== card.event.place && t(e) < flew);
+}
+
+/**
+ * Cards whose category moved to the General card (Stacking), one card per category, each line naming its vehicle.
+ * The full stack comes first (final), else the newest. Only the ship on top is a full stack: a stacked booster alone shows the booster photo.
+ */
+export function generalFromVehicles(vehicles, cfg, events = []) {
   const R = rulesOf(cfg);
   const cards = vehicles.flatMap((v) => v.cards.filter((c) => c.kind !== "next" && catOf(cfg, c.milestone).home === "general")
-    .map((c) => ({ ...c, kind: c.kind, text: fill(R.generalLine || "{vehicle}: {text}", { vehicle: vehicleName(v.id), text: c.text }), history: c.history || null })));
-  cards.sort(byTimeDesc);
+    .map((c) => ({ ...c, final: isFinalStack(c, v.id, events, cfg), photoKind: vehicleKind(v.id), text: fill(R.generalLine || "{vehicle}: {text}", { vehicle: vehicleName(v.id), text: c.text }), history: c.history || null })));
+  cards.sort((a, b) => b.final - a.final || byTimeDesc(a, b));
   return oneCardPerCategory(cards, cfg).map((c) => ({ ...c, photo: cardPhoto(c, null, cfg) }));
 }
 
 /**
  * The General card as shown (Bernardo, 19 Dec): a category in cards.json > general.joins folds into its host (Stacking into Pad activity),
- * so there is one card: the newest update is the headline and the rest are its earlier updates, newest first. Then general.order puts the rows
+ * so there is one card: the full stack once there is one (general.finalStack), else the newest update, is the headline and the rest are its earlier updates, newest first. Then general.order puts the rows
  * in place (Pad activity on top); rows it does not name keep their order after those.
  */
 export function generalSection(rows, fromVehicles, cfg) {
@@ -112,7 +126,7 @@ export function generalSection(rows, fromVehicles, cfg) {
   for (const [from, into] of Object.entries(G.joins || {})) {
     const host = list.find((c) => c.milestone === into), guests = list.filter((c) => c.milestone === from);
     if (!host || !guests.length) continue;
-    const dated = [host, ...guests].filter((c) => c.at).sort(byTimeDesc), head = dated[0];
+    const dated = [host, ...guests].filter((c) => c.at).sort(byTimeDesc), head = dated.find((c) => c.final) || dated[0];
     const lines = dated.flatMap((c) => [...(c === head ? [] : [histLine(c.text, c.at, cfg, urlOf(c), c.event && c.event.atPrecision)]), ...(c.history || [])]);
     const seen = new Set([head.text.trim().toLowerCase()]);
     const history = lines.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0))

@@ -1055,7 +1055,7 @@
       "none": "No pad work posted yet",
       "taskPatterns": {
         "_about": "14 Dec: when the AI leaves task 'other', the post's own words pick the task by these patterns (first match wins). No AI wording on screen.",
-        "chopstick_test": "\\bchopsticks?\\b",
+        "chopstick_test": "\\bchopsticks?\\b[^.!?,\\n]{0,60}\\b(?:tests?|tested|testing|cycl(?:e|es|ed|ing))\\b|\\b(?:tests?|tested|testing|cycl(?:es|ed|ing))\\b[^.!?,\\n]{0,40}\\bchopsticks?\\b",
         "deluge_test": "\\bdeluge\\b",
         "lifted_onto_mount": "\\blifted (?:on)?to the (?:launch )?mount\\b",
         "removed_from_mount": "\\b(?:removed|lifted off) (?:from )?the (?:launch )?mount\\b",
@@ -1074,6 +1074,26 @@
         },
         "comma": ", "
       },
+      "wordsRequired": [
+        "chopstick_test"
+      ],
+      "_wordsRequired": "21 Dec: these tasks stand only when the post's own words match their taskPattern, even when the AI picked them. 'Chopsticks are now in the launch and catch position' is not a test.",
+      "cardTasks": {
+        "_about": "21 Dec (Bernardo): the pad work worth showing. site = the General card's Pad activity and the pill (no vehicle); vehicle = a vehicle's own Pad activity card. Everything else (tank farm, tower and mount work, unnamed work, chopsticks moved into position) stays on record but is never shown.",
+        "site": [
+          "deluge_test",
+          "chopstick_test"
+        ],
+        "vehicle": [
+          "chopstick_test",
+          "lifted_onto_mount",
+          "removed_from_mount",
+          "pusher_test",
+          "fit_check"
+        ]
+      },
+      "differentTasksApart": true,
+      "_differentTasksApart": "21 Dec: two named tasks are two pieces of work, never one event (a full deluge test had joined 'service structure removed'). 'other' still joins a named one.",
       "otherReplacedByNamed": true,
       "_about_otherReplacedByNamed": "14 Dec: a later post on the same pad work that names the task replaces 'other', so the card keeps the post's detail."
     },

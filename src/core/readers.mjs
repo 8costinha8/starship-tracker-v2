@@ -163,12 +163,13 @@ export function addSections(post, drafts, cfg) {
   return out;
 }
 
-/** pad_work task 'other' -> the task the post's own words name (pad_work.taskPatterns, first match wins). */
+/** pad_work task 'other' -> the task the post's own words name (pad_work.taskPatterns, first match wins).
+ * A task in pad_work.wordsRequired stands only when the post's words match its pattern, whoever picked it. */
 export function padTaskOf(text, task, cfg) {
-  const P = cfg.eventTypes.pad_work.taskPatterns || {};
-  if (task && task !== "other") return task;
+  const P = cfg.eventTypes.pad_work.taskPatterns || {}, strict = cfg.eventTypes.pad_work.wordsRequired || [];
+  if (task && task !== "other" && !(strict.includes(task) && !new RegExp(P[task], "i").test(String(text || "")))) return task;
   for (const [id, re] of Object.entries(P)) if (id !== "_about" && new RegExp(re, "i").test(String(text || ""))) return id;
-  return task || "other";
+  return "other";
 }
 /** A post's pad_work drafts take the task its words name when the AI left 'other'. */
 export function addPadTasks(post, drafts, cfg) {

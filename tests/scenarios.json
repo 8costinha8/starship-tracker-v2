@@ -8377,7 +8377,7 @@
           "at": "2026-12-12T23:09:26Z",
           "place": "pad_2",
           "detail": {
-            "task": "mount_work"
+            "task": "deluge_test"
           },
           "sources": [
             {
@@ -8395,12 +8395,12 @@
       "expect": {
         "state": "progress",
         "fill": "half",
-        "text": "Launch mount work at Pad 2.",
+        "text": "Deluge test at Pad 2.",
         "groups": [
           [
             "Pad 2",
             [
-              "Launch mount work at Pad 2."
+              "Deluge test at Pad 2."
             ]
           ]
         ]
@@ -8721,7 +8721,7 @@
           "at": "2026-12-12T23:09:26Z",
           "place": "pad_2",
           "detail": {
-            "task": "mount_work"
+            "task": "deluge_test"
           },
           "sources": [
             {
@@ -8760,7 +8760,7 @@
       ],
       "expect": {
         "texts": [
-          "Launch mount work at Pad 2",
+          "Deluge test at Pad 2",
           "Chopstick test at LC-39A"
         ]
       }
@@ -9987,7 +9987,7 @@
           "at": "2026-12-12T23:09:26Z",
           "place": "pad_2",
           "detail": {
-            "task": "tower_work"
+            "task": "chopstick_test"
           },
           "sources": [
             {
@@ -10027,12 +10027,12 @@
       "expect": {
         "state": "progress",
         "fill": "half",
-        "text": "Tower work and deluge test at Pad 2.",
+        "text": "Chopstick test and deluge test at Pad 2.",
         "groups": [
           [
             "Pad 2",
             [
-              "Tower work at Pad 2.",
+              "Chopstick test at Pad 2.",
               "Deluge test at Pad 2."
             ]
           ]
@@ -10064,7 +10064,7 @@
       },
       "expect": {
         "tasks": [
-          "chopstick_test",
+          "other",
           "deluge_test",
           "other",
           "tower_work"
@@ -13567,6 +13567,9 @@
             "rank": 2,
             "credit": "Photographer",
             "postedAt": "2026-12-18T12:00:00Z"
+          },
+          "detail": {
+            "task": "removed_from_mount"
           }
         },
         {
@@ -13616,6 +13619,9 @@
             "rank": 2,
             "credit": "Photographer",
             "postedAt": "2026-12-18T12:00:00Z"
+          },
+          "detail": {
+            "task": "removed_from_mount"
           }
         }
       ],
@@ -16127,6 +16133,636 @@
           1
         ],
         "count": 2
+      }
+    },
+    {
+      "name": "general: the full stack is the Pad activity card's final form; newer pad tests go under earlier updates, launch-day chores never show, and it ends only if the ship leaves the pad before launch",
+      "fn": "padCardStages",
+      "use": [
+        "fleet",
+        "f16"
+      ],
+      "now": "2026-12-23T12:00:00Z",
+      "input": {
+        "flight": 16,
+        "vehicles": [
+          "B23",
+          "S43"
+        ],
+        "ll2": {
+          "flight": 16,
+          "pad": "Orbital Launch Pad B"
+        },
+        "cases": [
+          [
+            {
+              "id": "p-del",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-05T21:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-tank",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "happening",
+              "at": "2026-12-21T18:40:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "tank_farm"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-tank",
+                  "postedAt": "2026-12-21T18:40:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "p-del",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-05T21:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "b-stk",
+              "type": "stacked",
+              "vehicle": "B23",
+              "status": "done",
+              "at": "2026-12-18T17:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/b-stk",
+                  "postedAt": "2026-12-18T17:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "p-del",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-05T21:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "b-stk",
+              "type": "stacked",
+              "vehicle": "B23",
+              "status": "done",
+              "at": "2026-12-18T17:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/b-stk",
+                  "postedAt": "2026-12-18T17:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-stk",
+              "type": "stacked",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-19T12:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-stk",
+                  "postedAt": "2026-12-19T12:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-chop",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-20T10:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "chopstick_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-chop",
+                  "postedAt": "2026-12-20T10:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-tank",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "happening",
+              "at": "2026-12-21T18:40:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "tank_farm"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-tank",
+                  "postedAt": "2026-12-21T18:40:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-plan",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "planned",
+              "at": "2026-12-22T10:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-plan",
+                  "postedAt": "2026-12-22T10:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "p-del",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-05T21:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "b-stk",
+              "type": "stacked",
+              "vehicle": "B23",
+              "status": "done",
+              "at": "2026-12-18T17:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/b-stk",
+                  "postedAt": "2026-12-18T17:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-stk",
+              "type": "stacked",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-19T12:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-stk",
+                  "postedAt": "2026-12-19T12:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-chop",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-20T10:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "chopstick_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-chop",
+                  "postedAt": "2026-12-20T10:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-off",
+              "type": "move",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-21T08:00:00Z",
+              "place": "mega_bay_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-off",
+                  "postedAt": "2026-12-21T08:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "p-del",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-05T21:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "deluge_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-del",
+                  "postedAt": "2026-12-05T21:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "b-stk",
+              "type": "stacked",
+              "vehicle": "B23",
+              "status": "done",
+              "at": "2026-12-18T17:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/b-stk",
+                  "postedAt": "2026-12-18T17:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-stk",
+              "type": "stacked",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-19T12:00:00Z",
+              "place": "pad_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-stk",
+                  "postedAt": "2026-12-19T12:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "p-chop",
+              "type": "pad_work",
+              "vehicle": null,
+              "status": "done",
+              "at": "2026-12-20T10:00:00Z",
+              "place": "pad_2",
+              "detail": {
+                "task": "chopstick_test"
+              },
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/p-chop",
+                  "postedAt": "2026-12-20T10:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-fly",
+              "type": "launch",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-21T21:14:00Z",
+              "place": null,
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-fly",
+                  "postedAt": "2026-12-21T21:14:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            },
+            {
+              "id": "s-home",
+              "type": "move",
+              "vehicle": "S43",
+              "status": "done",
+              "at": "2026-12-23T08:00:00Z",
+              "place": "mega_bay_2",
+              "sources": [
+                {
+                  "handle": "VickiCocks15",
+                  "url": "https://x.com/VickiCocks15/status/s-home",
+                  "postedAt": "2026-12-23T08:00:00Z",
+                  "credit": "VickiCocks15",
+                  "factTier": "reported",
+                  "photoRank": 4,
+                  "media": []
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "expect": {
+        "cases": [
+          [
+            "Deluge test at Pad 2",
+            "images/standard/pad-general.jpg",
+            []
+          ],
+          [
+            "Booster 23: Stacked on Pad 2",
+            "images/standard/pad-booster.jpg",
+            [
+              "Deluge test at Pad 2"
+            ]
+          ],
+          [
+            "Ship 43: Stacked on Pad 2",
+            "images/standard/stack-general.jpg",
+            [
+              "Chopstick test at Pad 2",
+              "Booster 23: Stacked on Pad 2",
+              "Deluge test at Pad 2"
+            ]
+          ],
+          [
+            "Chopstick test at Pad 2",
+            "images/standard/pad-general.jpg",
+            [
+              "Ship 43: Stacked on Pad 2",
+              "Booster 23: Stacked on Pad 2",
+              "Deluge test at Pad 2"
+            ]
+          ],
+          [
+            "Ship 43: Stacked on Pad 2",
+            "images/standard/stack-general.jpg",
+            [
+              "Chopstick test at Pad 2",
+              "Booster 23: Stacked on Pad 2",
+              "Deluge test at Pad 2"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "pad work: a chopstick test needs the post to say test; chopsticks in launch position, releasing a vehicle or lifting it is not a test, even when the AI says so",
+      "fn": "padTaskCase",
+      "input": {
+        "cases": [
+          {
+            "text": "Chopsticks are now in the launch and catch position ahead of flight. Starship now targetting liftoff at 3:10pm CT.",
+            "task": "chopstick_test"
+          },
+          {
+            "text": "The Chopsticks have released Ship, risen to launch position and the push screws and catch rails are set for Booster catch.",
+            "task": "chopstick_test"
+          },
+          {
+            "text": "B24 has been moved between the chopsticks to prepare for the first ever vehicle lift at LC-39A.",
+            "task": "chopstick_test"
+          },
+          {
+            "text": "The Chopsticks have been doing catch tests high up on Tower-2 this evening.",
+            "task": "chopstick_test"
+          },
+          {
+            "text": "SpaceX is testing the chopsticks at Pad 2 again.",
+            "task": "chopstick_test"
+          },
+          {
+            "text": "Chopstick testing under way at LC-39A",
+            "task": "chopstick_test"
+          }
+        ]
+      },
+      "expect": {
+        "tasks": [
+          "other",
+          "other",
+          "other",
+          "chopstick_test",
+          "chopstick_test",
+          "chopstick_test"
+        ]
+      }
+    },
+    {
+      "name": "pad work: two different named tasks at one pad are two events, so a deluge test never disappears into the mount work of the same day",
+      "fn": "padTasksApart",
+      "now": "2026-12-17T12:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "pad_work",
+            "vehicle": null,
+            "status": "done",
+            "at": "2026-12-16T16:25:00Z",
+            "place": "pad_2",
+            "detail": {
+              "task": "removed_from_mount"
+            },
+            "flight": null,
+            "source": {
+              "handle": "VickiCocks15",
+              "url": "https://x.com/VickiCocks15/status/m1",
+              "postedAt": "2026-12-16T16:25:00Z",
+              "credit": "VickiCocks15",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "type": "pad_work",
+            "vehicle": null,
+            "status": "done",
+            "at": "2026-12-17T02:31:00Z",
+            "place": "pad_2",
+            "detail": {
+              "task": "deluge_test"
+            },
+            "flight": null,
+            "source": {
+              "handle": "VickiCocks15",
+              "url": "https://x.com/VickiCocks15/status/m2",
+              "postedAt": "2026-12-17T02:31:00Z",
+              "credit": "VickiCocks15",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "type": "pad_work",
+            "vehicle": null,
+            "status": "done",
+            "at": "2026-12-17T03:55:00Z",
+            "place": "pad_2",
+            "detail": {
+              "task": "deluge_test"
+            },
+            "flight": null,
+            "source": {
+              "handle": "VickiCocks15",
+              "url": "https://x.com/VickiCocks15/status/m3",
+              "postedAt": "2026-12-17T03:55:00Z",
+              "credit": "VickiCocks15",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tasks": [
+          [
+            "removed_from_mount",
+            1
+          ],
+          [
+            "deluge_test",
+            2
+          ]
+        ]
       }
     }
   ]

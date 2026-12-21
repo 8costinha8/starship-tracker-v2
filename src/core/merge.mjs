@@ -38,6 +38,7 @@ export function sameEvent(ex, d, cfg) {
   if (["done", "aborted", "cancelled"].includes(ex.status) && statusRank0(d.status) < 3) return false; // a new plan after a finished event is a new event
   // merge.sameDetail: 'go for launch' is never the same news as yesterday's scrub (21 Dec, a false scrub push an hour before T-0)
   if (((cfg && cfg.merge && cfg.merge.sameDetail && cfg.merge.sameDetail[d.type]) || []).some((k) => (a[k] ?? null) !== (b[k] ?? null))) return false;
+  if (d.type === "pad_work" && cfg && cfg.eventTypes.pad_work.differentTasksApart && a.task && b.task && a.task !== b.task && a.task !== "other" && b.task !== "other") return false; // a deluge test is not the mount work of the same day
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
   if (a.phase && b.phase && a.phase !== b.phase) return false; // ascent, hot staging, ship in space = three moments of one flight
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
