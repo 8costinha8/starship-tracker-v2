@@ -18110,6 +18110,36 @@
     "handle": "elonmusk",
     "url": "https://x.com/elonmusk/status/2135049933073821958"
    }
+  },
+  {
+   "id": "2135091171445903834",
+   "url": "https://x.com/SpaceX/status/2135091171445903834",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Starship Flight 16 is targeted to lift off from Starbase later today during a 75-minute window that opens at 3:00 p.m. CT. Live coverage of the mission begins ~40 minutes before launch → https://t.co/Hn6kdGPGlA https://t.co/AQ9ka8ouji",
+   "createdAt": "2026-12-21T19:12:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFeA7rWMAAKPcl.jpg",
+     "width": 1920,
+     "height": 1079,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaFeA73XEAAi9Q8.jpg",
+     "width": 1079,
+     "height": 1920,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaFeA70W0AAxSpK.jpg",
+     "width": 1079,
+     "height": 1920,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
