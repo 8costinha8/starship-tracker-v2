@@ -11958,38 +11958,6 @@
    "updatedAt": "2026-12-21T08:30:12.516Z"
   },
   {
-   "id": "ev_1vsbdh6",
-   "vehicle": "S43",
-   "vehicleKind": "ship",
-   "type": "flight_event",
-   "status": "happening",
-   "place": null,
-   "at": "2026-12-20T13:07:26.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {
-    "phase": "ship_orbit"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2134636797833691330",
-     "postedAt": "2026-12-20T13:07:26.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2134636797833691330",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4,
-     "status": "happening"
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-20T13:10:36.307Z",
-   "updatedAt": "2026-12-20T13:10:36.307Z"
-  },
-  {
    "id": "ev_1bn7g8k",
    "vehicle": null,
    "vehicleKind": null,
@@ -12615,7 +12583,7 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "launch",
-   "status": "happening",
+   "status": "planned",
    "place": "pad_2",
    "at": "2026-12-20T20:00:37.000Z",
    "atPrecision": "minute",
@@ -12639,7 +12607,7 @@
      ],
      "factTier": "reported",
      "photoRank": 4,
-     "status": "happening"
+     "status": "planned"
     }
    ],
    "photo": null,
@@ -12652,7 +12620,7 @@
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "launch",
-   "status": "happening",
+   "status": "planned",
    "place": "pad_2",
    "at": "2026-12-20T20:00:37.000Z",
    "atPrecision": "minute",
@@ -12676,7 +12644,7 @@
      ],
      "factTier": "reported",
      "photoRank": 4,
-     "status": "happening"
+     "status": "planned"
     }
    ],
    "photo": null,
@@ -12999,47 +12967,6 @@
      "windowEnd": null
     }
    ]
-  },
-  {
-   "id": "ev_l5445u",
-   "vehicle": "B23",
-   "vehicleKind": "booster",
-   "type": "landing",
-   "status": "done",
-   "place": "pad_2",
-   "at": "2026-12-20T20:45:07.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {
-    "result": "lost"
-   },
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2134751975048925265",
-     "postedAt": "2026-12-20T20:45:07.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2134751975048925265",
-     "media": [
-      {
-       "url": "https://pbs.twimg.com/amplify_video_thumb/2134751357588709377/img/5MQoDrMtLeRr1hne.jpg",
-       "width": 1080,
-       "height": 768,
-       "type": "video",
-       "video": "https://video.twimg.com/amplify_video/2134751357588709377/vid/avc1/1012x720/pzpqiAtgvK7sAnBt.mp4?tag=14"
-      }
-     ],
-     "factTier": "reported",
-     "photoRank": 4,
-     "status": "done"
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-20T20:50:11.447Z",
-   "updatedAt": "2026-12-20T20:50:11.447Z",
-   "round": 1
   },
   {
    "id": "ev_1lnl36",
