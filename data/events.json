@@ -9949,9 +9949,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "planned",
+   "status": "happening",
    "place": null,
-   "at": "2026-12-21T15:15:00.000Z",
+   "at": "2026-12-21T16:54:14.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -9970,18 +9970,44 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135056261968208019",
+     "postedAt": "2026-12-21T16:54:14.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2134949202107285747",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaE-Wm8XoAA_c2Y.jpg",
+       "width": 946,
+       "height": 536,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T14:00:23.491Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-21T16:55:26.550Z",
    "versions": [
     {
      "changedAt": "2026-12-18T02:26:06.000Z",
      "post": "https://x.com/StarbaseInfos/status/2133750624411865394",
      "status": "planned",
      "at": "2026-12-21T15:15:00.000Z",
+     "windowStart": "2026-12-21T15:15:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-21T16:54:14.000Z",
+     "post": "https://x.com/Flight2Starship/status/2135056261968208019",
+     "status": "happening",
+     "at": "2026-12-21T16:54:14.000Z",
      "windowStart": "2026-12-21T15:15:00.000Z",
      "windowEnd": null
     }

@@ -17839,6 +17839,27 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135056261968208019",
+   "url": "https://x.com/Flight2Starship/status/2135056261968208019",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "The road has been closed for today’s Starship launch attempt!! \n\n📸NSF https://t.co/5Xkl8VYstA https://t.co/pxj9RMoj4l\n\n@Flight2Starship: Starship Super Heavy ready on Pad 2 for attempt 2 of Starship Flight 16. Now under 12 hours until the opening of the launch window.\n\n📸NSF https://t.co/AWLO6a7wV5 https://t.co/zIRiF7V3Nx",
+   "createdAt": "2026-12-21T16:54:14.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaE-Wm8XoAA_c2Y.jpg",
+     "width": 946,
+     "height": 536,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134949202107285747"
+   }
   }
  ]
 }
