@@ -15184,6 +15184,45 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:50:16.200Z",
    "updatedAt": "2026-12-21T21:50:16.200Z"
+  },
+  {
+   "id": "ev_vo5jpm",
+   "vehicle": null,
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:51:29.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "phase": "payload_deploy"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135131065308037237",
+     "postedAt": "2026-12-21T21:51:29.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135131065308037237",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGCOfYXkAAag8J.jpg",
+       "width": 1919,
+       "height": 1079,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:55:15.459Z",
+   "updatedAt": "2026-12-21T21:55:15.459Z"
   }
  ]
 }

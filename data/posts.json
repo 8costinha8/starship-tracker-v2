@@ -19861,6 +19861,57 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135128253744791660"
    }
+  },
+  {
+   "id": "2135131065308037237",
+   "url": "https://x.com/TrackingTheSB/status/2135131065308037237",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Payload deployment has begun.\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/qmDDEI6wtE",
+   "createdAt": "2026-12-21T21:51:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGCOfYXkAAag8J.jpg",
+     "width": 1919,
+     "height": 1079,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135131256577052805",
+   "url": "https://x.com/Blobifie/status/2135131256577052805",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Orbital_Perigee The universe blowing up booster 18 so all the ship numbers could line up with the booster numbers\n\n@Orbital_Perigee: the universe making the v2 team genuinely lose every single ship so that ship 42 (funny number!) can be the first one to catch https://t.co/uXEQ1CA6rT",
+   "createdAt": "2026-12-21T21:52:15.000Z",
+   "inReplyToUserId": "1674102137465208838",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135131330719654058",
+   "url": "https://x.com/Blobifie/status/2135131330719654058",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "And we've got payload deployment! https://t.co/WsdiM701DY https://t.co/tzoHe3cnzj\n\n@Blobifie: Ships getting ready for payload deployment!\n\nAnd some flap wiggles https://t.co/zyVIHisQyu https://t.co/G2M0SjQINX",
+   "createdAt": "2026-12-21T21:52:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGCl2gacAApZNh.jpg",
+     "width": 1467,
+     "height": 825,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135130476188971248"
+   }
   }
  ]
 }

@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:50:16.200Z",
+ "lastRunAt": "2026-12-21T21:55:15.459Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135130476188971248",
+ "sinceId": "2135131330719654058",
  "health": {
-  "lastRun": "2026-12-21T21:50:16.200Z",
-  "lastRunMs": 19590,
-  "lastSuccess": "2026-12-21T21:50:16.200Z",
+  "lastRun": "2026-12-21T21:55:15.459Z",
+  "lastRunMs": 11577,
+  "lastSuccess": "2026-12-21T21:55:15.459Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T21:50:16.200Z",
+  "fetchedAt": "2026-12-21T21:55:15.459Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T21:20:21.088Z",
+  "fetchedAt": "2026-12-21T21:55:15.459Z",
   "articles": [
    {
     "id": 41524,
@@ -413,6 +413,27 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135131330719654058",
+   "url": "https://x.com/Blobifie/status/2135131330719654058",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "And we've got payload deployment! https://t.co/WsdiM701DY https://t.co/tzoHe3cnzj\n\n@Blobifie: Ships getting ready for payload deployment!\n\nAnd some flap wiggles https://t.co/zyVIHisQyu https://t.co/G2M0SjQINX",
+   "createdAt": "2026-12-21T21:52:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGCl2gacAApZNh.jpg",
+     "width": 1467,
+     "height": 825,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135130476188971248"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-21",
@@ -3287,8 +3308,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135130129252717020",
-  "Blobifie": "2135130476188971248",
+  "all": "2135131065308037237",
+  "Blobifie": "2135131330719654058",
   "elonmusk": "2135128828116611551"
  },
  "lastRecapDay": "2026-12-21",
