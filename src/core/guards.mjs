@@ -20,6 +20,8 @@ export function rejectReason(d, ctx) {
   // 20 Dec: a livestream titled 'SpaceX launches Starship Flight 16' went up 4 h before T-0 and was read as liftoff.
   const early = cfg.raw.steps.liveFlight.earlyMinutes;
   if (d.type === "launch" && (d.status === "happening" || d.status === "done") && (d.flight == null || d.flight === lastFlownFlight + 1) && ctx.launchNet && early != null && hoursBetween(now, ctx.launchNet) * 60 > early) return "liftoff before the launch window";
+  // 21 Dec: after a scrub or hold, Launch Library's NET can sit in the past until it is moved, which left the early check open.
+  if (d.type === "launch" && (d.status === "happening" || d.status === "done") && (d.flight == null || d.flight === lastFlownFlight + 1) && !ctx.launchHappened && countdownStopped(ctx.events, lastFlownFlight + 1, ctx.launchNet, cfg)) return "liftoff after a scrub or hold";
   if ((d.status === "done" || d.status === "aborted") && d.at && hoursBetween(now, d.at) > 1) return "finished event dated in the future";
   if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
   if (d.type === "assignment" && (!d.vehicle || !(d.flight ?? (d.detail && d.detail.flight)))) return "assignment without a vehicle or a flight";
@@ -38,4 +40,17 @@ export function reshapeAway(d, cfg) {
   const step = cfg.stepById[d.type], p = d.place && cfg.places[d.place];
   if (!step || step.awayFromPlace !== "move" || !p || p.kind === step.needsPlaceKind || d.status !== "done") return d;
   return { ...d, type: "move", detail: { ...(d.detail || {}), awayFrom: d.type } };
+}
+
+/** The last launch status for this attempt is a scrub or hold (steps.json > liveFlight.stoppedBy) and no go came after it.
+ * A status counts for this attempt when it was posted at most countsFromHours before Launch Library's NET, so yesterday's
+ * scrub stops counting once the NET moves to the new day. Its time is its newest post, not its 'at' (a scrub's 'at' is the new date). */
+export function countdownStopped(events, flight, net, cfg) {
+  const S = cfg.raw.steps.liveFlight.stoppedBy;
+  if (!S || !net || !events) return false;
+  const told = (e) => { const t = (e.sources || []).map((s) => Date.parse(s.postedAt)).filter(Number.isFinite); return t.length ? Math.max(...t) : Date.parse(e.at) || 0; };
+  const last = events.filter((e) => e.type === "launch_status" && e.flight === flight && e.status !== "cancelled" && e.detail && e.detail.state)
+    .sort((a, b) => told(b) - told(a))[0];
+  if (!last || !S.states.includes(last.detail.state)) return false;
+  return (Date.parse(net) - told(last)) / 36e5 <= S.countsFromHours;
 }

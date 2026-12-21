@@ -14625,6 +14625,360 @@
           null
         ]
       }
+    },
+    {
+      "name": "guards: after tonight's scrub, a liftoff post is not merged while Launch Library's NET sits in the past",
+      "fn": "guardCases",
+      "now": "2026-12-21T21:20:00Z",
+      "events": [
+        {
+          "id": "ls_go",
+          "type": "launch_status",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T20:30:00Z",
+          "detail": {
+            "state": "go"
+          },
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "status": "done",
+              "postedAt": "2026-12-21T20:30:00Z"
+            }
+          ]
+        },
+        {
+          "id": "ls_scrub",
+          "type": "launch_status",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-22T21:00:00Z",
+          "detail": {
+            "state": "scrub"
+          },
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "status": "done",
+              "postedAt": "2026-12-21T20:52:00Z"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "lastFlownFlight": 15,
+        "launchNet": "2026-12-21T21:00:00Z",
+        "cases": [
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-21T21:05:00Z"
+          },
+          {
+            "type": "launch",
+            "status": "done",
+            "vehicle": "S43",
+            "at": "2026-12-21T21:05:00Z"
+          },
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 17,
+            "place": "pad_2",
+            "at": "2026-12-21T21:05:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "guards: a hold followed by a go opens liftoff again",
+      "fn": "guardCases",
+      "now": "2026-12-21T21:20:00Z",
+      "events": [
+        {
+          "id": "ls_hold",
+          "type": "launch_status",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T20:58:00Z",
+          "detail": {
+            "state": "hold"
+          },
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "status": "done",
+              "postedAt": "2026-12-21T20:58:00Z"
+            }
+          ]
+        },
+        {
+          "id": "ls_go",
+          "type": "launch_status",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T21:12:00Z",
+          "detail": {
+            "state": "go"
+          },
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "status": "done",
+              "postedAt": "2026-12-21T21:12:00Z"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "lastFlownFlight": 15,
+        "launchNet": "2026-12-21T21:00:00Z",
+        "cases": [
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-21T21:05:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          false
+        ]
+      }
+    },
+    {
+      "name": "guards: yesterday's scrub does not block today's liftoff once the NET has moved",
+      "fn": "guardCases",
+      "now": "2026-12-21T21:02:00Z",
+      "events": [
+        {
+          "id": "ls_scrub",
+          "type": "launch_status",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T21:00:00Z",
+          "detail": {
+            "state": "scrub"
+          },
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "status": "done",
+              "postedAt": "2026-12-20T21:28:44Z"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "lastFlownFlight": 15,
+        "launchNet": "2026-12-21T21:00:00Z",
+        "cases": [
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-21T21:05:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          false
+        ]
+      }
+    },
+    {
+      "name": "guards: after a hold, posts merge again once Launch Library's liftoff is on record",
+      "fn": "guardCases",
+      "now": "2026-12-21T21:20:00Z",
+      "events": [
+        {
+          "id": "ls_hold",
+          "type": "launch_status",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T20:58:00Z",
+          "detail": {
+            "state": "hold"
+          },
+          "sources": [
+            {
+              "handle": "SpaceX",
+              "status": "done",
+              "postedAt": "2026-12-21T20:58:00Z"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "lastFlownFlight": 15,
+        "launchNet": "2026-12-21T21:00:00Z",
+        "launchHappened": true,
+        "cases": [
+          {
+            "type": "launch",
+            "status": "happening",
+            "flight": 16,
+            "place": "pad_2",
+            "at": "2026-12-21T21:05:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          false
+        ]
+      }
+    },
+    {
+      "name": "liftoff: Launch Library going back from In Flight to Go takes its liftoff and Liftoff push back, once",
+      "fn": "takeBackCases",
+      "now": "2026-12-21T21:30:00Z",
+      "events": [
+        {
+          "id": "ev_s",
+          "type": "launch",
+          "vehicle": "S43",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T21:00:00Z",
+          "sources": [
+            {
+              "handle": "LaunchLibrary",
+              "postedAt": "2026-12-21T21:01:00Z",
+              "factTier": "confirmed"
+            }
+          ]
+        },
+        {
+          "id": "ev_b",
+          "type": "launch",
+          "vehicle": "B23",
+          "flight": 16,
+          "status": "done",
+          "at": "2026-12-21T21:00:00Z",
+          "sources": [
+            {
+              "handle": "NASASpaceflight",
+              "postedAt": "2026-12-21T21:01:30Z",
+              "status": "happening"
+            },
+            {
+              "handle": "LaunchLibrary",
+              "postedAt": "2026-12-21T21:01:00Z",
+              "factTier": "confirmed"
+            }
+          ]
+        },
+        {
+          "id": "ev_old",
+          "type": "launch",
+          "vehicle": "B20",
+          "flight": 15,
+          "status": "done",
+          "at": "2026-11-13T22:48:55Z",
+          "sources": [
+            {
+              "handle": "LaunchLibrary",
+              "postedAt": "2026-12-21T21:01:00Z",
+              "factTier": "confirmed"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "pushLog": [
+          {
+            "eventId": "ev_s",
+            "type": "launch",
+            "flight": 16
+          },
+          {
+            "eventId": "ev_old",
+            "type": "launch",
+            "flight": 15
+          },
+          {
+            "eventId": "ev_x",
+            "type": "road_closure",
+            "flight": 16
+          }
+        ],
+        "cases": [
+          {
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-21T21:00:00Z",
+                "precision": "minute",
+                "status": "In Flight"
+              }
+            ]
+          },
+          {
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-22T21:00:00Z",
+                "precision": "minute",
+                "status": "Go"
+              }
+            ]
+          },
+          {
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-21T21:00:00Z",
+                "precision": "minute",
+                "status": "Go"
+              }
+            ]
+          },
+          {
+            "ll2": [
+              {
+                "flight": 16,
+                "net": "2026-12-21T21:00:00Z",
+                "precision": "minute",
+                "status": "Success"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          null,
+          {
+            "events": [
+              "ev_b B23 planned 2026-12-22T21:00:00Z NASASpaceflight",
+              "ev_old B20 done 2026-11-13T22:48:55Z LaunchLibrary"
+            ],
+            "pushes": [
+              "ev_old",
+              "ev_x"
+            ],
+            "again": null
+          },
+          null,
+          null
+        ]
+      }
     }
   ]
 }

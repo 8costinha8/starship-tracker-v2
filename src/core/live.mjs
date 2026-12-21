@@ -32,3 +32,27 @@ export function trustedResult(ev, cfg) {
   const handles = new Set(own.filter((s) => acct(s) && T.reportedRoles.includes(acct(s).role)).map((s) => String(s.handle).toLowerCase()));
   return handles.size >= T.reportedMin;
 }
+
+/**
+ * 21 Dec: Launch Library's In Flight is not final until the flight is. If it goes back to a pre-launch status
+ * (liveFlight.retract.statuses) with a NET still to come, its liftoff is taken back: an event only it gave is removed,
+ * an event posts also gave loses its source and goes back to planned at the new NET, and the flight's Liftoff push
+ * leaves the push log, so the real one can still go out (pushOncePerFlight). Returns null when there is nothing to take back.
+ */
+export function liftoffTakeBack(events, pushLog, ll2Launches, flight, cfg, now) {
+  const L = cfg.raw.steps.liveFlight, R = L.retract;
+  const l = (ll2Launches || []).find((x) => x.flight === flight);
+  if (!R || !l || !R.statuses.includes(l.status) || !(Date.parse(l.net) > Date.parse(now))) return null;
+  const fromLL = (s) => s.handle === L.source.handle;
+  const hit = events.filter((e) => e.type === "launch" && e.flight === flight && (e.sources || []).some(fromLL));
+  if (!hit.length) return null;
+  const ids = new Set(hit.map((e) => e.id));
+  const kept = events.flatMap((e) => {
+    if (!ids.has(e.id)) return [e];
+    const others = e.sources.filter((s) => !fromLL(s));
+    return others.length ? [{ ...e, sources: others, status: "planned", at: l.net, atPrecision: "minute" }] : [];
+  });
+  const pushes = (pushLog || []).filter((p) => !(ids.has(p.eventId) || (p.type === "launch" && p.flight === flight)));
+  const alert = R.alert.replace("{flight}", flight).replace("{status}", l.status).replace("{net}", l.net);
+  return { events: kept, pushes, removed: [...ids], alert };
+}

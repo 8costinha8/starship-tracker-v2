@@ -553,3 +553,21 @@ test("no post pairs a flight: Launch Library's booster and ship fill it (one det
   assert.deepEqual(vehiclesForFlight(ev, 17).map((v) => v.id), ["B24", "S44"], "the seeded pair wins over Launch Library");
   assert.ok(!s.read("pushes.json").pushes.some((p) => /B25|S45/.test(p.body || "")), "never pushed");
 });
+
+test("live flight: Launch Library taking In Flight back removes its liftoff, tells Bernardo once, and the real Liftoff still pushes", async () => {
+  const w = world(), s = setup();
+  w.ll2 = [{ name: "Starship | Flight 16", net: "2026-12-21T21:00:00Z", net_precision: { name: "Minute" }, status: { abbrev: "Go" } }];
+  w.tweets.push(tw("100", "1", "Flight 16 vehicles at the pad", "2026-12-21T19:00:00Z")); w.ai.push([]);
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-21T20:00:00Z" }); // first run seeds
+  w.ll2[0].status.abbrev = "In Flight";
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-21T21:01:00Z" });
+  assert.equal(s.read("pushes.json").pushes.filter((p) => p.type === "launch").length, 1, "Liftoff from Launch Library");
+  w.ll2[0].status.abbrev = "Go"; w.ll2[0].net = "2026-12-22T21:00:00Z"; // a mistake, taken back with a new date
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-21T21:20:00Z" });
+  assert.equal(s.read("pushes.json").pushes.filter((p) => p.type === "launch").length, 0, "Liftoff entry gone from the push log");
+  assert.ok(!s.read("events.json").events.some((e) => e.type === "launch" && e.flight === 16 && e.status === "done"), "no liftoff on record");
+  assert.match(s.read("state.json").health.alert.reason, /took back Flight 16 liftoff/);
+  w.ll2[0].status.abbrev = "In Flight"; w.ll2[0].net = "2026-12-22T21:00:00Z";
+  await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-22T21:01:00Z" });
+  assert.equal(s.read("pushes.json").pushes.filter((p) => p.type === "launch").length, 1, "the real Liftoff pushes");
+});

@@ -1496,6 +1496,16 @@
     "_about": "Live flight alerts (Bernardo, 18 Dec). When Launch Library gives one of liftoffStatuses for the next flight, each of its vehicles gets a launch (done) event from this source, so 'Liftoff!' goes out at the next run. During the launch window Launch Library is read every checker.json > ll2LaunchMinutes.",
     "_earlyMinutes": "Bernardo, 20 Dec: a post read as liftoff (launch happening or done) for the next flight is not merged while it is more than earlyMinutes before Launch Library's NET. Livestream titles like 'SpaceX launches Starship Flight 16' go up hours before T-0 and sent a false Liftoff push at 17:05 UK. 21 Dec: a post with no flight number counts too ('Ship 43 & Booster 23 now counting down to liftoff', T-70 min, pushed Liftoff at 20:01).",
   "earlyMinutes": 20,
+  "stoppedBy": {
+    "_about": "21 Dec: after a scrub or hold, a post read as liftoff is not merged until a go comes after it or Launch Library moves the NET more than countsFromHours past the stop. Launch Library's own liftoff is not affected, and once it is on record posts merge again.",
+    "states": ["scrub", "hold", "recycle"],
+    "countsFromHours": 12
+  },
+  "retract": {
+    "_about": "21 Dec: if Launch Library said In Flight and later goes back to one of these statuses with a future NET, its liftoff is taken back (the event, or its source when posts also said it, and its push log entry), so the real Liftoff can still push. One admin alert.",
+    "statuses": ["Go", "TBD", "TBC", "Hold"],
+    "alert": "Launch Library took back Flight {flight} liftoff (now {status}, NET {net}). Liftoff record removed."
+  },
   "liftoffStatuses": [
       "In Flight",
       "Success",

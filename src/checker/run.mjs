@@ -12,7 +12,7 @@ import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keep
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
 import { refreshLaunchLibrary, refreshNews, refreshTimeline, refreshVehicles } from "./feeds.mjs";
-import { processPosts, mergeLiftoff } from "./pipeline.mjs";
+import { processPosts, mergeLiftoff, takeBackLiftoff } from "./pipeline.mjs";
 import { droppedCheck } from "./dropped.mjs";
 import { archiveFlown } from "./archive.mjs";
 import { autoFlown } from "../core/autolog.mjs";
@@ -80,6 +80,8 @@ export async function runChecker(o) {
       llAssignments(d.events, st.ll2 && st.ll2.launches, nextFlights, now); // before the posts: unnamed ones can then find their vehicle
       if (feeds.launchWindow) await refreshTimeline(st, feeds, nextFlights[0]).catch((e) => notes.push("Launch Library timeline: " + e.message));
       launchDateNews(d, st, nextFlights[0], cfg, now, seeding || dryRun || bump, usage); // a new date or time from Launch Library: one push
+      const takenBack = takeBackLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library went back from In Flight: undo its liftoff
+      if (takenBack) { adminAlert(st, takenBack, now); notes.push(takenBack); }
       const lifted = mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
       if (lifted && cfg.checker.pushes.earlyLiftoff && !dryRun && !bump && !seeding) { // sent and saved now, before X and the AI
         const save = async (msg) => { writeData(dataDir, d); return commit(msg); };
