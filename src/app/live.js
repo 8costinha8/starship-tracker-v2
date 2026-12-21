@@ -50,6 +50,7 @@ function flightModel(events, state, f, now) {
   return {
     flight: f, ll2, dateLine, vehicles, lastPost,
     site: core.flightSite(ll2, cfg),
+    mission: core.missionStory(ll2, events, cfg),
     nextLines: core.flightNextLines(events, f, cfg, now),
     general: core.generalSection(core.generalCards(events, f, cfg, now, ll2, trackers), core.generalFromVehicles(core.vehiclesForFlight(events, f).filter((v) => !v.removed).map((v) => ({ id: v.id, cards: core.vehicleCards(events, v.id, cfg) })), cfg, events), cfg),
     rows: core.overviewRows(events, f, cfg, now, ll2),

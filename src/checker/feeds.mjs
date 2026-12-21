@@ -29,7 +29,7 @@ export async function refreshLaunchLibrary(state, ctx) {
   const json = await res.json();
   const launches = (json.results || []).map((l) => {
     const m = String(l.name || "").match(/Flight (\d+)/i);
-    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, version: llVersion(l.rocket && l.rocket.configuration && l.rocket.configuration.variant, ctx.cfg), pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
+    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, version: llVersion(l.rocket && l.rocket.configuration && l.rocket.configuration.variant, ctx.cfg), mission: (l.mission && l.mission.description) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
       location: (l.pad && l.pad.location && l.pad.location.name) || (typeof l.location === "string" ? l.location : null) || null };
   }).filter((l) => l.flight);
   // Never blank known information (14 Dec): an answer without a pad keeps the last known pad and location for that flight.
@@ -37,6 +37,7 @@ export async function refreshLaunchLibrary(state, ctx) {
   for (const l of launches) {
     const old = before.find((b) => b.flight === l.flight);
     if (!l.timeline && old && old.timeline) l.timeline = old.timeline; // never blank a known timeline
+    if (!l.mission && old && old.mission) l.mission = old.mission; // a changed plan replaces the old one; a missing one never blanks it
     if (old && old.vehicles) l.vehicles = old.vehicles; // read from the detailed record (refreshVehicles)
     if (!l.pad && old && old.pad) { l.pad = old.pad; l.location = old.location || null; l.padFrom = old.padFrom || (state.ll2 && state.ll2.fetchedAt) || null; }
   }

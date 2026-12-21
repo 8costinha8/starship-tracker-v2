@@ -70,6 +70,40 @@
       "note": "{nth} test flight of the two-stage Starship launch vehicle."
     }
   },
+  "mission": {
+    "_about": "The mission goal on the upcoming card, told as a short story (Bernardo, 21 Dec 2026: view 6, 'How it unfolds'). Worked out afresh on every refresh from Launch Library's current mission description, so it changes whenever the plan does. 'facts' reads the plan, 'stories' says it: the first story whose 'needs' are all true (and 'unless' all false) shows; none = no sentence. Once a stage has a landing result only 'afterLanding' is used. Off switch enabled:false (back to the autoLog.upcoming note).",
+    "enabled": true,
+    "facts": {
+      "_about": "Each part of a sentence is read on its own (split at 'clauses'). Parts matching 'ignore' or naming another flight never count. A vehicle said to be both caught and splashing down counts as neither.",
+      "clauses": "\\bwhile\\b|\\bwhereas\\b|\\bbut\\b|;|,\\s+(?:and|with)\\s+the\\s+(?=ship\\b|booster\\b)",
+      "ignore": "\\b(no|not|never|without|instead of|rather than|no longer|cancel\\w*)\\b",
+      "booster": "\\b(booster|super heavy)\\b",
+      "ship": "\\b(ship|upper stage|2nd stage|second stage)\\b",
+      "catch": "\\bcatch(es|ing)?\\b|\\bcaught\\b",
+      "splash": "\\bsplash\\w*|\\boffshore\\b",
+      "ocean": "\\b(Pacific|Indian|Atlantic) Ocean\\b",
+      "hours": "\\b(\\d+) hours\\b",
+      "starlink": "\\b(deploy|deliver|carry)\\w*\\b.*\\bstarlink\\b.*\\bsatellites?\\b.*\\borbit\\b",
+      "firstFlorida": "\\bfirst\\b.*\\blaunch\\w*\\b.*\\bfrom\\b.*\\b(florida|cape canaveral|kennedy)\\b",
+      "floridaSite": "\\bFL\\b|\\bflorida\\b"
+    },
+    "shipReturn": { "dayFromHours": 18, "day": "a day later", "hours": "hours later", "unknown": "later" },
+    "stories": [
+      { "needs": ["firstFlorida", "boosterCatch", "shipCatch"], "text": "Starship lifts off from Florida for the first time. Then the tower will try to catch both the booster and the ship." },
+      { "needs": ["firstFlorida", "starlink"], "text": "Starship leaves Texas behind. It lifts off from Florida for the first time, then carries Starlink satellites to orbit." },
+      { "needs": ["firstFlorida"], "text": "Starship leaves Texas behind. It lifts off from Florida for the first time." },
+      { "needs": ["boosterCatch", "shipCatch"], "text": "The booster comes home minutes after launch. The ship follows {when}. The tower will try to catch them both." },
+      { "needs": ["boosterCatch", "shipSplash", "ocean"], "text": "The booster comes home minutes after launch, and the tower will try to catch it. The ship flies on and splashes down in the {ocean}." },
+      { "needs": ["boosterCatch"], "text": "The booster comes home minutes after launch, and the tower will try to catch it." },
+      { "needs": ["shipCatch"], "text": "The ship flies to space and comes home {when}. The tower will try to catch it." },
+      { "needs": ["boosterSplash", "shipSplash", "ocean"], "text": "The booster splashes down minutes after launch. The ship flies on and splashes down in the {ocean}." },
+      { "needs": ["starlink"], "text": "The ship carries Starlink satellites to orbit." }
+    ],
+    "afterLanding": [
+      { "needs": ["boosterCaught", "shipCaught"], "text": "The tower caught them both, first the booster, then the ship." },
+      { "needs": ["boosterCaught", "shipCatch"], "unless": ["shipLanded"], "text": "The tower caught the booster. The ship comes home next, and the tower will try to catch it too." }
+    ]
+  },
   "flightStory": {
     "_about": "Flight log photo story (Bernardo, 19 Dec 2026). Eight slots per flown flight, in this order, shown in the flight's existing photo carousel. Only new X photos: any source with a photoRank can fill a slot, lower rank wins (SpaceX 1 replaces any lower-ranked photo), equal rank goes to the larger landscape photo, and a tie keeps the photo in place. A slot with no photo stays an empty box, never a standard photo. A photo reaches a slot only through an event it shows (photoOfThis) that matches the slot, posted between beforeHours before liftoff and openHours after it; after that the story is frozen. enabled: false switches the checker step and the strip off together. Built by src/core/story.mjs into data/flights-auto.json > stories.",
     "enabled": true,
