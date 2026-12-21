@@ -18140,6 +18140,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135103215905423451",
+   "url": "https://x.com/FAANews/status/2135103215905423451",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "As you travel this holiday, the FAA’s air traffic and technical professionals are working around the clock to get you to your destination safely. Get additional tips for your trip at  https://t.co/EooPuKm9UO. https://t.co/iWJuA2JFsN",
+   "createdAt": "2026-12-21T20:00:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFpDsYWkAAa7J1.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135103110259396608/vid/avc1/1280x720/tO179cREgPX85pLA.mp4?tag=16"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
