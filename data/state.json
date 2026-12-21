@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T04:30:16.710Z",
+ "lastRunAt": "2026-12-21T04:35:27.353Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134868503731839094",
+ "sinceId": "2134869634981748780",
  "health": {
-  "lastRun": "2026-12-21T04:30:16.710Z",
-  "lastRunMs": 5649,
-  "lastSuccess": "2026-12-21T04:30:16.710Z",
+  "lastRun": "2026-12-21T04:35:27.353Z",
+  "lastRunMs": 1591,
+  "lastSuccess": "2026-12-21T04:35:27.353Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T04:30:16.710Z",
+  "fetchedAt": "2026-12-21T04:35:27.353Z",
   "launches": [
    {
     "flight": 16,
@@ -424,6 +424,29 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134869467108987008",
+   "url": "https://x.com/CSI_Starbase/status/2134869467108987008",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators And have you ever worked a day for free?\n\n@CyberJunk2049: @CSI_Starbase @Erdayastronaut @YouTubeCreators I have been a Welder for 35 years 😂",
+   "createdAt": "2026-12-21T04:31:59.000Z",
+   "inReplyToUserId": "1344598386327105537",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134869634981748780",
+   "url": "https://x.com/CSI_Starbase/status/2134869634981748780",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators If not then you are greedy AF",
+   "createdAt": "2026-12-21T04:32:39.000Z",
+   "inReplyToUserId": "108167190",
+   "media": [],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-20",
@@ -3298,7 +3321,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134868503731839094",
+  "all": "2134869634981748780",
   "Blobifie": "2134825989754810693",
   "elonmusk": "2134756778826990060"
  },
