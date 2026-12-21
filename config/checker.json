@@ -58,6 +58,21 @@
     "maxPerRun": 3,
     "earlyLiftoff": true,
     "_earlyLiftoff": "Bernardo, 20 Dec: Launch Library's Liftoff push is sent and saved before X and the AI are read, so a slow or stuck X or AI cannot delay it. false = send it with the rest at the end of the run.",
+    "dateChange": {
+      "enabled": true,
+      "_about": "Bernardo, 21 Dec: one push when Launch Library moves the next flight's launch date or time, with the new line in UK time, as the Launch date row shows it. A same-day move needs minMinutes; a new value must be seen on two Launch Library reads in a row. A new next flight starts quietly. No push from liftoff on (skipStatuses). false = off.",
+      "minMinutes": 60,
+      "level": "big",
+      "skipStatuses": ["In Flight", "Success", "Failure", "Partial Failure"],
+      "title": "{icon} {label} · Flight {flight}",
+      "link": "#/road/{flight}",
+      "text": {
+        "later": "Flight {flight} moved to {line}",
+        "earlier": "Flight {flight} brought forward to {line}",
+        "set": "Flight {flight} set for {line}",
+        "confirmed": "Flight {flight} confirmed for {line}"
+      }
+    },
     "siteUrl": "https://8costinha8.github.io/starship-tracker-v2/",
     "icon": "icons/icon-v20261114c-192.png",
     "text": {

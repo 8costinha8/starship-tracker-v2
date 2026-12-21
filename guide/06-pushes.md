@@ -19,6 +19,9 @@ At the first checker run at or after **08:45 Europe/London** (DST-aware; `recap(
 
 Two refinements from Phase 5: more than `checker.json > pushes.maxPerRun` (3) news pushes in one run (a catch-up after a blind spell) fold the rest into one "more updates" push; and an alert goes out only from the run that raised it, never a stale one.
 
+## Launch date moves (21 Dec)
+When Launch Library moves the next flight's date or time, one Big push gives the new line in UK time, the same as the Launch date row: "Flight 16 moved to 21 Dec · 21:00 UK" (also brought forward, set for a first day, confirmed for a first confirmed time). Free: it uses the Launch Library list the checker already reads (`src/core/datenews.mjs`, called in `run.mjs` before X, so X being down can't stop it). No wobbles: a same-day move needs `checker.json > pushes.dateChange.minMinutes` (60), the new value must show on two Launch Library reads in a row, a new next flight starts quietly, and nothing from liftoff on. The last told value is `state.dateNews`. Off switch `dateChange.enabled: false`.
+
 ## Live flight alerts (18 Dec, for Flight 16)
 
 Built from a review of v1's Flight 15 push log, not copied. Config: `steps.json > liveFlight`, `launch.pushOncePerFlight`, `pushTrust`; code: `src/core/live.mjs`, `push.mjs`.
