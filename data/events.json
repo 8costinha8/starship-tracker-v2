@@ -7415,7 +7415,7 @@
    "atPrecision": "hour",
    "flight": null,
    "detail": {
-    "task": "removed_from_mount",
+    "task": "structure_removed",
     "what": "full deluge launch and catch cycles",
     "forStep": "launch"
    },
@@ -7440,7 +7440,36 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
-    },
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2133389051105533952/img/aWlOlm40B-nYSqG-.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-17T03:55:34.000Z",
+    "credit": "efraser77",
+    "creditUrl": "https://x.com/efraser77/status/2133389499774509545",
+    "width": 1920,
+    "height": 1080
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-16T16:30:12.426Z",
+   "updatedAt": "2026-12-17T14:00:10.964Z"
+  },
+  {
+   "id": "ev_1tm0nma-deluge_test",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-17T02:31:07.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {
+    "task": "deluge_test"
+   },
+   "certainty": "reported",
+   "sources": [
     {
      "handle": "efraser77",
      "url": "https://x.com/efraser77/status/2133389499774509545",
@@ -7486,15 +7515,7 @@
      "photoRank": 4
     }
    ],
-   "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2133389051105533952/img/aWlOlm40B-nYSqG-.jpg",
-    "rank": 2,
-    "postedAt": "2026-12-17T03:55:34.000Z",
-    "credit": "efraser77",
-    "creditUrl": "https://x.com/efraser77/status/2133389499774509545",
-    "width": 1920,
-    "height": 1080
-   },
+   "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T16:30:12.426Z",
    "updatedAt": "2026-12-17T14:00:10.964Z"
@@ -8836,11 +8857,11 @@
    "type": "pad_work",
    "status": "done",
    "place": "lc39a",
-   "at": "2026-12-17T12:27:28.000Z",
-   "atPrecision": "minute",
+   "at": "2026-12-20T00:21:10.000Z",
+   "atPrecision": "by",
    "flight": 17,
    "detail": {
-    "task": "chopstick_test"
+    "task": "removed_from_mount"
    },
    "certainty": "reported",
    "sources": [
@@ -10350,7 +10371,7 @@
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "task": "mount_work"
+    "task": "other"
    },
    "certainty": "reported",
    "sources": [
@@ -11138,7 +11159,7 @@
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "task": "other",
+    "task": "quick_disconnect_test",
     "what": "BQD retraction/extension test"
    },
    "certainty": "reported",
@@ -11308,13 +11329,13 @@
    "type": "pad_work",
    "status": "done",
    "place": "pad_2",
-   "at": "2026-12-19T15:39:46.000Z",
+   "at": "2026-12-20T14:34:18.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
     "forStep": "launch",
     "forVehicle": "B23S43",
-    "task": "other",
+    "task": "suppression_test",
     "what": "Detonation Suppression System tested"
    },
    "certainty": "reported",
@@ -12512,7 +12533,7 @@
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "task": "chopstick_test"
+    "task": "other"
    },
    "certainty": "reported",
    "sources": [
@@ -12551,7 +12572,7 @@
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "task": "chopstick_test"
+    "task": "other"
    },
    "certainty": "reported",
    "sources": [
@@ -12597,11 +12618,11 @@
    "type": "pad_work",
    "status": "happening",
    "place": "pad_2",
-   "at": "2026-12-20T17:02:51.000Z",
+   "at": "2026-12-20T19:34:22.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "task": "chopstick_test",
+    "task": "tank_farm",
     "forStep": "launch"
    },
    "certainty": "reported",
@@ -13931,7 +13952,7 @@
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "task": "chopstick_test"
+    "task": "other"
    },
    "certainty": "reported",
    "sources": [
