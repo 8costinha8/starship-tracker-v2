@@ -14,14 +14,16 @@ const cfg = loadConfig(), doc = read("events.json"), ai = read("ai-answers.json"
 const posts = new Map(read("posts.json").posts.map((p) => [p.url, p]));
 const taskOf = (e) => (e.detail && e.detail.task) || "other";
 
-/** What the rules say this source reports: { task, at }, or null when its post is no longer stored. */
+/** What the rules say this source reports: { task, at, prec }, or null when its post is no longer stored. */
 function reading(e, s) {
   const p = posts.get(s.url);
   if (!p) return null;
   const d = ((answers[p.id] && answers[p.id].drafts) || []).find((x) => x.type === "pad_work");
-  return { task: padTaskOf(p.text, d ? d.task : taskOf(e), cfg), at: (d && d.at) || p.createdAt };
+  return { task: padTaskOf(p.text, d ? d.task : taskOf(e), cfg), at: (d && d.at) || p.createdAt, prec: (d && d.atPrecision) || "minute", posted: p.createdAt };
 }
 
+/** The first post to report this task dates it. */
+const firstOf = (reads, task) => reads.map((x) => x.r).filter((r) => r.task === task).sort((a, b) => Date.parse(a.posted) - Date.parse(b.posted))[0];
 const out = [], say = (e, was, now) => console.log(`${e.id} ${e.vehicle || e.place} ${e.at.slice(0, 16)}: ${was} -> ${now}`);
 let changed = 0;
 for (const e of doc.events) {
@@ -35,14 +37,14 @@ for (const e of doc.events) {
   if (first === was && !rest.length) continue;
   changed++;
   for (const t of rest) {
-    const mine = reads.filter((x) => x.r.task === t), at = mine.map((x) => x.r.at).sort()[0], id = `${e.id}-${t}`;
+    const mine = reads.filter((x) => x.r.task === t), { at, prec } = firstOf(reads, t), id = `${e.id}-${t}`;
     if (doc.events.some((x) => x.id === id)) continue;
     const { forStep, what, ...detail } = e.detail;
-    out.push({ ...structuredClone(e), id, at, detail: { ...detail, task: t }, sources: mine.map((x) => x.s), photo: null });
+    out.push({ ...structuredClone(e), id, at, atPrecision: prec, detail: { ...detail, task: t }, sources: mine.map((x) => x.s), photo: null });
     say({ ...e, id, at }, "(inside " + was + ")", t);
   }
   e.sources = reads.filter((x) => !rest.includes(x.r.task)).map((x) => x.s);
-  if (first !== was) { say(e, was, first); e.detail.task = first; if (first !== "other") e.at = reads.filter((x) => x.r.task === first).map((x) => x.r.at).sort()[0]; }
+  if (first !== was) { say(e, was, first); e.detail.task = first; if (first !== "other") { const r = firstOf(reads, first); e.at = r.at; e.atPrecision = r.prec; } }
 }
 console.log(`${changed} event(s) changed${apply && changed ? ", written" : apply ? "" : " (dry run)"}`);
 if (apply && changed) writeFileSync(join(dir, "events.json"), JSON.stringify({ ...doc, events: out }, null, 1) + "\n");
