@@ -18928,6 +18928,51 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135122334436704583",
+   "url": "https://x.com/Blobifie/status/2135122334436704583",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "MECO, Ship 43 Ignition, Booster separation and boostback burn start!!\n\nBooster is on her way home with 33/33 of her engines lit!!! https://t.co/FuI0v2HzYl https://t.co/3cBhG4oOHW\n\n@Blobifie: LIFTOFF of Starship's 16th flight!!\n\nHopefully in like 8 minutes we will see the first super heavy catch since Flight 8 over 620 days (1.8 YEARS)!!!  (Provided Booster 23 doesnt fuck up 😭)\n\nAnd hopefully we will also see Ship 43 return here tomorrow!!\n\nGodspeed S43 &amp; B23!! https://t.co/qdcSMDYkpV https://t.co/56jMCSOrBj",
+   "createdAt": "2026-12-21T21:16:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6aM0aUAA4rX6.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF6bAIa4AAv7vx.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135121798970913095"
+   }
+  },
+  {
+   "id": "2135122336990781506",
+   "url": "https://x.com/TrackingTheSB/status/2135122336990781506",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 23 and Ship 43 have separated, Booster 23 will return to the launch site while Ship 43 continues to push to orbit.\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/TzbzIOQfP0",
+   "createdAt": "2026-12-21T21:16:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6a2nXoAAKB4R.jpg",
+     "width": 1894,
+     "height": 837,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

@@ -14371,6 +14371,124 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:16:15.867Z",
    "updatedAt": "2026-12-21T21:16:15.867Z"
+  },
+  {
+   "id": "ev_tnnwiy",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:16:47.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "engines": 33,
+    "allEngines": true,
+    "phase": "booster_boostback"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135122334436704583",
+     "postedAt": "2026-12-21T21:16:47.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135121798970913095",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF6aM0aUAA4rX6.jpg",
+       "width": 1979,
+       "height": 1113,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaF6bAIa4AAv7vx.jpg",
+       "width": 1979,
+       "height": 1113,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:17:12.707Z",
+   "updatedAt": "2026-12-21T21:17:12.707Z"
+  },
+  {
+   "id": "ev_1sa6obf",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:16:47.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "hot_staging"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135122334436704583",
+     "postedAt": "2026-12-21T21:16:47.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135121798970913095",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:17:12.707Z",
+   "updatedAt": "2026-12-21T21:17:12.707Z"
+  },
+  {
+   "id": "ev_17ex4l",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:16:48.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "hot_staging"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135122336990781506",
+     "postedAt": "2026-12-21T21:16:48.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135122336990781506",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF6a2nXoAAKB4R.jpg",
+       "width": 1894,
+       "height": 837,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:17:12.707Z",
+   "updatedAt": "2026-12-21T21:17:12.707Z"
   }
  ]
 }
