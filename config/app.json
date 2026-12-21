@@ -2,8 +2,11 @@
   "_about": "App wording and where the app reads the checker's data (Phase 4). Change words here, not in components. British spelling, no hedge words, no source names.",
   "data": {
     "base": "https://raw.githubusercontent.com/8costinha8/starship-tracker-v2/data/data/",
-    "refreshMinutes": 2,
-    "_about": "events.json + state.json + flights-auto.json from the data branch; read again every refreshMinutes while open and whenever the app comes back to the front."
+    "refreshMinutes": 1,
+    "headUrl": "https://api.github.com/repos/8costinha8/starship-tracker-v2/commits/data",
+    "pinnedBase": "https://raw.githubusercontent.com/8costinha8/starship-tracker-v2/{sha}/data/",
+    "_about": "events.json + state.json + flights-auto.json from the data branch; read again every refreshMinutes while open and whenever the app comes back to the front.",
+    "_headUrl": "21 Dec: raw.githubusercontent.com caches the branch files for 5 minutes and ignores ?t=, so the app could lag a push by up to 7 minutes. The app asks headUrl for the data branch's newest commit (a 304 when nothing changed) and reads the files at that commit (pinnedBase), which are never stale; it re-reads the files only when the commit changes. If that answer fails it falls back to base."
   },
   "text": {
     "asOf": "as of {time} UK",
