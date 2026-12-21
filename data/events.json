@@ -14201,6 +14201,59 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:05:29.807Z",
    "updatedAt": "2026-12-21T21:05:29.807Z"
+  },
+  {
+   "id": "ev_8hyhkt",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T21:10:05.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "state": "hold"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135120646363549787",
+     "postedAt": "2026-12-21T21:10:05.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135120646363549787",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135120670585754087",
+     "postedAt": "2026-12-21T21:10:11.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135120670585754087",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:11:16.797Z",
+   "updatedAt": "2026-12-21T21:11:16.797Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-21T21:10:05.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2135120646363549787",
+     "status": "happening",
+     "at": "2026-12-21T21:10:05.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

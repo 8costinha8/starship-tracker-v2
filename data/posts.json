@@ -18684,6 +18684,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135120646363549787",
+   "url": "https://x.com/TrackingTheSB/status/2135120646363549787",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The countdown clock has entered a hold.",
+   "createdAt": "2026-12-21T21:10:05.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135120670585754087",
+   "url": "https://x.com/SpaceX/status/2135120670585754087",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today’s flight test",
+   "createdAt": "2026-12-21T21:10:11.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
