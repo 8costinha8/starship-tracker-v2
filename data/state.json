@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-21T13:45:14.096Z",
+ "lastRunAt": "2026-12-21T13:50:13.770Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134998667476230430",
  "health": {
-  "lastRun": "2026-12-21T13:45:14.096Z",
-  "lastRunMs": 2410,
-  "lastSuccess": "2026-12-21T13:45:14.096Z",
+  "lastRun": "2026-12-21T13:50:13.770Z",
+  "lastRunMs": 3134,
+  "lastSuccess": "2026-12-21T13:50:13.770Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T13:45:14.096Z",
+  "fetchedAt": "2026-12-21T13:50:13.770Z",
   "launches": [
    {
     "flight": 16,
@@ -3186,15 +3186,12 @@
  "dateNews": {
   "flight": 16,
   "shown": {
-   "net": "2026-12-21T21:00:00Z",
+   "net": "2026-12-21T21:01:35Z",
    "day": "2026-12-21",
    "confirmed": true,
-   "line": "21 Dec · 21:00 UK"
+   "line": "21 Dec · 21:01 UK"
   },
-  "pending": {
-   "net": "2026-12-21T21:01:35Z",
-   "line": "21 Dec · 21:01 UK",
-   "at": "2026-12-21T13:45:14.096Z"
-  }
+  "pending": null,
+  "pushedAt": "2026-12-21T13:50:13.770Z"
  }
 }
