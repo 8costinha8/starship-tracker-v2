@@ -20452,6 +20452,46 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135152143011295297",
+   "url": "https://x.com/Blobifie/status/2135152143011295297",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster transport stand is heading to the launch site https://t.co/B720s6kz6j https://t.co/mn8MW5WkX3\n\n@Blobifie: Both BQDs have been connected and the booster is being safed!! https://t.co/B3IKS0XqIQ https://t.co/VILkIIIT86",
+   "createdAt": "2026-12-21T23:15:14.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGVhPHa0AAIdLJ.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135146275360415785"
+   }
+  },
+  {
+   "id": "2135153179150930254",
+   "url": "https://x.com/NASASpaceflight/status/2135153179150930254",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 is happy in orbit; Booster 23 is about to be greeted by its Booster Transport Stand at Pad 2.\n\nhttps://t.co/yJJL6xfvwd https://t.co/3lxSupOWCQ",
+   "createdAt": "2026-12-21T23:19:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135153144807993344/img/nTTY5eq6G2B0AHNO.jpg",
+     "width": 1160,
+     "height": 640,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135153144807993344/vid/avc1/1160x640/S9EnjePlbueMs9PM.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
