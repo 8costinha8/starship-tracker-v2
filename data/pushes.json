@@ -952,6 +952,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-21T18:20:13.899Z"
+  },
+  {
+   "eventId": "ev_4khz8m",
+   "news": "scrub|16",
+   "type": "launch_status",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "big",
+   "title": "🚀 Flight · Flight 16",
+   "body": "Flight 16 scrubbed for today",
+   "link": "#/updates",
+   "at": "2026-12-21T20:15:14.140Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-21T20:15:14.140Z"
   }
  ]
 }
