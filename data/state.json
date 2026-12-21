@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T04:40:16.408Z",
+ "lastRunAt": "2026-12-21T04:45:12.717Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134870685206143420",
+ "sinceId": "2134872707032576182",
  "health": {
-  "lastRun": "2026-12-21T04:40:16.408Z",
-  "lastRunMs": 1137,
-  "lastSuccess": "2026-12-21T04:40:16.408Z",
+  "lastRun": "2026-12-21T04:45:12.717Z",
+  "lastRunMs": 2489,
+  "lastSuccess": "2026-12-21T04:45:12.717Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T04:40:16.408Z",
+  "fetchedAt": "2026-12-21T04:45:12.717Z",
   "launches": [
    {
     "flight": 16,
@@ -457,6 +457,25 @@
    "createdAt": "2026-12-21T04:36:49.000Z",
    "inReplyToUserId": "1344598386327105537",
    "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134872707032576182",
+   "url": "https://x.com/CSI_Starbase/status/2134872707032576182",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@CyberJunk2049 @Erdayastronaut @YouTubeCreators You claimed them on your taxes https://t.co/haGNi8Wa5b\n\n@CyberJunk2049: @CSI_Starbase @Erdayastronaut @YouTubeCreators Of course it does 😂😂😂 https://t.co/btyQ3qr196",
+   "createdAt": "2026-12-21T04:44:52.000Z",
+   "inReplyToUserId": "1344598386327105537",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaCXaX_asAA-2VR.jpg",
+     "width": 1062,
+     "height": 1280,
+     "type": "photo"
+    }
+   ],
    "quoted": null,
    "replyContext": true
   }
@@ -3333,7 +3352,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2134870685206143420",
+  "all": "2134872707032576182",
   "Blobifie": "2134825989754810693",
   "elonmusk": "2134756778826990060"
  },
