@@ -17628,6 +17628,17 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2134764246433239070"
    }
+  },
+  {
+   "id": "2134967452060753989",
+   "url": "https://x.com/SpaceX/status/2134967452060753989",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Crew has ingressed Dragon, the hatch is closed, and Dragon is ready for an on-time port relocation at the @Space_Station https://t.co/eGAxLXyvgB",
+   "createdAt": "2026-12-21T11:01:21.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
