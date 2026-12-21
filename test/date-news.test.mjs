@@ -33,9 +33,9 @@ test("launch date: the title is the Launch date milestone", () => {
   assert.equal(p.link, "#/road/16");
 });
 
-test("launch date: wobbles never push (same-day moves under an hour, a value that flips back, a lost time)", () => {
+test("launch date: wobbles never push (a value that flips back, a lost time); any real time change does", () => {
   const a = L("2026-12-21T21:00:00Z");
-  assert.deepEqual(walk([a, L("2026-12-21T21:30:00Z"), L("2026-12-21T21:30:00Z")]), [], "30 minutes later, same day");
+  assert.deepEqual(walk([a, L("2026-12-21T21:30:00Z"), L("2026-12-21T21:30:00Z")]), ["Flight 16 moved to 21 Dec · 21:30 UK"], "30 minutes later, same day");
   assert.deepEqual(walk([a, L("2026-12-22T21:00:00Z"), a, a]), [], "moved for one read, then back");
   assert.deepEqual(walk([a, L("2026-12-21T12:00:00Z", "day", "TBC"), L("2026-12-21T12:00:00Z", "day", "TBC")]), [], "time no longer confirmed, same day");
 });
@@ -54,6 +54,14 @@ test("launch date: a new next flight and anything from liftoff on stay quiet; th
   assert.deepEqual(walk([L("2026-12-21T21:00:00Z"), L("2026-12-21T21:04:00Z", "second", "In Flight"), L("2026-12-22T21:04:00Z", "second", "Success"), L("2026-12-22T21:04:00Z", "second", "Success")]), []);
   const off = { ...cfg, checker: { ...cfg.checker, pushes: { ...cfg.checker.pushes, dateChange: { ...cfg.checker.pushes.dateChange, enabled: false } } } };
   assert.deepEqual(walk([L("2026-12-20T21:00:00Z"), L("2026-12-21T21:00:00Z"), L("2026-12-21T21:00:00Z")], off), []);
+});
+
+test("launch date: kept calm, at most one push per 3 h per flight; the latest date goes out when the gap is up", () => {
+  const t = (h) => new Date(Date.parse("2026-12-20T21:00:00Z") + h * 3600000).toISOString();
+  const reads = [[t(0), "2026-12-20T21:00:00Z"], [t(0.5), "2026-12-21T21:00:00Z"], [t(0.6), "2026-12-21T21:00:00Z"], [t(1), "2026-12-22T21:00:00Z"], [t(1.1), "2026-12-22T21:00:00Z"], [t(2), "2026-12-23T21:00:00Z"], [t(2.1), "2026-12-23T21:00:00Z"], [t(3.7), "2026-12-23T21:00:00Z"]];
+  let memo; const out = [];
+  for (const [at, net] of reads) { const r = dateNews(L(net), memo, cfg, at, false, at); memo = r.memo; if (r.push) out.push([at, r.push.body]); }
+  assert.deepEqual(out, [[t(0.6), "Flight 16 moved to 21 Dec · 21:00 UK"], [t(3.7), "Flight 16 moved to 23 Dec · 21:00 UK"]]);
 });
 
 const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });

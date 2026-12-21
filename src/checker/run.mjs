@@ -174,7 +174,7 @@ function launchNetOf(st, flight) {
 /** Launch date pushes: compares the next flight's Launch Library date with the last one told (state.dateNews). */
 function launchDateNews(d, st, flight, cfg, now, quiet, usage) {
   const l = ((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight) || null;
-  const r = dateNews(l, st.dateNews, cfg, st.ll2 && st.ll2.fetchedAt, quiet);
+  const r = dateNews(l, st.dateNews, cfg, st.ll2 && st.ll2.fetchedAt, quiet, now);
   if (r.memo) st.dateNews = r.memo;
   if (!r.push) return;
   const { kind, ...p } = r.push;
