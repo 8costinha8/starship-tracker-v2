@@ -14834,6 +14834,16 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135126878206017799",
+     "postedAt": "2026-12-21T21:34:51.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135124897391329637",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -14847,7 +14857,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T21:21:18.876Z",
-   "updatedAt": "2026-12-21T21:25:13.607Z",
+   "updatedAt": "2026-12-21T21:35:13.549Z",
    "round": 1
   },
   {

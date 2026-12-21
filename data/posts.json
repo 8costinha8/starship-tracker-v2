@@ -19517,6 +19517,47 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135126504006660369",
+   "url": "https://x.com/NASASpaceflight/status/2135126504006660369",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SpaceX is already lowering Booster 23 back onto the launch mount. https://t.co/onJB9cObrr",
+   "createdAt": "2026-12-21T21:33:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135126475149832192/img/4oriKnJNf1qTPKhI.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135126475149832192/vid/avc1/1168x652/JlqoHV_kWL7YuroL.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135126878206017799",
+   "url": "https://x.com/Blobifie/status/2135126878206017799",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Looking at avids footage, the booster catch looked perfect!\n\nSpaceX somehow always picking the camera views that make it look like the boosters about to smash into the tower 😭 https://t.co/G7t9nIkZWf https://t.co/Leo0w0oRAP\n\n@Blobifie: Booster 23 is already being lowered from the top of the tower! https://t.co/LkDSNl1hEB https://t.co/TfPwBDS5hf",
+   "createdAt": "2026-12-21T21:34:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135126626598023168/img/t9ntdgHsoib1DMj5.jpg",
+     "width": 1346,
+     "height": 756,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135126626598023168/vid/avc1/1280x720/UJ1OLXrpvBTYcStK.mp4?tag=14"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135124897391329637"
+   }
   }
  ]
 }
