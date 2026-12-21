@@ -169,6 +169,15 @@ const RUN = {
     const got = sc.input.cases.map((c) => core.liftoffDrafts([...ev, ...(c.events || []).map(norm)], c.ll2, 16, cfg, sc.now).map((d) => d.vehicle + " " + d.type + " " + d.status + " " + d.at));
     assert.deepEqual(got, sc.expect.drafts);
   },
+  takeBackCases: (sc, ev) => {
+    const got = sc.input.cases.map((c) => {
+      const r = core.liftoffTakeBack(ev, sc.input.pushLog, c.ll2, 16, cfg, sc.now);
+      if (!r) return null;
+      const again = core.liftoffTakeBack(r.events, r.pushes, c.ll2, 16, cfg, sc.now);
+      return { events: r.events.map((e) => [e.id, e.vehicle, e.status, e.at, e.sources.map((s) => s.handle).join("+")].join(" ")), pushes: r.pushes.map((p) => p.eventId), again };
+    });
+    assert.deepEqual(got, sc.expect.results);
+  },
   resultCorrection: (sc) => {
     let events = [], log = [];
     const got = sc.input.drafts.map((d) => {
@@ -233,8 +242,8 @@ const RUN = {
     assert.deepEqual(got, sc.expect);
   },
   recapDetectCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.toMergeDraft({ post: "1", type: "static_fire", status: "done", at: "2026-12-06T21:00:00Z", recap: c.recap }, { handle: "TrackingTheSB", url: "https://x.com/a/status/1", createdAt: "2026-12-06T21:00:00Z", text: c.text, media: [] }, cfg).recap), sc.expect.recap),
-  guardCases: (sc) => {
-    const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg, launchNet: sc.input.launchNet, launchHappened: sc.input.launchHappened }) !== null);
+  guardCases: (sc, ev) => {
+    const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg, launchNet: sc.input.launchNet, launchHappened: sc.input.launchHappened, events: ev }) !== null);
     assert.deepEqual(got, sc.expect.rejected);
   },
   generalDateGlow: (sc, ev) => assert.deepEqual(sc.input.cases.map((ll2) => Boolean(core.generalCards(ev, sc.input.flight, cfg, sc.now, ll2, [])[0].confirmed)), sc.expect.glow),

@@ -5,7 +5,7 @@ import { toMergeDraft } from "../core/extract.mjs";
 import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays } from "../core/readers.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
 import { pushDecision, pushLogEntry } from "../core/push.mjs";
-import { liftoffDrafts } from "../core/live.mjs";
+import { liftoffDrafts, liftoffTakeBack } from "../core/live.mjs";
 import { photoReviewItem, needsFill } from "../core/photos.mjs";
 import { trackerTile } from "../core/tracker.mjs";
 import { activeVehicles } from "../core/fleet.mjs";
@@ -52,7 +52,7 @@ export async function processPosts(d, posts, ctx) {
       if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
       m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
       const launchHappened = d.events.some((e) => e.type === "launch" && (e.status === "done" || e.status === "happening") && e.flight === ctx.lastFlownFlight + 1);
-      const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened, launchNet: ctx.launchNet });
+      const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened, launchNet: ctx.launchNet, events: d.events });
       if (why) {
         s.rejected++;
         const item = { at: now, post: post.url, type: m.type, vehicle: m.vehicle, status: m.status, reason: why };
@@ -73,6 +73,14 @@ export async function processPosts(d, posts, ctx) {
   }
   for (const p of passed) if (p.reposted && !fed.has(p.id)) noteRepost(d.usage, p, null, now, cfg); // read, but no news from it
   recordPushes(d, touched, firstPrev, ctx);
+}
+
+/** Launch Library went back from In Flight to a pre-launch status: its liftoff is taken back (core/live.mjs). Returns the admin alert text, or null. */
+export function takeBackLiftoff(d, ll2Launches, ctx) {
+  const r = liftoffTakeBack(d.events, d.pushes.pushes, ll2Launches, ctx.nextFlights[0], ctx.cfg, ctx.now);
+  if (!r) return null;
+  d.events = r.events; d.pushes.pushes = r.pushes;
+  return r.alert;
 }
 
 /** Live flight alerts: Launch Library's liftoff merges like a post (core/live.mjs), then the same push rules. Returns how many pushes it recorded. */
