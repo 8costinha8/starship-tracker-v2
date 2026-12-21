@@ -234,7 +234,7 @@ const RUN = {
   },
   recapDetectCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.toMergeDraft({ post: "1", type: "static_fire", status: "done", at: "2026-12-06T21:00:00Z", recap: c.recap }, { handle: "TrackingTheSB", url: "https://x.com/a/status/1", createdAt: "2026-12-06T21:00:00Z", text: c.text, media: [] }, cfg).recap), sc.expect.recap),
   guardCases: (sc) => {
-    const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg, launchNet: sc.input.launchNet }) !== null);
+    const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg, launchNet: sc.input.launchNet, launchHappened: sc.input.launchHappened }) !== null);
     assert.deepEqual(got, sc.expect.rejected);
   },
   generalDateGlow: (sc, ev) => assert.deepEqual(sc.input.cases.map((ll2) => Boolean(core.generalCards(ev, sc.input.flight, cfg, sc.now, ll2, [])[0].confirmed)), sc.expect.glow),
