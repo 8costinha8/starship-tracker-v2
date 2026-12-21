@@ -18354,6 +18354,46 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2135077970457026792"
    }
+  },
+  {
+   "id": "2135110896821395535",
+   "url": "https://x.com/Blobifie/status/2135110896821395535",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Starship soon #okay https://t.co/hGPB3BaseK https://t.co/g7x6o9Vvee\n\n@Blobifie: 6 hours till launch!! https://t.co/wbaZV0AZG7 https://t.co/9B4goRTdRc",
+   "createdAt": "2026-12-21T20:31:20.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFwBFHa0AAN_JL.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135027611277701485"
+   }
+  },
+  {
+   "id": "2135111465371873424",
+   "url": "https://x.com/CSI_Starbase/status/2135111465371873424",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "The wind is now blowing in the perfect direction for the nitrogen plume to completely blanket the launch mount! This looks crazy. https://t.co/FgjPo0Z9Zo",
+   "createdAt": "2026-12-21T20:33:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135110878676803584/img/2GLIZLPkMmcmYgHT.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135110878676803584/vid/avc1/1280x720/1GS3On3GlgiC3jQP.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
