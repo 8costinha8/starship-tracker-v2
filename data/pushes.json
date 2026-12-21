@@ -920,6 +920,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-20T22:10:31.036Z"
+  },
+  {
+   "eventId": "ev_w00s5g",
+   "news": null,
+   "type": "tanking_test",
+   "flight": 16,
+   "status": "aborted",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests · Flight 16",
+   "body": "Loading test stopped early",
+   "link": "#/updates",
+   "at": "2026-12-21T09:50:16.952Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-21T09:50:16.952Z"
   }
  ]
 }

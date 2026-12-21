@@ -17607,6 +17607,27 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2134767600584581142"
    }
+  },
+  {
+   "id": "2134949202107285747",
+   "url": "https://x.com/Flight2Starship/status/2134949202107285747",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Starship Super Heavy ready on Pad 2 for attempt 2 of Starship Flight 16. Now under 12 hours until the opening of the launch window.\n\n📸NSF https://t.co/AWLO6a7wV5 https://t.co/zIRiF7V3Nx\n\n@Flight2Starship: Aborted during propellant load and SpaceX now targeting tomorrow Monday December 21st for Starship’s 16th flight. The 75-minute launch window opens at 3:00pm CT.\n\n📸NSF https://t.co/7lTQp9mui9 https://t.co/JTusI0MKDU",
+   "createdAt": "2026-12-21T09:48:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaDc-4dWYAAQq1f.jpg",
+     "width": 897,
+     "height": 573,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2134764246433239070"
+   }
   }
  ]
 }
