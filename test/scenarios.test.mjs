@@ -295,15 +295,21 @@ const RUN = {
     assert.deepEqual(got, sc.expect.cards);
   },
   generalSectionCase: (sc, ev) => {
-    const g = core.generalSection(core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2, []), core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg), cfg);
+    const g = core.generalSection(core.generalCards(ev, sc.input.flight, cfg, sc.now, sc.input.ll2, []), core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg, ev), cfg);
     assert.deepEqual(g.map((c) => c.milestone), sc.expect.milestones);
     assert.equal(g[0].text, sc.expect.text);
     assert.equal(g[0].history.length, sc.expect.history);
     assert.ok(Date.parse(g[0].history[0].at) > Date.parse(g[0].history[1].at), "earlier updates newest first");
     if (sc.expect.photoUrl) assert.equal(g[0].photo.url, sc.expect.photoUrl); else assert.equal(g[0].photo, sc.expect.photo);
   },
+  padCardStages: (sc, ev) => assert.deepEqual(sc.input.cases.map((extra) => {
+    const evs = [...ev, ...extra], cards = sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(evs, id, cfg) }));
+    const g = core.generalSection(core.generalCards(evs, sc.input.flight, cfg, sc.now, sc.input.ll2, []), core.generalFromVehicles(cards, cfg, evs), cfg)[0];
+    return [g.text, g.photo.url, (g.history || []).map((h) => h.text)];
+  }), sc.expect.cases),
+  padTasksApart: (sc) => { let events = []; for (const d of sc.input.drafts) events = core.mergeDraft(events, d, cfg, sc.now).events; assert.deepEqual(events.map((e) => [e.detail.task, e.sources.length]), sc.expect.tasks); },
   generalFromVehiclesCase: (sc, ev) => {
-    const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg).map((c) => [c.milestone, c.text, c.photo && (c.photo.placeholder || c.photo.url)]);
+    const got = core.generalFromVehicles(sc.input.vehicles.map((id) => ({ id, cards: core.vehicleCards(ev, id, cfg) })), cfg, ev).map((c) => [c.milestone, c.text, c.photo && (c.photo.placeholder || c.photo.url)]);
     assert.deepEqual(got, sc.expect.cards);
   },
   vehicleCardsHist: (sc, ev) => assert.deepEqual(core.vehicleCards(ev, sc.input.vehicle, cfg).filter((c) => c.kind !== "next").map((c) => [c.text, (c.history || []).map((h) => h.line)]), sc.expect.cards),

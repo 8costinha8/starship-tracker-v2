@@ -72,3 +72,8 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 - **Flag for Bernardo** (`photoReviewItem()`): a record card still without a photo 24 h after the event goes into `review.json > photoReview` with its rank 3-4 candidates. The menu shows a small dot while that list is not empty. The item clears itself when a top-source photo arrives. On the review page Bernardo can pick a candidate or paste a link (saved as a hand pick, `photoLock` + `pickedAt`).
 - What the Road page shows is decided by the display rules in `config/cards.json` (see `07-screens.md`, Card photos): the photo stored here is shown only when its rank is in `realPhotoRanks`; otherwise the category's standard photo or a labelled placeholder.
 - **Never flat bars.** Photos fill 16:9 with cover cropping. If cropping would cut off the vehicle, the photo is listed in `review.json > needsFill`; Bernardo approves any AI-extended version before it ships. A test checks that no card image is padded with flat colour unless it is flagged.
+
+## Pad work tasks (21 Dec)
+- `pad_work.wordsRequired`: a chopstick test stands only when the post's own words say test or cycling next to chopsticks, even if the AI picked it. "Chopsticks are now in the launch and catch position" becomes unnamed work, which is never shown.
+- `pad_work.differentTasksApart`: two different named tasks are never one event, so a deluge test can't disappear into the mount work of the same day.
+- After changing these rules, `node scripts/reread-pad-tasks.mjs <data dir>` re-reads the stored records from stored text (dry run first, then `--apply`; no X or AI calls).

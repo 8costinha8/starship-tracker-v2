@@ -69,7 +69,7 @@ export function overviewRows(events, flight, cfg, now, ll2) {
 function padWorkSummary(events, active, W, cfg, ll2) {
   // 14 Dec (Bernardo): the pill's Pad activity is site pad work only (a vehicle's pad work lives on its Road card).
   const P = cfg.eventTypes.pad_work, S = P.summary, pad = flightPad(ll2, cfg);
-  const site = sitePadWork(events, pad);
+  const site = sitePadWork(events, pad, cfg);
   if (!site.length) return W.none;
   const tasks = [];
   for (const e of site) { const t = (e.detail && e.detail.task) || "other"; if (!tasks.includes(t)) tasks.push(t); }
@@ -100,7 +100,7 @@ function subCards(events, active, m, flight, cfg, ll2 = null) {
   });
   if (m === cfg.eventTypes.pad_work.milestone) {
     const pad = flightPad(ll2, cfg);
-    const site = sitePadWork(events, pad);
+    const site = sitePadWork(events, pad, cfg);
     if (site.length) groups.push({ vehicle: cfg.places[pad].name, items: site.map((e) => item(padWorkText(e, cfg), e.at, roadLink(flight, "general", "pad_work", e.id), urlOf(e))) });
   }
   const t = (i) => Date.parse(i.at) || 0;

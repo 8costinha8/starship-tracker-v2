@@ -33,13 +33,16 @@
     },
     "move": { "_about": "Moves: no photo, they are mostly notifications or earlier updates.", "photo": "none" },
     "engines": { "_about": "Raptor: removed from the vehicle cards (Bernardo, 18 Dec), then from the whole app (19 Dec). removed: no Road pill dot or overview row (steps.json progressChip.dots), no Updates line, no box on past Road cards, no push.", "show": false, "removed": true },
-    "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card, inside the Pad activity card (general.joins). When a Stacked update is that card's headline, the card shows the full-stack photo (Bernardo, 20 Dec: NSF photo via Flight2Starship 2134581606849618263).", "show": false, "home": "general", "standard": { "general": { "url": "images/standard/stack-general.jpg", "credit": "NASASpaceflight" } } },
+    "stack": { "_about": "Stacking leaves the vehicle cards and joins the General card, inside the Pad activity card (general.joins). When a Stacked update is that card's headline, the card shows the full-stack photo (Bernardo, 20 Dec: NSF photo via Flight2Starship 2134581606849618263).", "show": false, "home": "general", "standard": { "booster": { "url": "images/standard/pad-booster.jpg" },
+        "general": { "url": "images/standard/stack-general.jpg", "credit": "NASASpaceflight" } } },
     "flight": { "_about": "Launch and Landing leave the vehicle cards; their photos belong to the flight log.", "show": false, "home": "flightLog" }
   },
   "general": {
     "_about": "General card order and merges (Bernardo, 19 Dec): Pad activity always on top, and one card for it. Stacking folds into it: the newest pad update is the headline, the rest are earlier updates. src/core/cards.mjs > generalSection.",
     "order": ["pad", "date", "licence", "airspace"],
-    "joins": { "stack": "pad" }
+    "joins": { "stack": "pad" },
+    "_finalStack": "21 Dec (Bernardo): once this vehicle kind is stacked at the pad, that is the card's final form: it stays the headline with the full-stack photo, and newer pad work goes under earlier updates. It ends only if the vehicle leaves the pad before launch.",
+    "finalStack": "ship"
   },
   "autoLog": {
     "_about": "Automatic flight log (Bernardo, 19 Dec 2026). When a flight's mission ends and the checker archives it, the log card is built from the record with these fixed patterns, and the upcoming card moves to the next flight at once. A hand-written content/flights/N.json still wins. Outcome: the ship leads (lost after reaching space, one of spacePhases = partial; lost before = failure; no ship result = no pill); ship home = success, or partial when the booster was lost (boosterLostIsPartial, Bernardo's card 19 Dec). Thumbnail: the first filled flight story slot in thumbSlots, else an empty box. upcoming: used when content/upcoming/N.json is missing ({block} from the previous log card, {nth} = 17th). enabled: false restores the old logic (log card and next flight only once someone adds content/flights/N.json). src/core/autolog.mjs.",

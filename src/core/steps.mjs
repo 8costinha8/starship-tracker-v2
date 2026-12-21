@@ -176,10 +176,17 @@ export function padWorkText(e, cfg) {
   return fill(P.wording.done, { task: P.tasks[task] || P.tasks.other, place: (cfg.places[e.place] || {}).name || "" }).replace(/ at $/, "");
 }
 
+/** Pad work worth showing (pad_work.cardTasks): work done or under way, of a task on the list for the site or for a vehicle. */
+export function padWorkShown(e, cfg) {
+  const C = cfg.eventTypes.pad_work.cardTasks;
+  if (!["done", "happening"].includes(e.status)) return false;
+  return !C || C[e.vehicle || (e.detail && e.detail.forVehicle) ? "vehicle" : "site"].includes((e.detail && e.detail.task) || "other");
+}
+
 /** A vehicle's pad work: always its own Pad activity card on that vehicle's section. */
 function padWorkCards(events, vehicle, cards, cfg) {
   const out = [];
-  const mine = events.filter((e) => e.type === "pad_work" && ((e.detail && e.detail.forVehicle) || e.vehicle) === vehicle && e.status !== "cancelled").sort(byTimeDesc);
+  const mine = events.filter((e) => e.type === "pad_work" && ((e.detail && e.detail.forVehicle) || e.vehicle) === vehicle && padWorkShown(e, cfg)).sort(byTimeDesc);
   for (const e of mine) {
     const text = padWorkText(e, cfg); // 14 Dec: a vehicle's pad work is its own Pad activity card, even when it was for another milestone
     out.push({ kind: "event", type: "pad_work", milestone: cfg.eventTypes.pad_work.milestone, text, date: shortDate(e.at), at: e.at, event: e });
