@@ -15288,7 +15288,7 @@
   },
   {
    "id": "ev_1pciaf",
-   "vehicle": null,
+   "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "flight_event",
    "status": "done",
@@ -15337,6 +15337,42 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135140836912619865",
+     "postedAt": "2026-12-21T22:30:19.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135138110631751696",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGK-OBb0AA4llN.jpg",
+       "width": 1979,
+       "height": 1113,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2135141802223005757",
+     "postedAt": "2026-12-21T22:34:09.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2135141802223005757",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGMJ3qWQAAOmd8.jpg",
+       "width": 1918,
+       "height": 1078,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
     }
    ],
    "photo": {
@@ -15350,7 +15386,79 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T22:30:15.636Z",
-   "updatedAt": "2026-12-21T22:30:15.636Z"
+   "updatedAt": "2026-12-21T22:35:17.650Z"
+  },
+  {
+   "id": "ev_1ju1mgn",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T22:31:44.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "ship_orbit"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135141196024430752",
+     "postedAt": "2026-12-21T22:31:44.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135141196024430752",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T22:35:17.650Z",
+   "updatedAt": "2026-12-21T22:35:17.650Z"
+  },
+  {
+   "id": "ev_pxsi32",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "landing",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-21T22:32:08.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "result": "caught"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135141294397890811",
+     "postedAt": "2026-12-21T22:32:08.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135134944112656839",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGLlZPaoAAQ8OX.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T22:35:17.650Z",
+   "updatedAt": "2026-12-21T22:35:17.650Z",
+   "round": 2
   }
  ]
 }

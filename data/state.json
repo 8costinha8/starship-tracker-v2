@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T22:30:15.636Z",
+ "lastRunAt": "2026-12-21T22:35:17.650Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135140756843069584",
+ "sinceId": "2135142017680179224",
  "health": {
-  "lastRun": "2026-12-21T22:30:15.636Z",
-  "lastRunMs": 25286,
-  "lastSuccess": "2026-12-21T22:30:15.636Z",
+  "lastRun": "2026-12-21T22:35:17.650Z",
+  "lastRunMs": 37208,
+  "lastSuccess": "2026-12-21T22:35:17.650Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T22:30:15.636Z",
+  "fetchedAt": "2026-12-21T22:35:17.650Z",
   "launches": [
    {
     "flight": 16,
@@ -182,7 +182,7 @@
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
     "net": "2026-12-21T21:13:56Z",
     "precision": "second",
-    "status": "In Flight",
+    "status": "Deployed",
     "version": "V3",
     "mission": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
     "pad": "Orbital Launch Pad 2",
@@ -3366,8 +3366,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135140756843069584",
-  "Blobifie": "2135137485835718954",
+  "all": "2135142017680179224",
+  "Blobifie": "2135141294397890811",
   "elonmusk": "2135133225840472487"
  },
  "lastRecapDay": "2026-12-21",

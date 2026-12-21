@@ -20194,6 +20194,106 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135140836912619865",
+   "url": "https://x.com/Blobifie/status/2135140836912619865",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "And theres the last starlink deployed!\n\nShip 43 has also passed the 1st abort gate and will remain in orbit for the next like 6 hours! https://t.co/qHnSaWUPLE https://t.co/4LMl23mm4m\n\n@Blobifie: Byelink https://t.co/WjF6DTnsPE https://t.co/kDRUwWO0fK",
+   "createdAt": "2026-12-21T22:30:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGK-OBb0AA4llN.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135138110631751696"
+   }
+  },
+  {
+   "id": "2135140838988783627",
+   "url": "https://x.com/TrackingTheSB/status/2135140838988783627",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "SpaceX has decided the early Hawaii return will not be used and the flight will continue!\n\n#Tracking ⁠#Starship #Starbase #SpaceX",
+   "createdAt": "2026-12-21T22:30:19.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135141196024430752",
+   "url": "https://x.com/SpaceX/status/2135141196024430752",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Starship is now in a long coast phase around Earth. Teams will monitor Starship’s systems as it orbits Earth for the next ~21 hours. The flight control team has several options to end the mission early and return Starship to precleared areas of the Pacific Ocean if needed, but all systems currently look good",
+   "createdAt": "2026-12-21T22:31:44.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135141294397890811",
+   "url": "https://x.com/Blobifie/status/2135141294397890811",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Just over 1 hour after launch and booster 23 is secured on the OLM!! https://t.co/6ei0xJISF2 https://t.co/WXCuCsYwSd\n\n@Blobifie: Booster is now inside the launch mount, and is waiting for the  hold downs to deploy! https://t.co/MV2RbzNBbx https://t.co/LjZ3ogoDNy",
+   "createdAt": "2026-12-21T22:32:08.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGLlZPaoAAQ8OX.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135134944112656839"
+   }
+  },
+  {
+   "id": "2135141802223005757",
+   "url": "https://x.com/LabPadre/status/2135141802223005757",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "T+01:15:10 Ship 43 has successfully deployed 24 V3 Starlink satellites and closed its payload bay door. https://t.co/cTDuNxbyOC",
+   "createdAt": "2026-12-21T22:34:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGMJ3qWQAAOmd8.jpg",
+     "width": 1918,
+     "height": 1078,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135142017680179224",
+   "url": "https://x.com/LabPadre/status/2135142017680179224",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "Ship 43 has closed its payload door up and is GO to proceed past the early Hawaii return checkpoint. https://t.co/0HBK1MmIi6",
+   "createdAt": "2026-12-21T22:35:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGMWZXW8AIs0t7.jpg",
+     "width": 1916,
+     "height": 1068,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

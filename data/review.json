@@ -167,13 +167,6 @@
    "vehicleKind": "booster",
    "at": "2026-12-21T22:06:54.000Z",
    "post": "https://x.com/Blobifie/status/2135134944112656839"
-  },
-  {
-   "eventId": "ev_1pciaf",
-   "type": "flight_event",
-   "vehicleKind": "ship",
-   "at": "2026-12-21T22:29:39.000Z",
-   "post": "https://x.com/TrackingTheSB/status/2135140670046351585"
   }
  ],
  "rejected": [
