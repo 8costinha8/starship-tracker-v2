@@ -20414,6 +20414,44 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135148549646258265",
+   "url": "https://x.com/CSI_Starbase/status/2135148549646258265",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "This is super impressive! It took just over 95 minutes to launch, recover, lower into the LM, deploy clamps, attach BQD's and begin safing the vehicle!\n\nHere is a timelapse from booster landing to the beginning of prop offload. Also, check out the arrival of that shockwave in the background!\n\n🎥: @LabPadre",
+   "createdAt": "2026-12-21T23:00:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135147627272720384/img/rZ0Ak3BBnUgoZK8c.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135147627272720384/vid/avc1/1280x720/GQl2AgzzfTK9Pw5q.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135149389832409233",
+   "url": "https://x.com/NASASpaceflight/status/2135149389832409233",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 23 is already safed, and SpaceXers are heading to the pad. https://t.co/b7OAhPJQz7",
+   "createdAt": "2026-12-21T23:04:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135149342461743104/img/WvFG0B13uJKyrGAF.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135149342461743104/vid/avc1/1168x652/p0efglX22EuKVmNG.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

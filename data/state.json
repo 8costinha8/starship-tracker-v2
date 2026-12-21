@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T23:00:13.391Z",
+ "lastRunAt": "2026-12-21T23:05:13.506Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135148038163190229",
+ "sinceId": "2135149389832409233",
  "health": {
-  "lastRun": "2026-12-21T23:00:13.391Z",
-  "lastRunMs": 29015,
-  "lastSuccess": "2026-12-21T23:00:13.391Z",
+  "lastRun": "2026-12-21T23:05:13.506Z",
+  "lastRunMs": 23024,
+  "lastSuccess": "2026-12-21T23:05:13.506Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T23:00:13.391Z",
+  "fetchedAt": "2026-12-21T23:05:13.506Z",
   "launches": [
    {
     "flight": 16,
@@ -219,7 +219,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T22:30:15.636Z",
+  "fetchedAt": "2026-12-21T23:05:13.506Z",
   "articles": [
    {
     "id": 41524,
@@ -297,13 +297,6 @@
     "url": "https://www.nasaspaceflight.com/2026/11/starship-flight-15-spacex-history/",
     "site": "NASASpaceflight",
     "publishedAt": "2026-11-13T04:24:28Z"
-   },
-   {
-    "id": 40793,
-    "title": "Launch Preview: Starship, Vulcan, and Electron launches scheduled for busy week",
-    "url": "https://www.nasaspaceflight.com/2026/11/launch-preview-11092026/",
-    "site": "NASASpaceflight",
-    "publishedAt": "2026-11-09T22:37:05Z"
    }
   ]
  },
@@ -3366,7 +3359,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135147182345081316",
+  "all": "2135149389832409233",
   "Blobifie": "2135146275360415785",
   "elonmusk": "2135148038163190229"
  },
