@@ -18757,6 +18757,140 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135121722798125313",
+   "url": "https://x.com/TrackingTheSB/status/2135121722798125313",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The flame diverter is up and running.\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/N0LyeA43yP",
+   "createdAt": "2026-12-21T21:14:22.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF54uhWkAA6UNL.jpg",
+     "width": 566,
+     "height": 224,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135121797448159731",
+   "url": "https://x.com/NASASpaceflight/status/2135121797448159731",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "LAUNCH! SpaceX Starship Flight 16 launches from Starbase Pad 2.\n\nLive on X and YT:\nhttps://t.co/yJJL6xfvwd https://t.co/p1favfggHm https://t.co/A1BQlFDv3Y\n\n@NASASpaceflight: SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch &amp; Booster Catch Attempt 2 https://t.co/t3MOhFHYuK",
+   "createdAt": "2026-12-21T21:14:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135121752757862400/img/9mwGlY3n1mAjKdDM.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135121752757862400/vid/avc1/1168x652/L5v11E3SYbzg5EXr.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2135057253002547356"
+   }
+  },
+  {
+   "id": "2135121798970913095",
+   "url": "https://x.com/Blobifie/status/2135121798970913095",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "LIFTOFF of Starship's 16th flight!!\n\nHopefully in like 8 minutes we will see the first super heavy catch since Flight 8 over 620 days (1.8 YEARS)!!!  (Provided Booster 23 doesnt fuck up 😭)\n\nAnd hopefully we will also see Ship 43 return here tomorrow!!\n\nGodspeed S43 &amp; B23!! https://t.co/qdcSMDYkpV https://t.co/56jMCSOrBj\n\n@Blobifie: 5 minutes of max hold time is crazy compared to the 20m of past versions https://t.co/NhjznJiOeq https://t.co/I3pbYqRWLH",
+   "createdAt": "2026-12-21T21:14:40.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF52p7aYAAxdDw.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF54dtbQAAQxSi.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF56nta8AAZs9Q.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF589fbsAAXZv9.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135120908222402890"
+   }
+  },
+  {
+   "id": "2135121824753049624",
+   "url": "https://x.com/LabPadre/status/2135121824753049624",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "We have liftoff of the 16th Starship flight! Godspeed Booster 23 and Ship 43! https://t.co/zGAWR2Qr0R",
+   "createdAt": "2026-12-21T21:14:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF5_DDWIAAfrBT.jpg",
+     "width": 1920,
+     "height": 1079,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135121847352004900",
+   "url": "https://x.com/SpaceX/status/2135121847352004900",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Liftoff of Starship! https://t.co/yumdoNmyGE",
+   "createdAt": "2026-12-21T21:14:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135121771154071553/img/6LBq4jjkuDiIjuut.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135121771154071553/vid/avc1/1280x720/nckYjYENR-7NeYE6.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135121905031987539",
+   "url": "https://x.com/TrackingTheSB/status/2135121905031987539",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Liftoff of Booster 23 and Ship 43! If all goes well, Booster 23 will be back at the launch site in roughly 6 and a half minutes while Ship 43 will be back at the launch site in just over 22 hours and 30 minutes.\n\n📸NSF | Starbase Live | https://t.co/CAVBNbMLAt\n#Tracking ⁠#Starship #Starbase #SpaceX",
+   "createdAt": "2026-12-21T21:15:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6CK8XMAAR659.jpg",
+     "width": 616,
+     "height": 311,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

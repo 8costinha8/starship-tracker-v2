@@ -11572,10 +11572,10 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "launch",
-   "status": "planned",
+   "status": "happening",
    "place": "pad_2",
-   "at": "2026-12-19T22:55:36.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-21T21:14:39.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "official": false,
@@ -11684,20 +11684,57 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "planned"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135121797448159731",
+     "postedAt": "2026-12-21T21:14:39.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135057253002547356",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135121752757862400/img/9mwGlY3n1mAjKdDM.jpg",
+       "width": 1168,
+       "height": 652,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135121752757862400/vid/avc1/1168x652/L5v11E3SYbzg5EXr.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135121905031987539",
+     "postedAt": "2026-12-21T21:15:05.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135121905031987539",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF6CK8XMAAR659.jpg",
+       "width": 616,
+       "height": 311,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2135118326917476352/img/fUdXgQlMNYgFQ9dY.jpg",
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135121752757862400/img/9mwGlY3n1mAjKdDM.jpg",
     "rank": 2,
-    "postedAt": "2026-12-21T21:01:11.000Z",
+    "postedAt": "2026-12-21T21:14:39.000Z",
     "credit": "NASASpaceflight",
-    "creditUrl": "https://x.com/NASASpaceflight/status/2135118407313883305",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2135057253002547356",
     "width": 1168,
     "height": 652
    },
    "photoLock": false,
    "createdAt": "2026-12-19T23:00:15.767Z",
-   "updatedAt": "2026-12-21T21:05:29.807Z"
+   "updatedAt": "2026-12-21T21:15:16.211Z"
   },
   {
    "id": "ev_1cm08zl",
