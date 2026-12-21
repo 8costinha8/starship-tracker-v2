@@ -18,6 +18,7 @@ const norm = (e) => ({ vehicle: null, place: null, flight: null, detail: {}, sou
 const eventsOf = (sc) => [...(sc.use || []).flatMap((k) => file.fixtures[k]), ...(sc.events || [])].map(norm);
 
 const RUN = {
+  tileLines: (sc, ev) => { for (const [v, line] of Object.entries(sc.expect)) assert.equal(core.tileLine(core.trackerTile(ev, v, cfg, sc.now)), line, v); },
   trackerTile: (sc, ev) => {
     const t = core.trackerTile(ev, sc.input.vehicle, cfg, sc.now);
     for (const [k, v] of Object.entries(sc.expect)) assert.equal(t[k], v, `tracker.${k}`);

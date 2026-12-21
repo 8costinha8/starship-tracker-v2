@@ -18,11 +18,11 @@ export function trackerTile(events, vehicle, cfg, now) {
   const landing = mine.find((e) => e.type === "landing" && e.status === "done");
   if (landing) {
     const phrase = { caught: "Caught by the tower", splashdown: "Splashed down", lost: "Lost" }[landing.detail && landing.detail.result] || "Back on the ground";
-    return { ...base, phrase, place: placeName(cfg, landing.place), since: landing.at };
+    return { ...base, ofFlight: true, phrase, place: placeName(cfg, landing.place), since: landing.at };
   }
   // Launched (done or happening) and not yet landed: in flight. A done launch is the normal case since Launch Library raises liftoff to done.
   const launched = mine.find((e) => e.type === "launch" && ["happening", "done"].includes(e.status));
-  if (launched) return { ...base, phrase: "In flight", place: null, since: launched.at };
+  if (launched) return { ...base, ofFlight: true, phrase: "In flight", place: null, since: launched.at };
 
   // Live move that has not expired.
   const mv = cfg.eventTypes.move;
@@ -85,3 +85,10 @@ function arrivalAt(mine, placeId, latest) {
 
 /** 'since 8 Dec' helper for the UI. */
 export const sinceLabel = (iso) => (iso ? `since ${shortDate(iso)}` : "");
+
+/** The tile's white line. From liftoff the flight tells the story, not the pad: "In flight", then the landing result, each alone.
+ * Everything else: the place (or the phrase) and since when. */
+export function tileLine(tile) {
+  if (tile.ofFlight) return tile.phrase;
+  return [tile.place || (tile.since && tile.phrase), sinceLabel(tile.since)].filter(Boolean).join(" · ");
+}

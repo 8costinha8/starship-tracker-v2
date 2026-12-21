@@ -13,7 +13,7 @@
 
 ## Tracker tiles ("Where they are now", `trackerTile()`)
 
-Three lines: the vehicle name; the place in white ("Mega Bay 1 · since 12 Dec"); the next step in yellow ("Next → Roll to the pad for stacking / testing", see [03-events-steps.md](03-events-steps.md)).
+Three lines: the vehicle name; the place in white ("Mega Bay 1 · since 12 Dec"; from liftoff the flight instead: just "In flight", then "Caught by the tower", `tileLine`); the next step in yellow ("Next → Roll to the pad for stacking / testing", see [03-events-steps.md](03-events-steps.md)).
 
 The place phrase is fixed, first match wins:
 Scrapped / Lost / Retired → landing result ("Caught by the tower", "Splashed down", "Lost") → "In flight" (launch done or happening, no landing yet) → live move ("Shipping to Florida" if the destination is in Florida, else "On the move → Pad 2") → "Stacked on Pad 2" → "Preparing for launch" (`trackerStates.launchPrep`) → "Testing at Massey's" (test happening) → "Back in production" (in production after visiting a test site or pad) → the place's own phrase ("On the pad", "At Massey's", "In production").

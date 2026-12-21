@@ -1,7 +1,7 @@
 # src/core: what each function does
 Pure rules (no network, no DOM, no clock): pass `cfg` and `now`. Import from `index.mjs`. App: `makeCfg({steps,places,sources,words})`; Node: `loadConfig()`.
 ## Screens: use these, never re-implement the rules
-- trackerTile(events, vehicle, cfg, now) -> {phrase, place, since, name}: "Where they are now" tile (Road). sinceLabel(iso) -> "since 8 Dec".
+- trackerTile(events, vehicle, cfg, now) -> {phrase, place, since, name}: "Where they are now" tile (Road). sinceLabel(iso) -> "since 8 Dec". tileLine(tile) -> the tile's white line.
 - stepStates(events, vehicle, cfg) -> state per step (done, doneBy, inProgress, planned, notYet, hidden). Base of cards, dots, next.
 - vehicleCards(events, vehicle, cfg, next) -> cards newest first, dashed next card on top (Road vehicle section).
 - vehicleDots(events, vehicle, cfg) -> {dots, done, total}: dots and "3 of 5" (Road vehicle header).
