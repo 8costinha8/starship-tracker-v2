@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-21T12:50:23.077Z",
+ "lastRunAt": "2026-12-21T12:55:15.742Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134993244086030348",
  "health": {
-  "lastRun": "2026-12-21T12:50:23.077Z",
-  "lastRunMs": 1162,
-  "lastSuccess": "2026-12-21T12:50:23.077Z",
+  "lastRun": "2026-12-21T12:55:15.742Z",
+  "lastRunMs": 2334,
+  "lastSuccess": "2026-12-21T12:55:15.742Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T12:50:23.077Z",
+  "fetchedAt": "2026-12-21T12:55:15.742Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T12:20:27.859Z",
+  "fetchedAt": "2026-12-21T12:55:15.742Z",
   "articles": [
    {
     "id": 41516,
@@ -3182,5 +3182,15 @@
   "Blobifie": "2134993244086030348",
   "elonmusk": "2134756778826990060"
  },
- "lastRecapDay": "2026-12-21"
+ "lastRecapDay": "2026-12-21",
+ "dateNews": {
+  "flight": 16,
+  "shown": {
+   "net": "2026-12-21T21:00:00Z",
+   "day": "2026-12-21",
+   "confirmed": true,
+   "line": "21 Dec · 21:00 UK"
+  },
+  "pending": null
+ }
 }
