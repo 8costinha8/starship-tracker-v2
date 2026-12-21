@@ -15129,6 +15129,53 @@
    "photoLock": false,
    "createdAt": "2026-12-21T21:55:15.459Z",
    "updatedAt": "2026-12-21T21:55:15.459Z"
+  },
+  {
+   "id": "ev_39o77l",
+   "vehicle": "B24",
+   "vehicleKind": "booster",
+   "type": "to_pad",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T22:00:46.000Z",
+   "atPrecision": "minute",
+   "flight": 17,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135133399694406102",
+     "postedAt": "2026-12-21T22:00:46.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135127741146313011",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGEd8ebMAAVuIH.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T22:05:38.262Z",
+   "updatedAt": "2026-12-21T22:05:38.262Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-21T22:00:46.000Z",
+     "post": "https://x.com/Blobifie/status/2135133399694406102",
+     "status": "happening",
+     "at": "2026-12-21T22:00:46.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

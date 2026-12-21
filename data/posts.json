@@ -19945,6 +19945,39 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2135132957543161906"
    }
+  },
+  {
+   "id": "2135133399694406102",
+   "url": "https://x.com/Blobifie/status/2135133399694406102",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster is now being lowered into the launch mount! https://t.co/jXRumOEJeZ https://t.co/b71zPVuxxx\n\n@Blobifie: Booster almost down on the launch mount and its been moved to the end of the sticks! https://t.co/UeyqXnaVEB https://t.co/1gEJqVQTXa",
+   "createdAt": "2026-12-21T22:00:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGEd8ebMAAVuIH.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135127741146313011"
+   }
+  },
+  {
+   "id": "2135133575792177286",
+   "url": "https://x.com/Blobifie/status/2135133575792177286",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@kennerado Crazy to think they just slapped actual wheels onto the sats so they can roll along rails for deployment 😭\n\n@kennerado: @Blobifie The chain system for the \"pez despenser\" always makes me laugh, it looks so goofy but it works.",
+   "createdAt": "2026-12-21T22:01:27.000Z",
+   "inReplyToUserId": "44008263",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

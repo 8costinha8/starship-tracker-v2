@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T22:00:16.791Z",
+ "lastRunAt": "2026-12-21T22:05:38.262Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135133225840472487",
+ "sinceId": "2135133575792177286",
  "health": {
-  "lastRun": "2026-12-21T22:00:16.791Z",
-  "lastRunMs": 38368,
-  "lastSuccess": "2026-12-21T22:00:16.791Z",
+  "lastRun": "2026-12-21T22:05:38.262Z",
+  "lastRunMs": 12510,
+  "lastSuccess": "2026-12-21T22:05:38.262Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T22:00:16.791Z",
+  "fetchedAt": "2026-12-21T22:05:38.262Z",
   "launches": [
    {
     "flight": 16,
@@ -448,6 +448,18 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2135132957543161906"
    }
+  },
+  {
+   "id": "2135133575792177286",
+   "url": "https://x.com/Blobifie/status/2135133575792177286",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@kennerado Crazy to think they just slapped actual wheels onto the sats so they can roll along rails for deployment 😭\n\n@kennerado: @Blobifie The chain system for the \"pez despenser\" always makes me laugh, it looks so goofy but it works.",
+   "createdAt": "2026-12-21T22:01:27.000Z",
+   "inReplyToUserId": "44008263",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-21",
@@ -3323,7 +3335,7 @@
  },
  "sinceIds": {
   "all": "2135132957543161906",
-  "Blobifie": "2135131330719654058",
+  "Blobifie": "2135133575792177286",
   "elonmusk": "2135133225840472487"
  },
  "lastRecapDay": "2026-12-21",
