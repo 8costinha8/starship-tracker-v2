@@ -266,6 +266,7 @@ const RUN = {
     if (sc.expect.confirmed) assert.deepEqual(sc.input.cases.map((c) => core.dateConfirmed(c.ll2, cfg)), sc.expect.confirmed, "confirmed");
   },
   watchBadgeCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.watchBadge(c.ll2, cfg, c.now, c.liftoff || null, Boolean(c.home))), sc.expect.badges),
+  pickStreamCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.pickStream(c.vids, sc.input.ll2, cfg, c.now, Boolean(c.webcastLive))), sc.expect.urls),
   countdownChipCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.countdownChip(c.ll2, cfg, c.now, c.liftoff || null)), sc.expect.chips),
   liftoffTimeCases: (sc, ev) => assert.deepEqual(sc.input.cases.map((c) => core.liftoffTime(ev, c, sc.input.flight, cfg)), sc.expect.liftoff),
   overviewRow: (sc, ev) => {

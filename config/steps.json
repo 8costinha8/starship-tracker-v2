@@ -1204,13 +1204,21 @@
       "_countdown": "The chip counts down, as v1 did, when Launch Library gives an hour or better, the status is Go or TBC, and the launch is within countdownWithinDays (Bernardo, 18 Dec). The Date row then shows, so the date appears once. Confirmed (full dot) still needs status Go."
     },
     "watch": {
-      "_about": "v1's Watch live badge, top right of the upcoming card (Bernardo, 21 Dec: it was missing on 20 Dec at T-50 min). Gray once Launch Library gives a day or better; a red link to SpaceX on X from leadMinutes before T-0 to trailHours after, and all the time after liftoff until both stages are home. Hold, TBD or TBC keep it gray but tappable, as v1.",
-      "leadMinutes": 60,
+      "_about": "v1's Watch live badge, top right of the upcoming card (Bernardo, 21 Dec: it was missing on 20 Dec at T-50 min). Gray once Launch Library gives a day or better; a red link from leadMinutes before T-0 (Bernardo, 21 Dec: 2 hours) to trailHours after, and all the time after liftoff until both stages are home. Hold, TBD or TBC keep it gray but tappable, as v1.",
+      "leadMinutes": 120,
       "trailHours": 4,
       "url": "https://x.com/SpaceX",
       "shownPrecisions": ["day", "hour", "minute", "second"],
       "timedPrecisions": ["hour", "minute", "second"],
-      "heldStatuses": ["Hold", "TBD", "TBC"]
+      "heldStatuses": ["Hold", "TBD", "TBC"],
+      "streams": {
+        "_about": "Bernardo, 21 Dec: link NASASpaceflight's stream until SpaceX's own starts (on 20 Dec NSF was live from 17:04 UTC, SpaceX on X only from 20:28, T-32 min), then swap to SpaceX's at once; always the stream for this flight. The app reads the flight's Launch Library record (vid_urls) every refreshMinutes while the badge is red (free tier: 15 calls an hour). Streams of an earlier attempt (a scrubbed day) never count: live now, or not ended and starting no earlier than attemptHours before T-0. url is the fallback when Launch Library lists none.",
+        "refreshMinutes": 5,
+        "attemptHours": 12,
+        "officialTypes": ["Official Webcast"],
+        "officialSources": ["x.com", "twitter.com"],
+        "backupPublishers": ["NASASpaceflight"]
+      }
     }
   },
   "merge": {

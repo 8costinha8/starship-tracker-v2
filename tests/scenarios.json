@@ -11848,7 +11848,7 @@
       }
     },
     {
-      "name": "watch live badge: red link to the stream from 60 min before T-0 (shown at T-50 on 20 Dec), gray before, neutral on hold, on after liftoff until both stages are home, hidden with no real date",
+      "name": "watch live badge: red link to the stream from 2 hours before T-0 (missing at T-50 on 20 Dec), gray before, neutral on hold, on after liftoff until both stages are home, hidden with no real date",
       "fn": "watchBadgeCases",
       "input": {
         "cases": [
@@ -11858,7 +11858,15 @@
               "precision": "second",
               "status": "Go"
             },
-            "now": "2026-12-21T20:10:00Z"
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "ll2": {
+              "net": "2026-12-21T21:01:35Z",
+              "precision": "second",
+              "status": "Go"
+            },
+            "now": "2026-12-21T19:05:00Z"
           },
           {
             "ll2": {
@@ -11934,6 +11942,11 @@
             "url": "https://x.com/SpaceX"
           },
           {
+            "active": true,
+            "live": true,
+            "url": "https://x.com/SpaceX"
+          },
+          {
             "active": false,
             "live": false,
             "url": "https://x.com/SpaceX"
@@ -11961,6 +11974,503 @@
             "url": "https://x.com/SpaceX"
           },
           null
+        ]
+      }
+    },
+    {
+      "name": "watch live stream: NASASpaceflight's stream until SpaceX's own is live, then SpaceX's; a scrubbed day's streams never count",
+      "fn": "pickStreamCases",
+      "input": {
+        "ll2": {
+          "net": "2026-12-21T21:01:35Z",
+          "precision": "second",
+          "status": "Go"
+        },
+        "cases": [
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=NSF21DEC",
+                "start_time": "2026-12-21T17:00:00Z",
+                "end_time": null,
+                "live": true
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=EA21DEC",
+                "start_time": "2026-12-21T19:00:00Z",
+                "end_time": null,
+                "live": true
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=NSF21DEC",
+                "start_time": "2026-12-21T17:00:00Z",
+                "end_time": null,
+                "live": true
+              },
+              {
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/SPACEX21DEC",
+                "start_time": null,
+                "end_time": null,
+                "live": false
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=NSF21DEC",
+                "start_time": "2026-12-21T17:00:00Z",
+                "end_time": null,
+                "live": true
+              },
+              {
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/SPACEX21DEC",
+                "start_time": "2026-12-21T20:28:00Z",
+                "end_time": null,
+                "live": true
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=EA21DEC",
+                "start_time": "2026-12-21T19:00:00Z",
+                "end_time": null,
+                "live": true
+              },
+              {
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/SPACEX21DEC",
+                "start_time": null,
+                "end_time": null,
+                "live": false
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=EA21DEC",
+                "start_time": "2026-12-21T19:00:00Z",
+                "end_time": null,
+                "live": true
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z"
+          },
+          {
+            "vids": [
+              {
+                "priority": 10,
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+                "start_time": "2026-12-20T20:28:44Z",
+                "end_time": "2026-12-20T20:54:44Z",
+                "live": false
+              },
+              {
+                "priority": 12,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+                "start_time": "2026-12-20T17:04:16Z",
+                "end_time": "2026-12-20T22:01:55Z",
+                "live": false
+              },
+              {
+                "priority": 13,
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "Everyday Astronaut"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4",
+                "start_time": "2026-12-20T19:00:58Z",
+                "end_time": "2026-12-20T21:22:04Z",
+                "live": false
+              },
+              {
+                "source": "youtube.com",
+                "publisher": {
+                  "name": "NASASpaceflight"
+                },
+                "type": {
+                  "name": "Unofficial Webcast"
+                },
+                "url": "https://www.youtube.com/watch?v=NSF21DEC",
+                "start_time": "2026-12-21T17:00:00Z",
+                "end_time": null,
+                "live": true
+              },
+              {
+                "source": "x.com",
+                "publisher": {
+                  "name": "X"
+                },
+                "type": {
+                  "name": "Official Webcast"
+                },
+                "url": "https://x.com/i/broadcasts/SPACEX21DEC",
+                "start_time": null,
+                "end_time": null,
+                "live": false
+              }
+            ],
+            "now": "2026-12-21T20:11:00Z",
+            "webcastLive": true
+          }
+        ]
+      },
+      "expect": {
+        "urls": [
+          null,
+          "https://www.youtube.com/watch?v=NSF21DEC",
+          "https://www.youtube.com/watch?v=NSF21DEC",
+          "https://x.com/i/broadcasts/SPACEX21DEC",
+          "https://x.com/i/broadcasts/SPACEX21DEC",
+          null,
+          "https://www.youtube.com/watch?v=NSF21DEC"
         ]
       }
     },
