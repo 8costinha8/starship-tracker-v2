@@ -13421,6 +13421,49 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1lfl4xz",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "launch_status",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-21T09:19:56.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "forStep": "launch",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2134941930014556265",
+     "postedAt": "2026-12-21T09:19:56.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2134767600584581142",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-21T09:20:16.101Z",
+   "updatedAt": "2026-12-21T09:20:16.101Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-21T09:19:56.000Z",
+     "post": "https://x.com/Blobifie/status/2134941930014556265",
+     "status": "happening",
+     "at": "2026-12-21T09:19:56.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

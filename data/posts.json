@@ -17586,6 +17586,27 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134941930014556265",
+   "url": "https://x.com/Blobifie/status/2134941930014556265",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "We are now officially under 12 hours from launch once again! https://t.co/WpAJgX8u6w https://t.co/MwQBAMyKnd\n\n@Blobifie: Starship is now venting ahead of its planned explosion https://t.co/8kB53CRBqf https://t.co/UTfRMubGek",
+   "createdAt": "2026-12-21T09:19:56.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaDWVTBb0AAbwcu.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134767600584581142"
+   }
   }
  ]
 }
