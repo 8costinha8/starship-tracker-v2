@@ -19439,6 +19439,84 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135124498743464277",
+   "url": "https://x.com/elonmusk/status/2135124498743464277",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Starship launch livestream https://t.co/TO1mtzTDnU\n\n@SpaceX: Watch Starship Flight 16 https://t.co/Hn6kdGP8w2",
+   "createdAt": "2026-12-21T21:25:23.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135109818964717922"
+   }
+  },
+  {
+   "id": "2135124897391329637",
+   "url": "https://x.com/Blobifie/status/2135124897391329637",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 23 is already being lowered from the top of the tower! https://t.co/LkDSNl1hEB https://t.co/TfPwBDS5hf\n\n@Blobifie: Jeus christ i thought that shit was doomed when it lost like 2 engines and turned sideways omg.\n\nAnd look how toasty it is!! First recovered booster interstage!! https://t.co/geE4CkMOkW https://t.co/aEUxyDNLvz",
+   "createdAt": "2026-12-21T21:26:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF8tp4bEAAcuvb.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135123591385727076"
+   }
+  },
+  {
+   "id": "2135124914113806683",
+   "url": "https://x.com/NASASpaceflight/status/2135124914113806683",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@Ivan_C97 Yeah, but the booster said \"No probs, I've got more engines I can use\"\n\n@Ivan_C97: @NASASpaceflight The lost one of the center engines, right? They successfully recovered with the middle right but I don't think that was plan A",
+   "createdAt": "2026-12-21T21:27:02.000Z",
+   "inReplyToUserId": "533730483",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135125026701455817",
+   "url": "https://x.com/NASASpaceflight/status/2135125026701455817",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@DanielB19536970 So Sci Fi, X thinks it's AI! 😂(we know it's not).\n\n@DanielB19536970: Flight 16 @NASASpaceflight https://t.co/TbYHFNNiLh",
+   "createdAt": "2026-12-21T21:27:29.000Z",
+   "inReplyToUserId": "1513556241343205379",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135125488930861553",
+   "url": "https://x.com/RGVaerialphotos/status/2135125488930861553",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Liftoff of Starship Flight 16! https://t.co/8prENLaVTT",
+   "createdAt": "2026-12-21T21:29:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135125334110666752/img/udlGoLKjKOxfj_3e.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135125334110666752/vid/avc1/1280x720/qXSzsgzhAcN1gy48.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

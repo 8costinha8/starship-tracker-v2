@@ -24831,6 +24831,91 @@
      "phase": "ascent"
     }
    ]
+  },
+  "2135124498743464277": {
+   "v": 1,
+   "at": "2026-12-21T21:30:14.359Z",
+   "drafts": []
+  },
+  "2135124897391329637": {
+   "v": 1,
+   "at": "2026-12-21T21:30:14.359Z",
+   "drafts": [
+    {
+     "post": "2135124897391329637",
+     "photoOfThis": true,
+     "vehicle": "B23",
+     "vehicleKind": null,
+     "type": "move",
+     "status": "happening",
+     "place": null,
+     "from": "pad_2",
+     "at": "2026-12-21T21:26:58.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135124914113806683": {
+   "v": 1,
+   "at": "2026-12-21T21:30:14.359Z",
+   "drafts": []
+  },
+  "2135125026701455817": {
+   "v": 1,
+   "at": "2026-12-21T21:30:14.359Z",
+   "drafts": []
+  },
+  "2135125488930861553": {
+   "v": 1,
+   "at": "2026-12-21T21:30:14.359Z",
+   "drafts": [
+    {
+     "post": "2135125488930861553",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch",
+     "status": "happening",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-21T21:29:19.000Z",
+     "atPrecision": "minute",
+     "flight": 16,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
