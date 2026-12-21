@@ -17563,6 +17563,17 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2134908741472653660",
+   "url": "https://x.com/Blobifie/status/2134908741472653660",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Testflight_priv I thought half the reason they are even doing this launch was to get ascent data for the first stage",
+   "createdAt": "2026-12-21T07:08:03.000Z",
+   "inReplyToUserId": "1980603584397099008",
+   "media": [],
+   "quoted": null
   }
  ]
 }
