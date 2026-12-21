@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-21T01:40:13.830Z",
+ "lastRunAt": "2026-12-21T02:50:17.600Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2134825989754810693",
  "health": {
-  "lastRun": "2026-12-21T01:40:13.830Z",
-  "lastRunMs": 1367,
-  "lastSuccess": "2026-12-21T01:40:13.830Z",
+  "lastRun": "2026-12-21T02:50:17.600Z",
+  "lastRunMs": 1661,
+  "lastSuccess": "2026-12-21T02:50:17.600Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T01:40:13.830Z",
+  "fetchedAt": "2026-12-21T02:50:17.600Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T01:30:25.797Z",
+  "fetchedAt": "2026-12-21T02:40:24.051Z",
   "articles": [
    {
     "id": 41516,
