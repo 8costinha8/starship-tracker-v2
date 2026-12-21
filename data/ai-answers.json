@@ -25385,6 +25385,46 @@
      "phase": null
     }
    ]
+  },
+  "2135134944112656839": {
+   "v": 1,
+   "at": "2026-12-21T22:10:14.671Z",
+   "drafts": [
+    {
+     "post": "2135134944112656839",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "booster",
+     "type": "stacked",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T22:06:54.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135135445562614207": {
+   "v": 1,
+   "at": "2026-12-21T22:10:14.671Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

@@ -167,6 +167,13 @@
    "vehicleKind": "ship",
    "at": "2026-12-21T21:51:29.000Z",
    "post": "https://x.com/TrackingTheSB/status/2135131065308037237"
+  },
+  {
+   "eventId": "ev_p1upb1",
+   "type": "stacked",
+   "vehicleKind": "booster",
+   "at": "2026-12-21T22:06:54.000Z",
+   "post": "https://x.com/Blobifie/status/2135134944112656839"
   }
  ],
  "rejected": [
