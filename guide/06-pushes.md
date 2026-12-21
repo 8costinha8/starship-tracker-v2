@@ -19,6 +19,8 @@ At the first checker run at or after **08:45 Europe/London** (DST-aware; `recap(
 
 Two refinements from Phase 5: more than `checker.json > pushes.maxPerRun` (3) news pushes in one run (a catch-up after a blind spell) fold the rest into one "more updates" push; and an alert goes out only from the run that raised it, never a stale one.
 
+**Every push says who, in plain words.** A step, a move, or a vehicle record (back for work, scrapped, retired, lost) names its vehicle ("Booster 24: Back at Gigabay for engine work"); with no vehicle the title names the flight; with neither it is not sent (`steps.json > pushWho`). Record pushes use the same config labels as their cards (`recordText`), and `complete()` refuses a body with a leftover `{slot}`, a double space or a raw id like `engine_work`. Pad work is silent.
+
 ## Live flight alerts (18 Dec, for Flight 16)
 
 Built from a review of v1's Flight 15 push log, not copied. Config: `steps.json > liveFlight`, `launch.pushOncePerFlight`, `pushTrust`; code: `src/core/live.mjs`, `push.mjs`.
