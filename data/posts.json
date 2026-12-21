@@ -17731,6 +17731,27 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2134984552179261783"
    }
+  },
+  {
+   "id": "2134993244086030348",
+   "url": "https://x.com/Blobifie/status/2134993244086030348",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The sun has risen on pad-2 and today you can actually see it!! https://t.co/XvpaVc9zQR https://t.co/pI7UoHnIjh\n\n@Blobifie: We are now officially under 12 hours from launch once again! https://t.co/WpAJgX8u6w https://t.co/MwQBAMyKnd",
+   "createdAt": "2026-12-21T12:43:50.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaEE_t6a8AESC-B.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134941930014556265"
+   }
   }
  ]
 }
