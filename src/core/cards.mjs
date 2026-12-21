@@ -120,7 +120,10 @@ export function generalFromVehicles(vehicles, cfg, events = []) {
   const cards = vehicles.flatMap((v) => v.cards.filter((c) => c.kind !== "next" && catOf(cfg, c.milestone).home === "general")
     .map((c) => {
       const full = fullStack(events, v.id, [c], cfg);
-      return { ...c, final: !!full, photoKind: vehicleKind(v.id), text: full ? full.text : fill(R.generalLine || "{vehicle}: {text}", { vehicle: vehicleName(v.id), text: c.text }), history: c.history || null };
+      const line = fill(R.generalLine || "{vehicle}: {text}", { vehicle: vehicleName(v.id), text: c.text });
+      // The ship's own stacking is what makes the full stack, so it keeps its row under that headline (Bernardo, 21 Dec).
+      const own = [...(full && c.event ? [histLine(line, c.at, cfg, urlOf(c), c.event.atPrecision)] : []), ...(c.history || [])];
+      return { ...c, final: !!full, photoKind: vehicleKind(v.id), text: full ? full.text : line, history: own.length ? own : null };
     }));
   cards.sort((a, b) => b.final - a.final || byTimeDesc(a, b));
   return oneCardPerCategory(cards, cfg).map((c) => ({ ...c, photo: cardPhoto(c, null, cfg) }));
