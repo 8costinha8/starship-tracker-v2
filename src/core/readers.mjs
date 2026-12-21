@@ -164,11 +164,15 @@ export function addSections(post, drafts, cfg) {
 }
 
 /** pad_work task 'other' -> the task the post's own words name (pad_work.taskPatterns, first match wins).
+ * Only the post's own words count, not a post it quotes. pad_work.wordsWin patterns beat the AI's pick.
  * A task in pad_work.wordsRequired stands only when the post's words match its pattern, whoever picked it. */
 export function padTaskOf(text, task, cfg) {
   const P = cfg.eventTypes.pad_work.taskPatterns || {}, strict = cfg.eventTypes.pad_work.wordsRequired || [];
-  if (task && task !== "other" && !(strict.includes(task) && !new RegExp(P[task], "i").test(String(text || "")))) return task;
-  for (const [id, re] of Object.entries(P)) if (id !== "_about" && new RegExp(re, "i").test(String(text || ""))) return id;
+  const own = String(text || "").split(/\n\s*@\w+: /)[0], says = (id) => new RegExp(P[id], "i").test(own);
+  const sure = (cfg.eventTypes.pad_work.wordsWin || []).find(says);
+  if (sure) return sure;
+  if (task && task !== "other" && !(strict.includes(task) && !says(task))) return task;
+  for (const id of Object.keys(P)) if (id !== "_about" && says(id)) return id;
   return "other";
 }
 /** A post's pad_work drafts take the task its words name when the AI left 'other'. */

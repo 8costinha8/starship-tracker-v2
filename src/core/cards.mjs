@@ -103,6 +103,14 @@ function isFinalStack(card, vehicle, events, cfg) {
   return !after.some((e) => ["move", "to_pad", "return_for_work"].includes(e.type) && e.place !== card.event.place && t(e) < flew);
 }
 
+/** The full stack as one line, or null while there is none: { text, at, event }. The General card and the pill both say it. */
+export function fullStack(events, vehicle, cards, cfg) {
+  const c = cards.find((x) => isFinalStack(x, vehicle, events, cfg));
+  if (!c) return null;
+  const place = c.event && cfg.places[c.event.place];
+  return { text: fill(rulesOf(cfg).general.finalStackLine, { place: place ? place.name : "" }).replace(/ on $/, ""), at: c.at, event: c.event };
+}
+
 /**
  * Cards whose category moved to the General card (Stacking), one card per category, each line naming its vehicle.
  * The full stack comes first (final), else the newest. Only the ship on top is a full stack: a stacked booster alone shows the booster photo.
@@ -110,7 +118,10 @@ function isFinalStack(card, vehicle, events, cfg) {
 export function generalFromVehicles(vehicles, cfg, events = []) {
   const R = rulesOf(cfg);
   const cards = vehicles.flatMap((v) => v.cards.filter((c) => c.kind !== "next" && catOf(cfg, c.milestone).home === "general")
-    .map((c) => ({ ...c, final: isFinalStack(c, v.id, events, cfg), photoKind: vehicleKind(v.id), text: fill(R.generalLine || "{vehicle}: {text}", { vehicle: vehicleName(v.id), text: c.text }), history: c.history || null })));
+    .map((c) => {
+      const full = fullStack(events, v.id, [c], cfg);
+      return { ...c, final: !!full, photoKind: vehicleKind(v.id), text: full ? full.text : fill(R.generalLine || "{vehicle}: {text}", { vehicle: vehicleName(v.id), text: c.text }), history: c.history || null };
+    }));
   cards.sort((a, b) => b.final - a.final || byTimeDesc(a, b));
   return oneCardPerCategory(cards, cfg).map((c) => ({ ...c, photo: cardPhoto(c, null, cfg) }));
 }

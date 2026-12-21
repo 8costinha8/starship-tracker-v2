@@ -75,5 +75,6 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 
 ## Pad work tasks (21 Dec)
 - `pad_work.wordsRequired`: a chopstick test stands only when the post's own words say test or cycling next to chopsticks, even if the AI picked it. "Chopsticks are now in the launch and catch position" becomes unnamed work, which is never shown.
+- `pad_work.wordsWin`: exact patterns (quick disconnect test, suppression test, service structure removed) name the task whatever the AI picked. Only the post's own words count, never a quoted post's.
 - `pad_work.differentTasksApart`: two different named tasks are never one event, so a deluge test can't disappear into the mount work of the same day.
 - After changing these rules, `node scripts/reread-pad-tasks.mjs <data dir>` re-reads the stored records from stored text (dry run first, then `--apply`; no X or AI calls).
