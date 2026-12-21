@@ -299,6 +299,14 @@
    "vehicle": null,
    "status": "happening",
    "reason": "liftoff before the launch window"
+  },
+  {
+   "at": "2026-12-21T21:09:18.788Z",
+   "post": "https://x.com/elonmusk/status/2135120199313657889",
+   "type": "launch",
+   "vehicle": null,
+   "status": "happening",
+   "reason": "liftoff before the launch window"
   }
  ],
  "photoReview": [
