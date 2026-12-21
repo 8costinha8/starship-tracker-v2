@@ -1,6 +1,5 @@
 {
-  "_about": "Hand-written facts for the upcoming card (vehicle label, mission note). The site comes from Launch Library; everything else from the record.",
+  "_about": "Hand-written facts for the upcoming card (vehicle label). The site and the mission goal come from Launch Library; everything else from the record.",
   "flight": 16,
-  "vehicleLabel": "Vehicle V3",
-  "note": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites into Low Earth Orbit."
+  "vehicleLabel": "Vehicle V3"
 }

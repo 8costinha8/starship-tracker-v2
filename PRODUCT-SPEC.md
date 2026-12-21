@@ -23,7 +23,7 @@ A free, ad-free mobile web app that shows exactly where SpaceX's Starship progra
 ### Flight Log
 - **Upcoming flight card**
   - Top-left chip: "NET 20 Dec" while the date is provisional, or a countdown once SpaceX has a target time within 7 days. The date appears once: when the chip shows the date, the Date row is hidden.
-  - Site, vehicles and the mission description.
+  - Site, vehicles and the mission goal: a short, plain story of the flight ("The booster comes home minutes after launch. The ship follows a day later. The tower will try to catch them both."). It is worked out again from the current plan on every update, follows the landings, and is left out while the plan is unknown.
   - A yellow "next" line, e.g. "Next → Both vehicles · Roll to the pad for stacking / testing".
 - **The Road pill**
   - Six dots and "N of 6 done": cryo tests, Raptor engines, static fires, pad activity, FAA licence, launch date.
