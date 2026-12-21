@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:55:15.459Z",
+ "lastRunAt": "2026-12-21T22:00:16.791Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135131330719654058",
+ "sinceId": "2135133225840472487",
  "health": {
-  "lastRun": "2026-12-21T21:55:15.459Z",
-  "lastRunMs": 11577,
-  "lastSuccess": "2026-12-21T21:55:15.459Z",
+  "lastRun": "2026-12-21T22:00:16.791Z",
+  "lastRunMs": 38368,
+  "lastSuccess": "2026-12-21T22:00:16.791Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T21:55:15.459Z",
+  "fetchedAt": "2026-12-21T22:00:16.791Z",
   "launches": [
    {
     "flight": 16,
@@ -433,6 +433,20 @@
    "quoted": {
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135130476188971248"
+   }
+  },
+  {
+   "id": "2135133225840472487",
+   "url": "https://x.com/elonmusk/status/2135133225840472487",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Each Starlink V3 satellite has &gt;10X the bandwidth of V2 https://t.co/usIA08Dpil\n\n@SpaceX: Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
+   "createdAt": "2026-12-21T22:00:04.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135132957543161906"
    }
   }
  ],
@@ -3308,9 +3322,9 @@
   ]
  },
  "sinceIds": {
-  "all": "2135131065308037237",
+  "all": "2135132957543161906",
   "Blobifie": "2135131330719654058",
-  "elonmusk": "2135128828116611551"
+  "elonmusk": "2135133225840472487"
  },
  "lastRecapDay": "2026-12-21",
  "dateNews": {

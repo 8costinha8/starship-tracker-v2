@@ -19912,6 +19912,39 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135130476188971248"
    }
+  },
+  {
+   "id": "2135132957543161906",
+   "url": "https://x.com/SpaceX/status/2135132957543161906",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
+   "createdAt": "2026-12-21T21:59:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135132872595980288/img/FYMWVN-5iBEANMRz.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135132872595980288/vid/avc1/1280x720/RgLPb2BMqrNlV2j3.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135133225840472487",
+   "url": "https://x.com/elonmusk/status/2135133225840472487",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Each Starlink V3 satellite has &gt;10X the bandwidth of V2 https://t.co/usIA08Dpil\n\n@SpaceX: Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
+   "createdAt": "2026-12-21T22:00:04.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135132957543161906"
+   }
   }
  ]
 }
