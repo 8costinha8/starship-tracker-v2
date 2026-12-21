@@ -17658,6 +17658,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2134975868212814248",
+   "url": "https://x.com/NASASpaceflight/status/2134975868212814248",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Epic live views from @sen too: https://t.co/qQ6j44BZkN https://t.co/RRERJ2CxzP\n\n@SpaceX: Separation confirmed! Dragon will perform one relocation burn to move away from the @Space_Station ahead of redocking at the Harmony module’s space-facing port https://t.co/BMi1pattih",
+   "createdAt": "2026-12-21T11:34:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2134975837715775488/img/ALqZF9OR4T4LA9Nb.jpg",
+     "width": 1664,
+     "height": 932,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2134975837715775488/vid/avc1/1284x720/pqtFBXeoED4GIr7V.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2134972592624673188"
+   }
   }
  ]
 }
