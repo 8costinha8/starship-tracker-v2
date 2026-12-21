@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T15:00:14.405Z",
+ "lastRunAt": "2026-12-21T15:05:14.796Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135010428572795287",
+ "sinceId": "2135027941159371181",
  "health": {
-  "lastRun": "2026-12-21T15:00:14.405Z",
-  "lastRunMs": 16980,
-  "lastSuccess": "2026-12-21T15:00:14.405Z",
+  "lastRun": "2026-12-21T15:05:14.796Z",
+  "lastRunMs": 14275,
+  "lastSuccess": "2026-12-21T15:05:14.796Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T15:00:14.405Z",
+  "fetchedAt": "2026-12-21T15:05:14.796Z",
   "launches": [
    {
     "flight": 16,
@@ -305,7 +305,26 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2135027941159371181",
+   "url": "https://x.com/VickiCocks15/status/2135027941159371181",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "At T-6hours, the weather's looking just a tad better than it was yesterday! \n@LabPadre https://t.co/UJzgNnVlhv",
+   "createdAt": "2026-12-21T15:01:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaEklR3XAAIX3lo.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  }
+ ],
  "droppedCheckDay": "2026-12-21",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3178,8 +3197,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135010428572795287",
-  "Blobifie": "2134998667476230430",
+  "all": "2135027941159371181",
+  "Blobifie": "2135027611277701485",
   "elonmusk": "2134756778826990060"
  },
  "lastRecapDay": "2026-12-21",

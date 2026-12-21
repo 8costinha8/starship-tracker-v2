@@ -17800,6 +17800,45 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135027611277701485",
+   "url": "https://x.com/Blobifie/status/2135027611277701485",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "6 hours till launch!! https://t.co/wbaZV0AZG7 https://t.co/9B4goRTdRc\n\n@Blobifie: The sun has risen on pad-2 and today you can actually see it!! https://t.co/XvpaVc9zQR https://t.co/pI7UoHnIjh",
+   "createdAt": "2026-12-21T15:00:24.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaEkSp8aoAEpLzK.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2134993244086030348"
+   }
+  },
+  {
+   "id": "2135027941159371181",
+   "url": "https://x.com/VickiCocks15/status/2135027941159371181",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "At T-6hours, the weather's looking just a tad better than it was yesterday! \n@LabPadre https://t.co/UJzgNnVlhv",
+   "createdAt": "2026-12-21T15:01:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaEklR3XAAIX3lo.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
