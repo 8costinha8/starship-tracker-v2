@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:13:17.430Z",
+ "lastRunAt": "2026-12-21T21:14:19.252Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135121292944916817",
+ "sinceId": "2135121542648676585",
  "health": {
-  "lastRun": "2026-12-21T21:13:17.430Z",
-  "lastRunMs": 2956,
-  "lastSuccess": "2026-12-21T21:13:17.430Z",
+  "lastRun": "2026-12-21T21:14:19.252Z",
+  "lastRunMs": 11194,
+  "lastSuccess": "2026-12-21T21:14:19.252Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T21:10:13.199Z",
+  "fetchedAt": "2026-12-21T21:14:19.252Z",
   "launches": [
    {
     "flight": 16,
@@ -362,6 +362,17 @@
    "text": "https://t.co/nFMuXxs97D",
    "createdAt": "2026-12-21T21:04:06.000Z",
    "inReplyToUserId": "752724282925412352",
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135121413543444942",
+   "url": "https://x.com/TrackingTheSB/status/2135121413543444942",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "The countdown clock has now resumed!",
+   "createdAt": "2026-12-21T21:13:08.000Z",
+   "inReplyToUserId": null,
    "media": [],
    "quoted": null
   }
@@ -3238,7 +3249,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135120670585754087",
+  "all": "2135121542648676585",
   "Blobifie": "2135121292944916817",
   "elonmusk": "2135120199313657889"
  },

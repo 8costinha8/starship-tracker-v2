@@ -14017,6 +14017,28 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135121444560388385",
+     "postedAt": "2026-12-21T21:13:15.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135121444560388385",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135121542648676585",
+     "postedAt": "2026-12-21T21:13:39.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135121542648676585",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -14030,7 +14052,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T20:29:21.294Z",
-   "updatedAt": "2026-12-21T20:30:14.609Z",
+   "updatedAt": "2026-12-21T21:14:19.252Z",
    "versions": [
     {
      "changedAt": "2026-12-21T20:11:58.000Z",
