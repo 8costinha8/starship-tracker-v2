@@ -73,6 +73,8 @@ function mergeDraft0(events, draft0, cfg, now) {
     const k = events.map((e, i) => [e, i]).filter(([e]) => e.vehicle === draft.vehicle && e.type === draft.type && e.status === "done" && Date.parse(e.at) <= Date.parse(draft.at)).sort((a, b) => Date.parse(b[0].at) - Date.parse(a[0].at))[0];
     if (k) return addSource(events, k[1], draft, now, cfg);
   }
+  // a landing without a flight number is its vehicle's own flight, so a later post joins the catch on record (21 Dec: B23's catch showed twice)
+  if (draft.type === "landing" && draft.flight == null && draft.vehicle && fleet(events)[draft.vehicle]) draft = { ...draft, flight: fleet(events)[draft.vehicle].flight };
   const again = repeatArrivalIdx(events, draft);
   if (again !== -1) return addSource(events, again, draft, now, cfg);
   const idx = asStep !== -1 ? asStep : closestMatch(events, draft, cfg);
@@ -227,7 +229,13 @@ export function localisePlace(draft, events, cfg) {
 export function resolveVehicle(draft, events, flights, cfg) {
   if (draft.vehicle) return draft.vehicle;
   const kind = draft.vehicleKind || null;
-  let cands = activeVehicles(events, flights, kind);
+  // a post that names its flight is about that flight's vehicles only (21 Dec: 'Liftoff of Starship Flight 16!' went to Ship 44)
+  let cands = activeVehicles(events, draft.flight ? flights.filter((f) => f === draft.flight) : flights, kind);
+  // a landing belongs to the one vehicle of that kind that has lifted off; without a kind ('caught!') it could be either stage
+  if (draft.type === "landing") {
+    const up = kind ? cands.filter((v) => events.some((e) => e.type === "launch" && e.vehicle === v && e.status === "done")) : [];
+    return up.length === 1 ? up[0] : null;
+  }
   const where = (v) => currentPlace(events, v);
   const from = draft.detail && draft.detail.from;
   if (from) cands = cands.filter((v) => where(v) === from);

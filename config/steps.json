@@ -1201,6 +1201,7 @@
       "confirmedStatuses": [
         "Go",
         "In Flight",
+        "Deployed",
         "Success",
         "Failure",
         "Partial Failure"
@@ -1220,6 +1221,7 @@
       ],
       "statusStates": {
         "In Flight": "live",
+        "Deployed": "live",
         "Hold": "hold",
         "Scrubbed": "scrubbed",
         "Success": "done",
@@ -1238,7 +1240,7 @@
       "countdownAtZero": "Launching",
       "elapsedStates": ["live", "done"],
       "elapsedTag": "T+",
-      "_elapsed": "From liftoff the chip counts up from the liftoff time (dates.mjs > liftoffTime: Launch Library's net once it says In Flight, else the launch on record) with a T+ tag, until the flight moves to the log (Bernardo, 19 Dec).",
+      "_elapsed": "From liftoff the chip counts up from the liftoff time (dates.mjs > liftoffTime: Launch Library's net once it is in liveFlight.liftoffStatuses, else the launch on record) with a T+ tag, until the flight moves to the log (Bernardo, 19 Dec).",
       "_countdown": "The chip counts down, as v1 did, when Launch Library gives an hour or better, the status is Go or TBC, and the launch is within countdownWithinDays (Bernardo, 18 Dec). The Date row then shows, so the date appears once. Confirmed (full dot) still needs status Go."
     },
     "watch": {
@@ -1588,8 +1590,10 @@
     "statuses": ["Go", "TBD", "TBC", "Hold"],
     "alert": "Launch Library took back Flight {flight} liftoff (now {status}, NET {net}). Liftoff record removed."
   },
+  "_liftoffStatuses": "Every Launch Library status that means it has lifted off. 21 Dec: 'Deployed' (payload out, 77 min after liftoff) was missing, so the T+ clock vanished and the date went back to NET mid-flight. A status added here also goes in dates.overviewRow.confirmedStatuses, dates.chip.statusStates and checker.json > pushes.dateChange.skipStatuses (a test checks all four).",
   "liftoffStatuses": [
       "In Flight",
+      "Deployed",
       "Success",
       "Failure",
       "Partial Failure"
