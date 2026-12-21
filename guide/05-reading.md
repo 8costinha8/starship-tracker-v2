@@ -58,7 +58,7 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 
 ## Merge (`mergeDraft()`): earliest first, best later
 - Same event = same type + same vehicle (or unnamed of the same kind) + within the type's time window + no conflicting detail (a 1-engine and a 6-engine static fire on the same day are TWO firings; v1 merged them and swallowed the big push).
-- Same-event windows are in `steps.json > merge.matchHours` (test steps 48 h); the closest match wins. A different engine count, place or flight phase (`detail.phase`: ascent, hot staging, ship in space…) is always a different event, so each phase keeps its own slot in the log card's photo story. Ids include place and status, and a clash gets `-2`. A closure's purpose counts only for an open step (`merge.closurePurposeNeedsOpenStep`).
+- Same-event windows are in `steps.json > merge.matchHours` (test steps 48 h); the closest match wins. A different engine count, place or flight phase (`detail.phase`: ascent, hot staging, ship in space…) is always a different event (so is a different launch state: `merge.sameDetail`, a go never joins a scrub), so each phase keeps its own slot in the log card's photo story. Ids include place and status, and a clash gets `-2`. A closure's purpose counts only for an open step (`merge.closurePurposeNeedsOpenStep`).
 - A backfill rebuild that lands on the same event keeps its first-seen stamps, so a re-run writes the same bytes.
 - On merge: add the source (dedupe by URL), raise the status if higher, take a more precise time, raise certainty if a confirmed source arrives, recompute the photo. The sentence never changes.
 

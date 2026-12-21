@@ -32,6 +32,7 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 ## 4. Current state (18 Dec, 20:30 UK)
 
+- 21 Dec: false "Flight 16 scrubbed" push at 20:15 UK. An NSF "60 minutes to launch" post (read correctly as go) was merged into the 20 Dec scrub, whose retry time was an hour away. Fixed with `steps.json > merge.sameDetail` (launch_status must have the same state). Data repaired by hand (384bd53): the scrub is back to 20 Dec, the go is its own event, the push entry is removed.
 - 19 Dec: PR 17 merged and live: booster Pad activity uses the vehicle's SpaceX roll-out photo (B24 now), new booster-on-pad fallback photo. B23's SpaceX post ("Super Heavy moved to the pad", no number) is not tied to B23 by the checker; a reading fix after Flight 16.
 
 **Working**
