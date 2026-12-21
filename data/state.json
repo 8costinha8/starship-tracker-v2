@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T17:00:14.713Z",
+ "lastRunAt": "2026-12-21T17:05:16.375Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135057253002547356",
+ "sinceId": "2135057931083350180",
  "health": {
-  "lastRun": "2026-12-21T17:00:14.713Z",
-  "lastRunMs": 31601,
-  "lastSuccess": "2026-12-21T17:00:14.713Z",
+  "lastRun": "2026-12-21T17:05:16.375Z",
+  "lastRunMs": 2221,
+  "lastSuccess": "2026-12-21T17:05:16.375Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T17:00:14.713Z",
+  "fetchedAt": "2026-12-21T17:05:16.375Z",
   "launches": [
    {
     "flight": 16,
@@ -322,6 +322,17 @@
      "type": "photo"
     }
    ],
+   "quoted": null
+  },
+  {
+   "id": "2135057931083350180",
+   "url": "https://x.com/NASASpaceflight/status/2135057931083350180",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And YT:\nhttps://t.co/yJJL6xg3lL",
+   "createdAt": "2026-12-21T17:00:52.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
    "quoted": null
   }
  ],
@@ -3197,7 +3208,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135057253002547356",
+  "all": "2135057931083350180",
   "Blobifie": "2135027611277701485",
   "elonmusk": "2134756778826990060"
  },
