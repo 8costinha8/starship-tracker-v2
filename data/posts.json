@@ -20294,6 +20294,27 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135142236375617696",
+   "url": "https://x.com/Blobifie/status/2135142236375617696",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Looks like we lost 4 pinned tiles and some of the steel wool tile things on the left aft flap https://t.co/OagrWknEqo https://t.co/01EBqiXngj\n\n@Blobifie: And theres the last starlink deployed!\n\nShip 43 has also passed the 1st abort gate and will remain in orbit for the next like 6 hours! https://t.co/qHnSaWUPLE https://t.co/4LMl23mm4m",
+   "createdAt": "2026-12-21T22:35:52.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGMZHAaMAE-9fQ.jpg",
+     "width": 1536,
+     "height": 825,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135140836912619865"
+   }
   }
  ]
 }

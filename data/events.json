@@ -15373,6 +15373,24 @@
      "factTier": "reported",
      "photoRank": 3,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135142236375617696",
+     "postedAt": "2026-12-21T22:35:52.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135140836912619865",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGMZHAaMAE-9fQ.jpg",
+       "width": 1536,
+       "height": 825,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -15386,7 +15404,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T22:30:15.636Z",
-   "updatedAt": "2026-12-21T22:35:17.650Z"
+   "updatedAt": "2026-12-21T22:40:28.989Z"
   },
   {
    "id": "ev_1ju1mgn",
