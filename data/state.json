@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T01:15:37.940Z",
+ "lastRunAt": "2026-12-21T01:40:13.830Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2134819664278462908",
+ "sinceId": "2134825989754810693",
  "health": {
-  "lastRun": "2026-12-21T01:15:37.940Z",
-  "lastRunMs": 12050,
-  "lastSuccess": "2026-12-21T01:15:37.940Z",
+  "lastRun": "2026-12-21T01:40:13.830Z",
+  "lastRunMs": 1367,
+  "lastSuccess": "2026-12-21T01:40:13.830Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T01:15:37.940Z",
+  "fetchedAt": "2026-12-21T01:40:13.830Z",
   "launches": [
    {
     "flight": 16,
@@ -217,7 +217,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-21T01:00:16.727Z",
+  "fetchedAt": "2026-12-21T01:30:25.797Z",
   "articles": [
    {
     "id": 41516,
@@ -397,6 +397,18 @@
    "text": "@thejackbeyer Thanks for understanding lol\n\n@thejackbeyer: @CSI_Starbase https://t.co/EoO7hI7dMh",
    "createdAt": "2026-12-20T23:46:29.000Z",
    "inReplyToUserId": "290710248",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2134825989754810693",
+   "url": "https://x.com/Blobifie/status/2134825989754810693",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@Kirby__283 @skylynyan Nah its so they can test the tiles\n\n@Kirby__283: @skylynyan @Blobifie Probably practicing refurbishment ops?",
+   "createdAt": "2026-12-21T01:39:13.000Z",
+   "inReplyToUserId": "770715132833837058",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3275,7 +3287,7 @@
  },
  "sinceIds": {
   "all": "2134819664278462908",
-  "Blobifie": "2134767906881937481",
+  "Blobifie": "2134825989754810693",
   "elonmusk": "2134756778826990060"
  },
  "lastRecapDay": "2026-12-20"
