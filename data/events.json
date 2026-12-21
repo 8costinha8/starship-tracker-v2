@@ -9469,6 +9469,52 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135146239989551193",
+     "postedAt": "2026-12-21T22:51:47.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135146239989551193",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGQIuYWQAAK-it.jpg",
+       "width": 943,
+       "height": 513,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135146275360415785",
+     "postedAt": "2026-12-21T22:51:55.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135141294397890811",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaGQGQNbYAA0RWc.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaGQHXPbkAApIH7.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaGQI84bUAAdQgT.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -9482,7 +9528,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-17T20:45:09.435Z",
-   "updatedAt": "2026-12-18T17:00:14.725Z",
+   "updatedAt": "2026-12-21T22:55:13.869Z",
    "versions": [
     {
      "changedAt": "2026-12-17T20:35:26.000Z",

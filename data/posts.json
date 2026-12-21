@@ -20333,6 +20333,57 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135146239989551193",
+   "url": "https://x.com/TrackingTheSB/status/2135146239989551193",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 23 has been lowered onto the launch mount and the BQDs have been connected.\n\n📸NSF | Starbase Live | https://t.co/PX4wBcoGos\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/0xYSFbfM1X",
+   "createdAt": "2026-12-21T22:51:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGQIuYWQAAK-it.jpg",
+     "width": 943,
+     "height": 513,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135146275360415785",
+   "url": "https://x.com/Blobifie/status/2135146275360415785",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Both BQDs have been connected and the booster is being safed!! https://t.co/B3IKS0XqIQ https://t.co/VILkIIIT86\n\n@Blobifie: Just over 1 hour after launch and booster 23 is secured on the OLM!! https://t.co/6ei0xJISF2 https://t.co/WXCuCsYwSd",
+   "createdAt": "2026-12-21T22:51:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGQGQNbYAA0RWc.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGQHXPbkAApIH7.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGQI84bUAAdQgT.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135141294397890811"
+   }
   }
  ]
 }

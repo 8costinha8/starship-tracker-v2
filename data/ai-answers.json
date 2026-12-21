@@ -25799,6 +25799,76 @@
      "phase": null
     }
    ]
+  },
+  "2135146239989551193": {
+   "v": 1,
+   "at": "2026-12-21T22:55:13.869Z",
+   "drafts": [
+    {
+     "post": "2135146239989551193",
+     "photoOfThis": true,
+     "vehicle": "B23",
+     "vehicleKind": "booster",
+     "type": "to_pad",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-21T22:51:47.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135146275360415785": {
+   "v": 1,
+   "at": "2026-12-21T22:55:13.869Z",
+   "drafts": [
+    {
+     "post": "2135146275360415785",
+     "photoOfThis": true,
+     "vehicle": "B23",
+     "vehicleKind": "booster",
+     "type": "to_pad",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-21T22:51:55.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
