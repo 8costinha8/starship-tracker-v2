@@ -19,6 +19,7 @@ import { autoFlown } from "../core/autolog.mjs";
 import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
 import { deliver, deliverEarly } from "./deliver.mjs";
+import { dateNews } from "../core/datenews.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
 import { seedAnswers, visibleLines, diffVisible } from "./answers.mjs";
@@ -78,6 +79,7 @@ export async function runChecker(o) {
       await refreshVehicles(st, feeds, nextFlights).catch((e) => notes.push("Launch Library vehicles: " + e.message));
       llAssignments(d.events, st.ll2 && st.ll2.launches, nextFlights, now); // before the posts: unnamed ones can then find their vehicle
       if (feeds.launchWindow) await refreshTimeline(st, feeds, nextFlights[0]).catch((e) => notes.push("Launch Library timeline: " + e.message));
+      launchDateNews(d, st, nextFlights[0], cfg, now, seeding || dryRun || bump, usage); // a new date or time from Launch Library: one push
       const lifted = mergeLiftoff(d, st.ll2 && st.ll2.launches, ctx); // Launch Library says it lifted off: 'Liftoff!' even if X fails below
       if (lifted && cfg.checker.pushes.earlyLiftoff && !dryRun && !bump && !seeding) { // sent and saved now, before X and the AI
         const save = async (msg) => { writeData(dataDir, d); return commit(msg); };
@@ -167,4 +169,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 function launchNetOf(st, flight) {
   const l = ((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight);
   return (l && l.net) || null;
+}
+
+/** Launch date pushes: compares the next flight's Launch Library date with the last one told (state.dateNews). */
+function launchDateNews(d, st, flight, cfg, now, quiet, usage) {
+  const l = ((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight) || null;
+  const r = dateNews(l, st.dateNews, cfg, st.ll2 && st.ll2.fetchedAt, quiet);
+  if (r.memo) st.dateNews = r.memo;
+  if (!r.push) return;
+  const { kind, ...p } = r.push;
+  d.pushes.pushes.push({ eventId: null, news: "launch_date|" + flight, type: "launch_date", flight, status: "done", rev: 0, ...p, at: now, sent: false, note: "Launch Library " + kind });
+  usage.pushesRecorded++;
 }
