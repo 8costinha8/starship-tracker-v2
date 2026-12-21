@@ -23,7 +23,15 @@
     },
     {
      "id": "climbing",
-     "photo": null
+     "photo": {
+      "url": "https://pbs.twimg.com/amplify_video_thumb/2135124185110269952/img/HtxPjvbSoVTNcnRd.jpg",
+      "rank": 1,
+      "postedAt": "2026-12-21T21:24:26.000Z",
+      "credit": "SpaceX",
+      "creditUrl": "https://x.com/SpaceX/status/2135124257197773185",
+      "width": 3840,
+      "height": 2160
+     }
     },
     {
      "id": "hot_staging",
@@ -32,13 +40,13 @@
     {
      "id": "booster_return",
      "photo": {
-      "url": "https://pbs.twimg.com/media/HaF7aT9XEAAIsaM.jpg",
-      "rank": 3,
-      "postedAt": "2026-12-21T21:21:00.000Z",
-      "credit": "LabPadre",
-      "creditUrl": "https://x.com/LabPadre/status/2135123392638353764",
-      "width": 1920,
-      "height": 1080
+      "url": "https://pbs.twimg.com/amplify_video_thumb/2135123404650938368/img/QfFcSIbDT3CslVjh.jpg",
+      "rank": 2,
+      "postedAt": "2026-12-21T21:21:10.000Z",
+      "credit": "NASASpaceflight",
+      "creditUrl": "https://x.com/NASASpaceflight/status/2135123436489891973",
+      "width": 1168,
+      "height": 652
      }
     },
     {

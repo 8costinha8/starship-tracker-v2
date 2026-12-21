@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:21:18.876Z",
+ "lastRunAt": "2026-12-21T21:25:13.607Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135123392638353764",
+ "sinceId": "2135124257197773185",
  "health": {
-  "lastRun": "2026-12-21T21:21:18.876Z",
-  "lastRunMs": 15670,
-  "lastSuccess": "2026-12-21T21:21:18.876Z",
+  "lastRun": "2026-12-21T21:25:13.607Z",
+  "lastRunMs": 18781,
+  "lastSuccess": "2026-12-21T21:25:13.607Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T21:19:12.993Z",
+  "fetchedAt": "2026-12-21T21:25:13.607Z",
   "launches": [
    {
     "flight": 16,
@@ -391,6 +391,25 @@
      "height": 1080,
      "type": "video",
      "video": "https://video.twimg.com/amplify_video/2135122401377796096/vid/avc1/1280x720/QEC5Qflf5bzJJ_T8.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135124170900226548",
+   "url": "https://x.com/CSI_Starbase/status/2135124170900226548",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "A good look at the forward heat shield after hot staging. Looks pretty toasty!  \n\nGoing to be interesting to see how many launches this can handle without refurbishment https://t.co/2Fgztx2f7L",
+   "createdAt": "2026-12-21T21:24:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135123922878423040/img/GzJjU25uPREHaPU5.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135123922878423040/vid/avc1/1280x720/hhB036DgjtGH5AhL.mp4"
     }
    ],
    "quoted": null
@@ -3268,9 +3287,9 @@
   ]
  },
  "sinceIds": {
-  "all": "2135123392638353764",
-  "Blobifie": "2135123356148187344",
-  "elonmusk": "2135120199313657889"
+  "all": "2135124257197773185",
+  "Blobifie": "2135123591385727076",
+  "elonmusk": "2135124215925707195"
  },
  "lastRecapDay": "2026-12-21",
  "dateNews": {

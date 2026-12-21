@@ -14788,12 +14788,13 @@
    "vehicleKind": "booster",
    "type": "landing",
    "status": "done",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-21T21:21:00.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "result": "caught"
+    "result": "caught",
+    "notable": true
    },
    "certainty": "reported",
    "sources": [
@@ -14814,13 +14815,107 @@
      "factTier": "reported",
      "photoRank": 3,
      "status": "done"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135123436489891973",
+     "postedAt": "2026-12-21T21:21:10.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135123436489891973",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135123404650938368/img/QfFcSIbDT3CslVjh.jpg",
+       "width": 1168,
+       "height": 652,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135123404650938368/vid/avc1/1168x652/kLCjM87LG95i2mDZ.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "done"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135123404650938368/img/QfFcSIbDT3CslVjh.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-21T21:21:10.000Z",
+    "credit": "NASASpaceflight",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2135123436489891973",
+    "width": 1168,
+    "height": 652
+   },
    "photoLock": false,
    "createdAt": "2026-12-21T21:21:18.876Z",
-   "updatedAt": "2026-12-21T21:21:18.876Z",
+   "updatedAt": "2026-12-21T21:25:13.607Z",
    "round": 1
+  },
+  {
+   "id": "ev_1k0mzk7",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-21T21:23:26.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "ascent"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135124004532801765",
+     "postedAt": "2026-12-21T21:23:26.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135124004532801765",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135123927424815104/img/svYuOo8TWUmKImSa.jpg",
+       "width": 1168,
+       "height": 652,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135123927424815104/vid/avc1/1168x652/KQBERIZ_n79FIFO-.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "done"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135124257197773185",
+     "postedAt": "2026-12-21T21:24:26.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135124257197773185",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135124185110269952/img/HtxPjvbSoVTNcnRd.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135124185110269952/vid/avc1/1280x720/UrnoXpQz-umm0xGU.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "done"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135124185110269952/img/HtxPjvbSoVTNcnRd.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-21T21:24:26.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2135124257197773185",
+    "width": 3840,
+    "height": 2160
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-21T21:25:13.607Z",
+   "updatedAt": "2026-12-21T21:25:13.607Z"
   }
  ]
 }
