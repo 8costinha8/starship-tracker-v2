@@ -20032,6 +20032,25 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135133295889576155"
    }
+  },
+  {
+   "id": "2135135995284853071",
+   "url": "https://x.com/efraser77/status/2135135995284853071",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "A wasp decided it wanted to be part of the show, but here's my remote track of Booster 23 getting caught. Ship 43 is now in orbit, currently deploying @Starlink satellites.\n\n🎥: https://t.co/NUdgHDC6Os\n\n@NASASpaceflight https://t.co/UVEc6UO408",
+   "createdAt": "2026-12-21T22:11:04.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135135479695831040/img/1oR-9QCFEAecrrV0.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135135479695831040/vid/avc1/1280x720/OSUGb_cBYn35WQdB.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
