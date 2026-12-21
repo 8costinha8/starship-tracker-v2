@@ -13259,7 +13259,7 @@
    "vehicleKind": null,
    "type": "tanking_test",
    "status": "happening",
-   "place": null,
+   "place": "pad_2",
    "at": "2026-12-20T21:33:53.000Z",
    "atPrecision": "minute",
    "flight": 16,
@@ -13312,6 +13312,24 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135117743645130858",
+     "postedAt": "2026-12-21T20:58:33.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135117743645130858",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF2O__WUAAHR8K.jpg",
+       "width": 220,
+       "height": 378,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -13325,7 +13343,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-20T21:35:13.742Z",
-   "updatedAt": "2026-12-21T20:40:15.991Z",
+   "updatedAt": "2026-12-21T21:00:12.543Z",
    "versions": [
     {
      "changedAt": "2026-12-20T21:33:53.000Z",

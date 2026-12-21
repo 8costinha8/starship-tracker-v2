@@ -18481,6 +18481,43 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135117579429765440",
+   "url": "https://x.com/RGVaerialphotos/status/2135117579429765440",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "T-12min https://t.co/5KrbjyrxOu",
+   "createdAt": "2026-12-21T20:57:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135117530595201024/img/M234_532wgkc5Sjl.jpg",
+     "width": 2796,
+     "height": 1290,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135117530595201024/vid/avc1/1560x720/eBZeTfkuoNAqpC_f.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135117743645130858",
+   "url": "https://x.com/TrackingTheSB/status/2135117743645130858",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 23’s liquid oxygen (LOX) tank has a visible frost line meaning all four main tanks aboard the Flight 16 stack are actively being loaded.\n\nFollow Our Journey: https://t.co/b1ZNQAwPwk\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/SlgD3TeiXP",
+   "createdAt": "2026-12-21T20:58:33.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF2O__WUAAHR8K.jpg",
+     "width": 220,
+     "height": 378,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
