@@ -952,6 +952,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-21T18:20:13.899Z"
+  },
+  {
+   "eventId": "ev_1fhd1tf",
+   "news": "cryo|S43|16|",
+   "type": "cryo",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "❄️ Cryo tests · Flight 16",
+   "body": "Ship 43 is in a cryo test at Pad 2",
+   "link": "#/road/16/S43",
+   "at": "2026-12-21T20:50:15.044Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-21T20:50:15.044Z"
   }
  ]
 }

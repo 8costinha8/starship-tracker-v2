@@ -18405,6 +18405,24 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135115265235136649",
+   "url": "https://x.com/TrackingTheSB/status/2135115265235136649",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Both of Ship 43’s propellant tanks have frost lines.\n\nFollow Our Journey: https://t.co/b1ZNQAwPwk\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/cdODpMKuOG",
+   "createdAt": "2026-12-21T20:48:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaFzuHoXQAAsrEe.jpg",
+     "width": 242,
+     "height": 346,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
