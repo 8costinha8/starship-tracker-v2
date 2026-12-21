@@ -1,3 +1,51 @@
 {
- "flights": []
+ "flights": [],
+ "stories": {
+  "16": {
+   "flight": 16,
+   "liftoffAt": "2026-12-21T21:13:56.000Z",
+   "slots": [
+    {
+     "id": "rollout",
+     "photo": {
+      "url": "https://pbs.twimg.com/media/HZzlVD3XsAEu77L.jpg",
+      "rank": 2,
+      "postedAt": "2026-12-18T09:07:30.000Z",
+      "credit": "colleenadastra",
+      "creditUrl": "https://x.com/colleenadastra/status/2133833198329270549",
+      "width": 4096,
+      "height": 2305
+     }
+    },
+    {
+     "id": "liftoff",
+     "photo": null
+    },
+    {
+     "id": "climbing",
+     "photo": null
+    },
+    {
+     "id": "hot_staging",
+     "photo": null
+    },
+    {
+     "id": "booster_return",
+     "photo": null
+    },
+    {
+     "id": "ship_in_space",
+     "photo": null
+    },
+    {
+     "id": "reentry",
+     "photo": null
+    },
+    {
+     "id": "landing",
+     "photo": null
+    }
+   ]
+  }
+ }
 }

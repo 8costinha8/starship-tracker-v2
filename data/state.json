@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:18:15.566Z",
+ "lastRunAt": "2026-12-21T21:19:12.993Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135122586644189635",
+ "sinceId": "2135122769138303100",
  "health": {
-  "lastRun": "2026-12-21T21:18:15.566Z",
-  "lastRunMs": 16263,
-  "lastSuccess": "2026-12-21T21:18:15.566Z",
+  "lastRun": "2026-12-21T21:19:12.993Z",
+  "lastRunMs": 14105,
+  "lastSuccess": "2026-12-21T21:19:12.993Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T21:14:19.252Z",
+  "fetchedAt": "2026-12-21T21:19:12.993Z",
   "launches": [
    {
     "flight": 16,
@@ -180,9 +180,9 @@
      }
     ],
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-    "net": "2026-12-21T21:10:35Z",
+    "net": "2026-12-21T21:13:56Z",
     "precision": "second",
-    "status": "Go",
+    "status": "In Flight",
     "version": "V3",
     "pad": "Orbital Launch Pad 2",
     "location": "SpaceX Starbase, TX, USA",
@@ -3268,8 +3268,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135122586644189635",
-  "Blobifie": "2135122547851301153",
+  "all": "2135122769138303100",
+  "Blobifie": "2135122756404674811",
   "elonmusk": "2135120199313657889"
  },
  "lastRecapDay": "2026-12-21",

@@ -19087,6 +19087,63 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135122727686054201",
+   "url": "https://x.com/TrackingTheSB/status/2135122727686054201",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 23’s boostback burn has ended and SpaceX has confirmed they are GO for booster catch!\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/S0LO4zApvX",
+   "createdAt": "2026-12-21T21:18:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6y3aXcAAMV8X.png",
+     "width": 597,
+     "height": 504,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135122756404674811",
+   "url": "https://x.com/Blobifie/status/2135122756404674811",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "GO FOR BOOSTER RETURN!! https://t.co/BVIcfzvdEQ https://t.co/lZEDnnPLPZ\n\n@Blobifie: Boostback burn shutdown!!\n\nHopefully we have a booster heading home!! https://t.co/W1aLgPZRfg https://t.co/dT7X0oAKAn",
+   "createdAt": "2026-12-21T21:18:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6zzsaYAAIOXx.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135122547851301153"
+   }
+  },
+  {
+   "id": "2135122769138303100",
+   "url": "https://x.com/LabPadre/status/2135122769138303100",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "T+00:03:02 Booster 23 has completed its boostback burn and a GO for Catch has been called. The Booster is now attempting to be catched by the Chopsticks at the launch site. https://t.co/9rzIu80ANV",
+   "createdAt": "2026-12-21T21:18:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF62C-W4AEhTmU.jpg",
+     "width": 1330,
+     "height": 750,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
