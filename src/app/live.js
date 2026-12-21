@@ -30,6 +30,8 @@ export function agoText(iso, now) {
 /** Main link of a record card: the photo's own post, else the first (earliest) source. */
 export const mainSource = core.mainSource;
 export const countdownChip = (ll2, now, liftoff) => core.countdownChip(ll2, cfg, now, liftoff);
+/** The clock counts up from liftoff (T+), so the flight is on. */
+export const isElapsedChip = (chip) => chip.tag === cfg.raw.steps.dates.chip.elapsedTag;
 export const watchBadge = (ll2, now, liftoff, home, vids, webcastLive) => core.watchBadge(ll2, cfg, now, liftoff, home, vids, webcastLive);
 export const isX = (url) => /^https?:\/\/(x|twitter)\.com\//i.test(url || "");
 
