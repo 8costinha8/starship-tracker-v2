@@ -1031,8 +1031,9 @@
         "what"
       ],
       "push": {
+        "_about": "Silent (21 Dec): pad work never pushed before, as its '{task}' was never filled in for pushes; kept silent now that it is.",
         "happening": "silent",
-        "done": "normal"
+        "done": "silent"
       },
       "wording": {
         "done": "{task} at {place}"
@@ -1470,6 +1471,17 @@
     ],
     "reportedMin": 2,
     "correctionTitle": "Correction · {title}"
+  },
+  "pushWho": {
+    "_about": "21 Dec: every vehicle push says who it is about. A step, or a type listed here, names its vehicle ('Booster 24: Back at Gigabay for engine work'); with no vehicle the title names the flight ('Stacking · Flight 16'); with neither it is not sent. A body that already names the vehicle is left as it is.",
+    "types": [
+      "move",
+      "return_for_work",
+      "scrapped",
+      "retired",
+      "lost_on_ground"
+    ],
+    "vehicle": "{vehicle}: {body}"
   },
   "pushDedupe": {
     "_about": "One push per piece of news, however many events or sources tell it (push.mjs newsKey). News is matched on meaning: the same group, vehicle and the fields below. Within windowHours, a push is skipped when the same news already went out at the same or a higher status, or when the exact same sentence was already sent. In a group with quietArrivalHours, the arrival ('done') is silent when its 'on the move' push went out less than that many hours before. Types not listed are their own group. A correction (rev) of the same event is still news. The 08:45 recap lists each piece of news once, by its latest sentence.",

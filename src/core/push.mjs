@@ -4,6 +4,7 @@ import { configuredPushLevel, statusRank, wordingOf, milestoneOf, purposeOf } fr
 import { hoursBetween, vehicleName, fill, relativeWhen, londonParts, londonToUtc, shortDate } from "./util.mjs";
 import { stepSentence } from "./steps.mjs";
 import { trustedResult } from "./live.mjs";
+import { recordText } from "./wording.mjs";
 
 const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancelled: 12 };
 
@@ -94,7 +95,16 @@ function applyRules(level, prev, ev, cfg) {
 /** A push body is sendable only when every slot was filled: no '{task}' left, no blank where a name or place goes. */
 export function complete(body) {
   const b = String(body || "");
-  return b.trim().length > 0 && !/\{\w+\}/.test(b) && !/\s{2}/.test(b) && b === b.trim() && !/^:/.test(b);
+  return b.trim().length > 0 && !/\{\w+\}/.test(b) && !/\s{2}/.test(b) && b === b.trim() && !/^:/.test(b) && !/\b[a-z]+_[a-z_]+\b/.test(b); // no raw id like engine_work
+}
+
+/** Every vehicle push says who it is about (steps.json > pushWho): its vehicle, else its flight (in the title), else nothing is sent. */
+function namesWho(body, ev, cfg) {
+  const W = cfg.raw.steps.pushWho;
+  if (!W || !body || !(cfg.stepById[ev.type] || W.types.includes(ev.type))) return body;
+  const vehicle = ev.vehicle ? vehicleName(ev.vehicle) : "";
+  if (vehicle) return body.includes(vehicle) ? body : fill(W.vehicle, { vehicle, body });
+  return ev.flight != null ? body : ""; // the title names the flight; nobody named at all: never send it
 }
 
 /** Title like v1: '💥 Static fires · Flight 16'. Body is a fixed wording pattern. */
@@ -104,15 +114,16 @@ export function pushText(ev, cfg, now) {
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
-  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: ev.at ? relativeWhen(ev.at, now) : "", purpose: purposeOf(cfg, d.forStep), what: d.what || "", reason: d.reason || "", date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
+  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: ev.at ? relativeWhen(ev.at, now) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
   let tpl = (ev.rev && w.moved) || w[ev.status] || w.done || "";
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
   const link = ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates";
   const pushTpl = w["push" + ev.status[0].toUpperCase() + ev.status.slice(1)]; // a push-only sentence (live flight alerts)
   if (pushTpl) return { title, body: fill(pushTpl, vars), link };
-  let body = fill(tpl, vars);
+  const def = cfg.eventTypes[ev.type] || {};
+  let body = def.layer === "record" ? recordText(def, ev, cfg, { now }) : fill(tpl, vars); // record ids (reason, task) become their config words
   if (cfg.stepById[ev.type] && (ev.status === "done" || ev.status === "aborted")) body = stepSentence(ev, ev.round || 1, cfg);
-  if (ev.vehicle && cfg.stepById[ev.type] && ev.status !== "happening" && ev.status !== "planned" && !body.startsWith(vars.vehicle)) body = `${vars.vehicle}: ${body}`;
+  body = namesWho(body, ev, cfg);
   const corrected = ev.rev && cfg.stepById[ev.type] && (cfg.stepById[ev.type].newerValueWins || []).length;
   return { title: corrected ? fill(cfg.raw.steps.pushTrust.correctionTitle, { title }) : title, body, link };
 }
