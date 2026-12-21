@@ -20384,6 +20384,36 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135141294397890811"
    }
+  },
+  {
+   "id": "2135147182345081316",
+   "url": "https://x.com/VickiCocks15/status/2135147182345081316",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The BQDs have reconnected to Booster 23 while the Pad is declared safe for the BTR to return for Booster removal.\n@LabPadre https://t.co/4aMLrpC4Lk",
+   "createdAt": "2026-12-21T22:55:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135146956573798401/img/3LbNie5vk1kKCRdP.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135146956573798401/vid/avc1/1280x720/F9gH1c-g4GofIank.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135148038163190229",
+   "url": "https://x.com/elonmusk/status/2135148038163190229",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "What make catching both Starship and its booster so profoundly important is that full reusability is the fundamental breakthrough necessary for humanity to become a multiplanet species",
+   "createdAt": "2026-12-21T22:58:56.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }

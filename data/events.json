@@ -15507,12 +15507,31 @@
      "factTier": "reported",
      "photoRank": 3,
      "status": "done"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135147182345081316",
+     "postedAt": "2026-12-21T22:55:32.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135147182345081316",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135146956573798401/img/3LbNie5vk1kKCRdP.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135146956573798401/vid/avc1/1280x720/F9gH1c-g4GofIank.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-21T22:50:14.038Z",
-   "updatedAt": "2026-12-21T22:50:14.038Z"
+   "updatedAt": "2026-12-21T23:00:13.391Z"
   }
  ]
 }
