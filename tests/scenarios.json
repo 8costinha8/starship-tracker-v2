@@ -13723,7 +13723,7 @@
           "airspace"
         ],
         "text": "Starship fully stacked on Pad 2",
-        "history": 2,
+        "history": 3,
         "photoUrl": "images/standard/stack-general.jpg"
       }
     },
@@ -13816,7 +13816,7 @@
           "airspace"
         ],
         "text": "Starship fully stacked on Pad 2",
-        "history": 2,
+        "history": 3,
         "photoUrl": "images/standard/stack-general.jpg"
       }
     },
@@ -16136,7 +16136,7 @@
       }
     },
     {
-      "name": "general: the full stack is the Pad activity card's final form; newer pad tests go under earlier updates, launch-day chores never show, and it ends only if the ship leaves the pad before launch",
+      "name": "general: the full stack is the Pad activity card's final form; the ship's stacking stays as its own earlier update, newer pad tests go there too, launch-day chores never show, and it ends only if the ship leaves the pad before launch",
       "fn": "padCardStages",
       "use": [
         "fleet",
@@ -16702,6 +16702,7 @@
             "images/standard/stack-general.jpg",
             [
               "Chopstick test at Pad 2",
+              "Ship 43: Stacked on Pad 2",
               "Booster 23: Stacked on Pad 2",
               "Deluge test at Pad 2"
             ]
@@ -16720,6 +16721,7 @@
             "images/standard/stack-general.jpg",
             [
               "Chopstick test at Pad 2",
+              "Ship 43: Stacked on Pad 2",
               "Booster 23: Stacked on Pad 2",
               "Deluge test at Pad 2"
             ]
@@ -16729,6 +16731,7 @@
             "images/standard/stack-general.jpg",
             [
               "Detonation suppression test at Pad 2",
+              "Ship 43: Stacked on Pad 2",
               "Booster 23: Stacked on Pad 2",
               "Deluge test at Pad 2"
             ]
