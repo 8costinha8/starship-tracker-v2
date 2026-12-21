@@ -49,8 +49,11 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const shortDate = (iso) => { const p = londonParts(iso); return `${p.d} ${MONTHS[p.mo - 1]}`; };
 export const monthName = (iso) => MONTHS_LONG[new Date(iso).getUTCMonth()];
-/** 'today' / 'tonight' / 'tomorrow' / 'on 11 Dec' relative to now, in London time. */
-export function relativeWhen(iso, now) {
+/** A history row's day: '11 Dec', or just 'Jan' when the post named only the month (it never becomes the 1st). */
+export const dayLabel = (iso, prec) => (prec === "month" ? MONTHS[new Date(iso).getUTCMonth()] : shortDate(iso));
+/** 'today' / 'tonight' / 'tomorrow' / 'on 11 Dec' relative to now, in London time; 'in January' when only the month is known. */
+export function relativeWhen(iso, now, prec = null) {
+  if (prec === "month") return `in ${monthName(iso)}`;
   const a = londonParts(iso), n = londonParts(now);
   const dayA = Date.UTC(a.y, a.mo - 1, a.d), dayN = Date.UTC(n.y, n.mo - 1, n.d);
   const days = Math.round((dayA - dayN) / 864e5);

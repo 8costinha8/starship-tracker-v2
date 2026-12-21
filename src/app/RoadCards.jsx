@@ -1,7 +1,7 @@
 import React from "react";
 import { asset } from "./format.js";
 import { milestoneVars, milestoneRow, reduceMotion } from "./theme.js";
-import { T, fill, whenText, ukTime, shortDate, mainSource, isX } from "./live.js";
+import { T, fill, whenText, ukTime, dayLabel, mainSource, isX } from "./live.js";
 import avatars from "../../public/icons/avatars/index.json";
 
 /** Photo rules (14 Dec): a small logo badge of the photo's credited source, bottom-right; never its name. Unknown -> initial. */
@@ -39,7 +39,7 @@ export function cardTap(e) {
  * and an arrow; the whole row opens its post. Time only when known (hour/minute); a row with no time on record keeps its pattern line. Rows end without a full stop, like the timeline lines. */
 function HistRow({ h }) {
   const timed = h.at && h.text, body = timed ? <>
-    <span className="bu-when"><b>{shortDate(h.at)}</b>{["hour", "minute"].includes(h.prec || "minute") && <i>{ukTime(h.at)}</i>}</span>
+    <span className="bu-when"><b>{dayLabel(h.at, h.prec)}</b>{["hour", "minute"].includes(h.prec || "minute") && <i>{ukTime(h.at)}</i>}</span>
     <span className="bu-text">{h.text.replace(/\.$/, "")}</span></> : <span className="bu-text bu-only">{h.line}</span>;
   return <li className={"bu-row" + (timed ? "" : " bu-untimed")}>{h.url
     ? <a href={h.url} target="_blank" rel="noopener noreferrer" aria-label={(h.line || h.text) + ", " + (isX(h.url) ? T.viewOnX : T.viewSource)}>{body}<span className="bu-go">{LINK}</span></a>
