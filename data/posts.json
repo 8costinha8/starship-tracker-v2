@@ -18016,6 +18016,17 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135076938876108819",
+   "url": "https://x.com/NASASpaceflight/status/2135076938876108819",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Moving T-0 10 mins to the right.",
+   "createdAt": "2026-12-21T18:16:24.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
+   "quoted": null
   }
  ]
 }
