@@ -14464,7 +14464,7 @@
     {
       "name": "guards: liftoff near T-0 is merged",
       "fn": "guardCases",
-      "now": "2026-12-20T20:50:00Z",
+      "now": "2026-12-20T21:01:00Z",
       "input": {
         "lastFlownFlight": 15,
         "launchNet": "2026-12-20T21:01:29Z",
@@ -14474,7 +14474,7 @@
             "status": "happening",
             "flight": 16,
             "place": "pad_2",
-            "at": "2026-12-20T20:49:00Z"
+            "at": "2026-12-20T21:01:00Z"
           }
         ]
       },
@@ -15669,6 +15669,227 @@
           true,
           false
         ]
+      }
+    },
+    {
+      "name": "push: on launch night only launch news goes out, and a scrub only when trusted (frost on the tanks pushed a cryo test, 21 Dec)",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-21T20:50:15Z",
+            "prev": null,
+            "ev": {
+              "id": "c",
+              "type": "cryo",
+              "status": "happening",
+              "at": "2026-12-21T20:48:42Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ],
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "place": "pad_2"
+            },
+            "launchNet": "2026-12-21T21:10:35Z"
+          },
+          {
+            "now": "2026-12-21T20:50:15Z",
+            "prev": null,
+            "ev": {
+              "id": "s",
+              "type": "launch_status",
+              "status": "happening",
+              "at": "2026-12-21T20:48:42Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {
+                "state": "scrub"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ]
+            },
+            "launchNet": "2026-12-21T21:10:35Z"
+          },
+          {
+            "now": "2026-12-21T20:50:15Z",
+            "prev": {
+              "id": "s",
+              "type": "launch_status",
+              "status": "happening",
+              "at": "2026-12-21T20:48:42Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {
+                "state": "scrub"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ]
+            },
+            "ev": {
+              "id": "s",
+              "type": "launch_status",
+              "status": "happening",
+              "at": "2026-12-21T20:48:42Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {
+                "state": "scrub"
+              },
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                },
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/1",
+                  "factTier": "confirmed",
+                  "status": "planned"
+                }
+              ]
+            },
+            "launchNet": "2026-12-21T21:10:35Z"
+          },
+          {
+            "now": "2026-12-21T21:12:00Z",
+            "prev": null,
+            "ev": {
+              "id": "l",
+              "type": "launch",
+              "status": "happening",
+              "at": "2026-12-21T21:11:00Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ],
+              "vehicle": "S43",
+              "vehicleKind": "ship"
+            },
+            "launchNet": "2026-12-21T21:10:35Z"
+          },
+          {
+            "now": "2026-12-21T21:12:00Z",
+            "prev": {
+              "id": "l",
+              "type": "launch",
+              "status": "happening",
+              "at": "2026-12-21T21:11:00Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ],
+              "vehicle": "S43",
+              "vehicleKind": "ship"
+            },
+            "ev": {
+              "id": "l",
+              "type": "launch",
+              "status": "done",
+              "at": "2026-12-21T21:11:00Z",
+              "flight": 16,
+              "certainty": "confirmed",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                },
+                {
+                  "handle": "LaunchLibrary",
+                  "url": "https://x.com/LaunchLibrary/status/1",
+                  "factTier": "confirmed",
+                  "status": "done"
+                }
+              ],
+              "vehicle": "S43",
+              "vehicleKind": "ship"
+            },
+            "launchNet": "2026-12-21T21:10:35Z"
+          }
+        ]
+      },
+      "expect": {
+        "nullAt": [
+          0,
+          1,
+          4
+        ],
+        "count": 2
+      }
+    },
+    {
+      "name": "push: outside launch night a cryo test still pushes",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-21T20:50:15Z",
+            "prev": null,
+            "ev": {
+              "id": "c",
+              "type": "cryo",
+              "status": "happening",
+              "at": "2026-12-21T20:48:42Z",
+              "flight": 16,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ],
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "place": "pad_2"
+            },
+            "launchNet": "2026-12-23T21:00:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "count": 1
       }
     }
   ]

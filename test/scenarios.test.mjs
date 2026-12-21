@@ -153,7 +153,7 @@ const RUN = {
   pushSequence: (sc) => {
     const log = [];
     const got = sc.input.steps.map((s) => {
-      const ev = norm(s.ev), p = core.pushDecision(s.prev && norm(s.prev), ev, cfg, { now: s.now, pushLog: log, ...(s.events ? { events: s.events.map(norm) } : {}) });
+      const ev = norm(s.ev), p = core.pushDecision(s.prev && norm(s.prev), ev, cfg, { now: s.now, pushLog: log, launchNet: s.launchNet, ...(s.events ? { events: s.events.map(norm) } : {}) });
       if (p) log.push(core.pushLogEntry(ev, p, s.now, cfg));
       return p ? p.title + " | " + p.body : null;
     });

@@ -101,7 +101,7 @@ export function mergeLiftoff(d, ll2Launches, ctx) {
 function recordPushes(d, touched, firstPrev, ctx) {
   const { cfg, now } = ctx, s = ctx.stats;
   for (const [id, ev] of touched) {
-    const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding, events: d.events });
+    const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding, events: d.events, launchNet: ctx.launchNet });
     if (p) { d.pushes.pushes.push(pushLogEntry(ev, p, now, cfg)); s.pushesRecorded++; }
     const item = photoReviewItem(ev, cfg, now);
     d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);
