@@ -64,7 +64,7 @@
       "minMinutes": 1,
       "calmHours": 3,
       "level": "big",
-      "skipStatuses": ["In Flight", "Success", "Failure", "Partial Failure"],
+      "skipStatuses": ["In Flight", "Deployed", "Success", "Failure", "Partial Failure"],
       "title": "{icon} {label} · Flight {flight}",
       "link": "#/road/{flight}",
       "text": {
