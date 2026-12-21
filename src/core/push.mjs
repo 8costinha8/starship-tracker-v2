@@ -92,10 +92,14 @@ function quotesOldNews(ev, cfg, ctx) {
   return own.length > 0 && own.every((s) => s.creditUrl && s.creditUrl !== s.url && told(s.creditUrl));
 }
 
-/** steps.json > launchNight, while now is inside its hours around Launch Library's NET for the next flight; else null. */
+/** steps.json > launchNight, while now is inside its hours around Launch Library's NET for the next flight, or around the ship's return
+ * (the 1-minute windows named in shipWindows, data/fast.json); else null. */
 function launchNight(cfg, ctx) {
   const N = cfg.raw.steps.launchNight;
-  if (!N || !N.enabled || !ctx.launchNet) return null;
+  if (!N || !N.enabled) return null;
+  const near = (w) => N.shipWindows.includes(w.id) && hoursBetween(ctx.now, w.from) <= N.shipHours && hoursBetween(w.to, ctx.now) <= N.shipHours;
+  if ((ctx.windows || []).some(near)) return N;
+  if (!ctx.launchNet) return null;
   const h = hoursBetween(ctx.now, ctx.launchNet); // hours still to go
   return h <= N.fromHours && h >= -N.toHours ? N : null;
 }

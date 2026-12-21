@@ -1,4 +1,5 @@
 // How often the checker runs. Ported from v1 scripts/checker-cadence.js (pure, never throws). Numbers: config/checker.json > cadence.
+import { trustedResult } from "./live.mjs";
 import { hoursBetween } from "./util.mjs";
 
 const MIN = 60000;
@@ -39,7 +40,7 @@ export function cadenceInputs(events, ll2Launches, flight, now, cfg) {
   const l = (ll2Launches || []).find((x) => x.flight === flight);
   const t0 = l && ["day", "hour", "minute", "second"].includes(l.precision) ? l.net : null;
   const lift = events.filter((e) => e.type === "launch" && e.flight === flight && (e.status === "done" || e.status === "happening")).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
-  const home = ["booster", "ship"].map((k) => events.find((e) => e.type === "landing" && e.flight === flight && e.status === "done" && e.vehicleKind === k));
+  const home = ["booster", "ship"].map((k) => events.find((e) => e.type === "landing" && e.flight === flight && e.status === "done" && e.vehicleKind === k && trustedResult(e, cfg)));
   const st = events.filter((e) => e.type === "launch_status" && e.flight === flight).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
   const holdActive = Boolean(st && st.detail && st.detail.state === "hold" && hoursBetween(st.at, now) < cfg.checker.cadence.holdCountsForHours);
   const homeAt = home.every(Boolean) ? home.map((e) => e.at).sort().pop() : null;
@@ -78,16 +79,17 @@ export function fastWindows(live = {}, timeline, cfg) {
 /** The latest "heading home" report (an early one can come an hour before the deorbit burn). */
 const comingAt = (e) => (!e ? null : (e.sources || []).filter((x) => x.status === "happening" && x.postedAt).map((x) => x.postedAt).sort().pop() || e.at);
 
-/** Launch-night inputs for fastWindows from the record. */
-export function fastInputs(events, ll2Launches, flight) {
+/** Launch-night inputs for fastWindows from the record. A stage is home only on a trusted result, the same one that pushes (21 Dec: one
+ * tracker's early catch report ended the 1-minute checks, so the booster push waited for the next 5-minute one). */
+export function fastInputs(events, ll2Launches, flight, cfg) {
   const l = (ll2Launches || []).find((x) => x.flight === flight);
   const mine = events.filter((e) => e.flight === flight);
   const first = (pred) => mine.filter(pred).map((e) => e.at).sort()[0] || null;
   return {
     t0: l && ["hour", "minute", "second"].includes(l.precision) ? l.net : null,
     liftoffAt: first((e) => e.type === "launch" && (e.status === "done" || e.status === "happening")),
-    boosterHomeAt: first((e) => e.type === "landing" && e.status === "done" && e.vehicleKind === "booster"),
-    shipHomeAt: first((e) => e.type === "landing" && e.status === "done" && e.vehicleKind === "ship"),
+    boosterHomeAt: first((e) => e.type === "landing" && e.status === "done" && e.vehicleKind === "booster" && trustedResult(e, cfg)),
+    shipHomeAt: first((e) => e.type === "landing" && e.status === "done" && e.vehicleKind === "ship" && trustedResult(e, cfg)),
     shipComingAt: comingAt(mine.find((e) => e.type === "landing" && e.status === "happening" && e.vehicleKind === "ship")),
   };
 }

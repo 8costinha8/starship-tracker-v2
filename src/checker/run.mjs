@@ -108,7 +108,7 @@ export async function runChecker(o) {
   updateStories(d, cfg, now, notes); // flight log photo story: own try/catch, can never stop the windows or pushes below
   // read by keeper.yml; written even when X or the AI failed this run (never blank the launch-night windows)
   const fl = (st.ll2 && st.ll2.launches || []).find((x) => x.flight === nextFlights[0]);
-  d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0]), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" };
+  d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], cfg), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" };
   if (ok && (bump || dryRun)) {
     // rules-version gate: re-read answers are compared; a visible change waits for approval
     const visAfter = visibleLines(d, cfg, now);

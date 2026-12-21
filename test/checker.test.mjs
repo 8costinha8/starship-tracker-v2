@@ -495,6 +495,19 @@ test("launch night: Launch Library's timeline is read (relative times), kept whe
   assert.deepEqual(f.windows.map((x) => x.id + " " + x.from.slice(11, 16)), ["launch 20:55", "deorbit 21:44", "shipLanding 21:56"]);
 });
 
+test("launch night: a stage is home only on a trusted result (one tracker's early catch report ended the 1-minute checks, 21 Dec)", async () => {
+  const { fastInputs, cadenceInputs } = await import("../src/core/cadence.mjs");
+  const { loadConfig } = await import("../src/core/load-config.node.mjs");
+  const cfg = loadConfig(), by = (handle, factTier = "reported") => ({ handle, factTier, status: "done" });
+  const home = (vehicleKind, sources) => ({ type: "landing", status: "done", vehicleKind, flight: 16, at: "2026-12-21T21:21:00Z", certainty: "reported", sources });
+  const one = [by("LabPadre")], two = [by("LabPadre"), by("NASASpaceflight")], spacex = [by("SpaceX", "confirmed")];
+  assert.equal(fastInputs([home("booster", one)], [], 16, cfg).boosterHomeAt, null);
+  assert.equal(fastInputs([home("booster", two)], [], 16, cfg).boosterHomeAt, "2026-12-21T21:21:00Z");
+  assert.equal(fastInputs([home("ship", one)], [], 16, cfg).shipHomeAt, null);
+  assert.equal(fastInputs([home("ship", spacex)], [], 16, cfg).shipHomeAt, "2026-12-21T21:21:00Z");
+  assert.equal(cadenceInputs([home("booster", two), home("ship", one)], [], 16, "2026-12-22T20:00:00Z", cfg).homeAt, null);
+});
+
 test("launch night: the ship window opens from the latest heading-home report, not an early one", async () => {
   const { fastInputs } = await import("../src/core/cadence.mjs");
   const ev = { type: "landing", status: "happening", vehicleKind: "ship", flight: 16, at: "2026-12-21T19:22:00Z", sources: [{ status: "planned", postedAt: "2026-12-21T19:30:00Z" }, { status: "happening", postedAt: "2026-12-21T19:22:00Z" }, { status: "happening", postedAt: "2026-12-21T20:26:00Z" }] };

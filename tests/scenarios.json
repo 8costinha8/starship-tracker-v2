@@ -15891,6 +15891,190 @@
       "expect": {
         "count": 1
       }
+    },
+    {
+      "name": "push: only flight news goes out around the ship's return, a test elsewhere pushes again outside it",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-22T18:00:00Z",
+            "prev": null,
+            "launchNet": "2026-12-21T21:13:56Z",
+            "windows": [
+              {
+                "id": "launch",
+                "from": "2026-12-21T21:08:56Z",
+                "to": "2026-12-21T21:21:00Z"
+              },
+              {
+                "id": "deorbit",
+                "from": "2026-12-22T18:44:33Z",
+                "to": "2026-12-22T19:19:33Z"
+              },
+              {
+                "id": "shipLanding",
+                "from": "2026-12-22T19:36:05Z",
+                "to": "2026-12-22T20:46:05Z"
+              }
+            ],
+            "ev": {
+              "id": "c18",
+              "type": "cryo",
+              "status": "happening",
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "place": "masseys",
+              "at": "2026-12-22T18:00:00Z",
+              "flight": 17,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-22T19:25:00Z",
+            "prev": null,
+            "launchNet": "2026-12-21T21:13:56Z",
+            "windows": [
+              {
+                "id": "launch",
+                "from": "2026-12-21T21:08:56Z",
+                "to": "2026-12-21T21:21:00Z"
+              },
+              {
+                "id": "deorbit",
+                "from": "2026-12-22T18:44:33Z",
+                "to": "2026-12-22T19:19:33Z"
+              },
+              {
+                "id": "shipLanding",
+                "from": "2026-12-22T19:36:05Z",
+                "to": "2026-12-22T20:46:05Z"
+              }
+            ],
+            "ev": {
+              "id": "c19",
+              "type": "cryo",
+              "status": "happening",
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "place": "masseys",
+              "at": "2026-12-22T19:25:00Z",
+              "flight": 17,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-22T19:52:00Z",
+            "prev": null,
+            "launchNet": "2026-12-21T21:13:56Z",
+            "windows": [
+              {
+                "id": "launch",
+                "from": "2026-12-21T21:08:56Z",
+                "to": "2026-12-21T21:21:00Z"
+              },
+              {
+                "id": "deorbit",
+                "from": "2026-12-22T18:44:33Z",
+                "to": "2026-12-22T19:19:33Z"
+              },
+              {
+                "id": "shipLanding",
+                "from": "2026-12-22T19:36:05Z",
+                "to": "2026-12-22T20:46:05Z"
+              }
+            ],
+            "ev": {
+              "id": "sh",
+              "type": "landing",
+              "status": "done",
+              "vehicle": "S43",
+              "vehicleKind": "ship",
+              "at": "2026-12-22T19:46:00Z",
+              "flight": 16,
+              "certainty": "confirmed",
+              "detail": {
+                "result": "caught"
+              },
+              "sources": [
+                {
+                  "handle": "SpaceX",
+                  "url": "https://x.com/SpaceX/status/2",
+                  "factTier": "confirmed",
+                  "status": "done"
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-22T12:00:00Z",
+            "prev": null,
+            "launchNet": "2026-12-21T21:13:56Z",
+            "windows": [
+              {
+                "id": "launch",
+                "from": "2026-12-21T21:08:56Z",
+                "to": "2026-12-21T21:21:00Z"
+              },
+              {
+                "id": "deorbit",
+                "from": "2026-12-22T18:44:33Z",
+                "to": "2026-12-22T19:19:33Z"
+              },
+              {
+                "id": "shipLanding",
+                "from": "2026-12-22T19:36:05Z",
+                "to": "2026-12-22T20:46:05Z"
+              }
+            ],
+            "ev": {
+              "id": "c12",
+              "type": "cryo",
+              "status": "happening",
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "place": "masseys",
+              "at": "2026-12-22T12:00:00Z",
+              "flight": 17,
+              "certainty": "reported",
+              "detail": {},
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "factTier": "reported",
+                  "status": "happening"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expect": {
+        "nullAt": [
+          0,
+          1
+        ],
+        "count": 2
+      }
     }
   ]
 }
