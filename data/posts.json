@@ -19683,6 +19683,139 @@
     "handle": "cb_doge",
     "url": "https://x.com/cb_doge/status/2135126462990782660"
    }
+  },
+  {
+   "id": "2135128215136112734",
+   "url": "https://x.com/TrackingTheSB/status/2135128215136112734",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43’s orbital insertion burn has started.\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/dVU7BpV4qM",
+   "createdAt": "2026-12-21T21:40:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF_x-ZWkAAhtbr.jpg",
+     "width": 1048,
+     "height": 851,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135128253744791660",
+   "url": "https://x.com/Blobifie/status/2135128253744791660",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 is now in orbit!!\n\nCrazy to think that this is now the 3rd ship to reach orbit! https://t.co/dUlY2WzHri https://t.co/p9XFnltols\n\n@Blobifie: Ship 43 is go for orbit!! https://t.co/EmmYauHaKR https://t.co/OgTLhaDMUe",
+   "createdAt": "2026-12-21T21:40:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF_v8jaYAApM_t.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF_z25bIAAzKsc.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135127558652055678"
+   }
+  },
+  {
+   "id": "2135128356769464798",
+   "url": "https://x.com/TrackingTheSB/status/2135128356769464798",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Orbital insertion burn shutdown. Ship 43 has officially made orbit! Over the course of the next 22 hours the teams will closely monitor Ship 43 and its activities. Enjoy the next 14 orbits Ship 43.\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/n19KBandFz",
+   "createdAt": "2026-12-21T21:40:43.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF_4eIWgAA3pZl.jpg",
+     "width": 1917,
+     "height": 844,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135128399605629008",
+   "url": "https://x.com/NASASpaceflight/status/2135128399605629008",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 is in orbit! https://t.co/IZbmvEd4jw",
+   "createdAt": "2026-12-21T21:40:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135128372267167745/img/RUMMdyhXy_w0RcIi.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135128372267167745/vid/avc1/1168x652/Nn_ofmqUXf-mLtBp.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135128499014787518",
+   "url": "https://x.com/SpaceX/status/2135128499014787518",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
+   "createdAt": "2026-12-21T21:41:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135128424544903168/img/6qh306v0zu2tI4NN.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135128424544903168/vid/avc1/1280x720/36ZPG9pYDNQcL-gU.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135128619353580022",
+   "url": "https://x.com/LabPadre/status/2135128619353580022",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "At T+00:25:40 Ship 43 ignited a single and performed orbital insertion. https://t.co/q23qQGGfaE",
+   "createdAt": "2026-12-21T21:41:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGAKdrWYAAPjOd.jpg",
+     "width": 2559,
+     "height": 1439,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135128828116611551",
+   "url": "https://x.com/elonmusk/status/2135128828116611551",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Starship now in orbit https://t.co/Vy5GAVEa3T\n\n@SpaceX: Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
+   "createdAt": "2026-12-21T21:42:36.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135128499014787518"
+   }
   }
  ]
 }

@@ -15030,9 +15030,9 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "flight_event",
-   "status": "happening",
+   "status": "done",
    "place": null,
-   "at": "2026-12-21T21:37:33.000Z",
+   "at": "2026-12-21T21:40:43.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -15078,6 +15078,42 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "planned"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135128215136112734",
+     "postedAt": "2026-12-21T21:40:09.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135128215136112734",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF_x-ZWkAAhtbr.jpg",
+       "width": 1048,
+       "height": 851,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135128356769464798",
+     "postedAt": "2026-12-21T21:40:43.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135128356769464798",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaF_4eIWgAA3pZl.jpg",
+       "width": 1917,
+       "height": 844,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -15091,7 +15127,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T21:40:13.812Z",
-   "updatedAt": "2026-12-21T21:40:13.812Z"
+   "updatedAt": "2026-12-21T21:45:14.364Z"
   }
  ]
 }

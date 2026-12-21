@@ -51,7 +51,15 @@
     },
     {
      "id": "ship_in_space",
-     "photo": null
+     "photo": {
+      "url": "https://pbs.twimg.com/amplify_video_thumb/2135127581535907840/img/OHH_oWb77MnQJjol.jpg",
+      "rank": 1,
+      "postedAt": "2026-12-21T21:37:52.000Z",
+      "credit": "SpaceX",
+      "creditUrl": "https://x.com/SpaceX/status/2135127636913377552",
+      "width": 3840,
+      "height": 2160
+     }
     },
     {
      "id": "reentry",
