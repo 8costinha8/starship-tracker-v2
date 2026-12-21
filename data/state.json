@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T21:17:12.707Z",
+ "lastRunAt": "2026-12-21T21:18:15.566Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135122336990781506",
+ "sinceId": "2135122586644189635",
  "health": {
-  "lastRun": "2026-12-21T21:17:12.707Z",
-  "lastRunMs": 12053,
-  "lastSuccess": "2026-12-21T21:17:12.707Z",
+  "lastRun": "2026-12-21T21:18:15.566Z",
+  "lastRunMs": 16263,
+  "lastSuccess": "2026-12-21T21:18:15.566Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -374,6 +374,25 @@
    "createdAt": "2026-12-21T21:13:08.000Z",
    "inReplyToUserId": null,
    "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135122537952743461",
+   "url": "https://x.com/CSI_Starbase/status/2135122537952743461",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "Gorgeous view during hot staging! https://t.co/A5Pm7hWPez",
+   "createdAt": "2026-12-21T21:17:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135122401377796096/img/5LSntwTy3fTQXLVG.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135122401377796096/vid/avc1/1280x720/QEC5Qflf5bzJJ_T8.mp4"
+    }
+   ],
    "quoted": null
   }
  ],
@@ -3249,8 +3268,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135122336990781506",
-  "Blobifie": "2135122334436704583",
+  "all": "2135122586644189635",
+  "Blobifie": "2135122547851301153",
   "elonmusk": "2135120199313657889"
  },
  "lastRecapDay": "2026-12-21",

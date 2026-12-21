@@ -18973,6 +18973,120 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135122517761139038",
+   "url": "https://x.com/LabPadre/status/2135122517761139038",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "T+00:02:20 Ship 43 has ignited its engines and has separated from Booster 23 on its way to orbit! Booster 23 will now boost back for a propulsive landing and an attempted catch by the Chopsticks. https://t.co/o1ahniksSC",
+   "createdAt": "2026-12-21T21:17:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6nWUWsAA3Qy_.jpg",
+     "width": 1679,
+     "height": 1049,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135122537952743461",
+   "url": "https://x.com/CSI_Starbase/status/2135122537952743461",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "Gorgeous view during hot staging! https://t.co/A5Pm7hWPez",
+   "createdAt": "2026-12-21T21:17:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135122401377796096/img/5LSntwTy3fTQXLVG.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135122401377796096/vid/avc1/1280x720/QEC5Qflf5bzJJ_T8.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135122547851301153",
+   "url": "https://x.com/Blobifie/status/2135122547851301153",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Boostback burn shutdown!!\n\nHopefully we have a booster heading home!! https://t.co/W1aLgPZRfg https://t.co/dT7X0oAKAn\n\n@Blobifie: MECO, Ship 43 Ignition, Booster separation and boostback burn start!!\n\nBooster is on her way home with 33/33 of her engines lit!!! https://t.co/FuI0v2HzYl https://t.co/3cBhG4oOHW",
+   "createdAt": "2026-12-21T21:17:38.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaF6fqfbAAEvTYo.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF6iyub0AAHF07.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF6lo9bgAAyeyk.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaF6oyXbgAAFF6M.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135122334436704583"
+   }
+  },
+  {
+   "id": "2135122558886519128",
+   "url": "https://x.com/NASASpaceflight/status/2135122558886519128",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Good ascent, staging and boostback - all 33 engines behaving! https://t.co/B78EjdzkC9",
+   "createdAt": "2026-12-21T21:17:41.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135122494998638592/img/uYkPgxBsgm08ubZA.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135122494998638592/vid/avc1/1168x652/dklmMME8OGaaIuNi.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135122586644189635",
+   "url": "https://x.com/SpaceX/status/2135122586644189635",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Hot-staging separation! Starship’s Raptor engines have ignited, and the Super Heavy is boosting back toward Starbase for a catch https://t.co/YmFf7JxJdW",
+   "createdAt": "2026-12-21T21:17:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135122500216352768/img/BeMvlbfpDDT2m6wA.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135122500216352768/vid/avc1/1280x720/XAjb5hI3jQvC7vof.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
