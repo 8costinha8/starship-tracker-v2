@@ -28684,6 +28684,41 @@
    "v": 1,
    "at": "2026-12-22T19:22:15.313Z",
    "drafts": []
+  },
+  "2135455920352358471": {
+   "v": 1,
+   "at": "2026-12-22T19:23:13.655Z",
+   "drafts": [
+    {
+     "post": "2135455920352358471",
+     "photoOfThis": false,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "launch_status",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-22T19:22:20.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": "S43",
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

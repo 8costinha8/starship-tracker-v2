@@ -17052,6 +17052,49 @@
    "photoLock": false,
    "createdAt": "2026-12-22T18:04:16.117Z",
    "updatedAt": "2026-12-22T19:20:12.915Z"
+  },
+  {
+   "id": "ev_8vvywb",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "launch_status",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-22T19:22:20.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "forVehicle": "S43",
+    "state": "go"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135455920352358471",
+     "postedAt": "2026-12-22T19:22:20.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135455920352358471",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T19:23:13.655Z",
+   "updatedAt": "2026-12-22T19:23:13.655Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-22T19:22:20.000Z",
+     "post": "https://x.com/NASASpaceflight/status/2135455920352358471",
+     "status": "happening",
+     "at": "2026-12-22T19:22:20.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
