@@ -27844,6 +27844,41 @@
      "phase": null
     }
    ]
+  },
+  "2135355559750811859": {
+   "v": 1,
+   "at": "2026-12-22T12:45:17.442Z",
+   "drafts": [
+    {
+     "post": "2135355559750811859",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "test_article",
+     "status": "done",
+     "place": "mega_bay_2",
+     "from": null,
+     "at": "2026-12-22T12:43:33.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

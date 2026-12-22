@@ -16678,6 +16678,36 @@
    "photoLock": false,
    "createdAt": "2026-12-22T11:20:16.048Z",
    "updatedAt": "2026-12-22T11:20:16.048Z"
+  },
+  {
+   "id": "ev_g726dr",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "done",
+   "place": "mega_bay_2",
+   "at": "2026-12-22T12:43:33.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135355559750811859",
+     "postedAt": "2026-12-22T12:43:33.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2114840624545624547",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T12:45:17.442Z",
+   "updatedAt": "2026-12-22T12:45:17.442Z"
   }
  ]
 }
