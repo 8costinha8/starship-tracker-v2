@@ -9769,6 +9769,17 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "done"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2134363928826159404",
+     "postedAt": "2026-12-19T19:03:09.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2134363928826159404",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -11605,46 +11616,6 @@
    "photoLock": false,
    "createdAt": "2026-12-19T19:05:13.002Z",
    "updatedAt": "2026-12-19T19:05:13.002Z"
-  },
-  {
-   "id": "ev_1nb1ofs",
-   "vehicle": "S44",
-   "vehicleKind": "ship",
-   "type": "to_pad",
-   "status": "happening",
-   "place": "pad_2",
-   "at": "2026-12-19T19:03:09.000Z",
-   "atPrecision": "minute",
-   "flight": 16,
-   "detail": {},
-   "certainty": "confirmed",
-   "sources": [
-    {
-     "handle": "SpaceX",
-     "url": "https://x.com/SpaceX/status/2134363928826159404",
-     "postedAt": "2026-12-19T19:03:09.000Z",
-     "credit": "SpaceX",
-     "creditUrl": "https://x.com/SpaceX/status/2134363928826159404",
-     "media": [],
-     "factTier": "confirmed",
-     "photoRank": 1,
-     "status": "happening"
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-19T19:05:13.002Z",
-   "updatedAt": "2026-12-19T19:05:13.002Z",
-   "versions": [
-    {
-     "changedAt": "2026-12-19T19:03:09.000Z",
-     "post": "https://x.com/SpaceX/status/2134363928826159404",
-     "status": "happening",
-     "at": "2026-12-19T19:03:09.000Z",
-     "windowStart": null,
-     "windowEnd": null
-    }
-   ]
   },
   {
    "id": "ev_ykqi10",
