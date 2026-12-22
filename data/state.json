@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T01:45:14.510Z",
+ "lastRunAt": "2026-12-22T01:50:13.988Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135189237540561099",
+ "sinceId": "2135189968876441832",
  "health": {
-  "lastRun": "2026-12-22T01:45:14.510Z",
-  "lastRunMs": 5856,
-  "lastSuccess": "2026-12-22T01:45:14.510Z",
+  "lastRun": "2026-12-22T01:50:13.988Z",
+  "lastRunMs": 14175,
+  "lastSuccess": "2026-12-22T01:50:13.988Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T01:45:14.510Z",
+  "fetchedAt": "2026-12-22T01:50:13.988Z",
   "launches": [
    {
     "flight": 16,
@@ -3428,7 +3428,7 @@
  },
  "sinceIds": {
   "all": "2135189237540561099",
-  "Blobifie": "2135172139728953375",
+  "Blobifie": "2135189968876441832",
   "elonmusk": "2135148038163190229"
  },
  "lastRecapDay": "2026-12-21",

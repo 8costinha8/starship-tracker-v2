@@ -20862,6 +20862,33 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135189968876441832",
+   "url": "https://x.com/Blobifie/status/2135189968876441832",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "S43 stretching her flaps https://t.co/oHvmqmLRJW https://t.co/qdlatSHfNf\n\n@Blobifie: oooo first time seeing engines in a bit https://t.co/KwpPAvKVXk https://t.co/pdP2D5cAqX",
+   "createdAt": "2026-12-22T01:45:33.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaG36nub0AAlN1N.jpg",
+     "width": 1766,
+     "height": 993,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaG37gLbYAA4v33.jpg",
+     "width": 1375,
+     "height": 773,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135161707471512040"
+   }
   }
  ]
 }
