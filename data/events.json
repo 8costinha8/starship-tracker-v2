@@ -13782,9 +13782,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "airspace_notice",
-   "status": "happening",
+   "status": "cancelled",
    "place": null,
-   "at": "2026-12-21T18:22:06.000Z",
+   "at": "2026-12-22T01:05:05.000Z",
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
@@ -13825,12 +13825,45 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135179784908874167",
+     "postedAt": "2026-12-22T01:05:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135179784908874167",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135179789325496739",
+     "postedAt": "2026-12-22T01:05:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135179789325496739",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135179793867882613",
+     "postedAt": "2026-12-22T01:05:07.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135179793867882613",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T22:10:31.036Z",
-   "updatedAt": "2026-12-21T18:25:14.137Z",
+   "updatedAt": "2026-12-22T01:05:29.387Z",
    "versions": [
     {
      "changedAt": "2026-12-20T22:07:05.000Z",
@@ -13853,6 +13886,14 @@
      "post": "https://x.com/StarbaseInfos/status/2135078373365801284",
      "status": "happening",
      "at": "2026-12-21T18:22:06.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-22T01:05:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2135179784908874167",
+     "status": "cancelled",
+     "at": "2026-12-22T01:05:05.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -15011,6 +15052,25 @@
      "media": [],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135179361300975661",
+     "postedAt": "2026-12-22T01:03:24.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135179361300975661",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135179329306791936/img/0eTBDspITzc-ZYyp.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135179329306791936/vid/avc1/1280x720/FJxOm4SKN98KJxiS.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -15024,7 +15084,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T21:21:18.876Z",
-   "updatedAt": "2026-12-22T00:30:17.171Z",
+   "updatedAt": "2026-12-22T01:05:29.387Z",
    "round": 1
   },
   {

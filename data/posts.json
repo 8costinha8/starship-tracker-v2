@@ -20688,6 +20688,79 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135179361300975661",
+   "url": "https://x.com/TrackingTheSB/status/2135179361300975661",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Sometimes you just have to experiment. With a last minute decision, a @NASASpaceflight camera was pointed directly at the sky in hopes to catch a view of the booster.\n\nApproaching from the right to the left, Booster 23 inbound to get caught by the tower for the very first time!\n\nI'd call it a mission success!",
+   "createdAt": "2026-12-22T01:03:24.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135179329306791936/img/0eTBDspITzc-ZYyp.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135179329306791936/vid/avc1/1280x720/FJxOm4SKN98KJxiS.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135179784908874167",
+   "url": "https://x.com/StarbaseInfos/status/2135179784908874167",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ REMOVED · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\nWas: Dec 22, 19:08 → 22:29 UTC\nFDC 6/4158 is no longer on the FAA list.\nCan mean the planned test or launch attempt has moved.\nSource: FAA\n#Starship #Starbase https://t.co/21Y6YDWoOZ",
+   "createdAt": "2026-12-22T01:05:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGusyIXwAAaKWO.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135179789325496739",
+   "url": "https://x.com/StarbaseInfos/status/2135179789325496739",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ REMOVED · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\nWas: Dec 22, 20:45 → 22:55 UTC\nFDC 6/4613 is no longer on the FAA list.\nCan mean the planned test or launch attempt has moved.\nSource: FAA\n#Starship #Starbase https://t.co/KtsRoBMuLQ",
+   "createdAt": "2026-12-22T01:05:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGutENW4AAfk9a.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135179793867882613",
+   "url": "https://x.com/StarbaseInfos/status/2135179793867882613",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ REMOVED · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\nWas: Dec 23, 19:08 → 22:29 UTC\nFDC 6/4612 is no longer on the FAA list.\nCan mean the planned test or launch attempt has moved.\nSource: FAA\n#Starship #Starbase https://t.co/JyOG2ee2kS",
+   "createdAt": "2026-12-22T01:05:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGutVWWoAEaOa3.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
