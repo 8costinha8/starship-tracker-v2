@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T20:55:14.808Z",
+ "lastRunAt": "2026-12-22T21:10:15.023Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135478359689937348",
+ "sinceId": "2135482766712328336",
  "health": {
-  "lastRun": "2026-12-22T20:55:14.808Z",
-  "lastRunMs": 744,
-  "lastSuccess": "2026-12-22T20:55:14.808Z",
+  "lastRun": "2026-12-22T21:10:15.023Z",
+  "lastRunMs": 14868,
+  "lastSuccess": "2026-12-22T21:10:15.023Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T20:55:14.808Z",
+  "fetchedAt": "2026-12-22T21:10:15.023Z",
   "launches": [
    {
     "flight": 16,
@@ -484,6 +484,18 @@
    "text": "@TeslaPatriot Isn’t that what I said?\n\n@TeslaPatriot: @CSI_Starbase Yes.  I'd describe them as white dots but that's the clearing around an oil well.",
    "createdAt": "2026-12-22T20:51:30.000Z",
    "inReplyToUserId": "1557031555368984579",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135480168328376466",
+   "url": "https://x.com/VickiCocks15/status/2135480168328376466",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@andyman2805 @LabPadre @SpaceX Thank you! Merry Christmas to you too!\n\n@andyman2805: @VickiCocks15 @LabPadre @SpaceX With all the crap that is going on, spacex gives me so much hope for a fantastic future.\nHave yourself a wonderful Christmas",
+   "createdAt": "2026-12-22T20:58:42.000Z",
+   "inReplyToUserId": "584664788",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3361,7 +3373,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135478359689937348",
+  "all": "2135482766712328336",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },

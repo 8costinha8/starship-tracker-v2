@@ -22885,6 +22885,82 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135479772889145485",
+   "url": "https://x.com/VickiCocks15/status/2135479772889145485",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Ship has been brought down the tower a way and the SQD is now attached. She's safe! She's amazing! I still can't get over the last couple days! What a time to be alive! I can't wait to watch it all again with my grandkids!\n@LabPadre https://t.co/XHizpUOXzl",
+   "createdAt": "2026-12-22T20:57:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135479670330036224/img/HT42Et-t3dt-CoFK.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135479670330036224/vid/avc1/1280x720/iA-Uv8EbVdJJC3Si.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135480168328376466",
+   "url": "https://x.com/VickiCocks15/status/2135480168328376466",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@andyman2805 @LabPadre @SpaceX Thank you! Merry Christmas to you too!\n\n@andyman2805: @VickiCocks15 @LabPadre @SpaceX With all the crap that is going on, spacex gives me so much hope for a fantastic future.\nHave yourself a wonderful Christmas",
+   "createdAt": "2026-12-22T20:58:42.000Z",
+   "inReplyToUserId": "584664788",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135481013782425602",
+   "url": "https://x.com/TrackingTheSB/status/2135481013782425602",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Coming in from directly above, Ship 43!\n\nAs tracked from over 1000 miles from Starbase.\n\nAnother run of testing with @NASASpaceflight was a massive success! https://t.co/S941MWQwFJ",
+   "createdAt": "2026-12-22T21:02:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135480748505223169/img/KPQsYb5BJUy_sQA0.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135480748505223169/vid/avc1/1280x720/LUH5NbLCK_2snzqw.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135481817960730805",
+   "url": "https://x.com/efraser77/status/2135481817960730805",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Yesterday, on a whim, Colton suggested he try use one of @NASASpaceflight's Dune cams to track the catch(es). It worked pretty well yesterday for the booster, but LOOK AT THIS SHIP CATCH! Amazing work Colton.\n\n🎥: https://t.co/eoDkU0hxbv https://t.co/SP44ni0trD\n\n@TrackingTheSB: Coming in from directly above, Ship 43!\n\nAs tracked from over 1000 miles from Starbase.\n\nAnother run of testing with @NASASpaceflight was a massive success! https://t.co/S941MWQwFJ",
+   "createdAt": "2026-12-22T21:05:15.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "TrackingTheSB",
+    "url": "https://x.com/TrackingTheSB/status/2135481013782425602"
+   }
+  },
+  {
+   "id": "2135482766712328336",
+   "url": "https://x.com/CSI_Starbase/status/2135482766712328336",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@TeslaPatriot I was talking about the second part.  But yeah I said brown because that’s what color it is from the ground and I’ve never seen white dirt on a frac pad\n\n@TeslaPatriot: @CSI_Starbase You said brown.",
+   "createdAt": "2026-12-22T21:09:01.000Z",
+   "inReplyToUserId": "1557031555368984579",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

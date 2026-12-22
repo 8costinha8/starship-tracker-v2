@@ -16715,6 +16715,24 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "done"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135481013782425602",
+     "postedAt": "2026-12-22T21:02:03.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135481013782425602",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135480748505223169/img/KPQsYb5BJUy_sQA0.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135480748505223169/vid/avc1/1280x720/LUH5NbLCK_2snzqw.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -16728,7 +16746,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T20:08:49.154Z"
+   "updatedAt": "2026-12-22T21:10:15.023Z"
   },
   {
    "id": "ev_yiff94",
