@@ -20565,6 +20565,66 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135169835537469642",
+   "url": "https://x.com/SpaceX/status/2135169835537469642",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Liftoff and return of Super Heavy Booster 23, the first V3 booster to launch and return for catch https://t.co/A0xVIIPper",
+   "createdAt": "2026-12-22T00:25:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGlNdbWAAA6Ayd.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGlOK-XEAAHquk.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGlPBkWIAAAI87.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGlPn6XcAArgjb.jpg",
+     "width": 3914,
+     "height": 2201,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGlQP7XkAAhI89.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135170478339657810",
+   "url": "https://x.com/StarbaseInfos/status/2135170478339657810",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nPad to Production\n🕒 Dec 22, 3:00 AM → 8:00 AM CT\n🌐 Dec 22, 09:00 → 14:00 UTC\n⏳ Starts in 8h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/LLst2sJe32",
+   "createdAt": "2026-12-22T00:28:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGmPC8XAAAnFQ5.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
