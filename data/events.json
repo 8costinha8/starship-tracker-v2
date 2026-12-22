@@ -16301,7 +16301,8 @@
    "flight": 16,
    "detail": {
     "forVehicle": "S43",
-    "forStep": "landing"
+    "forStep": "landing",
+    "phase": "reentry"
    },
    "certainty": "confirmed",
    "sources": [
@@ -16500,20 +16501,58 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135461237358280759",
+     "postedAt": "2026-12-22T19:43:28.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135461237358280759",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135461220031365120/img/ErNjVdgvzYpKJTNK.jpg",
+       "width": 1168,
+       "height": 656,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135461220031365120/vid/avc1/1168x656/N_EmTSMyv78Vcydv.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135461413741011085",
+     "postedAt": "2026-12-22T19:44:10.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135461413741011085",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135461357239537664/img/6wUUnX2m9nB5qU-g.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135461357239537664/vid/avc1/1280x720/1OwTG0kdLLBwEFg_.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2135458918054653952/img/h4iApJJGZpg3Wqdx.jpg",
-    "rank": 2,
-    "postedAt": "2026-12-22T19:34:21.000Z",
-    "credit": "NASASpaceflight",
-    "creditUrl": "https://x.com/NASASpaceflight/status/2135458944264843566",
-    "width": 1168,
-    "height": 656
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135461357239537664/img/6wUUnX2m9nB5qU-g.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-22T19:44:10.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2135461413741011085",
+    "width": 3840,
+    "height": 2160
    },
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T19:43:14.220Z"
+   "updatedAt": "2026-12-22T19:44:33.692Z"
   },
   {
    "id": "ev_yiff94",
