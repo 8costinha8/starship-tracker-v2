@@ -20652,6 +20652,24 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135152143011295297"
    }
+  },
+  {
+   "id": "2135172487470051460",
+   "url": "https://x.com/StarbaseInfos/status/2135172487470051460",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Masseys\n🕒 Dec 22, 11:59 PM → Dec 23, 4:00 AM CT\n🌐 Dec 23, 05:59 → 10:00 UTC\n⏳ Starts in 1d 5h\nLikely vehicle transport to/from the Massey's test site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/fJJ3zimPRJ",
+   "createdAt": "2026-12-22T00:36:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGoEBJW4AA7vRj.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

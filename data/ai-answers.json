@@ -26228,6 +26228,41 @@
      "phase": null
     }
    ]
+  },
+  "2135172487470051460": {
+   "v": 1,
+   "at": "2026-12-22T00:40:16.752Z",
+   "drafts": [
+    {
+     "post": "2135172487470051460",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "planned",
+     "place": "highway_4",
+     "from": null,
+     "at": "2026-12-23T05:59:00.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
