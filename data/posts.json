@@ -21317,6 +21317,27 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2135077970457026792"
    }
+  },
+  {
+   "id": "2135338938885951906",
+   "url": "https://x.com/Blobifie/status/2135338938885951906",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 is red because it is evil https://t.co/r5yzzTWHlN https://t.co/w2Tl666Nt3\n\n@Blobifie: Spinning flake of ice jumpscare https://t.co/8tUV963lHs https://t.co/QuCLyF7jH4",
+   "createdAt": "2026-12-22T11:37:30.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaI_ayWa4Ak3y7q.png",
+     "width": 672,
+     "height": 377,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135238847973994712"
+   }
   }
  ]
 }
