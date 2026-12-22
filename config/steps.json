@@ -1580,6 +1580,8 @@
     "_about": "Live flight alerts (Bernardo, 18 Dec). When Launch Library gives one of liftoffStatuses for the next flight, each of its vehicles gets a launch (done) event from this source, so 'Liftoff!' goes out at the next run. During the launch window Launch Library is read every checker.json > ll2LaunchMinutes.",
     "_earlyMinutes": "Bernardo, 20 Dec: a post read as liftoff (launch happening or done) for the next flight is not merged while it is more than earlyMinutes before Launch Library's NET (20 until 21 Dec, now 1: 'liftoff in 15 minutes' posts come inside 20). Livestream titles like 'SpaceX launches Starship Flight 16' go up hours before T-0 and sent a false Liftoff push at 17:05 UK. 21 Dec: a post with no flight number counts too ('Ship 43 & Booster 23 now counting down to liftoff', T-70 min, pushed Liftoff at 20:01).",
   "earlyMinutes": 1,
+  "comingHomeEarlyMinutes": 120,
+  "_comingHomeEarlyMinutes": "22 Dec: a quoted SpaceX post ('on track for a return tomorrow') was read as the ship coming home 10 hours early, which sent the heads-up push and closed the deorbit checks. A ship's landing under way counts only from this many minutes before the deorbit burn on Launch Library's timeline (120 leaves room for coming home an orbit early). No timeline = no check.",
   "stoppedBy": {
     "_about": "21 Dec: after a scrub or hold, a post read as liftoff is not merged until a go comes after it or Launch Library moves the NET more than countsFromHours past the stop. Launch Library's own liftoff is not affected, and once it is on record posts merge again.",
     "states": ["scrub", "hold", "recycle"],

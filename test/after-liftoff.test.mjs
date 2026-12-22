@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { loadConfig } from "../src/core/load-config.node.mjs";
 import * as core from "../src/core/index.mjs";
 import { mergeDraft, resolveVehicle } from "../src/core/merge.mjs";
+import { rejectReason } from "../src/core/guards.mjs";
 
 const cfg = loadConfig(), S = cfg.raw.steps;
 const NET = "2026-12-21T21:13:56Z", now = Date.parse("2026-12-21T22:39:00Z");
@@ -50,4 +51,17 @@ test("after liftoff: a later post about the catch without a flight number joins 
   assert.equal(r.event.id, "c1");
   assert.equal(r.event.at, "2026-12-21T21:21:00Z");
   assert.equal(r.event.sources.length, 2);
+});
+
+test("after liftoff: 'on track for a return tomorrow' is not the ship coming home, hours before its deorbit burn", () => {
+  const timeline = [{ what: "Deorbit Burn Start | Start of the ship's deorbit burn", minutes: 1295.45 }, { what: "Deorbit Burn End | End of the ship's deorbit burn", minutes: 1295.6 }];
+  const deorbitAt = core.deorbitDue({ net: NET, timeline }, cfg); // 22 Dec 18:49 UK
+  assert.equal(deorbitAt.slice(0, 16), "2026-12-22T18:49");
+  assert.equal(core.deorbitDue({ net: NET, timeline: [] }, cfg), null);
+  const why = (now, x = {}) => rejectReason({ type: "landing", status: "happening", vehicle: "S43", vehicleKind: "ship", flight: 16, at: now, detail: {}, ...x }, { now, lastFlownFlight: 15, cfg, launchHappened: true, launchNet: NET, deorbitAt, events: flown });
+  assert.match(why("2026-12-22T08:05:16Z"), /before its deorbit burn/);
+  assert.match(why("2026-12-22T08:05:16Z", { flight: null, vehicle: null }), /before its deorbit burn/);
+  assert.equal(why("2026-12-22T08:05:16Z", { status: "planned" }), null);
+  assert.equal(why("2026-12-22T18:50:00Z"), null);
+  assert.equal(why("2026-12-21T21:18:00Z", { vehicle: "B23", vehicleKind: "booster" }), null);
 });
