@@ -7,7 +7,7 @@ import { refreshLaunchLibrary } from "../src/checker/feeds.mjs";
 
 const cfg = loadConfig();
 const TX = "SpaceX Starbase, TX, USA", FL = "Kennedy Space Center, FL, USA";
-const F16 = "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch.";
+const F16 = "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. 3 of the satellites have been modified with a suite of cameras.";
 const F14 = "14th test flight of the two-stage Starship launch vehicle.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 6 orbits around the planet for nearly 10 hours, with splashdown targeted in the Pacific Ocean west of Chile.\r\n\r\nThe booster’s primary test objective on Flight 14 will be executing a successful launch, ascent, stage separation, boostback burn, and landing burn at an offshore landing point in the Gulf.";
 const F17 = "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.";
 const story = (flight, mission, location = TX, events = []) => missionStory({ flight, mission, location }, events, cfg);
@@ -37,6 +37,17 @@ test("mission: the story follows the landings", () => {
   assert.equal(story(16, F16, TX, [landed("booster", "caught"), landed("ship", "caught")]), "The tower caught them both, first the booster, then the ship.");
   assert.equal(story(16, F16, TX, [landed("booster", "caught"), landed("ship", "lost")]), null);
   assert.equal(story(16, F16, TX, [landed("booster", "lost")]), null);
+});
+
+test("mission: the satellites join the story once Launch Library says they are out", () => {
+  const during = (status, mission = F16, events = [landed("booster", "caught")]) => missionStory({ flight: 16, mission, location: TX, status }, events, cfg);
+  const without = "The tower caught the booster. The ship comes home next, and the tower will try to catch it too.";
+  const out = "The tower caught the booster. All 24 satellites are in orbit. The ship comes home next, and the tower will try to catch it too.";
+  assert.equal(during("In Flight"), without);
+  assert.equal(during("Deployed"), out);
+  assert.equal(during("Success"), out);
+  assert.equal(during("Deployed", F16.replace("deliver 24 Starlink V3", "deliver Starlink V3")), without, "no number, no sentence");
+  assert.equal(during("Deployed", F16, [landed("booster", "caught"), landed("ship", "caught")]), "The tower caught them both, first the booster, then the ship.");
 });
 
 test("mission: the checker replaces a changed plan and never blanks a known one", async () => {
