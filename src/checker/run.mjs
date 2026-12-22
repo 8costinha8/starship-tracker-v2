@@ -20,7 +20,7 @@ import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
 import { deliver, deliverEarly } from "./deliver.mjs";
 import { dateNews } from "../core/datenews.mjs";
-import { dueReminders, postedLanding } from "../core/reminders.mjs";
+import { dueReminders, postedLanding, returnDelayed } from "../core/reminders.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
 import { seedAnswers, visibleLines, diffVisible } from "./answers.mjs";
@@ -207,7 +207,7 @@ function shipLandingPosted(d, launch, cfg, notes) {
 /** Reminders shortly before a planned moment of the flight (checker.json > pushes.reminders), once per flight and time. */
 function flightReminders(d, launch, cfg, now, posted, xOk, usage) {
   if (!launch) return;
-  for (const { key, ...p } of dueReminders({ launch, events: d.events, ship: shipOf(d, launch.flight), posted, pushLog: d.pushes.pushes, xOk, now }, cfg)) {
+  for (const { key, ...p } of dueReminders({ launch, events: d.events, ship: shipOf(d, launch.flight), posted, delayed: returnDelayed(d.seen.posts, launch, cfg, now), pushLog: d.pushes.pushes, xOk, now }, cfg)) {
     d.pushes.pushes.push({ eventId: null, type: "reminder", flight: launch.flight, status: "planned", rev: 0, ...p, at: now, sent: false, note: "reminder: " + key });
     usage.pushesRecorded++;
   }

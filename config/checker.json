@@ -11,10 +11,10 @@
     "jitterGraceMinutes": 13,
     "fast": {
       "_timelineMatch": "Each key takes the latest timeline entry it matches (Flight 16 on Launch Library: Stage 1 Landing T+6.5 min, Deorbit Burn End T+21 h 36 min, Starship Catch T+22 h 32 min).",
-      "_about": "Bernardo, 18 Dec: three 1-minute windows on launch night, timed from the mission's own timeline (Launch Library), else the typical minutes below. 1) launch: beforeMinutes before T-0 until the booster has a result. 2) deorbit: beforeMinutes before the burn until the ship's heading-home is reported. 3) shipLanding: beforeMinutes before the expected landing until the ship has a result. A window waits for its result up to maxAfterMinutes past its expected time; a reported deorbit burn opens window 3 at once, for up to reportedMaxMinutes. Outside them the keeper ticks every 5 minutes.",
+      "_about": "Bernardo, 18 Dec: three 1-minute windows on launch night, timed from the mission's own timeline (Launch Library), else the typical minutes below. 1) launch: beforeMinutes before T-0 until the booster has a result. 2) deorbit: beforeMinutes before the burn (8 since 22 Dec, so the 5-minute reminder goes out on time) until the ship's heading-home is reported. 3) shipLanding: beforeMinutes before the expected landing until the ship has a result. A window waits for its result up to maxAfterMinutes past its expected time; a reported deorbit burn opens window 3 at once, for up to reportedMaxMinutes. Outside them the keeper ticks every 5 minutes.",
       "everyMinutes": 1,
       "launch": { "beforeMinutes": 5, "maxAfterMinutes": 30 },
-      "deorbit": { "beforeMinutes": 5, "maxAfterMinutes": 30 },
+      "deorbit": { "beforeMinutes": 8, "maxAfterMinutes": 30 },
       "shipLanding": { "beforeMinutes": 10, "maxAfterMinutes": 60, "reportedMaxMinutes": 90 },
       "typicalMinutes": { "boosterLanding": 7, "deorbit": 47, "shipLanding": 65 },
       "timelineMatch": { "boosterLanding": "(stage 1|booster).*(landing|catch|splash)", "deorbit": "deorbit", "shipLanding": "(ship|starship|vehicle).*(landing|catch|splash)|^landing$|splashdown" }
@@ -87,7 +87,24 @@
         "clock": "\\b\\d{1,2}:(\\d{2})(?!:?\\d)\\s*(?:[ap]\\.?m\\b\\.?)?\\s*(?:central|eastern|pacific|utc|gmt|uk|[cep][sd]?t\\b)",
         "agreeMinutes": 5
       },
+      "delay": {
+        "_about": "An entry with notWhenDelayed is held while the newest word from SpaceX, FAA or Elon in the last hours is that the burn or return is delayed ('said'), until they post a go ('cleared'). Uses posts already read.",
+        "hours": 6,
+        "said": "\\b(?:delay(?:s|ed|ing)?|postpon(?:es|ed|ing)|wav(?:es|ed|ing)[- ]?off|wave-?off|no[- ]go|stand(?:ing)? down|not go)\\b[^.\\n]{0,60}\\b(?:de-?orbit|return|catch|landing|orbit)\\b|\\b(?:de-?orbit burn|return|catch)\\b[^.\\n]{0,40}\\b(?:delayed|postponed|waved off|called off)\\b",
+        "cleared": "\\bgo for (?:a |the |its )?(?:return|de-?orbit|catch)\\b"
+      },
       "list": [
+        {
+          "key": "deorbitBurn",
+          "moment": "deorbit",
+          "match": "first",
+          "minutesBefore": 5,
+          "notOnceComing": true,
+          "notWhenDelayed": true,
+          "milestone": "flight",
+          "level": "big",
+          "text": "{ship} deorbit burn at about {time} UK. Watch live"
+        },
         {
           "key": "shipCatch",
           "moment": "shipLanding",

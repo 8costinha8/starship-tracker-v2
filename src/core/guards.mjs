@@ -1,9 +1,11 @@
 // Sanity guards: a draft that fails one is NOT merged; it goes to data/review.json > rejected with the reason.
 // Each guard exists because v1 got it wrong once.
 import { hoursBetween, isTestArticle } from "./util.mjs";
+import { burnReported } from "./readers.mjs";
+import { trustedResult } from "./live.mjs";
 
 /**
- * @param ctx { now, lastFlownFlight, cfg }
+ * @param ctx { now, lastFlownFlight, cfg, text } text = the post's words
  * @returns null if OK, or a short reason string
  */
 export function rejectReason(d, ctx) {
@@ -22,9 +24,8 @@ export function rejectReason(d, ctx) {
   if (d.type === "launch" && (d.status === "happening" || d.status === "done") && (d.flight == null || d.flight === lastFlownFlight + 1) && ctx.launchNet && early != null && hoursBetween(now, ctx.launchNet) * 60 > early) return "liftoff before the launch window";
   // 21 Dec: after a scrub or hold, Launch Library's NET can sit in the past until it is moved, which left the early check open.
   if (d.type === "launch" && (d.status === "happening" || d.status === "done") && (d.flight == null || d.flight === lastFlownFlight + 1) && !ctx.launchHappened && countdownStopped(ctx.events, lastFlownFlight + 1, ctx.launchNet, cfg)) return "liftoff after a scrub or hold";
-  // 22 Dec: 'on track for a return to Starbase tomorrow' was read as the ship heading home, 10 h before its deorbit burn.
-  const comingEarly = cfg.raw.steps.liveFlight.comingHomeEarlyMinutes;
-  if (d.type === "landing" && d.status === "happening" && (d.vehicleKind === "ship" || /^S\d/.test(d.vehicle || "")) && (d.flight == null || d.flight === lastFlownFlight + 1) && ctx.deorbitAt && comingEarly != null && hoursBetween(now, ctx.deorbitAt) * 60 > comingEarly) return "ship coming home before its deorbit burn is due";
+  const home = comingHomeTooSoon(d, ctx);
+  if (home) return home;
   if ((d.status === "done" || d.status === "aborted") && d.at && hoursBetween(now, d.at) > 1) return "finished event dated in the future";
   if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
   if (d.type === "assignment" && (!d.vehicle || !(d.flight ?? (d.detail && d.detail.flight)))) return "assignment without a vehicle or a flight";
@@ -37,6 +38,20 @@ export function rejectReason(d, ctx) {
   const need = cfg.stepById[d.type] && cfg.stepById[d.type].needsPlaceKind;
   if (need && d.place && cfg.places[d.place] && cfg.places[d.place].kind !== need && d.status !== "planned") return "step away from the place it needs";
   return null;
+}
+
+/** 22 Dec: 'on track for a return tomorrow' and 'go for return to launch site' were read as the ship heading home, 10 h and 1 h before its
+ * deorbit burn. The next flight's ship is coming home only once a post says the burn is done, or, in other words, well after it was due. */
+function comingHomeTooSoon(d, ctx) {
+  const { now, lastFlownFlight, cfg } = ctx, L = cfg.raw.steps.liveFlight, flight = lastFlownFlight + 1;
+  if (d.type !== "landing" || d.status !== "happening" || !(d.vehicleKind === "ship" || /^S\d/.test(d.vehicle || "")) || (d.flight != null && d.flight !== flight)) return null;
+  const toBurn = ctx.deorbitAt ? hoursBetween(now, ctx.deorbitAt) * 60 : null; // minutes still to go
+  if (toBurn != null && toBurn > L.comingHomeEarlyMinutes) return "ship coming home before its deorbit burn is due";
+  const known = (ctx.events || []).some((e) => e.type === "landing" && e.flight === flight && e.vehicleKind === "ship" && ["happening", "done"].includes(e.status) && trustedResult(e, cfg));
+  if (known) return null; // the burn is already on record from a trusted source
+  const said = burnReported(ctx.text, cfg);
+  if (said === "done" || (said == null && toBurn != null && -toBurn >= L.comingHomeAnyWordsAfterMinutes)) return null;
+  return "ship coming home before its deorbit burn is reported";
 }
 
 /** A step reported done away from the place kind it needs, whose step says awayFromPlace: 'move' (ship sections stacked in a
