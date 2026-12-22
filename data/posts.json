@@ -21831,6 +21831,33 @@
     "handle": "NASASpaceflight",
     "url": "https://x.com/NASASpaceflight/status/2135438720778043415"
    }
+  },
+  {
+   "id": "2135443580785414557",
+   "url": "https://x.com/Blobifie/status/2135443580785414557",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Im crazy tired rn but S43 is getting ready for its deorbit burn and its heading home!! https://t.co/jlnx6xYHd5 https://t.co/z8kIxjWJtN\n\n@Blobifie: Yo why the fuck does it glow more and more red with each sunrise https://t.co/A9mpf4it84 https://t.co/lhOpkCCegD",
+   "createdAt": "2026-12-22T18:33:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKegsjbsAAdGX8.jpg",
+     "width": 1467,
+     "height": 825,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaKehnBaYAA2xDW.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135384066400915529"
+   }
   }
  ]
 }

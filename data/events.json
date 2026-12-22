@@ -16300,7 +16300,8 @@
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "forVehicle": "S43"
+    "forVehicle": "S43",
+    "forStep": "landing"
    },
    "certainty": "confirmed",
    "sources": [
@@ -16358,12 +16359,36 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135443580785414557",
+     "postedAt": "2026-12-22T18:33:18.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135384066400915529",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaKegsjbsAAdGX8.jpg",
+       "width": 1467,
+       "height": 825,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaKehnBaYAA2xDW.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T18:04:16.117Z"
+   "updatedAt": "2026-12-22T18:34:29.630Z"
   },
   {
    "id": "ev_yiff94",
