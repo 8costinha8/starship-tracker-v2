@@ -16240,12 +16240,29 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135306649665757587",
+     "postedAt": "2026-12-22T09:29:12.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135306649665757587",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaIet81boAAO14l.jpg",
+       "width": 1062,
+       "height": 586,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T07:35:14.196Z",
-   "updatedAt": "2026-12-22T07:45:15.053Z"
+   "updatedAt": "2026-12-22T09:30:14.692Z"
   },
   {
    "id": "ev_vo5jpm-2",
@@ -16325,6 +16342,48 @@
    "photoLock": false,
    "createdAt": "2026-12-22T08:30:17.804Z",
    "updatedAt": "2026-12-22T08:30:17.804Z"
+  },
+  {
+   "id": "ev_5hoqmp",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "planned",
+   "place": "production_site",
+   "at": "2026-12-22T09:29:12.000Z",
+   "atPrecision": "by",
+   "flight": 16,
+   "detail": {
+    "from": "pad_2"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135306649665757587",
+     "postedAt": "2026-12-22T09:29:12.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135306649665757587",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T09:30:14.692Z",
+   "updatedAt": "2026-12-22T09:30:14.692Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-22T09:29:12.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2135306649665757587",
+     "status": "planned",
+     "at": "2026-12-22T09:29:12.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
