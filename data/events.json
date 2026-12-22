@@ -16405,12 +16405,23 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135447427373318203",
+     "postedAt": "2026-12-22T18:48:36.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135446308127203414",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T18:48:15.088Z"
+   "updatedAt": "2026-12-22T18:49:18.691Z"
   },
   {
    "id": "ev_yiff94",

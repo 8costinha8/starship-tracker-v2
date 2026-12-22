@@ -21944,6 +21944,20 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135447427373318203",
+   "url": "https://x.com/RGVaerialphotos/status/2135447427373318203",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Time for Ship 43 to come home!\n\nWe will be live at https://t.co/KFEtTgVloE https://t.co/ISyC0iQ9HG\n\n@SpaceX: After being in orbit for ~21 hours, Starship is preparing for its deorbit burn and reentry for a return to launch site catch at Starbase https://t.co/ELVIHQwBgH",
+   "createdAt": "2026-12-22T18:48:36.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135446308127203414"
+   }
   }
  ]
 }
