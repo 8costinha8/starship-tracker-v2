@@ -17154,7 +17154,7 @@
   },
   {
    "id": "ev_1rstsuq",
-   "vehicle": null,
+   "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "flight_event",
    "status": "happening",
@@ -17185,12 +17185,39 @@
      "factTier": "confirmed",
      "photoRank": null,
      "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135458264414408895",
+     "postedAt": "2026-12-22T19:31:39.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135458264414408895",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135458230201401344/img/luWgdwL9Y1v6AfPJ.jpg",
+       "width": 1168,
+       "height": 656,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135458230201401344/vid/avc1/1168x656/4BUdVR1ah4nsL-1g.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135458230201401344/img/luWgdwL9Y1v6AfPJ.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-22T19:31:39.000Z",
+    "credit": "NASASpaceflight",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2135458264414408895",
+    "width": 1168,
+    "height": 656
+   },
    "photoLock": false,
    "createdAt": "2026-12-22T19:31:18.808Z",
-   "updatedAt": "2026-12-22T19:31:18.808Z"
+   "updatedAt": "2026-12-22T19:32:13.945Z"
   }
  ]
 }
