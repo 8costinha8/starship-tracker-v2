@@ -20915,6 +20915,20 @@
     "handle": "niccruzpatane",
     "url": "https://x.com/niccruzpatane/status/2135140499338010958"
    }
+  },
+  {
+   "id": "2135210947665125883",
+   "url": "https://x.com/elonmusk/status/2135210947665125883",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Increases in both Starship payload capacity and Starlink satellite bandwidth will take this to ~100Tb/flight in 2028 https://t.co/eEXWVmUbiL\n\n@Starlink: Today’s Starlink payload will add up to 24 Terabits of capacity to the constellation https://t.co/YaWBPzo9T2",
+   "createdAt": "2026-12-22T03:08:54.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "Starlink",
+    "url": "https://x.com/Starlink/status/2135133959663296664"
+   }
   }
  ]
 }
