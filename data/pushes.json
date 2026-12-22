@@ -1016,6 +1016,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-22T01:05:29.387Z"
+  },
+  {
+   "eventId": "ev_144jko5",
+   "news": "travel|B23|mega_bay_2",
+   "type": "move",
+   "flight": 16,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Booster 23 move to Mega Bay 2 tomorrow",
+   "link": "#/road/16/B23",
+   "at": "2026-12-22T01:30:16.975Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-22T01:30:16.975Z"
   }
  ]
 }

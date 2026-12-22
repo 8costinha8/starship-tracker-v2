@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T01:20:12.718Z",
+ "lastRunAt": "2026-12-22T01:30:16.975Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135183244509212970",
+ "sinceId": "2135185923654418569",
  "health": {
-  "lastRun": "2026-12-22T01:20:12.718Z",
-  "lastRunMs": 12642,
-  "lastSuccess": "2026-12-22T01:20:12.718Z",
+  "lastRun": "2026-12-22T01:30:16.975Z",
+  "lastRunMs": 33575,
+  "lastSuccess": "2026-12-22T01:30:16.975Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T01:20:12.718Z",
+  "fetchedAt": "2026-12-22T01:30:16.975Z",
   "launches": [
    {
     "flight": 16,
@@ -504,6 +504,18 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135185923654418569",
+   "url": "https://x.com/VickiCocks15/status/2135185923654418569",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@AlanMckeithen @LabPadre Sure was!\n\n@AlanMckeithen: @VickiCocks15 @LabPadre Was that awesome or what Vix!!",
+   "createdAt": "2026-12-22T01:29:28.000Z",
+   "inReplyToUserId": "1639484564698726400",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-21",
@@ -3378,7 +3390,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135183244509212970",
+  "all": "2135185923654418569",
   "Blobifie": "2135172139728953375",
   "elonmusk": "2135148038163190229"
  },
