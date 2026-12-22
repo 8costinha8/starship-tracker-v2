@@ -22827,6 +22827,52 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135473543492272522",
+   "url": "https://x.com/Blobifie/status/2135473543492272522",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 has been lowered and the SQD has been connected! https://t.co/vM0uWytzMa https://t.co/6CLzSWDkIL\n\n@Blobifie: Ship 43's sitting at a little bit of an angle on the sticks but its being moved to the tips of the sticks for safing https://t.co/4DLn50fPvO https://t.co/OyKULhId61",
+   "createdAt": "2026-12-22T20:32:22.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaK5y7wakAAYiI_.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaK5zuZbwAAB60E.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135464637906993621"
+   }
+  },
+  {
+   "id": "2135474433292898325",
+   "url": "https://x.com/elonmusk/status/2135474433292898325",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Catch as catch can  https://t.co/qqgi5gF8yZ",
+   "createdAt": "2026-12-22T20:35:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135461960460242945/img/nUUAyMR4035AW6qJ.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135461960460242945/vid/avc1/1280x720/R_qnlf1zgeFHPt86.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

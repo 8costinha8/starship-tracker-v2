@@ -29567,6 +29567,41 @@
      "phase": null
     }
    ]
+  },
+  "2135473543492272522": {
+   "v": 1,
+   "at": "2026-12-22T20:40:16.350Z",
+   "drafts": [
+    {
+     "post": "2135473543492272522",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "pad_work",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-22T20:32:22.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "quick_disconnect_test",
+     "what": "SQD connected after catch",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

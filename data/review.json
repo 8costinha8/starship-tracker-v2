@@ -608,7 +608,26 @@
   },
   {
    "eventId": "ev_rswdwk",
-   "candidates": []
+   "candidates": [
+    {
+     "url": "https://pbs.twimg.com/media/HaK5y7wakAAYiI_.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-22T20:32:22.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135464637906993621",
+     "width": 1989,
+     "height": 1119
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaK5zuZbwAAB60E.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-22T20:32:22.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135464637906993621",
+     "width": 1989,
+     "height": 1119
+    }
+   ]
   }
  ],
  "filterSuggestions": [

@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T20:25:16.459Z",
+ "lastRunAt": "2026-12-22T20:40:16.350Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135470454819185054",
+ "sinceId": "2135474433292898325",
  "health": {
-  "lastRun": "2026-12-22T20:25:16.459Z",
-  "lastRunMs": 9847,
-  "lastSuccess": "2026-12-22T20:25:16.459Z",
+  "lastRun": "2026-12-22T20:40:16.350Z",
+  "lastRunMs": 14274,
+  "lastSuccess": "2026-12-22T20:40:16.350Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -219,7 +219,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T20:09:18.999Z",
+  "fetchedAt": "2026-12-22T20:40:16.350Z",
   "articles": [
    {
     "id": 41524,
@@ -456,6 +456,25 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135474433292898325",
+   "url": "https://x.com/elonmusk/status/2135474433292898325",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Catch as catch can  https://t.co/qqgi5gF8yZ",
+   "createdAt": "2026-12-22T20:35:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135461960460242945/img/nUUAyMR4035AW6qJ.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135461960460242945/vid/avc1/1280x720/R_qnlf1zgeFHPt86.mp4"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-22",
@@ -3331,8 +3350,8 @@
  },
  "sinceIds": {
   "all": "2135470454819185054",
-  "Blobifie": "2135466762867269708",
-  "elonmusk": "2135465970013499459"
+  "Blobifie": "2135473543492272522",
+  "elonmusk": "2135474433292898325"
  },
  "lastRecapDay": "2026-12-22",
  "dateNews": {

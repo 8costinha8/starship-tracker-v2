@@ -12770,12 +12770,35 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135473543492272522",
+     "postedAt": "2026-12-22T20:32:22.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135464637906993621",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaK5y7wakAAYiI_.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaK5zuZbwAAB60E.jpg",
+       "width": 1989,
+       "height": 1119,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T16:40:11.270Z",
-   "updatedAt": "2026-12-22T16:45:16.794Z"
+   "updatedAt": "2026-12-22T20:40:16.350Z"
   },
   {
    "id": "ev_19duwiw",
