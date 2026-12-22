@@ -28934,6 +28934,41 @@
      "phase": "reentry"
     }
    ]
+  },
+  "2135458944264843566": {
+   "v": 1,
+   "at": "2026-12-22T19:35:17.242Z",
+   "drafts": [
+    {
+     "post": "2135458944264843566",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "landing",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-22T19:34:21.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
