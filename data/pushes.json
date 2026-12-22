@@ -1048,6 +1048,20 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-22T08:05:16.902Z"
+  },
+  {
+   "eventId": null,
+   "status": "done",
+   "rev": 0,
+   "type": "recap",
+   "level": "normal",
+   "title": "☀️ Overnight at Starbase",
+   "body": "Airspace closures lifted for the launch today · Booster 23 move to Mega Bay 2 tomorrow · Ship 43 is coming home. Watch live",
+   "link": "#/updates",
+   "at": "2026-12-22T08:45:14.965Z",
+   "sent": true,
+   "sentAt": "2026-12-22T08:45:14.965Z",
+   "note": "sent to admin"
   }
  ]
 }
