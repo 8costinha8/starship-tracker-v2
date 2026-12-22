@@ -21472,6 +21472,24 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135350613009715410"
    }
+  },
+  {
+   "id": "2135393435171356742",
+   "url": "https://x.com/FAANews/status/2135393435171356742",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "✈️Traffic Report: Low ☁️ may delay flights at @fly2midway, @fly2ohare, @mspairport, @iah, @HobbyAirport, @flySEA and @SATairport. ❄️ and low ☁️ could slow traffic at @DENAirport and @slcairport. https://t.co/IW4aqfiw6w\n \nStrong winter storms impacting the West are sweeping eastward and will bring snow, rain and wind across the US through Thursday. Check your flight status with your airline and get real-time airport updates at https://t.co/HuHHVn1YaE.",
+   "createdAt": "2026-12-22T15:14:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaJxAyGWUAE2Z18.jpg",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
