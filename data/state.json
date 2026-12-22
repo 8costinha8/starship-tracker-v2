@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-21T23:55:11.334Z",
+ "lastRunAt": "2026-12-22T00:00:16.585Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135160915490201672",
+ "sinceId": "2135162195797578117",
  "health": {
-  "lastRun": "2026-12-21T23:55:11.334Z",
-  "lastRunMs": 16817,
-  "lastSuccess": "2026-12-21T23:55:11.334Z",
+  "lastRun": "2026-12-22T00:00:16.585Z",
+  "lastRunMs": 34680,
+  "lastSuccess": "2026-12-22T00:00:16.585Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-21T23:55:11.334Z",
+  "fetchedAt": "2026-12-22T00:00:16.585Z",
   "launches": [
    {
     "flight": 16,
@@ -484,6 +484,25 @@
    "createdAt": "2026-12-21T22:26:37.000Z",
    "inReplyToUserId": "3363111953",
    "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135162195797578117",
+   "url": "https://x.com/VickiCocks15/status/2135162195797578117",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "BTR to pad. Road now open.\n@LabPadre https://t.co/n4CpYc9d9t",
+   "createdAt": "2026-12-21T23:55:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135162084753084416/img/9Jd622dUfDfYxKG_.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135162084753084416/vid/avc1/1280x720/8JTsOY13xoGXH9_-.mp4?tag=14"
+    }
+   ],
    "quoted": null
   }
  ],
@@ -3359,7 +3378,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135160915490201672",
+  "all": "2135162195797578117",
   "Blobifie": "2135152143011295297",
   "elonmusk": "2135148038163190229"
  },
