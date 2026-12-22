@@ -21338,6 +21338,43 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135238847973994712"
    }
+  },
+  {
+   "id": "2135344579951882739",
+   "url": "https://x.com/VickiCocks15/status/2135344579951882739",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Booster 23 has been dismounted from LM-2 and is back at Production. Crews were up inspecting the Chopsticks before she even hit the road...Fingers crossed the Tower is GO for catch later, currently under 8 hours to go!\n@LabPadre https://t.co/eVx3VwsauT",
+   "createdAt": "2026-12-22T11:59:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135344361239941120/img/BArzfTQDQ4ZQRkfG.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135344361239941120/vid/avc1/1280x720/vfKKNd-uhekIJX7D.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135344628870029632",
+   "url": "https://x.com/StarbaseInfos/status/2135344628870029632",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "📋 Starbase today · Tue, Dec 22\n🏖️ Beach: closure Dec 22, 9:15 AM → 9:00 PM CT\n🚧 Road: 1 delay listed, next Dec 22, 11:59 PM → Dec 23, 4:00 AM CT\n✈️ Space-ops TFR: Dec 22, 19:21 → 21:28 UTC\n⚓ Marine hazard area: none\n🚀 Next launch: Starship Flight 17, date not firm yet https://t.co/82sBB6sTI7",
+   "createdAt": "2026-12-22T12:00:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaJEn6CXoAAbHtq.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

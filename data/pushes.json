@@ -1062,6 +1062,22 @@
    "sent": true,
    "sentAt": "2026-12-22T08:45:14.965Z",
    "note": "sent to admin"
+  },
+  {
+   "eventId": "ev_5hoqmp",
+   "news": "travel|B23|production_site",
+   "type": "move",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Booster 23 arrived at Production site",
+   "link": "#/road/16/B23",
+   "at": "2026-12-22T12:00:16.716Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-22T12:00:16.716Z"
   }
  ]
 }
