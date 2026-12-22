@@ -22,6 +22,9 @@ export function rejectReason(d, ctx) {
   if (d.type === "launch" && (d.status === "happening" || d.status === "done") && (d.flight == null || d.flight === lastFlownFlight + 1) && ctx.launchNet && early != null && hoursBetween(now, ctx.launchNet) * 60 > early) return "liftoff before the launch window";
   // 21 Dec: after a scrub or hold, Launch Library's NET can sit in the past until it is moved, which left the early check open.
   if (d.type === "launch" && (d.status === "happening" || d.status === "done") && (d.flight == null || d.flight === lastFlownFlight + 1) && !ctx.launchHappened && countdownStopped(ctx.events, lastFlownFlight + 1, ctx.launchNet, cfg)) return "liftoff after a scrub or hold";
+  // 22 Dec: 'on track for a return to Starbase tomorrow' was read as the ship heading home, 10 h before its deorbit burn.
+  const comingEarly = cfg.raw.steps.liveFlight.comingHomeEarlyMinutes;
+  if (d.type === "landing" && d.status === "happening" && (d.vehicleKind === "ship" || /^S\d/.test(d.vehicle || "")) && (d.flight == null || d.flight === lastFlownFlight + 1) && ctx.deorbitAt && comingEarly != null && hoursBetween(now, ctx.deorbitAt) * 60 > comingEarly) return "ship coming home before its deorbit burn is due";
   if ((d.status === "done" || d.status === "aborted") && d.at && hoursBetween(now, d.at) > 1) return "finished event dated in the future";
   if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
   if (d.type === "assignment" && (!d.vehicle || !(d.flight ?? (d.detail && d.detail.flight)))) return "assignment without a vehicle or a flight";

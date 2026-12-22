@@ -52,7 +52,7 @@ export async function processPosts(d, posts, ctx) {
       if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
       m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
       const launchHappened = d.events.some((e) => e.type === "launch" && (e.status === "done" || e.status === "happening") && e.flight === ctx.lastFlownFlight + 1);
-      const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened, launchNet: ctx.launchNet, events: d.events });
+      const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened, launchNet: ctx.launchNet, deorbitAt: ctx.deorbitAt, events: d.events });
       if (why) {
         s.rejected++;
         const item = { at: now, post: post.url, type: m.type, vehicle: m.vehicle, status: m.status, reason: why };

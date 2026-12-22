@@ -5,7 +5,7 @@ import { readdirSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
-import { cadenceInputs, shouldRunTick, fastWindows, fastInputs } from "../core/cadence.mjs";
+import { deorbitDue, cadenceInputs, shouldRunTick, fastWindows, fastInputs } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
 import { activeVehicles, llAssignments } from "../core/fleet.mjs";
 import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen, liveSinceOf } from "./store.mjs";
@@ -65,7 +65,7 @@ export async function runChecker(o) {
   const dryRun = env.DRY_RUN === "1" || mode === "dry-run";
   const bump = d.aiAnswers.rulesVersion != null && d.aiAnswers.rulesVersion !== RR.version;
   const snap = structuredClone(d), visBefore = bump || dryRun ? visibleLines(d, cfg, now) : null;
-  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, launchNet: launchNetOf(st, nextFlights[0]), ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
+  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, launchNet: launchNetOf(st, nextFlights[0]), deorbitAt: deorbitDueOf(st, nextFlights[0], cfg), ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
   let ok = true, error = null;
   try {
     if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
@@ -75,6 +75,7 @@ export async function runChecker(o) {
       const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       ctx.launchNet = launchNetOf(st, nextFlights[0]); // fresh NET: a post can't call liftoff hours before it
+      ctx.deorbitAt = deorbitDueOf(st, nextFlights[0], cfg); // nor the ship's return hours before its burn
       await refreshNews(st, feeds).catch((e) => notes.push("news: " + e.message));
       await refreshVehicles(st, feeds, nextFlights).catch((e) => notes.push("Launch Library vehicles: " + e.message));
       llAssignments(d.events, st.ll2 && st.ll2.launches, nextFlights, now); // before the posts: unnamed ones can then find their vehicle
@@ -172,6 +173,9 @@ function launchNetOf(st, flight) {
   const l = ((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight);
   return (l && l.net) || null;
 }
+
+/** When the next flight's ship is due to start its deorbit burn (cadence.mjs), from Launch Library's timeline; null when unknown. */
+const deorbitDueOf = (st, flight, cfg) => deorbitDue(((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight), cfg);
 
 /** Launch date pushes: compares the next flight's Launch Library date with the last one told (state.dateNews). */
 function launchDateNews(d, st, flight, cfg, now, quiet, usage) {

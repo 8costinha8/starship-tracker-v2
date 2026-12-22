@@ -76,6 +76,15 @@ export function fastWindows(live = {}, timeline, cfg) {
   return w.filter((x) => x.to > x.from).map((x) => ({ id: x.id, from: iso(x.from), to: iso(x.to) }));
 }
 
+/** When the ship's deorbit burn is due: Launch Library's net plus its timeline (never the typical minutes). null when either is unknown. */
+export function deorbitDue(launch, cfg) {
+  const F = cfg.checker.cadence.fast, t = launch && launch.net ? ms(launch.net) : NaN;
+  if (!F || !Number.isFinite(t)) return null;
+  const re = new RegExp(F.timelineMatch.deorbit, "i");
+  const m = (launch.timeline || []).filter((x) => Number.isFinite(x.minutes) && x.minutes > 0 && re.test(x.what || "")).map((x) => x.minutes);
+  return m.length ? new Date(t + Math.min(...m) * MIN).toISOString() : null;
+}
+
 /** The latest "heading home" report (an early one can come an hour before the deorbit burn). */
 const comingAt = (e) => (!e ? null : (e.sources || []).filter((x) => x.status === "happening" && x.postedAt).map((x) => x.postedAt).sort().pop() || e.at);
 
