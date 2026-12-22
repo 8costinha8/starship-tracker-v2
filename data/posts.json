@@ -22014,6 +22014,42 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135450337955709428",
+   "url": "https://x.com/LabPadre/status/2135450337955709428",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "SpaceX has cleared all personnel and nonessential equipment from the Launch Pad in preparation for the Ship 43 catch attempt on its 16th flight test. (11:47 CST) https://t.co/d8lLkGJhIt",
+   "createdAt": "2026-12-22T19:00:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKkxA5XAAAq460.jpg",
+     "width": 1918,
+     "height": 1078,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135450420403147146",
+   "url": "https://x.com/LabPadre/status/2135450420403147146",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "T+21:35:37 Ship 43 has successfully completed a de-orbit burn and is on its way back for a landing burn and catch at the launch site in Starbase, Texas\nhttps://t.co/utOonoA0eM https://t.co/Pz4jsmB8fq",
+   "createdAt": "2026-12-22T19:00:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKk1xRXgAAC6sQ.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
