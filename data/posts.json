@@ -21688,6 +21688,63 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135431723446132772",
+   "url": "https://x.com/NASASpaceflight/status/2135431723446132772",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 continues to poll GO for return. Seems happy about that, with a wave to the camera.\n\nhttps://t.co/jIcm9m7YY9 https://t.co/iGl713s0Ns",
+   "createdAt": "2026-12-22T17:46:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135431561059106816/img/bCTWxIEcJ8li27Vr.jpg",
+     "width": 1160,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135431561059106816/vid/avc1/1160x656/oP3f1Zt5RHnsYiBs.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135431949602717767",
+   "url": "https://x.com/SpaceX/status/2135431949602717767",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Starship is proceeding past the final checkpoint and is go for return to launch site. Tune in as coverage resumes for Starship’s catch in ~60 minutes → https://t.co/Hn6kdGP8w2 https://t.co/8ZxXYRgb9m",
+   "createdAt": "2026-12-22T17:47:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135431338102554625/img/CI_F8zEYiQjaD223.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135431338102554625/vid/avc1/1280x720/_BdB7sOlZ0vE9Jrx.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135432565351960742",
+   "url": "https://x.com/efraser77/status/2135432565351960742",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "We are GO for return to Starbase!\n\nSpaceX has announced that all is looking good and on track for a catch attempt of Ship 43 in just under two hours!\n\nWatch @NASASpaceflight catch stream, live now!\n\nhttps://t.co/mk2x2O4fL3 https://t.co/mCFJbmZgEP",
+   "createdAt": "2026-12-22T17:49:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135432288951570433/img/y_ruqwRCSAIvd9ui.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135432288951570433/vid/avc1/1280x720/NZ0th8ID9mysu0mm.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

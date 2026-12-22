@@ -1062,6 +1062,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-22T12:00:16.716Z"
+  },
+  {
+   "eventId": "ev_5ig0r6",
+   "news": "landing|S43|16|",
+   "type": "landing",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "big",
+   "title": "🚀 Flight · Flight 16",
+   "body": "Ship 43 is coming home. Watch live",
+   "link": "#/road/16/S43",
+   "at": "2026-12-22T17:50:14.886Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-22T17:50:14.886Z"
   }
  ]
 }

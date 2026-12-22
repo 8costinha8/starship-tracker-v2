@@ -16294,12 +16294,14 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "landing",
-   "status": "planned",
+   "status": "happening",
    "place": null,
-   "at": "2026-12-22T17:43:42.000Z",
+   "at": "2026-12-22T17:47:05.000Z",
    "atPrecision": "minute",
    "flight": 16,
-   "detail": {},
+   "detail": {
+    "forVehicle": "S43"
+   },
    "certainty": "confirmed",
    "sources": [
     {
@@ -16323,12 +16325,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135431949602717767",
+     "postedAt": "2026-12-22T17:47:05.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135431949602717767",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T17:45:13.498Z"
+   "updatedAt": "2026-12-22T17:50:14.886Z"
   },
   {
    "id": "ev_yiff94",
