@@ -20889,6 +20889,32 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135161707471512040"
    }
+  },
+  {
+   "id": "2135194217848992033",
+   "url": "https://x.com/efraser77/status/2135194217848992033",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@michaelsrockets @Truthful_ast @KenKirtland17 The last three starship flights have launched the equivalent starlink bandwidth of like 29 Falcon 9 launches\n\n@michaelsrockets: @Truthful_ast @KenKirtland17 Focus is the key word",
+   "createdAt": "2026-12-22T02:02:26.000Z",
+   "inReplyToUserId": "1505695930888208386",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135194532463644862",
+   "url": "https://x.com/efraser77/status/2135194532463644862",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@michaelsrockets @Truthful_ast @KenKirtland17 https://t.co/0OgON45qYr https://t.co/T27hpkufA2\n\n@niccruzpatane: SpaceX Starship Flights 14, 15, and 16 deployed a total of 76 Starlink V3 satellites, each contributing ~1 Tbps.\n\nTo put that in perspective, those 76 satellites are equivalent to 760 of the previous gen V2 satellites that fly on Falcon 9.\n\nIt would take about 29 Falcon 9 launches to match the last three Starship launches.",
+   "createdAt": "2026-12-22T02:03:41.000Z",
+   "inReplyToUserId": "16477736",
+   "media": [],
+   "quoted": {
+    "handle": "niccruzpatane",
+    "url": "https://x.com/niccruzpatane/status/2135140499338010958"
+   }
   }
  ]
 }
