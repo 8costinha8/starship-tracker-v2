@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T23:10:14.727Z",
+ "lastRunAt": "2026-12-22T23:25:32.126Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135510901465678335",
+ "sinceId": "2135516245508407421",
  "health": {
-  "lastRun": "2026-12-22T23:10:14.727Z",
-  "lastRunMs": 4370,
-  "lastSuccess": "2026-12-22T23:10:14.727Z",
+  "lastRun": "2026-12-22T23:25:32.126Z",
+  "lastRunMs": 10191,
+  "lastSuccess": "2026-12-22T23:25:32.126Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T22:55:16.725Z",
+  "fetchedAt": "2026-12-22T23:25:32.126Z",
   "launches": [
    {
     "flight": 17,
@@ -48,8 +48,15 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T22:40:16.640Z",
+  "fetchedAt": "2026-12-22T23:25:32.126Z",
   "articles": [
+   {
+    "id": 41544,
+    "title": "Launch Preview: Falcon 9, Soyuz, and Electron to launch during penultimate week of 2026 highlighted by Starship",
+    "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-122226/",
+    "site": "NASASpaceflight",
+    "publishedAt": "2026-12-22T22:59:33Z"
+   },
    {
     "id": 41524,
     "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
@@ -3207,7 +3214,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135510901465678335",
+  "all": "2135516245508407421",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
