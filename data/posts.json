@@ -22985,6 +22985,32 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135491927021932996",
+   "url": "https://x.com/SpaceX/status/2135491927021932996",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Humanity now has a fully reusable rocket.\n \nStarship Flight 16 marked the first time that an orbital rocket has been recovered in its entirety, the fundamental breakthrough needed to make life multiplanetary → https://t.co/nMgQ5gtfUi https://t.co/GisEzMkHH4",
+   "createdAt": "2026-12-22T21:45:25.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135491390318530560/img/8FZPyB40_UowhdYM.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135491390318530560/vid/avc1/1280x720/cSTOdceunPdp19xa.mp4"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135491462829576192/img/k-AuZyJcRc6H43O5.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135491462829576192/vid/avc1/1280x720/FpuIrNX1W-4y27VP.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

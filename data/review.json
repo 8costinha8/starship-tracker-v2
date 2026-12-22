@@ -366,6 +366,14 @@
    "vehicle": null,
    "status": "done",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-22T21:55:14.654Z",
+   "post": "https://x.com/SpaceX/status/2135491927021932996",
+   "type": "landing",
+   "vehicle": null,
+   "status": "done",
+   "reason": "landing without a vehicle"
   }
  ],
  "photoReview": [
