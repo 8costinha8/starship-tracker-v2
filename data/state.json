@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-22T08:05:16.902Z",
+ "lastRunAt": "2026-12-22T08:30:17.804Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2135284450976268416",
  "health": {
-  "lastRun": "2026-12-22T08:05:16.902Z",
-  "lastRunMs": 16039,
-  "lastSuccess": "2026-12-22T08:05:16.902Z",
+  "lastRun": "2026-12-22T08:30:17.804Z",
+  "lastRunMs": 30965,
+  "lastSuccess": "2026-12-22T08:30:17.804Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T08:05:16.902Z",
+  "fetchedAt": "2026-12-22T08:28:14.536Z",
   "launches": [
    {
     "flight": 16,
@@ -219,7 +219,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T07:40:19.263Z",
+  "fetchedAt": "2026-12-22T08:11:11.751Z",
   "articles": [
    {
     "id": 41524,
@@ -300,274 +300,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2135027941159371181",
-   "url": "https://x.com/VickiCocks15/status/2135027941159371181",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "At T-6hours, the weather's looking just a tad better than it was yesterday! \n@LabPadre https://t.co/UJzgNnVlhv",
-   "createdAt": "2026-12-21T15:01:42.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HaEklR3XAAIX3lo.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135057931083350180",
-   "url": "https://x.com/NASASpaceflight/status/2135057931083350180",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "And YT:\nhttps://t.co/yJJL6xg3lL",
-   "createdAt": "2026-12-21T17:00:52.000Z",
-   "inReplyToUserId": "21292523",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135065981819232423",
-   "url": "https://x.com/VickiCocks15/status/2135065981819232423",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "There's our Pad Clear parade! Let's do this!! All of it!\n@LabPadre https://t.co/uTv39XSV3V",
-   "createdAt": "2026-12-21T17:32:52.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135065868761444354/img/eR9Njiw4wXmUDK2Y.jpg",
-     "width": 1280,
-     "height": 720,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135065868761444354/vid/avc1/1280x720/wM9ZEiO7Z6AeCwE8.mp4?tag=14"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135119139295330492",
-   "url": "https://x.com/RGVaerialphotos/status/2135119139295330492",
-   "handle": "RGVaerialphotos",
-   "authorId": "752724282925412352",
-   "text": "https://t.co/nFMuXxs97D",
-   "createdAt": "2026-12-21T21:04:06.000Z",
-   "inReplyToUserId": "752724282925412352",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135121413543444942",
-   "url": "https://x.com/TrackingTheSB/status/2135121413543444942",
-   "handle": "TrackingTheSB",
-   "authorId": "1855669627998593024",
-   "text": "The countdown clock has now resumed!",
-   "createdAt": "2026-12-21T21:13:08.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135122537952743461",
-   "url": "https://x.com/CSI_Starbase/status/2135122537952743461",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "Gorgeous view during hot staging! https://t.co/A5Pm7hWPez",
-   "createdAt": "2026-12-21T21:17:36.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135122401377796096/img/5LSntwTy3fTQXLVG.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135122401377796096/vid/avc1/1280x720/QEC5Qflf5bzJJ_T8.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135124170900226548",
-   "url": "https://x.com/CSI_Starbase/status/2135124170900226548",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "A good look at the forward heat shield after hot staging. Looks pretty toasty!  \n\nGoing to be interesting to see how many launches this can handle without refurbishment https://t.co/2Fgztx2f7L",
-   "createdAt": "2026-12-21T21:24:05.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135123922878423040/img/GzJjU25uPREHaPU5.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135123922878423040/vid/avc1/1280x720/hhB036DgjtGH5AhL.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135131330719654058",
-   "url": "https://x.com/Blobifie/status/2135131330719654058",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "And we've got payload deployment! https://t.co/WsdiM701DY https://t.co/tzoHe3cnzj\n\n@Blobifie: Ships getting ready for payload deployment!\n\nAnd some flap wiggles https://t.co/zyVIHisQyu https://t.co/G2M0SjQINX",
-   "createdAt": "2026-12-21T21:52:32.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HaGCl2gacAApZNh.jpg",
-     "width": 1467,
-     "height": 825,
-     "type": "photo"
-    }
-   ],
-   "quoted": {
-    "handle": "Blobifie",
-    "url": "https://x.com/Blobifie/status/2135130476188971248"
-   }
-  },
-  {
-   "id": "2135133225840472487",
-   "url": "https://x.com/elonmusk/status/2135133225840472487",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "Each Starlink V3 satellite has &gt;10X the bandwidth of V2 https://t.co/usIA08Dpil\n\n@SpaceX: Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
-   "createdAt": "2026-12-21T22:00:04.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": {
-    "handle": "SpaceX",
-    "url": "https://x.com/SpaceX/status/2135132957543161906"
-   }
-  },
-  {
-   "id": "2135133575792177286",
-   "url": "https://x.com/Blobifie/status/2135133575792177286",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "@kennerado Crazy to think they just slapped actual wheels onto the sats so they can roll along rails for deployment 😭\n\n@kennerado: @Blobifie The chain system for the \"pez despenser\" always makes me laugh, it looks so goofy but it works.",
-   "createdAt": "2026-12-21T22:01:27.000Z",
-   "inReplyToUserId": "44008263",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135139788101677190",
-   "url": "https://x.com/VickiCocks15/status/2135139788101677190",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "THIS! This is what it's all about! It's all I'll be talking about for days! I'm so stoked rn...\n@LabPadre https://t.co/y1PW8wDzNb",
-   "createdAt": "2026-12-21T22:26:09.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135139605003313152/img/i77DgnY4Q6ENp1Rj.jpg",
-     "width": 1280,
-     "height": 720,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135139605003313152/vid/avc1/1280x720/QStWo3wGhvqp9Iv3.mp4?tag=14"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135139907530002777",
-   "url": "https://x.com/VickiCocks15/status/2135139907530002777",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "See that shockwave right at the start of the clip? Wow!",
-   "createdAt": "2026-12-21T22:26:37.000Z",
-   "inReplyToUserId": "3363111953",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135162195797578117",
-   "url": "https://x.com/VickiCocks15/status/2135162195797578117",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "BTR to pad. Road now open.\n@LabPadre https://t.co/n4CpYc9d9t",
-   "createdAt": "2026-12-21T23:55:11.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135162084753084416/img/9Jd622dUfDfYxKG_.jpg",
-     "width": 1280,
-     "height": 720,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135162084753084416/vid/avc1/1280x720/8JTsOY13xoGXH9_-.mp4?tag=14"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135185923654418569",
-   "url": "https://x.com/VickiCocks15/status/2135185923654418569",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@AlanMckeithen @LabPadre Sure was!\n\n@AlanMckeithen: @VickiCocks15 @LabPadre Was that awesome or what Vix!!",
-   "createdAt": "2026-12-22T01:29:28.000Z",
-   "inReplyToUserId": "1639484564698726400",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135187324925251677",
-   "url": "https://x.com/VickiCocks15/status/2135187324925251677",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "It was at this moment that I felt the beginnings of panic... Totes unfounded!\nCredit @SpaceX https://t.co/2U5tGxJhOm",
-   "createdAt": "2026-12-22T01:35:02.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HaG1S6gXEAEjz08.jpg",
-     "width": 4096,
-     "height": 2731,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135189237540561099",
-   "url": "https://x.com/VickiCocks15/status/2135189237540561099",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "Taking this up to bed with me, in my head! I hope all our dreams tonight are as sweet as this view! https://t.co/8InqH2nLOh",
-   "createdAt": "2026-12-22T01:42:38.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135189059295178752/img/xGdNwZdt3b1iFXOC.jpg",
-     "width": 1280,
-     "height": 720,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135189059295178752/vid/avc1/1280x720/OQXrpNv9aMrXkNet.mp4?tag=14"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135245631547654408",
-   "url": "https://x.com/CSI_Starbase/status/2135245631547654408",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@RichR67 @abwin2 purging is always done with gas\n\n@RichR67: @CSI_Starbase @abwin2 Zack do they use liquid nitrogen to purge or nitrogen gas?",
-   "createdAt": "2026-12-22T05:26:44.000Z",
-   "inReplyToUserId": "179367252",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-21",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-22",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [

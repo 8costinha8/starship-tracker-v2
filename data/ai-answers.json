@@ -26916,6 +26916,226 @@
      "phase": null
     }
    ]
+  },
+  "2135027941159371181": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": [
+    {
+     "post": "2135027941159371181",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T15:01:42.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135065981819232423": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": [
+    {
+     "post": "2135065981819232423",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T17:32:52.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135121413543444942": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": [
+    {
+     "post": "2135121413543444942",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "launch_status",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T21:13:08.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "launch",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "go",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135122537952743461": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": [
+    {
+     "post": "2135122537952743461",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "ship",
+     "type": "flight_event",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T21:17:36.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": "hot_staging"
+    }
+   ]
+  },
+  "2135124170900226548": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": []
+  },
+  "2135131330719654058": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": [
+    {
+     "post": "2135131330719654058",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": "ship",
+     "type": "flight_event",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T21:52:32.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": "payload_deploy"
+    }
+   ]
+  },
+  "2135139907530002777": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": []
+  },
+  "2135162195797578117": {
+   "v": 1,
+   "at": "2026-12-22T08:30:17.804Z",
+   "drafts": [
+    {
+     "post": "2135162195797578117",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-21T23:55:11.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": "open",
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
