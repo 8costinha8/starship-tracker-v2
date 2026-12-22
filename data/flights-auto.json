@@ -76,7 +76,7 @@
     ]
    },
    "log": {
-    "pad": null,
+    "pad": "pad_2",
     "results": [
      {
       "kind": "booster",
