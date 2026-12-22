@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T20:40:16.350Z",
+ "lastRunAt": "2026-12-22T20:55:14.808Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135474433292898325",
+ "sinceId": "2135478359689937348",
  "health": {
-  "lastRun": "2026-12-22T20:40:16.350Z",
-  "lastRunMs": 14274,
-  "lastSuccess": "2026-12-22T20:40:16.350Z",
+  "lastRun": "2026-12-22T20:55:14.808Z",
+  "lastRunMs": 744,
+  "lastSuccess": "2026-12-22T20:55:14.808Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T20:25:16.459Z",
+  "fetchedAt": "2026-12-22T20:55:14.808Z",
   "launches": [
    {
     "flight": 16,
@@ -475,6 +475,18 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135478359689937348",
+   "url": "https://x.com/CSI_Starbase/status/2135478359689937348",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@TeslaPatriot Isn’t that what I said?\n\n@TeslaPatriot: @CSI_Starbase Yes.  I'd describe them as white dots but that's the clearing around an oil well.",
+   "createdAt": "2026-12-22T20:51:30.000Z",
+   "inReplyToUserId": "1557031555368984579",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-22",
@@ -3349,7 +3361,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135470454819185054",
+  "all": "2135478359689937348",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
