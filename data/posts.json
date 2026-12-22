@@ -22185,6 +22185,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135458009702666748",
+   "url": "https://x.com/elonmusk/status/2135458009702666748",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Starship entering the atmosphere  https://t.co/XEhvIlaet7",
+   "createdAt": "2026-12-22T19:30:39.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135456785905459201/img/XHhjPHUvQyP_abUO.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135456785905459201/vid/avc1/1280x720/Jxr8BPcyKoHvvN2P.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

@@ -17151,6 +17151,46 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1rstsuq",
+   "vehicle": null,
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-22T19:30:39.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "phase": "reentry"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2135458009702666748",
+     "postedAt": "2026-12-22T19:30:39.000Z",
+     "credit": "elonmusk",
+     "creditUrl": "https://x.com/elonmusk/status/2135458009702666748",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135456785905459201/img/XHhjPHUvQyP_abUO.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135456785905459201/vid/avc1/1280x720/Jxr8BPcyKoHvvN2P.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": null,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T19:31:18.808Z",
+   "updatedAt": "2026-12-22T19:31:18.808Z"
   }
  ]
 }
