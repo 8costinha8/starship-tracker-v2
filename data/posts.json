@@ -20625,6 +20625,33 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135172139728953375",
+   "url": "https://x.com/Blobifie/status/2135172139728953375",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The booster transport stand has been staged beside the OLM and a transport closure has been posted for B23's return! https://t.co/VH0s6VTgdq https://t.co/uRNiE6GndI\n\n@Blobifie: Booster transport stand is heading to the launch site https://t.co/B720s6kz6j https://t.co/mn8MW5WkX3",
+   "createdAt": "2026-12-22T00:34:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaGnfF0bAAALr9D.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaGnkivbcAArMtV.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135152143011295297"
+   }
   }
  ]
 }
