@@ -83,6 +83,7 @@
       "splash": "\\bsplash\\w*|\\boffshore\\b",
       "ocean": "\\b(Pacific|Indian|Atlantic) Ocean\\b",
       "hours": "\\b(\\d+) hours\\b",
+      "satellites": "\\b(?:deploy|deliver|carry)\\w*\\s+(\\d+)\\s+(?:\\w+\\s+){0,3}satellites\\b",
       "starlink": "\\b(deploy|deliver|carry)\\w*\\b.*\\bstarlink\\b.*\\bsatellites?\\b.*\\borbit\\b",
       "firstFlorida": "\\bfirst\\b.*\\blaunch\\w*\\b.*\\bfrom\\b.*\\b(florida|cape canaveral|kennedy)\\b",
       "floridaSite": "\\bFL\\b|\\bflorida\\b"
@@ -99,8 +100,11 @@
       { "needs": ["boosterSplash", "shipSplash", "ocean"], "text": "The booster splashes down minutes after launch. The ship flies on and splashes down in the {ocean}." },
       { "needs": ["starlink"], "text": "The ship carries Starlink satellites to orbit." }
     ],
+    "_deployedStatuses": "Bernardo, 22 Dec: once Launch Library says the payload is out (Deployed, or Success, which also means it reached orbit), the story adds that all the satellites are in orbit. Needs the number in the mission description; without it the sentence is left out.",
+    "deployedStatuses": ["Deployed", "Success"],
     "afterLanding": [
       { "needs": ["boosterCaught", "shipCaught"], "text": "The tower caught them both, first the booster, then the ship." },
+      { "needs": ["boosterCaught", "shipCatch", "satellitesOut"], "unless": ["shipLanded"], "text": "The tower caught the booster. All {satellites} satellites are in orbit. The ship comes home next, and the tower will try to catch it too." },
       { "needs": ["boosterCaught", "shipCatch"], "unless": ["shipLanded"], "text": "The tower caught the booster. The ship comes home next, and the tower will try to catch it too." }
     ]
   },
