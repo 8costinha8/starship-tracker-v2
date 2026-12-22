@@ -20929,6 +20929,57 @@
     "handle": "Starlink",
     "url": "https://x.com/Starlink/status/2135133959663296664"
    }
+  },
+  {
+   "id": "2135226911211098191",
+   "url": "https://x.com/TrackingTheSB/status/2135226911211098191",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "SpaceX has once again decided the return is not needed and will continue to orbit!\n\n#Tracking ⁠#Starship #Starbase #SpaceX",
+   "createdAt": "2026-12-22T04:12:20.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135227091385987582",
+   "url": "https://x.com/Blobifie/status/2135227091385987582",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Tower 1 view of B23 https://t.co/ZxAhNs5l2w https://t.co/iHMK5YXacg\n\n@Blobifie: The booster transport stand has been staged beside the OLM and a transport closure has been posted for B23's return! https://t.co/VH0s6VTgdq https://t.co/uRNiE6GndI",
+   "createdAt": "2026-12-22T04:13:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaHZs3Pb0AEVklk.jpg",
+     "width": 965,
+     "height": 543,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135172139728953375"
+   }
+  },
+  {
+   "id": "2135227328619819122",
+   "url": "https://x.com/SpaceX/status/2135227328619819122",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Team has polled go to proceed past the mid-Chile checkpoint. Starship remains healthy on orbit and on track for a return to Starbase tomorrow https://t.co/QmJG7qLSCr",
+   "createdAt": "2026-12-22T04:14:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135227271640137728/img/ChiHX32hVass3cS3.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135227271640137728/vid/avc1/1280x720/UJKc6PR6guLf6vNk.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
