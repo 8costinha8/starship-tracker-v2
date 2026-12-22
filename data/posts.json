@@ -21560,6 +21560,25 @@
     "handle": "SpaceXMidSouth",
     "url": "https://x.com/SpaceXMidSouth/status/2082992721304641861"
    }
+  },
+  {
+   "id": "2135405185581060267",
+   "url": "https://x.com/FAANews/status/2135405185581060267",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "Safe, actually. Because getting you to your destination safely is the greatest gift of all. See our #PackSafe chart for more guidance at https://t.co/oqM8OB7QWa. https://t.co/BTC6rWL0EU",
+   "createdAt": "2026-12-22T16:00:44.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaJ7swwW4AACRXr.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135405149862379520/vid/avc1/1280x720/8_UctOB6Xf1h48dY.mp4?tag=16"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
