@@ -1,7 +1,7 @@
 // Flight 15 launch night replayed through the whole checker, moved onto Flight 16 (B23, S43, liftoff 20 Dec 21:00 UTC).
 // SpaceX's posts are the real Flight 15 ones (v1 fixtures/story), with Ship 42 / Booster 22 renamed. Tracker posts repeat
 // each milestone, as they do on the night, so the same news arrives many times. The AI readings are written by hand.
-// Must give exactly four pushes, once each: liftoff, booster result, ship heads-up, ship catch.
+// Must give exactly three pushes, once each: liftoff, booster result, ship catch (the timed reminders are in their own tests).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -73,7 +73,7 @@ function world() {
   return w;
 }
 
-test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster result, ship heads-up and catch, once each, however many posts repeat them, then archives the flight", { timeout: 120000 }, async () => {
+test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster result and ship catch, once each, however many posts repeat them, then archives the flight", { timeout: 120000 }, async () => {
   const dir = mkdtempSync(join(tmpdir(), "replay-"));
   mkdirSync(join(dir, "data", "data"), { recursive: true });
   for (const [f, v] of Object.entries({ "events.json": { events: [] }, "state.json": { droppedCheckDay: "2026-12-20" }, "pushes.json": { pushes: [] }, "review.json": {} })) writeFileSync(join(dir, "data", "data", f), JSON.stringify(v));
@@ -90,7 +90,6 @@ test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster resul
   assert.deepEqual(got.map((g) => g.slice(12)), [
     "🚀 Flight · Flight 16 | Liftoff! Flight 16 is on its way",
     "🚀 Flight · Flight 16 | Booster 23: Splashed down",
-    "🚀 Flight · Flight 16 | Ship 43 is coming home. Watch live",
     "🚀 Flight · Flight 16 | Ship 43: Caught by the tower",
   ], got.join("\n"));
   // Mission end: the catch plus 2 hours archives Flight 16 and builds its log card, though posts read the liftoff as "happening"

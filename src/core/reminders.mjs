@@ -40,9 +40,19 @@ export function postedLanding(posts, answers, launch, ship, cfg) {
   return hit ? new Date(hit.at).toISOString() : null;
 }
 
+/** The newest official word (SpaceX, FAA, Elon) in the last hours is that the ship's return is delayed, with no go after it. */
+export function returnDelayed(posts, launch, cfg, now) {
+  const D = cfg.checker.pushes.reminders.delay;
+  if (!D || !launch) return false;
+  const from = Math.max(ms(launch.net), ms(now) - D.hours * 60 * MIN), is = (p, x) => new RegExp(x, "i").test(p.text || "");
+  const word = (posts || []).filter((p) => ms(p.createdAt) > from && (is(p, D.said) || is(p, D.cleared)) && trustedResult({ status: "planned", sources: [{ handle: p.handle, status: "planned" }] }, cfg))
+    .sort((a, b) => ms(b.createdAt) - ms(a.createdAt))[0];
+  return !!word && is(word, D.said);
+}
+
 /**
  * The reminders due now.
- * @param ctx { launch: Launch Library's entry, events, ship: its id, posted: postedLanding(), pushLog, xOk: X was read this run, now }
+ * @param ctx { launch: Launch Library's entry, events, ship: its id, posted: postedLanding(), delayed: returnDelayed(), pushLog, xOk: X was read this run, now }
  * @returns [{ key, due, level, title, body, link }]
  */
 export function dueReminders(ctx, cfg) {
@@ -53,6 +63,7 @@ export function dueReminders(ctx, cfg) {
   for (const r of R.list) {
     if (r.onlyOnceComing && !coming && ctx.xOk) continue; // the burn was never reported; with X down nobody can say, so the plan counts
     if (r.notOnceComing && coming) continue;
+    if (r.notWhenDelayed && ctx.delayed) continue;
     const due = (r.postTime && ctx.posted) || momentDue(launch, r.moment, cfg, r.match);
     const left = ms(due) - ms(now);
     if (!(left > 0) || left > r.minutesBefore * MIN + R.earlySeconds * 1000) continue;

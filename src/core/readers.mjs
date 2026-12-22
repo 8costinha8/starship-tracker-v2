@@ -197,3 +197,10 @@ export function namesDay(text, net, postedAt, cfg) {
 export function keepNamedDays(post, drafts, cfg) {
   return drafts.filter((d) => d.type !== "launch_date" || !d.net || namesDay(post.text, d.net, post.createdAt, cfg));
 }
+
+/** What a post's words say about the ship's deorbit burn: "done", "ahead" (still to come, held or delayed) or null (words.json > readers.deorbitBurn). */
+export function burnReported(text, cfg) {
+  const R = cfg.words.readers.deorbitBurn, t = String(text || "");
+  if (new RegExp(R.ahead, "i").test(t)) return "ahead";
+  return new RegExp(R.done, "i").test(t) ? "done" : null;
+}

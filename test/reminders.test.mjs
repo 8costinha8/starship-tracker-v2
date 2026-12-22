@@ -8,7 +8,7 @@ import { generateKeyPairSync } from "node:crypto";
 import { loadConfig } from "../src/core/load-config.node.mjs";
 import { runChecker } from "../src/checker/run.mjs";
 import { outbox } from "../src/checker/deliver.mjs";
-import { dueReminders, postedLanding } from "../src/core/reminders.mjs";
+import { dueReminders, postedLanding, returnDelayed } from "../src/core/reminders.mjs";
 import { momentDue, deorbitDue, fastWindows } from "../src/core/cadence.mjs";
 import { recap } from "../src/core/push.mjs";
 
@@ -49,9 +49,10 @@ test("reminder: none without a timeline, before liftoff, once the ship is home o
 });
 
 test("reminder: waits for a trusted report that the ship is coming home, unless X can't be read", () => {
-  assert.deepEqual(evening({ events: [] }), []);
-  assert.deepEqual(evening({ events: [landing("happening", "LabPadre")] }), [], "one tracker alone is not enough");
-  assert.deepEqual(evening({ events: [], xOk: false }), [TOLD]);
+  const catches = (o) => evening(o).filter((x) => x[2].includes("catch"));
+  assert.deepEqual(catches({ events: [] }), []);
+  assert.deepEqual(catches({ events: [landing("happening", "LabPadre")] }), [], "one tracker alone is not enough");
+  assert.deepEqual(catches({ events: [], xOk: false }), [TOLD]);
 });
 
 test("reminder: says splashdown when that is the plan", () => {
@@ -62,6 +63,37 @@ test("reminder: a new time from posts moves it, and a time that moves after the 
   assert.deepEqual(evening({ posted: () => "2026-12-22T21:20:00Z" }).map((x) => [x[0], x[2]]), [["21:09", "Ship 43 catch at about 21:20 UK. Watch live"]]);
   assert.deepEqual(evening({ posted: (now) => (now > "2026-12-22T19:40" ? "2026-12-22T21:20:00Z" : null) }).map((x) => x[0]), ["19:36", "21:09"]);
   assert.deepEqual(evening({ posted: (now) => (now > "2026-12-22T19:37" ? "2026-12-22T19:48:00Z" : null) }).map((x) => x[0]), ["19:36"], "a nudge is not told twice");
+});
+
+const PLAN = "2026-12-22T18:50:00Z"; // before the burn nobody has reported it; the tests above start with it on record
+/** The whole evening, one run a minute: the burn is on record from the first run after it (or never). */
+function whole({ burnAt = PLAN, delayed = false, launch = LL } = {}) {
+  const log = [];
+  for (let i = 0; i < 300; i++) {
+    const now = new Date(Date.parse("2026-12-22T17:00:15Z") + i * 60000).toISOString();
+    for (const r of dueReminders({ launch, events: burnAt && now > burnAt ? COMING : [], ship: "S43", posted: null, delayed, pushLog: log, xOk: true, now }, cfg)) log.push({ ...r, at: now });
+  }
+  return log.map((r) => r.at.slice(11, 16) + " " + r.body);
+}
+
+test("burn reminder: 5 minutes before the deorbit burn, then the catch 10 minutes before, once each", () => {
+  assert.deepEqual(whole(), ["18:44 Ship 43 deorbit burn at about 18:49 UK. Watch live", "19:36 Ship 43 catch at about 19:46 UK. Watch live"]);
+});
+
+test("burn reminder: none once the burn is reported early, when the return is delayed, or without a timeline", () => {
+  assert.deepEqual(whole({ burnAt: "2026-12-22T18:30:00Z" }), ["19:36 Ship 43 catch at about 19:46 UK. Watch live"]);
+  assert.deepEqual(whole({ burnAt: null, delayed: true }), []);
+  assert.deepEqual(whole({ launch: { ...LL, timeline: [] } }), []);
+});
+
+test("return delayed: SpaceX's word counts until a later go; a tracker's, an old one or 'preparing for its deorbit burn' does not", () => {
+  const now = "2026-12-22T18:44:15Z", p = (handle, at, text) => ({ id: at, handle, createdAt: "2026-12-22T" + at + "Z", text }), late = "Teams have delayed the ship's return by one orbit";
+  assert.equal(returnDelayed([p("SpaceX", "17:47:05", late)], LL, cfg, now), true);
+  assert.equal(returnDelayed([p("SpaceX", "17:47:05", "Starship's deorbit burn has been waved off for this orbit")], LL, cfg, now), true);
+  assert.equal(returnDelayed([p("SpaceX", "17:47:05", late), p("SpaceX", "18:20:00", "Starship is go for return to launch site")], LL, cfg, now), false);
+  assert.equal(returnDelayed([p("LabPadre", "17:47:05", late)], LL, cfg, now), false);
+  assert.equal(returnDelayed([p("SpaceX", "08:00:00", late)], LL, cfg, now), false);
+  assert.equal(returnDelayed([p("SpaceX", "17:47:05", "Starship is proceeding past the final checkpoint and is go for return to launch site"), p("SpaceX", "18:44:09", "Starship is preparing for its deorbit burn and reentry for a return to launch site catch at Starbase")], LL, cfg, now), false);
 });
 
 const post = (id, handle, createdAt, text) => ({ id, handle, createdAt, text });

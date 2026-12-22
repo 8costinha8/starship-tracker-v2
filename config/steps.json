@@ -715,24 +715,17 @@
         "happening": "{vehicle} is coming home",
         "planned": "{vehicle} landing {when}",
         "aborted": "{vehicle} did not complete its landing",
-        "card": "Landing",
-        "pushHappening": "{vehicle} is coming home. Watch live"
+        "card": "Landing"
       },
       "purpose": "landing",
-      "pushByKind": {
-        "happening": {
-          "ship": "big"
-        }
-      },
       "pushNeedsTrust": [
-        "done",
-        "happening"
+        "done"
       ],
-      "_pushNeedsTrust": "Bernardo, 18 Dec: the ship's 'coming home' heads-up needs the same trust as a result (in the Flight 15 replay one tracker set it off an hour before the deorbit burn).",
+      "_pushNeedsTrust": "A result pushes only when trusted (pushTrust).",
       "newerValueWins": [
         "result"
       ],
-      "_flightAlerts": "Live flight alerts (Bernardo, 18 Dec). A ship heading home (deorbit burn reported) is one Big heads-up; a booster's is silent because it lands minutes after liftoff. A result (caught, splashed down, lost) pushes once per vehicle, only when trusted (pushTrust). A later, equal-or-better source with a different result pushes once more as a correction.",
+      "_flightAlerts": "Live flight alerts (Bernardo, 18 Dec). A stage heading home never pushes (22 Dec: the ship's 'coming home' push kept going out early); the timed reminders in checker.json > pushes.reminders replace it. A result (caught, splashed down, lost) pushes once per vehicle, only when trusted (pushTrust). A later, equal-or-better source with a different result pushes once more as a correction.",
       "newerValueNeedsTier": "confirmed"
     }
   ],
@@ -1572,6 +1565,10 @@
       "landing",
       "launch_status"
     ],
+    "_shipTypes": "Bernardo, 22 Dec: around the ship's return only its result pushes, besides the timed reminders.",
+    "shipTypes": [
+      "landing"
+    ],
     "needsTrust": [
       "launch_status"
     ]
@@ -1581,7 +1578,9 @@
     "_earlyMinutes": "Bernardo, 20 Dec: a post read as liftoff (launch happening or done) for the next flight is not merged while it is more than earlyMinutes before Launch Library's NET (20 until 21 Dec, now 1: 'liftoff in 15 minutes' posts come inside 20). Livestream titles like 'SpaceX launches Starship Flight 16' go up hours before T-0 and sent a false Liftoff push at 17:05 UK. 21 Dec: a post with no flight number counts too ('Ship 43 & Booster 23 now counting down to liftoff', T-70 min, pushed Liftoff at 20:01).",
   "earlyMinutes": 1,
   "comingHomeEarlyMinutes": 120,
-  "_comingHomeEarlyMinutes": "22 Dec: a quoted SpaceX post ('on track for a return tomorrow') was read as the ship coming home 10 hours early, which sent the heads-up push and closed the deorbit checks. A ship's landing under way counts only from this many minutes before the deorbit burn on Launch Library's timeline (120 leaves room for coming home an orbit early). No timeline = no check.",
+  "_comingHomeEarlyMinutes": "22 Dec: a ship's landing under way ('coming home') counts only when a post says the deorbit burn is done (words.json > readers.deorbitBurn), and never more than this many minutes before the burn on Launch Library's timeline (120 leaves room for coming home an orbit early). Before that, 'on track for a return tomorrow' (10 h early) and SpaceX's 'go for return' (1 h early) were each read as coming home, which sent a push and moved the 1-minute checks.",
+  "comingHomeAnyWordsAfterMinutes": 10,
+  "_comingHomeAnyWordsAfterMinutes": "From this many minutes after the burn on the timeline, a post that says the ship is on its way home in other words counts too, unless it says the burn is still ahead or delayed.",
   "stoppedBy": {
     "_about": "21 Dec: after a scrub or hold, a post read as liftoff is not merged until a go comes after it or Launch Library moves the NET more than countsFromHours past the stop. Launch Library's own liftoff is not affected, and once it is on record posts merge again.",
     "states": ["scrub", "hold", "recycle"],

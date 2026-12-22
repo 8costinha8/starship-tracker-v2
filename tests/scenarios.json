@@ -10665,12 +10665,12 @@
       "expect": [
         [
           "launch 20:55-21:37",
-          "deorbit 21:42-22:17",
+          "deorbit 21:39-22:17",
           "shipLanding 21:55-23:05"
         ],
         [
           "launch 20:55-21:36",
-          "deorbit 21:44-22:19",
+          "deorbit 21:41-22:19",
           "shipLanding 21:56-23:06"
         ],
         [
@@ -10681,7 +10681,7 @@
         [],
         [
           "launch 20:55-21:36",
-          "deorbit 18:30-19:05",
+          "deorbit 18:27-19:05",
           "shipLanding 19:22-20:32"
         ]
       ]
@@ -11043,7 +11043,7 @@
       }
     },
     {
-      "name": "push: the ship heading home is one heads-up, the booster's is silent, flight phases are silent",
+      "name": "push: a stage heading home and the flight phases are silent (Bernardo, 22 Dec: only the timed reminders and the result)",
       "fn": "pushCases",
       "now": "2026-12-20T21:05:00Z",
       "input": {
@@ -11109,14 +11109,14 @@
       },
       "expect": {
         "levels": [
-          "big",
+          null,
           null,
           null
         ]
       }
     },
     {
-      "name": "push: the ship heading home needs SpaceX, FAA, Elon or two core trackers reporting it, like a result; sources of an earlier status do not count (Bernardo, 18 Dec)",
+      "name": "push: the ship's result needs SpaceX, FAA, Elon or two core trackers reporting it; sources of an earlier status do not count (Bernardo, 18 Dec)",
       "fn": "pushCases",
       "now": "2026-12-20T21:05:00Z",
       "input": {
@@ -11129,7 +11129,8 @@
               "vehicle": "S43",
               "vehicleKind": "ship",
               "type": "landing",
-              "status": "happening",
+                "detail": { "result": "caught" },
+              "status": "done",
               "sources": [
                 {
                   "handle": "NASASpaceflight",
@@ -11146,7 +11147,8 @@
               "vehicle": "S43",
               "vehicleKind": "ship",
               "type": "landing",
-              "status": "happening",
+                "detail": { "result": "caught" },
+              "status": "done",
               "sources": [
                 {
                   "handle": "NASASpaceflight",
@@ -11167,7 +11169,8 @@
               "vehicle": "S43",
               "vehicleKind": "ship",
               "type": "landing",
-              "status": "happening",
+                "detail": { "result": "caught" },
+              "status": "done",
               "sources": [
                 {
                   "handle": "SpaceX",
@@ -11185,7 +11188,8 @@
               "vehicle": "S43",
               "vehicleKind": "ship",
               "type": "landing",
-              "status": "happening",
+                "detail": { "result": "caught" },
+              "status": "done",
               "sources": [
                 {
                   "handle": "SpaceX",
@@ -11195,7 +11199,7 @@
                 {
                   "handle": "NASASpaceflight",
                   "url": "https://x.com/NASASpaceflight/status/8",
-                  "status": "happening"
+                  "status": "done"
                 }
               ],
               "certainty": "confirmed"
@@ -11269,7 +11273,7 @@
         },
         {
           "title": "🚀 Flight · Flight 16",
-          "body": "Ship 43 is coming home. Watch live"
+          "body": "Ship 43 is coming home"
         },
         {
           "title": "🚀 Flight · Flight 16",
@@ -11379,7 +11383,7 @@
       }
     },
     {
-      "name": "push: a ship result after its heading-home heads-up is the first result, not a correction (Flight 15 replay, 18 Dec)",
+      "name": "push: a ship result after its silent heading-home report is the first result, not a correction (Flight 15 replay, 18 Dec)",
       "fn": "resultCorrection",
       "now": "2026-12-21T21:30:00Z",
       "input": {
@@ -11426,7 +11430,7 @@
       },
       "expect": {
         "pushes": [
-          "🚀 Flight · Flight 16 | Ship 43 is coming home. Watch live",
+          null,
           "🚀 Flight · Flight 16 | Ship 43: Caught by the tower"
         ]
       }
@@ -11555,7 +11559,7 @@
       }
     },
     {
-      "name": "push: live flight alerts fire once each even when two events tell the same heads-up or result; a correction still goes out",
+      "name": "push: live flight alerts fire once each even when two events tell the same result; heading home is silent; a correction still goes out",
       "fn": "pushSequence",
       "input": {
         "steps": [
@@ -11792,8 +11796,9 @@
         ]
       },
       "expect": {
-        "count": 3,
+        "count": 2,
         "nullAt": [
+          0,
           1,
           3
         ]

@@ -58,7 +58,7 @@ test("after liftoff: 'on track for a return tomorrow' is not the ship coming hom
   const deorbitAt = core.deorbitDue({ net: NET, timeline }, cfg); // 22 Dec 18:49 UK
   assert.equal(deorbitAt.slice(0, 16), "2026-12-22T18:49");
   assert.equal(core.deorbitDue({ net: NET, timeline: [] }, cfg), null);
-  const why = (now, x = {}) => rejectReason({ type: "landing", status: "happening", vehicle: "S43", vehicleKind: "ship", flight: 16, at: now, detail: {}, ...x }, { now, lastFlownFlight: 15, cfg, launchHappened: true, launchNet: NET, deorbitAt, events: flown });
+  const why = (now, x = {}) => rejectReason({ type: "landing", status: "happening", vehicle: "S43", vehicleKind: "ship", flight: 16, at: now, detail: {}, ...x }, { now, lastFlownFlight: 15, cfg, launchHappened: true, launchNet: NET, deorbitAt, events: flown, text: "Deorbit burn complete" });
   assert.match(why("2026-12-22T08:05:16Z"), /before its deorbit burn/);
   assert.match(why("2026-12-22T08:05:16Z", { flight: null, vehicle: null }), /before its deorbit burn/);
   assert.equal(why("2026-12-22T08:05:16Z", { status: "planned" }), null);
