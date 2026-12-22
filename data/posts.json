@@ -22373,6 +22373,86 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135461695074234369",
+   "url": "https://x.com/NASASpaceflight/status/2135461695074234369",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 in sight of our cams. https://t.co/UQ4lvqoTCf",
+   "createdAt": "2026-12-22T19:45:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135461669711048704/img/woAshGJt7IWxSY8Y.jpg",
+     "width": 1168,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135461669711048704/vid/avc1/1168x656/WpmZKQnU7za6exqb.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135461726791389206",
+   "url": "https://x.com/TrackingTheSB/status/2135461726791389206",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Three good running engines on Ship 43!\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/mUjmEUsXoy",
+   "createdAt": "2026-12-22T19:45:25.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKvFkMWwAA85ZB.jpg",
+     "width": 1055,
+     "height": 591,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaKvHpaXgAA5Bou.jpg",
+     "width": 1057,
+     "height": 595,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135461826146324483",
+   "url": "https://x.com/TrackingTheSB/status/2135461826146324483",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "WE ARE HOME!\n\nShip 43 has been caught by the chopsticks! After completing roughly 14 orbits around the Earth and deploying 24 functional V3 Starlinks, Ship 43 has returned to the exact spot it launched from, marking the first time that all stages of an orbital class rocket were recovered.\n\nCongratulations SpaceX!\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX",
+   "createdAt": "2026-12-22T19:45:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKvNoBWIAAFiV6.jpg",
+     "width": 1053,
+     "height": 583,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135461895800762756",
+   "url": "https://x.com/NASASpaceflight/status/2135461895800762756",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16 - Ship 43 has been CAUGHT after Booster 23 was also CAUGHT. The entire orbital-class launch vehicle has been returned to the launch site for reuse. \n\nThe holy grail of rocketry has been achieved!\n\nLIVE: X and YT: https://t.co/jIcm9m7r8B https://t.co/p78eDMxEo6",
+   "createdAt": "2026-12-22T19:46:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135461854595911680/img/URA_tN3l8n4B4urs.jpg",
+     "width": 1168,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135461854595911680/vid/avc1/1168x656/XUTNYeGeYDHLZBFj.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
