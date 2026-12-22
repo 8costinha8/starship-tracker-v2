@@ -20992,6 +20992,25 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135230438121910690",
+   "url": "https://x.com/efraser77/status/2135230438121910690",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "On we go for Flight 16! Teams at SpaceX have decided to push through their mid return check, which would have seen Ship 43 splash down off the coast of Chile.\n\nWatch @NASASpaceflight's coast phase stream live!\n\n🎥: https://t.co/4WrIEWHoRL https://t.co/BieidDeeMA",
+   "createdAt": "2026-12-22T04:26:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135228970123907072/img/PxpLRLal1jehf6g4.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135228970123907072/vid/avc1/1280x720/BJfUx26CyN26k6cZ.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
