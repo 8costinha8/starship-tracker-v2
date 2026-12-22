@@ -40,6 +40,7 @@ Built from a review of v1's Flight 15 push log, not copied. Config: `steps.json 
 
 ## Flight reminders (22 Dec)
 A push shortly before a planned moment of the flight, so it isn't missed live: 10 minutes before the ship's catch, "Ship 43 catch at about 19:46 UK. Watch live" (splashdown or landing when that is the plan). The list is `checker.json > pushes.reminders`; code: `src/core/reminders.mjs`, called in `run.mjs` just before `deliver`.
+- **The burn:** 5 minutes before the deorbit burn, "Ship 43 deorbit burn at about 18:49 UK. Watch live". Not sent once the burn is reported, or while SpaceX's newest word is that the return is delayed (`reminders.delay`).
 - **When:** Launch Library's liftoff plus the mission's timeline (`momentDue` in `cadence.mjs`), never the typical minutes: no timeline, no reminder. A run starts seconds after its minute, so it may go up to `earlySeconds` early.
 - **X posts correct the time** (`postTime`): a planned ship landing whose post states that clock time, from SpaceX, FAA or Elon, or two core trackers within `agreeMinutes`. "In ~60 minutes" never counts. It also moves the 1-minute checks. Uses posts already read, no extra cost.
 - **Not sent** before the ship is reported coming home by a trusted source (if X can't be read, the plan counts), nor once it is home or lost.
