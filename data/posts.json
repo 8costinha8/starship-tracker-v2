@@ -21054,6 +21054,27 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135276928273969163",
+   "url": "https://x.com/Blobifie/status/2135276928273969163",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "SpaceX is preparing to remove Booster 23 from the OLM! https://t.co/FBgzRqchlr https://t.co/3nHL0Zps41\n\n@Blobifie: Tower 1 view of B23 https://t.co/ZxAhNs5l2w https://t.co/iHMK5YXacg",
+   "createdAt": "2026-12-22T07:31:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaIHAhJbEAAjjX7.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135227091385987582"
+   }
   }
  ]
 }
