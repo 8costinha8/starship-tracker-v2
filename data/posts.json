@@ -21995,6 +21995,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135448007923401142",
+   "url": "https://x.com/SpaceX/status/2135448007923401142",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Deorbit burn complete. Starship is on course to reenter Earth’s atmosphere ahead of a planned catch at Starbase in ~1 hour https://t.co/VPWGBnAhNj",
+   "createdAt": "2026-12-22T18:50:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135447914809856000/img/RUHAVgwpNbOgUBj7.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135447914809856000/vid/avc1/1280x720/zJoChtuAfZUIm4hS.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

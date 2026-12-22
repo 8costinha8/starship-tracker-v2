@@ -16434,12 +16434,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135448007923401142",
+     "postedAt": "2026-12-22T18:50:54.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135448007923401142",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T18:50:13.880Z"
+   "updatedAt": "2026-12-22T18:51:15.308Z"
   },
   {
    "id": "ev_yiff94",
