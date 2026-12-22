@@ -1094,6 +1094,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-22T19:46:17.095Z"
+  },
+  {
+   "eventId": "ev_tjog4l",
+   "news": null,
+   "type": "landing",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "🚀 Flight · Flight 16",
+   "body": "Caught by the tower",
+   "link": "#/updates",
+   "at": "2026-12-22T20:00:14.319Z",
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-22T20:00:14.319Z"
   }
  ]
 }

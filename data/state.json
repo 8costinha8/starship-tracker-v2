@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T19:46:17.095Z",
+ "lastRunAt": "2026-12-22T20:00:14.319Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135461895800762756",
+ "sinceId": "2135465475718926423",
  "health": {
-  "lastRun": "2026-12-22T19:46:17.095Z",
-  "lastRunMs": 24616,
-  "lastSuccess": "2026-12-22T19:46:17.095Z",
+  "lastRun": "2026-12-22T20:00:14.319Z",
+  "lastRunMs": 35400,
+  "lastSuccess": "2026-12-22T20:00:14.319Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T19:43:14.220Z",
+  "fetchedAt": "2026-12-22T20:00:14.319Z",
   "launches": [
    {
     "flight": 16,
@@ -182,7 +182,7 @@
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
     "net": "2026-12-21T21:13:57Z",
     "precision": "second",
-    "status": "Deployed",
+    "status": "Success",
     "version": "V3",
     "mission": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
     "pad": "Orbital Launch Pad 2",
@@ -190,7 +190,7 @@
     "vehicles": {
      "booster": "B23",
      "ship": "S43",
-     "at": "2026-12-19T18:50:13.721Z"
+     "at": "2026-12-22T20:00:14.319Z"
     }
    },
    {
@@ -349,6 +349,59 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135462030283087932",
+   "url": "https://x.com/VickiCocks15/status/2135462030283087932",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "'scuse me while I sob like a baby for a while....",
+   "createdAt": "2026-12-22T19:46:37.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135462163229675547",
+   "url": "https://x.com/VickiCocks15/status/2135462163229675547",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Happy Christmas @SpaceX WOW!",
+   "createdAt": "2026-12-22T19:47:09.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135463105979105480",
+   "url": "https://x.com/NASASpaceflight/status/2135463105979105480",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@thejackbeyer Concur!\n\n@thejackbeyer: @NASASpaceflight AAAAAAAAAA",
+   "createdAt": "2026-12-22T19:50:54.000Z",
+   "inReplyToUserId": "290710248",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135464722963333148",
+   "url": "https://x.com/CSI_Starbase/status/2135464722963333148",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "Congrats to SpaceX and everyone involved on pulling off the trifecta! Absolutely flawless!\n\nExciting times ahead.... https://t.co/XCD06EPEOH",
+   "createdAt": "2026-12-22T19:57:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135464377017135104/img/H7yc6wNdlcnmltjA.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135464377017135104/vid/avc1/1280x720/yTS4u138njjPS6iC.mp4"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-22",
@@ -3223,8 +3276,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135461895800762756",
-  "Blobifie": "2135446251781095752",
+  "all": "2135465475718926423",
+  "Blobifie": "2135464637906993621",
   "elonmusk": "2135458009702666748"
  },
  "lastRecapDay": "2026-12-22",

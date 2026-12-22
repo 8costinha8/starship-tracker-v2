@@ -95,6 +95,14 @@
    "vehicle": "S6",
    "status": "planned",
    "reason": "unknown type (review as newType)"
+  },
+  {
+   "at": "2026-12-22T20:00:14.319Z",
+   "post": "https://x.com/TrackingTheSB/status/2135465475718926423",
+   "type": "unknown",
+   "vehicle": null,
+   "status": "done",
+   "reason": "unknown type (review as newType)"
   }
  ],
  "unnamed": [

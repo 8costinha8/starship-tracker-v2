@@ -16580,6 +16580,60 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "done"
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2135461909507797366",
+     "postedAt": "2026-12-22T19:46:08.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2135461909507797366",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaKvSlzWwAAS5u4.jpg",
+       "width": 2560,
+       "height": 1440,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135461938855612500",
+     "postedAt": "2026-12-22T19:46:15.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135447685750767692",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaKvMPDbUAA2zTk.jpg",
+       "width": 1979,
+       "height": 1113,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135464637906993621",
+     "postedAt": "2026-12-22T19:56:59.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135462226601677308",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaKxqVJaIAAvigG.jpg",
+       "width": 1349,
+       "height": 759,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -16593,7 +16647,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T19:46:17.095Z"
+   "updatedAt": "2026-12-22T20:00:14.319Z"
   },
   {
    "id": "ev_yiff94",
@@ -17399,6 +17453,54 @@
    "photoLock": false,
    "createdAt": "2026-12-22T19:31:18.808Z",
    "updatedAt": "2026-12-22T19:43:14.220Z"
+  },
+  {
+   "id": "ev_tjog4l",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "landing",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-22T19:46:57.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "result": "caught"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135462114399494413",
+     "postedAt": "2026-12-22T19:46:57.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135462114399494413",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135461960460242945/img/nUUAyMR4035AW6qJ.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135461960460242945/vid/avc1/1280x720/R_qnlf1zgeFHPt86.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "done"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135461960460242945/img/nUUAyMR4035AW6qJ.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-22T19:46:57.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2135462114399494413",
+    "width": 3840,
+    "height": 2160
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-22T20:00:14.319Z",
+   "updatedAt": "2026-12-22T20:00:14.319Z"
   }
  ]
 }
