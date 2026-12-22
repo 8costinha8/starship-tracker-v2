@@ -15185,6 +15185,16 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "done"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135467010297352477",
+     "postedAt": "2026-12-22T20:06:24.000Z",
+     "credit": "elonmusk",
+     "creditUrl": "https://x.com/elonmusk/status/2135465970013499459",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -15198,7 +15208,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-21T21:21:18.876Z",
-   "updatedAt": "2026-12-22T19:46:17.095Z",
+   "updatedAt": "2026-12-22T20:07:37.340Z",
    "round": 1
   },
   {
@@ -16634,6 +16644,16 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135467010297352477",
+     "postedAt": "2026-12-22T20:06:24.000Z",
+     "credit": "elonmusk",
+     "creditUrl": "https://x.com/elonmusk/status/2135465970013499459",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -16647,7 +16667,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T20:00:14.319Z"
+   "updatedAt": "2026-12-22T20:07:37.340Z"
   },
   {
    "id": "ev_yiff94",
