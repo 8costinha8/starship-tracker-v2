@@ -362,6 +362,11 @@
         "Pacific"
       ]
     },
+    "deorbitBurn": {
+      "_about": "22 Dec: SpaceX's 'go for return to launch site' was read as the ship coming home an hour before its deorbit burn. A ship is coming home only when a post says the burn is done ('done' matches and 'ahead' does not). 'ahead' = the burn is still to come, held or delayed. Both are used by guards.mjs with steps.json > liveFlight.comingHome*.",
+      "done": "\\bde-?orbit(?: burn)? (?:is |was |has been |now )?(?:complete|completed|done|confirmed|successful|nominal|good|finished|over)\\b|\\b(?:good|nominal|successful|completed|performed|executed|finished)(?: (?:its|the|a|an))?(?: (?:good|nominal|successful))? de-?orbit burn\\b",
+      "ahead": "\\b(?:prepar(?:es|ing)|ready|set|go|good|waiting|minutes|mins)(?: (?:for|to|until|before))(?: \\w+){0,3} de-?orbit\\b|\\b(?:once|when|if|until|before)(?: (?:the|its|a|ship \\d+))*(?: \\w+)? de-?orbit\\b|\\bde-?orbit burn (?:is |has |has been |was )?(?:not|delayed|postponed|scrubbed|waved|coming|upcoming|in \\W?\\d)|\\b(?:not|hasn['’]t|yet to)(?: \\w+){0,2} de-?orbit\\b|\\b(?:delay(?:s|ed|ing)?|wave[ds]?[- ]?off|no[- ]go)\\b[^.\\n]{0,40}\\b(?:de-?orbit|return)\\b"
+    },
     "arrival": {
       "_about": "A plain arrival post the AI read nothing from ('Super Heavy has arrived at NASA's Kennedy Space Center') still becomes a finished move: the vehicle named (or its kind), the place by its places.json alias in the words after 'arrived at/in'.",
       "pattern": "\\b(?:has|have)\\s+arrived\\s+(?:at|in)\\b",

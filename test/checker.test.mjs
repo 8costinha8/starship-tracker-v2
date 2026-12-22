@@ -492,7 +492,7 @@ test("launch night: Launch Library's timeline is read (relative times), kept whe
   assert.equal(detail.length, 1, "the detailed record once, then the timeline is kept");
   const f = s.read("fast.json");
   assert.equal(f.timeline, "Launch Library");
-  assert.deepEqual(f.windows.map((x) => x.id + " " + x.from.slice(11, 16)), ["launch 20:55", "deorbit 21:44", "shipLanding 21:56"]);
+  assert.deepEqual(f.windows.map((x) => x.id + " " + x.from.slice(11, 16)), ["launch 20:55", "deorbit 21:41", "shipLanding 21:56"]);
 });
 
 test("launch night: a stage is home only on a trusted result (one tracker's early catch report ended the 1-minute checks, 21 Dec)", async () => {

@@ -93,15 +93,14 @@ function quotesOldNews(ev, cfg, ctx) {
 }
 
 /** steps.json > launchNight, while now is inside its hours around Launch Library's NET for the next flight, or around the ship's return
- * (the 1-minute windows named in shipWindows, data/fast.json); else null. */
+ * (the 1-minute windows named in shipWindows, data/fast.json), where only shipTypes push; else null. */
 function launchNight(cfg, ctx) {
   const N = cfg.raw.steps.launchNight;
   if (!N || !N.enabled) return null;
   const near = (w) => N.shipWindows.includes(w.id) && hoursBetween(ctx.now, w.from) <= N.shipHours && hoursBetween(w.to, ctx.now) <= N.shipHours;
-  if ((ctx.windows || []).some(near)) return N;
-  if (!ctx.launchNet) return null;
-  const h = hoursBetween(ctx.now, ctx.launchNet); // hours still to go
-  return h <= N.fromHours && h >= -N.toHours ? N : null;
+  const h = ctx.launchNet ? hoursBetween(ctx.now, ctx.launchNet) : NaN; // hours still to go
+  if (h <= N.fromHours && h >= -N.toHours) return N;
+  return (ctx.windows || []).some(near) ? { ...N, types: N.shipTypes } : null;
 }
 
 /** Every source counts for the event's status: a scrub told as 'happening' by one and 'planned' (the retry) by another is one scrub. */
