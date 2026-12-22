@@ -16394,12 +16394,23 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135447151228432496",
+     "postedAt": "2026-12-22T18:47:30.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135447151228432496",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T18:45:13.217Z"
+   "updatedAt": "2026-12-22T18:48:15.088Z"
   },
   {
    "id": "ev_yiff94",
