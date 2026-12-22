@@ -21375,6 +21375,47 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135347824393072719",
+   "url": "https://x.com/VickiCocks15/status/2135347824393072719",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Looks like a good sign to me...the Chopsticks are back up at the top of the tower following inspections.\n@LabPadre https://t.co/yD7zprUiBC",
+   "createdAt": "2026-12-22T12:12:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135347748958265344/img/O6vyEUBDlITn4m18.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135347748958265344/vid/avc1/1280x720/89jXO9msPsTLpbdo.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135350613009715410",
+   "url": "https://x.com/Blobifie/status/2135350613009715410",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Booster 23-2 has made its way back to Megabay 1, where it is currently waiting outside.\n\nWith Booster 23 back at the build site, The launch pad has been cleared for Ship 43's return later today!! https://t.co/Uo6VqICSMh https://t.co/MSLk1mKSvf\n\n@Blobifie: Booster 23-2 is now making its way back to MB1, freeing up the launch tower for Ship 43's return! https://t.co/Ik7UEVM1Un https://t.co/yTy6jTaud6",
+   "createdAt": "2026-12-22T12:23:53.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135350320368918528/img/q1GNfkRdRjVLDBbc.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135350320368918528/vid/avc1/1280x720/0qa2NMgmyGT74fSf.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135317925817147661"
+   }
   }
  ]
 }

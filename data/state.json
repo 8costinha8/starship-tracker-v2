@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-22T12:00:16.716Z",
+ "lastRunAt": "2026-12-22T12:25:20.996Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,20 +7,20 @@
  },
  "sinceId": "2135344628870029632",
  "health": {
-  "lastRun": "2026-12-22T12:00:16.716Z",
-  "lastRunMs": 48079,
+  "lastRun": "2026-12-22T12:25:20.996Z",
+  "lastRunMs": 2392,
   "lastSuccess": "2026-12-22T12:00:16.716Z",
-  "failuresInRow": 0,
+  "failuresInRow": 1,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
    "reason": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
    "sent": true
   },
-  "lastError": "X API error (HTTP 503): {\"detail\":\"Service Unavailable\",\"status\":503,\"title\":\"Service Unavailable\",\"type\":\"about:blank\"}",
-  "lastErrorAt": "2026-12-18T20:15:20.256Z"
+  "lastError": "xAI error (HTTP 429): The model is currently at capacity due to high demand. Please try again in a few minutes, or use a higher service tier for priority processing: https://docs.x.ai/developers/advanced-api-usage/priority-processing",
+  "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T12:00:16.716Z",
+  "fetchedAt": "2026-12-22T12:25:20.996Z",
   "launches": [
    {
     "flight": 16,
