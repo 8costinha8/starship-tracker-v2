@@ -10215,12 +10215,22 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135333773898113479",
+     "postedAt": "2026-12-22T11:16:58.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-18T14:00:23.491Z",
-   "updatedAt": "2026-12-18T14:00:23.491Z",
+   "updatedAt": "2026-12-22T11:20:16.048Z",
    "versions": [
     {
      "changedAt": "2026-12-18T05:03:27.000Z",
@@ -14129,7 +14139,7 @@
    "atPrecision": "minute",
    "flight": 16,
    "detail": {
-    "task": "other"
+    "task": "tower_work"
    },
    "certainty": "reported",
    "sources": [
@@ -14169,12 +14179,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135333773898113479",
+     "postedAt": "2026-12-22T11:16:58.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaI6v7hW8AElq2v.jpg",
+       "width": 2048,
+       "height": 1071,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-21T18:25:14.137Z",
-   "updatedAt": "2026-12-21T18:30:39.451Z"
+   "updatedAt": "2026-12-22T11:20:16.048Z"
   },
   {
    "id": "ev_we25zc",
@@ -16566,6 +16594,36 @@
    "photoLock": false,
    "createdAt": "2026-12-22T11:10:35.331Z",
    "updatedAt": "2026-12-22T11:10:35.331Z"
+  },
+  {
+   "id": "ev_c1rjid",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "launch",
+   "status": "planned",
+   "place": "pad_2",
+   "at": "2026-12-22T21:10:00.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2135333773898113479",
+     "postedAt": "2026-12-22T11:16:58.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135077970457026792",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T11:20:16.048Z",
+   "updatedAt": "2026-12-22T11:20:16.048Z"
   }
  ]
 }

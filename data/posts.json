@@ -21296,6 +21296,27 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135333773898113479",
+   "url": "https://x.com/Flight2Starship/status/2135333773898113479",
+   "handle": "Flight2Starship",
+   "authorId": "1745055764064911361",
+   "text": "Booster 23-2 is back at the production site following launch and catch!!! \n\nThe chopsticks are now in position for Ship 43’s catch attempt.\n\n📸NSF https://t.co/Hb44n70eUH https://t.co/Oz9NkLIeET\n\n@Flight2Starship: Chopsticks are now in the launch and catch position ahead of flight. Starship now targetting liftoff at 3:10pm CT.\n\n📸NSF https://t.co/SEiZtIx0ja https://t.co/3CZR9SOQhM",
+   "createdAt": "2026-12-22T11:16:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaI6v7hW8AElq2v.jpg",
+     "width": 2048,
+     "height": 1071,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Flight2Starship",
+    "url": "https://x.com/Flight2Starship/status/2135077970457026792"
+   }
   }
  ]
 }
