@@ -21601,6 +21601,20 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135413992436748494",
+   "url": "https://x.com/elonmusk/status/2135413992436748494",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Tesla went from zero to 2M cars/year, SpaceX delivers ~90% of total Earth payload to orbit and will soon exceed 2M phased array Starlink terminals per month https://t.co/y5R2zmqY96\n\n@cb_doge: 🚨ASHLEE VANCE: For the last 20 years, Elon's companies are the only ones that have proven they can scale manufacturing from thousands to tens of thousands\n\n\"I'm sorry if people think this is like some pro Elon thing. I know he's polarizing to say the least, but between Tesla, SpaceX, even Neuralink for all the reasons we outlined, all the gigafactories, he's the only one that's doing stuff on what I would consider Chinese scale and pushing manufacturing forward. … They have to get from that era of making hundreds and thousands of things to tens of thousands, and that's the leap that has to take place. And so far for the last 20 years, Elon's companies have sort of been the only ones that have proven they can do that.\"",
+   "createdAt": "2026-12-22T16:35:44.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "cb_doge",
+    "url": "https://x.com/cb_doge/status/2135403541460078755"
+   }
   }
  ]
 }
