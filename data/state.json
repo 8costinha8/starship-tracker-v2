@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T18:04:16.117Z",
+ "lastRunAt": "2026-12-22T18:12:15.998Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135436168946676112",
+ "sinceId": "2135438175476535773",
  "health": {
-  "lastRun": "2026-12-22T18:04:16.117Z",
-  "lastRunMs": 20612,
-  "lastSuccess": "2026-12-22T18:04:16.117Z",
+  "lastRun": "2026-12-22T18:12:15.998Z",
+  "lastRunMs": 1266,
+  "lastSuccess": "2026-12-22T18:12:15.998Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T18:03:15.794Z",
+  "fetchedAt": "2026-12-22T18:12:15.998Z",
   "launches": [
    {
     "flight": 16,
@@ -219,7 +219,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T17:35:14.268Z",
+  "fetchedAt": "2026-12-22T18:05:33.103Z",
   "articles": [
    {
     "id": 41524,
@@ -337,6 +337,18 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135438175476535773",
+   "url": "https://x.com/NASASpaceflight/status/2135438175476535773",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@BradSco74081315 Yeah, it's really cool! I got one myself :)\n\n@BradSco74081315: @NASASpaceflight you nailed the tumbler!!!  So realistic! https://t.co/ctI67vbqiv",
+   "createdAt": "2026-12-22T18:11:50.000Z",
+   "inReplyToUserId": "1595933616239960066",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-22",
@@ -3211,7 +3223,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135436148877246477",
+  "all": "2135438175476535773",
   "Blobifie": "2135380720235446669",
   "elonmusk": "2135436168946676112"
  },
