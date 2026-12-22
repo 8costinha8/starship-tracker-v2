@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T15:35:27.287Z",
+ "lastRunAt": "2026-12-22T15:40:14.610Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135398365932253641",
+ "sinceId": "2135399116209590375",
  "health": {
-  "lastRun": "2026-12-22T15:35:27.287Z",
-  "lastRunMs": 7409,
-  "lastSuccess": "2026-12-22T15:35:27.287Z",
+  "lastRun": "2026-12-22T15:40:14.610Z",
+  "lastRunMs": 1192,
+  "lastSuccess": "2026-12-22T15:40:14.610Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T15:35:27.287Z",
+  "fetchedAt": "2026-12-22T15:40:14.610Z",
   "launches": [
    {
     "flight": 16,
@@ -300,7 +300,20 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2135399116209590375",
+   "url": "https://x.com/VickiCocks15/status/2135399116209590375",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@jofredrick @LabPadre Thank you!\n\n@jofredrick: @VickiCocks15 @LabPadre Nice, Vicki….💕",
+   "createdAt": "2026-12-22T15:36:37.000Z",
+   "inReplyToUserId": "85827231",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  }
+ ],
  "droppedCheckDay": "2026-12-22",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3173,7 +3186,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135398365932253641",
+  "all": "2135399116209590375",
   "Blobifie": "2135380720235446669",
   "elonmusk": "2135210947665125883"
  },
