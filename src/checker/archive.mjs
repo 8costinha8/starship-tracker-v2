@@ -22,6 +22,11 @@ export function archiveFlown(d, cfg, now) {
   };
   const launches = d.events.filter((e) => e.type === "launch" && e.status === "done" && e.certainty === "confirmed" && e.flight && due(e));
   const done = [];
+  // A card filed with no pad gets it from its own record; a known pad never changes
+  for (const f of d.flightsAuto.flights) {
+    const kept = f.log && !f.log.pad && d.archive["flight-" + f.flight + ".json"];
+    if (kept) f.log.pad = logFacts(kept.events || [], f.flight, cfg, null).pad;
+  }
   for (const l of launches) {
     if (d.flightsAuto.flights.some((f) => f.flight === l.flight)) continue;
     const vehicles = vehiclesForFlight(d.events, l.flight).map((v) => v.id);

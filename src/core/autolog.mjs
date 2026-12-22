@@ -9,7 +9,15 @@ import { flightVersion } from "./version.mjs";
 const conf = (cfg) => (cfg.cards && cfg.cards.autoLog) || null;
 const on = (cfg) => Boolean(conf(cfg) && conf(cfg).enabled);
 
-/** What archiving records for the log card: the pad (a launch post's, else Launch Library's), each stage's result and
+/** Where the flight's own vehicles last arrived at a pad before liftoff (autoLog.padFrom), or null. */
+function rolloutPad(events, flight, cfg) {
+  const lift = events.find((e) => e.type === "launch" && e.flight === flight && e.status === "done");
+  const types = (conf(cfg) && conf(cfg).padFrom) || [], isPad = (id) => Boolean(cfg.places[id]) && cfg.places[id].kind === "pad";
+  const trips = events.filter((e) => types.includes(e.type) && e.status === "done" && e.flight === flight && e.vehicle && isPad(e.place) && (!lift || Date.parse(e.at) <= Date.parse(lift.at)));
+  return trips.length ? trips.reduce((a, b) => (Date.parse(b.at) > Date.parse(a.at) ? b : a)).place : null;
+}
+
+/** What archiving records for the log card: the pad (a launch post's, else Launch Library's, else the last rollout's), each stage's result and
  * whether the ship reached space. ll2 = the flight's Launch Library entry (state.ll2.launches), if any. */
 export function logFacts(events, flight, cfg, ll2) {
   const A = conf(cfg) || {};
@@ -20,7 +28,7 @@ export function logFacts(events, flight, cfg, ll2) {
   });
   const space = A.spacePhases || [];
   const reachedSpace = events.some((e) => e.flight === flight && e.type === "flight_event" && space.includes(e.detail && e.detail.phase));
-  return { pad: (launch && launch.place) || (ll2 && flightPad(ll2, cfg)) || null, results, reachedSpace };
+  return { pad: (launch && launch.place) || (ll2 && flightPad(ll2, cfg)) || rolloutPad(events, flight, cfg), results, reachedSpace };
 }
 
 /** The highest flight whose log card is automatic (0 when off): the checker's and the app's "last flown". */

@@ -46,12 +46,13 @@
     "finalStackLine": "Starship fully stacked on {place}"
   },
   "autoLog": {
-    "_about": "Automatic flight log (Bernardo, 19 Dec 2026). When a flight's mission ends and the checker archives it, the log card is built from the record with these fixed patterns, and the upcoming card moves to the next flight at once. A hand-written content/flights/N.json still wins. Outcome: the ship leads (lost after reaching space, one of spacePhases = partial; lost before = failure; no ship result = no pill); ship home = success, or partial when the booster was lost (boosterLostIsPartial, Bernardo's card 19 Dec). Thumbnail: the first filled flight story slot in thumbSlots, else an empty box. upcoming: used when content/upcoming/N.json is missing ({block} from the previous log card, {nth} = 17th). enabled: false restores the old logic (log card and next flight only once someone adds content/flights/N.json). src/core/autolog.mjs.",
+    "_about": "Automatic flight log (Bernardo, 19 Dec 2026). When a flight's mission ends and the checker archives it, the log card is built from the record with these fixed patterns, and the upcoming card moves to the next flight at once. A hand-written content/flights/N.json still wins. Outcome: the ship leads (lost after reaching space, one of spacePhases = partial; lost before = failure; no ship result = no pill); ship home = success, or partial when the booster was lost (boosterLostIsPartial, Bernardo's card 19 Dec). Pad: the liftoff's, else Launch Library's, else the flight's last padFrom step (to_pad, stacked) before liftoff. Thumbnail: the first filled flight story slot in thumbSlots, else an empty box. upcoming: used when content/upcoming/N.json is missing ({block} from the previous log card, {nth} = 17th). enabled: false restores the old logic (log card and next flight only once someone adds content/flights/N.json). src/core/autolog.mjs.",
     "enabled": true,
     "fromFlight": 16,
     "spacePhases": ["ship_orbit", "payload_deploy", "reentry"],
     "boosterLostIsPartial": true,
     "padUnknown": "Pad to come",
+    "padFrom": ["to_pad", "stacked"],
     "headline": {
       "success": "Flight {n} succeeds from {pad}",
       "partial": "Flight {n} reaches space from {pad}",

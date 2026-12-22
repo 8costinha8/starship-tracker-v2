@@ -74,3 +74,26 @@ test("autolog: Launch Library's liftoff has no pad, so the pad comes from Launch
   assert.equal(logFacts(events, 16, cfg, { flight: 16, pad: "Orbital Launch Pad 2" }).pad, "pad_2");
   assert.equal(logFacts(events, 16, cfg, null).pad, null);
 });
+
+// 22 Dec, Flight 16: Launch Library dropped the flight before it was filed, so its card said "succeeds from Pad to come".
+const rollout = (vehicle, place, at) => ({ id: vehicle + place + at, type: "to_pad", status: "done", flight: 16, vehicle, vehicleKind: vehicle ? "booster" : null, place, at });
+
+test("autolog: with no pad from the liftoff or Launch Library, the pad is where the flight's vehicle last rolled out before liftoff", () => {
+  const events = night().map((e) => (e.type === "launch" ? { ...e, place: null } : e));
+  const liftoff = Date.parse(events.find((e) => e.type === "launch").at), ago = (h) => new Date(liftoff - h * 36e5).toISOString();
+  const trips = [rollout("B23", "pad_1", ago(300)), rollout("B23", "pad_2", ago(80)), rollout(null, "pad_1", ago(70)), rollout("B23", "masseys", ago(60)), rollout("B23", "pad_1", ago(-30))];
+  assert.equal(logFacts([...events, ...trips], 16, cfg, null).pad, "pad_2", "not an older trip, a post naming no vehicle, a test site or a trip after the flight");
+  assert.equal(logFacts([...events, ...trips], 16, cfg, { flight: 16, pad: "Orbital Launch Pad 1" }).pad, "pad_1", "Launch Library still comes first");
+});
+
+test("autolog: a card already filed with no pad gets it from its own record once, and a known pad never changes", async () => {
+  const { archiveFlown } = await import("../src/checker/archive.mjs");
+  const events = night().map((e) => (e.type === "launch" ? { ...e, place: null } : e));
+  const at = new Date(Date.parse(events.find((e) => e.type === "launch").at) - 80 * 36e5).toISOString();
+  const filed = (pad) => ({ events: [], state: {}, archive: { "flight-16.json": { flight: 16, events: [...events, rollout("B23", "pad_2", at)] } }, flightsAuto: { flights: [{ flight: 16, log: { pad, results: [], reachedSpace: true } }] } });
+  const d = filed(null), known = filed("pad_1");
+  archiveFlown(d, cfg, "2026-12-23T12:00:00Z"); archiveFlown(known, cfg, "2026-12-23T12:00:00Z");
+  assert.equal(d.flightsAuto.flights[0].log.pad, "pad_2");
+  assert.equal(known.flightsAuto.flights[0].log.pad, "pad_1");
+  const once = JSON.stringify(d); archiveFlown(d, cfg, "2026-12-23T12:05:00Z"); assert.equal(JSON.stringify(d), once, "two refreshes, same output");
+});
