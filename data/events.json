@@ -12568,9 +12568,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "planned",
+   "status": "cancelled",
    "place": null,
-   "at": "2026-12-23T15:15:00.000Z",
+   "at": "2026-12-22T00:04:05.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -12589,18 +12589,37 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135164435077452253",
+     "postedAt": "2026-12-22T00:04:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135164435077452253",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T15:55:14.109Z",
-   "updatedAt": "2026-12-20T15:55:14.109Z",
+   "updatedAt": "2026-12-22T00:05:13.579Z",
    "versions": [
     {
      "changedAt": "2026-12-20T15:52:06.000Z",
      "post": "https://x.com/StarbaseInfos/status/2134678236374175947",
      "status": "planned",
      "at": "2026-12-23T15:15:00.000Z",
+     "windowStart": "2026-12-23T15:15:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-22T00:04:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2135164435077452253",
+     "status": "cancelled",
+     "at": "2026-12-22T00:04:05.000Z",
      "windowStart": "2026-12-23T15:15:00.000Z",
      "windowEnd": null
     }
