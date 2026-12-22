@@ -104,4 +104,4 @@ Every move updates the vehicle's tile. Whether it also becomes a card:
 ## Counts and dots
 
 - **Road page vehicle card:** "N updates" (`steps.json > roadCount`, `core.updateCount`): the cards shown, not counting the next step. No dots and no "3 of 5".
-- **Upcoming card pill** ("Road to Flight 16" + six dots + "X of 6 done"): v1's six categories (cryo, Raptors, static fire, pad, licence, launch date). A vehicle milestone is full when every active vehicle has it, half when one does. The pad dot says where vehicles are now (`progressChip.overview.byMilestone.pad.now`, `onlyWhileAt: "pad"`). Launch date: empty dot = Not yet, half = NET, full = Confirmed.
+- **Upcoming card pill** ("Road to Flight 16" + six dots + "X of 6 done"): v1's six categories (cryo, Raptors, static fire, pad, licence, launch date). A vehicle milestone is full when every active vehicle has it, half when one does. The pad dot says where vehicles are now (`progressChip.overview.byMilestone.pad.now`, `onlyWhileAt: "pad"`). Launch date: empty dot = Not yet, half = NET, full = Confirmed. The pad dot counts a vehicle only while it is at the pad (`onlyWhileAt`), or for good once it has flown.

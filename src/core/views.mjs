@@ -106,7 +106,8 @@ export function progressChip(events, flight, cfg, dateLine, ll2 = null) {
     const [src, what] = d.from.split(":");
     let fillState = "empty";
     if (src === "steps") {
-      const here = (v) => !d.onlyWhileAt || (cfg.places[currentPlace(events, v)] || {}).kind === d.onlyWhileAt; // the pad dot: only while there
+      const flew = (v) => events.some((e) => e.type === "launch" && e.vehicle === v && e.flight === flight && e.status === "done"); // its pad work is over for good
+      const here = (v) => !d.onlyWhileAt || flew(v) || (cfg.places[currentPlace(events, v)] || {}).kind === d.onlyWhileAt; // the pad dot: only while there
       const ok = active.map((v) => states[v][what] && ["done", "doneBy"].includes(states[v][what].state) && here(v));
       const prog = active.some((v) => states[v][what] && states[v][what].state === "inProgress");
       const work = d.padWorkHalf && sitePadWork(events, flightPad(ll2, cfg), cfg).length > 0;
