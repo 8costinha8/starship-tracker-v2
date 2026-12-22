@@ -16116,10 +16116,10 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "landing",
-   "status": "planned",
+   "status": "happening",
    "place": null,
-   "at": "2026-12-23T00:00:00.000Z",
-   "atPrecision": "day",
+   "at": "2026-12-22T08:00:59.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {},
    "certainty": "confirmed",
@@ -16134,12 +16134,23 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "planned"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135284450976268416",
+     "postedAt": "2026-12-22T08:00:59.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135227328619819122",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T04:15:24.207Z"
+   "updatedAt": "2026-12-22T08:05:16.902Z"
   },
   {
    "id": "ev_yiff94",

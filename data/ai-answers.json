@@ -26881,6 +26881,41 @@
      "phase": null
     }
    ]
+  },
+  "2135284450976268416": {
+   "v": 1,
+   "at": "2026-12-22T08:05:16.902Z",
+   "drafts": [
+    {
+     "post": "2135284450976268416",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": "ship",
+     "type": "landing",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-22T08:00:59.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
