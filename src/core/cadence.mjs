@@ -50,7 +50,7 @@ export function cadenceInputs(events, ll2Launches, flight, now, cfg) {
 /**
  * Bernardo, 18 Dec: the three 1-minute windows of a launch night ([{ id, from, to }], ISO times), from the mission's
  * timeline (Launch Library: [{ what, minutes }] after T-0) or config's typical minutes. Pure.
- * live = { t0, liftoffAt, boosterHomeAt, shipHomeAt, shipComingAt }.
+ * live = { t0, liftoffAt, boosterHomeAt, shipHomeAt, shipComingAt, shipLandingAt (a time stated in posts, reminders.mjs) }.
  */
 export function fastWindows(live = {}, timeline, cfg) {
   const F = cfg.checker.cadence.fast;
@@ -65,7 +65,7 @@ export function fastWindows(live = {}, timeline, cfg) {
   };
   const iso = (t) => new Date(t).toISOString().replace(".000Z", "Z");
   const doneOr = (t, cap) => (Number.isFinite(ms(t)) ? Math.min(ms(t), cap) : cap);
-  const b = at("boosterLanding"), d = at("deorbit"), s = at("shipLanding");
+  const b = at("boosterLanding"), d = at("deorbit"), s = ms(live.shipLandingAt) || at("shipLanding");
   const w = [
     { id: "launch", from: base - F.launch.beforeMinutes * MIN, to: doneOr(live.boosterHomeAt, b + F.launch.maxAfterMinutes * MIN) },
     { id: "deorbit", from: d - F.deorbit.beforeMinutes * MIN, to: doneOr(live.shipComingAt, d + F.deorbit.maxAfterMinutes * MIN) },
@@ -76,14 +76,18 @@ export function fastWindows(live = {}, timeline, cfg) {
   return w.filter((x) => x.to > x.from).map((x) => ({ id: x.id, from: iso(x.from), to: iso(x.to) }));
 }
 
-/** When the ship's deorbit burn is due: Launch Library's net plus its timeline (never the typical minutes). null when either is unknown. */
-export function deorbitDue(launch, cfg) {
+/** When a moment of the flight (a key of cadence.fast.timelineMatch) is due: Launch Library's net plus its timeline (never the typical
+ * minutes). match: "first" or "last" of the rows it matches. null when either is unknown. */
+export function momentDue(launch, key, cfg, match = "last") {
   const F = cfg.checker.cadence.fast, t = launch && launch.net ? ms(launch.net) : NaN;
   if (!F || !Number.isFinite(t)) return null;
-  const re = new RegExp(F.timelineMatch.deorbit, "i");
+  const re = new RegExp(F.timelineMatch[key], "i");
   const m = (launch.timeline || []).filter((x) => Number.isFinite(x.minutes) && x.minutes > 0 && re.test(x.what || "")).map((x) => x.minutes);
-  return m.length ? new Date(t + Math.min(...m) * MIN).toISOString() : null;
+  return m.length ? new Date(t + (match === "first" ? Math.min(...m) : Math.max(...m)) * MIN).toISOString() : null;
 }
+
+/** When the ship is due to start its deorbit burn. */
+export const deorbitDue = (launch, cfg) => momentDue(launch, "deorbit", cfg, "first");
 
 /** The latest "heading home" report (an early one can come an hour before the deorbit burn). */
 const comingAt = (e) => (!e ? null : (e.sources || []).filter((x) => x.status === "happening" && x.postedAt).map((x) => x.postedAt).sort().pop() || e.at);

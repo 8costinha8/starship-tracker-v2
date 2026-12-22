@@ -20,6 +20,7 @@ import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
 import { deliver, deliverEarly } from "./deliver.mjs";
 import { dateNews } from "../core/datenews.mjs";
+import { dueReminders, postedLanding } from "../core/reminders.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
 import { backfill } from "./backfill.mjs";
 import { seedAnswers, visibleLines, diffVisible } from "./answers.mjs";
@@ -109,7 +110,8 @@ export async function runChecker(o) {
   updateStories(d, cfg, now, notes); // flight log photo story: own try/catch, can never stop the windows or pushes below
   // read by keeper.yml; written even when X or the AI failed this run (never blank the launch-night windows)
   const fl = (st.ll2 && st.ll2.launches || []).find((x) => x.flight === nextFlights[0]);
-  d.fast = { flight: nextFlights[0], windows: fastWindows(fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], cfg), fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" };
+  const shipLandingAt = shipLandingPosted(d, fl, cfg, notes);
+  d.fast = { flight: nextFlights[0], windows: fastWindows({ shipLandingAt, ...fastInputs(d.events, st.ll2 && st.ll2.launches, nextFlights[0], cfg) }, fl && fl.timeline, cfg), timeline: fl && fl.timeline ? "Launch Library" : "typical" };
   if (ok && (bump || dryRun)) {
     // rules-version gate: re-read answers are compared; a visible change waits for approval
     const visAfter = visibleLines(d, cfg, now);
@@ -129,6 +131,7 @@ export async function runChecker(o) {
     notes.push("reading rules: " + changes.status + ", " + visible.length + " visible differences");
   } else if (ok && d.aiAnswers.rulesVersion == null) d.aiAnswers.rulesVersion = RR.version;
   if (!dryRun && !seeding && mode === "run") {
+    try { flightReminders(d, fl, cfg, now, shipLandingAt, ok, usage); } catch (e) { notes.push("reminders: " + String(e.message || e).slice(0, 200)); }
     try { const r = await deliver(d, { cfg, env, fetch, now, notes }); usage.pushesSent += r.sent || 0; }
     catch (e) { notes.push("pushes: " + String(e.message || e).slice(0, 200)); }
   }
@@ -188,4 +191,24 @@ function launchDateNews(d, st, flight, cfg, now, quiet, usage) {
   const { kind, ...p } = r.push;
   d.pushes.pushes.push({ eventId: null, news: "launch_date|" + flight, type: "launch_date", flight, status: "done", rev: 0, ...p, at: now, sent: false, note: "Launch Library " + kind });
   usage.pushesRecorded++;
+}
+
+/** The next flight's ship, as its vehicle id ("S43"), or null. */
+function shipOf(d, flight) {
+  return activeVehicles(d.events, [flight]).find((v) => vehicleKind(v) === "ship") || null;
+}
+
+/** The ship's landing time stated in X posts (reminders.mjs), or null. A fault here can never stop the windows or the pushes. */
+function shipLandingPosted(d, launch, cfg, notes) {
+  try { return launch ? postedLanding(d.seen.posts, d.aiAnswers.answers, launch, shipOf(d, launch.flight), cfg) : null; }
+  catch (e) { notes.push("landing time from posts: " + String(e.message || e).slice(0, 200)); return null; }
+}
+
+/** Reminders shortly before a planned moment of the flight (checker.json > pushes.reminders), once per flight and time. */
+function flightReminders(d, launch, cfg, now, posted, xOk, usage) {
+  if (!launch) return;
+  for (const { key, ...p } of dueReminders({ launch, events: d.events, ship: shipOf(d, launch.flight), posted, pushLog: d.pushes.pushes, xOk, now }, cfg)) {
+    d.pushes.pushes.push({ eventId: null, type: "reminder", flight: launch.flight, status: "planned", rev: 0, ...p, at: now, sent: false, note: "reminder: " + key });
+    usage.pushesRecorded++;
+  }
 }
