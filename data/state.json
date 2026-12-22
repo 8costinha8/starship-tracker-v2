@@ -1,16 +1,16 @@
 {
- "lastRunAt": "2026-12-22T12:25:20.996Z",
+ "lastRunAt": "2026-12-22T12:30:14.214Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135344628870029632",
+ "sinceId": "2135350613009715410",
  "health": {
-  "lastRun": "2026-12-22T12:25:20.996Z",
-  "lastRunMs": 2392,
-  "lastSuccess": "2026-12-22T12:00:16.716Z",
-  "failuresInRow": 1,
+  "lastRun": "2026-12-22T12:30:14.214Z",
+  "lastRunMs": 14367,
+  "lastSuccess": "2026-12-22T12:30:14.214Z",
+  "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
    "reason": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T12:25:20.996Z",
+  "fetchedAt": "2026-12-22T12:30:14.214Z",
   "launches": [
    {
     "flight": 16,
@@ -3173,8 +3173,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135344628870029632",
-  "Blobifie": "2135338938885951906",
+  "all": "2135347824393072719",
+  "Blobifie": "2135350613009715410",
   "elonmusk": "2135210947665125883"
  },
  "lastRecapDay": "2026-12-22",
