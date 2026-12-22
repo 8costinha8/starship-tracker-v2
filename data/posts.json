@@ -21914,6 +21914,25 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2135109818964717922"
    }
+  },
+  {
+   "id": "2135446949251985744",
+   "url": "https://x.com/SpaceX/status/2135446949251985744",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Teams moved the Super Heavy booster from the pad overnight, clearing the way for Starship’s return https://t.co/X1XOcEvBW8",
+   "createdAt": "2026-12-22T18:46:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135446480190115840/img/_uvLhSCFajZjPwtx.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135446480190115840/vid/avc1/1280x720/IpVTf8HXDmrAQM18.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

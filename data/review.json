@@ -350,6 +350,14 @@
    "vehicle": "B23",
    "status": "happening",
    "reason": "move without a destination"
+  },
+  {
+   "at": "2026-12-22T18:47:34.519Z",
+   "post": "https://x.com/SpaceX/status/2135446949251985744",
+   "type": "move",
+   "vehicle": null,
+   "status": "done",
+   "reason": "move without a destination"
   }
  ],
  "photoReview": [
