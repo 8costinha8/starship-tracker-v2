@@ -42,7 +42,7 @@ const POSTS = [
   [3, "2026-11-14T20:58:27Z", "Starship is reentering Earth's atmosphere", [{ ...S, type: "flight_event", status: "done", phase: "reentry" }]],
   [3, "2026-11-14T21:18:04Z", "Starship is executing a banking maneuver and final approach as it returns to Starbase for a catch", [{ ...S, type: "landing", status: "happening", place: "pad_2" }]],
   [2, "2026-11-14T21:21:30Z", "CAUGHT!!! Ship 43 caught by the tower", [{ ...S, type: "landing", status: "done", result: "caught", place: "pad_2" }]],
-  [3, "2026-11-14T21:21:41Z", "Mechazilla catches Starship! Congratulations to the entire SpaceX team on this incredible achievement!", [{ ...S, type: "landing", status: "done", result: "caught", place: "pad_2" }]],
+  [3, "2026-11-14T21:21:41Z", "Mechazilla catches Starship! Congratulations to the entire SpaceX team on this incredible achievement!", [{ type: "landing", status: "done", result: "caught", place: "pad_2" }]],
   [1, "2026-11-14T21:22:10Z", "Ship 43 has been caught by the tower at Pad 2", [{ ...S, type: "landing", status: "done", result: "caught", place: null }]],
   [5, "2026-11-14T21:23:00Z", "S43 in the chopsticks", [{ ...S, type: "landing", status: "done", result: "caught", place: "pad_2" }]],
   [3, "2026-11-14T22:53:37Z", "On Friday Starship lifted off from Starbase, Texas on its 16th flight. On Saturday Starship returned to Starbase and was caught", [{ ...S, type: "landing", status: "done", result: "caught", place: "pad_2", at: "2026-11-14T21:21:41Z", recap: true }]],

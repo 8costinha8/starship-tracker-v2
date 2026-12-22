@@ -1288,6 +1288,8 @@
     "_moveIsStep": "A move (on its way or arrived) to a place of this kind is the same thing as that step (a move to a pad is the roll-out): they merge into one step event within matchHours of the step.",
     "arrivalJoinsTrip": true,
     "_arrivalJoinsTrip": "An update or arrival (happening or done move) joins the open move (planned or under way) of the same vehicle to the same place. For a trip to Florida (a barge trip, the tiles' long-trip rule) the window is eventTypes.move.longTripExpiresAfterHours; otherwise matchHours.move, so one voyage is one entry.",
+    "unnamedLandingHours": 0.5,
+    "_unnamedLandingHours": "22 Dec: a landing post that does not say which vehicle ('Mechazilla catches Starship!') joins the landing on record within this many hours. With none, or one of each stage, it is not merged: it used to become a second landing and push 'Caught by the tower' 14 minutes after 'Ship 43: Caught by the tower'.",
     "closurePurposeNeedsOpenStep": true,
     "_closurePurposeNeedsOpenStep": "A road closure whose window starts after its vehicle already finished the step (with no newer plan for that step) is not for that step: its vehicle and step are dropped.",
     "keepVersions": {
