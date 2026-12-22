@@ -21647,6 +21647,25 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135417588565889391",
+   "url": "https://x.com/NASASpaceflight/status/2135417588565889391",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Three hours to the holy grail of rocketry if they can catch the Ship after catching the Booster! https://t.co/e7rQXjzVm1",
+   "createdAt": "2026-12-22T16:50:01.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135417379572137984/img/vcaRPy2VgnkZIdd5.jpg",
+     "width": 1160,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135417379572137984/vid/avc1/1160x648/KJj_XGgjeHyJv9u9.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
