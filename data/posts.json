@@ -21958,6 +21958,43 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2135446308127203414"
    }
+  },
+  {
+   "id": "2135447616095932580",
+   "url": "https://x.com/TrackingTheSB/status/2135447616095932580",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 has completed its deorbit burn and is on a path back to Earth.\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/eIoJ2ansxZ",
+   "createdAt": "2026-12-22T18:49:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKiRqbWYAAcSzV.jpg",
+     "width": 1056,
+     "height": 541,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135447755858321703",
+   "url": "https://x.com/NASASpaceflight/status/2135447755858321703",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 Nominal Deorbit Burn! https://t.co/pB1u0FueQW",
+   "createdAt": "2026-12-22T18:49:54.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135447727743893504/img/udAEjiCfMUy4wQys.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135447727743893504/vid/avc1/1168x652/T4kCrWBdI_HElY8N.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

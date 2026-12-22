@@ -16416,12 +16416,30 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135447616095932580",
+     "postedAt": "2026-12-22T18:49:21.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135447616095932580",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaKiRqbWYAAcSzV.jpg",
+       "width": 1056,
+       "height": 541,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T18:49:18.691Z"
+   "updatedAt": "2026-12-22T18:50:13.880Z"
   },
   {
    "id": "ev_yiff94",
