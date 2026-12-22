@@ -16523,6 +16523,49 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1s7815n",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-22T11:05:42.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "ship_orbit"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135330936904364098",
+     "postedAt": "2026-12-22T11:05:42.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135330936904364098",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135330959679447509",
+     "postedAt": "2026-12-22T11:05:47.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135330959679447509",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T11:10:35.331Z",
+   "updatedAt": "2026-12-22T11:10:35.331Z"
   }
  ]
 }
