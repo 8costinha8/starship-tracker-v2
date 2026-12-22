@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T01:35:18.537Z",
+ "lastRunAt": "2026-12-22T01:45:14.510Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135187324925251677",
+ "sinceId": "2135189237540561099",
  "health": {
-  "lastRun": "2026-12-22T01:35:18.537Z",
-  "lastRunMs": 1498,
-  "lastSuccess": "2026-12-22T01:35:18.537Z",
+  "lastRun": "2026-12-22T01:45:14.510Z",
+  "lastRunMs": 5856,
+  "lastSuccess": "2026-12-22T01:45:14.510Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T01:35:18.537Z",
+  "fetchedAt": "2026-12-22T01:45:14.510Z",
   "launches": [
    {
     "flight": 16,
@@ -219,7 +219,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T01:15:14.265Z",
+  "fetchedAt": "2026-12-22T01:45:14.510Z",
   "articles": [
    {
     "id": 41524,
@@ -531,6 +531,25 @@
      "width": 4096,
      "height": 2731,
      "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135189237540561099",
+   "url": "https://x.com/VickiCocks15/status/2135189237540561099",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Taking this up to bed with me, in my head! I hope all our dreams tonight are as sweet as this view! https://t.co/8InqH2nLOh",
+   "createdAt": "2026-12-22T01:42:38.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135189059295178752/img/xGdNwZdt3b1iFXOC.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135189059295178752/vid/avc1/1280x720/OQXrpNv9aMrXkNet.mp4?tag=14"
     }
    ],
    "quoted": null
@@ -3408,7 +3427,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135187324925251677",
+  "all": "2135189237540561099",
   "Blobifie": "2135172139728953375",
   "elonmusk": "2135148038163190229"
  },
