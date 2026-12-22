@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T20:00:14.319Z",
+ "lastRunAt": "2026-12-22T20:06:02.573Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135465475718926423",
+ "sinceId": "2135466762867269708",
  "health": {
-  "lastRun": "2026-12-22T20:00:14.319Z",
-  "lastRunMs": 35400,
-  "lastSuccess": "2026-12-22T20:00:14.319Z",
+  "lastRun": "2026-12-22T20:06:02.573Z",
+  "lastRunMs": 11646,
+  "lastSuccess": "2026-12-22T20:06:02.573Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -208,7 +208,7 @@
     "vehicles": {
      "booster": "B24",
      "ship": "S44",
-     "at": "2026-12-19T19:05:13.002Z"
+     "at": "2026-12-22T20:06:02.573Z"
     }
    }
   ],
@@ -401,6 +401,17 @@
      "video": "https://video.twimg.com/amplify_video/2135464377017135104/vid/avc1/1280x720/yTS4u138njjPS6iC.mp4"
     }
    ],
+   "quoted": null
+  },
+  {
+   "id": "2135465737422848089",
+   "url": "https://x.com/CSI_Starbase/status/2135465737422848089",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "Reposted this with the correct video clip",
+   "createdAt": "2026-12-22T20:01:21.000Z",
+   "inReplyToUserId": "108167190",
+   "media": [],
    "quoted": null
   }
  ],
@@ -3276,9 +3287,9 @@
   ]
  },
  "sinceIds": {
-  "all": "2135465475718926423",
-  "Blobifie": "2135464637906993621",
-  "elonmusk": "2135458009702666748"
+  "all": "2135465737422848089",
+  "Blobifie": "2135466762867269708",
+  "elonmusk": "2135465970013499459"
  },
  "lastRecapDay": "2026-12-22",
  "dateNews": {

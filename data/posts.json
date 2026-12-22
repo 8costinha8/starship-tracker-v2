@@ -22689,6 +22689,69 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135465735887683585",
+   "url": "https://x.com/CSI_Starbase/status/2135465735887683585",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "You can see when Starship crosses over the border of Texas thanks to the immense scale of oil and gas operations. Each of those brown dots are well sites https://t.co/lzTcGVVC4g",
+   "createdAt": "2026-12-22T20:01:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135465618036129792/img/AWTW1K29u8uvugoZ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135465618036129792/vid/avc1/1280x720/3Lx12Hw8j3ayLHTF.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135465737422848089",
+   "url": "https://x.com/CSI_Starbase/status/2135465737422848089",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "Reposted this with the correct video clip",
+   "createdAt": "2026-12-22T20:01:21.000Z",
+   "inReplyToUserId": "108167190",
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135465970013499459",
+   "url": "https://x.com/elonmusk/status/2135465970013499459",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Today marks the first time in history that an orbital rocket has been recovered in its entirety!!\n\nBoth ship and booster are in good shape and will be reflown. Reusability is the fundamental breakthrough needed to make life multiplanetary, as it is, for practical purposes, impossible to do so with expendable rockets. \n\nCongratulations to the incredible SpaceX team! Best rocket engineers ever.\n\n✨ Ad Astra ✨",
+   "createdAt": "2026-12-22T20:02:16.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135466762867269708",
+   "url": "https://x.com/Blobifie/status/2135466762867269708",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 will be reflown.... https://t.co/fzZUOFxXE6 https://t.co/UlNR51BFmz\n\n@elonmusk: Today marks the first time in history that an orbital rocket has been recovered in its entirety!!\n\nBoth ship and booster are in good shape and will be reflown. Reusability is the fundamental breakthrough needed to make life multiplanetary, as it is, for practical purposes, impossible to do so with expendable rockets. \n\nCongratulations to the incredible SpaceX team! Best rocket engineers ever.\n\n✨ Ad Astra ✨",
+   "createdAt": "2026-12-22T20:05:25.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135466675025948685/img/vbhkcmpw3puMFOkR.jpg",
+     "width": 1288,
+     "height": 534,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135466675025948685/vid/avc1/1288x534/74zwUFdrIlpJuXDI.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "elonmusk",
+    "url": "https://x.com/elonmusk/status/2135465970013499459"
+   }
   }
  ]
 }
