@@ -21430,6 +21430,27 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2114840624545624547"
    }
+  },
+  {
+   "id": "2135370271423185357",
+   "url": "https://x.com/Blobifie/status/2135370271423185357",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Pretty tiles https://t.co/Pes2O9bjxW https://t.co/1B2vQABoRy\n\n@Blobifie: Ship 43 is red because it is evil https://t.co/r5yzzTWHlN https://t.co/w2Tl666Nt3",
+   "createdAt": "2026-12-22T13:42:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaJb7uYbwAA6FKS.jpg",
+     "width": 1337,
+     "height": 752,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135338938885951906"
+   }
   }
  ]
 }
