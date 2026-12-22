@@ -181,7 +181,7 @@ export function recap(pushLog, now, lastRecapDay) {
   const end = londonToUtc(p.y, p.mo, p.d, 8, 45);
   const y = new Date(Date.UTC(p.y, p.mo - 1, p.d) - 864e5);
   const start = londonToUtc(y.getUTCFullYear(), y.getUTCMonth() + 1, y.getUTCDate(), 23, 0);
-  const night = pushLog.filter((x) => x.type !== "recap" && x.type !== "more" && (x.level === "big" || x.level === "normal") && x.at >= start && x.at < end);
+  const night = pushLog.filter((x) => !["recap", "more", "reminder"].includes(x.type) && (x.level === "big" || x.level === "normal") && x.at >= start && x.at < end);
   const latest = new Map(); // each piece of news once, by its latest sentence
   for (const x of [...night].sort((m, n) => (m.at < n.at ? -1 : 1))) { const k = x.news || x.eventId || x.body; latest.delete(k); latest.set(k, x); }
   const items = [...latest.values()];

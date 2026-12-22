@@ -38,6 +38,13 @@ Built from a review of v1's Flight 15 push log, not copied. Config: `steps.json 
 - Flight phases (hot staging, orbit) don't push. There is no separate "Flight complete" push. A splashdown with no place named says "Splashed down".
 - After liftoff the checker runs every 5 minutes until both stages have a result, for at most 48 h (`checker.json > cadence.untilHomeMaxHours`), plus 1-minute windows on launch night ([08-checker-tests.md](08-checker-tests.md)).
 
+## Flight reminders (22 Dec)
+A push shortly before a planned moment of the flight, so it isn't missed live: 10 minutes before the ship's catch, "Ship 43 catch at about 19:46 UK. Watch live" (splashdown or landing when that is the plan). The list is `checker.json > pushes.reminders`; code: `src/core/reminders.mjs`, called in `run.mjs` just before `deliver`.
+- **When:** Launch Library's liftoff plus the mission's timeline (`momentDue` in `cadence.mjs`), never the typical minutes: no timeline, no reminder. A run starts seconds after its minute, so it may go up to `earlySeconds` early.
+- **X posts correct the time** (`postTime`): a planned ship landing whose post states that clock time, from SpaceX, FAA or Elon, or two core trackers within `agreeMinutes`. "In ~60 minutes" never counts. It also moves the 1-minute checks. Uses posts already read, no extra cost.
+- **Not sent** before the ship is reported coming home by a trusted source (if X can't be read, the plan counts), nor once it is home or lost.
+- Once per flight, again only if the time moves by `againAfterMinutes` or more. Never folded into "more updates", never in the 08:45 recap.
+
 ## Phone delivery (Phase 5, live since 18 Dec)
 
 - **Firebase project `starship-tracker-v2`** (not v1's), Firestore in europe-west2, rules in `firestore.rules`. Secret `FIREBASE_SERVICE_ACCOUNT` in GitHub.

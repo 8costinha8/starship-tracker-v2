@@ -74,6 +74,37 @@
         "confirmed": "Flight {flight} confirmed for {line}"
       }
     },
+    "reminders": {
+      "enabled": true,
+      "_about": "Bernardo, 22 Dec: a push shortly before a planned moment of the flight, so it isn't missed live. The time is Launch Library's liftoff plus the mission's timeline (moment = a key of cadence.fast.timelineMatch; match = the first or last row it matches), never the typical minutes; no timeline, no reminder. onlyOnceComing: only once the ship's return is reported by a trusted source (when X can't be read, the plan counts). notOnceComing: the opposite. A run starts seconds after its minute, so it may go earlySeconds early. Once per flight; again only if the time moves by againAfterMinutes or more. Text slots: {ship} {time} (UK) {minutes} (left) {flight}. false = off.",
+      "earlySeconds": 45,
+      "againAfterMinutes": 20,
+      "title": "{icon} {label} · Flight {flight}",
+      "link": "#/road/{flight}",
+      "postTime": {
+        "enabled": true,
+        "_about": "A clock time stated in X posts corrects the plan ('Ship will land at ~1:47 PM Central'): SpaceX, FAA or Elon alone, or two core trackers within agreeMinutes. '~60 minutes' never counts. Uses posts already read, no extra X or AI cost.",
+        "clock": "\\b\\d{1,2}:(\\d{2})(?!:?\\d)\\s*(?:[ap]\\.?m\\b\\.?)?\\s*(?:central|eastern|pacific|utc|gmt|uk|[cep][sd]?t\\b)",
+        "agreeMinutes": 5
+      },
+      "list": [
+        {
+          "key": "shipCatch",
+          "moment": "shipLanding",
+          "match": "last",
+          "minutesBefore": 10,
+          "postTime": true,
+          "onlyOnceComing": true,
+          "milestone": "flight",
+          "level": "big",
+          "text": {
+            "catch": "{ship} catch at about {time} UK. Watch live",
+            "splashdown": "{ship} splashdown at about {time} UK. Watch live",
+            "landing": "{ship} landing at about {time} UK. Watch live"
+          }
+        }
+      ]
+    },
     "siteUrl": "https://8costinha8.github.io/starship-tracker-v2/",
     "icon": "icons/icon-v20261114c-192.png",
     "text": {

@@ -15,7 +15,7 @@ A free, ad-free mobile web app that shows exactly where SpaceX's Starship progra
 ## 2. How people use it
 - **A normal morning:** an 08:45 recap of anything that happened overnight, then a glance at where the vehicles are.
 - **A test week:** pushes when a test completes or a vehicle moves between sites. The "next" line shows what's coming.
-- **Launch night:** a countdown, pushes for liftoff, each stage's result and the catch. The flight log fills in afterwards.
+- **Launch night:** a countdown, pushes for liftoff, each stage's result and the catch, and a reminder 10 minutes before the ship's catch. The flight log fills in afterwards.
 - **Back after a week away:** the Updates page shows everything newest first, grouped by day.
 
 ## 3. Screens
