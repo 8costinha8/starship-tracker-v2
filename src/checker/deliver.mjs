@@ -10,7 +10,8 @@ import { serviceAccount, accessToken, tokensFor, sendOne } from "./firebase.mjs"
  */
 export function outbox(d, cfg, now, early = false) {
   const P = cfg.checker.pushes, st = d.state;
-  const fresh = d.pushes.pushes.filter((p) => p.at === now && !p.sent && !p.held);
+  const fresh = d.pushes.pushes.filter((p) => p.at === now && !p.sent && !p.held)
+    .sort((a, b) => (b.type === "reminder") - (a.type === "reminder")); // a reminder is only useful now, so it is never the one folded
   if (early) return { send: fresh, held: [], extra: [], recapDay: null }; // liftoff only: no fold, recap or alert
   const send = [], held = [];
   const room = fresh.length > P.maxPerRun ? P.maxPerRun - 1 : fresh.length;
