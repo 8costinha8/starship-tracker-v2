@@ -22260,6 +22260,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135460481254989993",
+   "url": "https://x.com/NASASpaceflight/status/2135460481254989993",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 through the plasma and scrubbing off velocity. Max Dynamic Pressure achieved. https://t.co/l4aWeFdU8n",
+   "createdAt": "2026-12-22T19:40:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135460460241518592/img/OIZpbWjeHKLTB7k5.jpg",
+     "width": 1168,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135460460241518592/vid/avc1/1168x656/6afXvbClgyVBV4zs.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
