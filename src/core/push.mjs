@@ -25,7 +25,7 @@ export function pushDecision(prev, ev, cfg, ctx) {
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
   if (sameNewsSent(ev, cfg, ctx)) return null; // another event or source already told this news
   if (quotesOldNews(ev, cfg, ctx)) return null; // a new post quoting news another event already has
-  if (overtaken(ev, cfg, ctx)) return null; // a hold after its scrub, closures lifted after liftoff
+  if (cancelsUntold(ev, cfg, ctx) || overtaken(ev, cfg, ctx)) return null; // called off before it was told; a hold after its scrub, closures lifted after liftoff
   const night = launchNight(cfg, ctx);
   if (night && !night.types.includes(ev.type)) return null; // launch night: only the launch itself
   const nightTrust = !!night && night.needsTrust.includes(ev.type);
@@ -53,7 +53,8 @@ export function newsKey(ev, cfg) {
   const group = newsGroup(ev, D);
   const fields = (D.groups[group] && D.groups[group].keyFields) || D.keyFields;
   if (fields.includes("vehicle") && !ev.vehicle) return null;
-  return [group, ...fields.map((f) => ev[f] ?? "")].join("|");
+  const site = () => (cfg.places[ev.place] || {}).site; // one trip, whichever building of that site a post names
+  return [group, ...fields.map((f) => (f === "site" ? site() : ev[f]) ?? "")].join("|");
 }
 
 /** The news group of an event: a group listing its type, or a member matching its type, status and launch state; else its own type. */
@@ -83,6 +84,13 @@ function sameNewsSent(ev, cfg, ctx) {
   if (group.members && !leads(ev, D) && (ctx.events || []).some((e) => e.id !== ev.id && leads(e, D) && newsKey(e, cfg) === key && within({ at: e.updatedAt || e.createdAt || ctx.now }, ctx, cfg))) return true; // the lead tells it (the scrub, not the stopped load)
   const quiet = group.quietArrivalHours;
   return !!quiet && ev.status === "done" && same.some((p) => p.status === "happening" && hoursBetween(p.at, ctx.now) < quiet);
+}
+
+/** pushDedupe.cancelNeedsTold: something called off whose plan was never pushed is no news. */
+function cancelsUntold(ev, cfg, ctx) {
+  const C = cfg.raw.steps.pushDedupe && cfg.raw.steps.pushDedupe.cancelNeedsTold, key = newsKey(ev, cfg);
+  if (!C || ev.status !== "cancelled" || C.exceptTypes.includes(ev.type)) return false;
+  return !ctx.pushLog.some((p) => p.status !== "cancelled" && (p.eventId === ev.id || (key && ev.vehicle && p.news === key)));
 }
 
 /** Every source for this status is a post quoting another post, and that quoted post already told the same news on another event: old news, no push. */
@@ -163,21 +171,24 @@ function namesWho(body, ev, cfg) {
   return ev.flight != null ? body : ""; // the title names the flight; nobody named at all: never send it
 }
 
+/** A place inside a sentence: 'the production site', 'the Gigabay', 'Pad 2' (places.json > inText, the). */
+const placeInText = (p) => (!p ? "" : p.inText || (p.the ? "the " : "") + p.name);
+
 /** Title like v1: '💥 Static fires · Flight 16'. Body is a fixed wording pattern. */
 export function pushText(ev, cfg, now) {
   const m = milestoneOf(cfg, ev.type);
-  const title = `${m.icon} ${m.label}${ev.flight ? ` · Flight ${ev.flight}` : ""}`;
+  const title = ev.flight ? fill(m.pushTitle || "{icon} {label} · Flight {flight}", { icon: m.icon, label: m.label, flight: ev.flight }) : `${m.icon} ${m.label}`;
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
-  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: d.windowStart ? relativeWhen(d.windowStart, now) : ev.at && !undated(ev, cfg) ? relativeWhen(ev.at, now, ev.atPrecision) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
+  const vars = { vehicle: vehicleName(ev.vehicle), place: placeInText(place), flight: ev.flight, when: d.windowStart ? relativeWhen(d.windowStart, now) : ev.at && !undated(ev, cfg) ? relativeWhen(ev.at, now, ev.atPrecision) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
   let tpl = (ev.rev && w.moved) || w[ev.status] || w.done || "";
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
   const link = ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates";
   const pushTpl = w["push" + ev.status[0].toUpperCase() + ev.status.slice(1)]; // a push-only sentence (live flight alerts)
   if (pushTpl) return { title, body: fill(pushTpl, vars), link };
   const def = cfg.eventTypes[ev.type] || {};
-  let body = def.layer === "record" ? recordText(def, ev, cfg, { now }) : fill(tpl, vars); // record ids (reason, task) become their config words
+  let body = def.layer === "record" ? recordText(def, ev, cfg, { now, place: placeInText(place) }) : fill(tpl, vars); // record ids (reason, task) become their config words
   if (cfg.stepById[ev.type] && (ev.status === "done" || ev.status === "aborted")) body = stepSentence(ev, ev.round || 1, cfg);
   body = namesWho(body, ev, cfg);
   const corrected = ev.rev && cfg.stepById[ev.type] && (cfg.stepById[ev.type].newerValueWins || []).length;

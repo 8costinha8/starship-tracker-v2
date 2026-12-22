@@ -396,8 +396,12 @@
       "placeChars": 30
     },
     "localTime": {
-      "_about": "A planned time with no time zone ('between 03:00 and 08:00 tomorrow morning') is the site's own wall time, not UTC, and 'today', 'tonight' and 'tomorrow' are counted from the day it is there. A post that names any zone is left alone (zoneWords). Launch news is left alone too (notTypes): its times come from Launch Library.",
+      "_about": "A planned time with no time zone ('between 03:00 and 08:00 tomorrow morning') is the site's own wall time, not UTC, and 'today', 'tonight' and 'tomorrow' are counted from the day it is there. A time with Central or Eastern named after it on its line is read in that zone (zone, zoneOf); one whose zone is another, or stands elsewhere in the post (zoneWords), is left alone. A day with no time counts from the day there too (dayNotTypes: not launch dates). Launch news is left alone too (notTypes): its times come from Launch Library.",
       "zoneWords": "\\b(?:UTC|GMT|CT|CST|CDT|ET|EST|EDT|PT|PST|PDT|CET|BST)\\b|\\d\\s?[zZ]\\b|\\b(?:[Ll]ocal|[Cc]entral|[Ee]astern|[Tt]exas|[Ff]lorida) time\\b",
+      "clock": "\\b(\\d{1,2}):(\\d{2})(?::\\d{2})?(?:\\s*([ap])\\.?m\\b)?|\\b(\\d{1,2})\\s*([ap])\\.?m\\b",
+      "zone": "\\b(UTC|GMT|Z|C[SD]?T|Central|E[SD]?T|Eastern|P[SD]?T|Pacific|UK|BST|CET)\\b",
+      "zoneOf": { "CT": "CT", "CST": "CT", "CDT": "CT", "CENTRAL": "CT", "ET": "ET", "EST": "ET", "EDT": "ET", "EASTERN": "ET" },
+      "dayNotTypes": ["launch_date", "launch_status"],
       "notTypes": [
         "launch",
         "launch_date",

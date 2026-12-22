@@ -16,7 +16,7 @@ export function recordText(def, e, cfg, opts = {}) {
   const label = (list, id, other) => (list && id && !String(id).startsWith("_") && list[id]) || (list && other ? list[other] : "") || "";
   return fill((def.wording && (def.wording[e.status] || def.wording.done)) || "", {
     vehicle: e.vehicle ? vehicleName(e.vehicle) : "",
-    place: place ? place.name : "",
+    place: opts.place ?? (place ? place.name : ""),
     flight: opts.flight ?? e.flight,
     task: label(def.tasks, d.task, "other"),
     reason: label(def.reasons, d.reason, null),

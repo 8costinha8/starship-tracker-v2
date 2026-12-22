@@ -16,8 +16,10 @@
 - A hold is not pushed once a trusted scrub came after it for the same flight.
 - Launch closures being lifted is not news once that flight has lifted off.
 
+**Refinements from Flight 16's week (22 Dec, `test/flight16-week.test.mjs`).** One trip is one piece of news per vehicle and site, however the place is worded. Calling something off pushes only when its plan was told (`pushDedupe.cancelNeedsTold`). A stacking plan is silent. On the same day a launch time must move `dateChange.minMinutes` (15) to push.
+
 ## Format (like v1)
-Title: `{milestone icon} {milestone label} · Flight {n}` e.g. `💥 Static fires · Flight 16`. Body: the card sentence with the vehicle, e.g. `Ship 43: Fired all six engines in a full-duration static fire`. Link: `#/road/16/S43` or `#/updates`.
+Title: `{milestone icon} {milestone label} · Flight {n}` e.g. `💥 Static fires · Flight 16`; flight news itself is just `🚀 Flight 16` (`milestones.flight.pushTitle`). Body: the card sentence with the vehicle, e.g. `Ship 43: Fired all six engines in a full-duration static fire`. Link: `#/road/16/S43` or `#/updates`.
 
 ## The 08:45 recap
 At the first checker run at or after **08:45 Europe/London** (DST-aware; `recap()`), send ONE push summing up every Big/Normal push sent since 23:00 the evening before: `☀️ Overnight at Starbase`, up to 3 items + "and N more", opening `#/updates`. Each piece of news is listed once, by its latest sentence (same `news` key). The recap and any "more updates" push are logged in `pushes.json` (`type: "recap"` / `"more"`, no `eventId`) and never feed the dedupe or the next recap. Nothing overnight → no recap. Once per day (`state.lastRecapDay`). Cut-off 12:00 Europe/London: if no run reaches it before 12:00 (for example the checker was down), there is no recap that day. Pushes during the night still go out as they happen; the recap is extra.
@@ -54,6 +56,7 @@ A push shortly before a planned moment of the flight, so it isn't missed live: 1
 ## Phone delivery (Phase 5, live since 18 Dec)
 
 - **Firebase project `starship-tracker-v2`** (not v1's), Firestore in europe-west2, rules in `firestore.rules`. Secret `FIREBASE_SERVICE_ACCOUNT` in GitHub.
+- **News is saved before it is sent** (22 Dec): a run with alerts commits the data first, so an app opened from the alert already shows the news. A failed save never stops the alert. Liftoff still goes out before everything (`deliverEarly`).
 - `src/checker/deliver.mjs` sends each run's push decisions, the recap and admin alerts; `firebase.mjs` talks to FCM. `checker.json > pushes.send`: `"off"` records only, `"admin"` sends to `role: "admin"` phones only. **Public pushes stay off** (`PUBLIC_PUSHES`) until Bernardo says otherwise.
 - Firestore `subscribers/{token}`: `{ createdAt, platform, role: "admin" | "user", level: "all" | "big" }`. Delete a token only on `messaging/registration-token-not-registered` or `messaging/invalid-registration-token`, or after 3 failed sends in a row.
 - **Admin switch:** five taps on "Version 2" in the menu turns on admin mode (the iPhone Home Screen app keeps its own storage); `?admin=1` still works in a browser. Admin mode shows the notification card and Review.

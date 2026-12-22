@@ -79,7 +79,7 @@ test("test push: names the next flight, not a fixed one; one fixed message to ad
   assert.equal(r.ok, true);
   assert.equal(f.queries[0].structuredQuery.where.fieldFilter.value.stringValue, "admin");
   assert.equal(f.sent.length, 1);
-  assert.equal(f.sent[0].webpush.notification.title, "Test · 🚀 Flight · Flight 17");
+  assert.equal(f.sent[0].webpush.notification.title, "Test · 🚀 Flight 17");
   assert.equal(f.sent[0].webpush.notification.body, "Liftoff! Flight 17 is on its way");
   assert.equal((await testPush({ cfg, env: {}, fetch: f.fetch })).ok, false);
 });

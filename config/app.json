@@ -36,7 +36,9 @@
     "close": "Close",
     "count": "{done} of {total}",
     "updatesSub": "Flights {a} and {b}",
-    "siteLabel": "Site"
+    "siteLabel": "Site",
+    "vehiclesLabel": "Vehicles",
+    "toCome": "To come"
   },
   "notify": {
     "_about": "Phase 5. Public web settings of the v2 Firebase project (they ship in the site; the secret key lives only in GitHub). showToAll stays false while pushes go to Bernardo only: the card appears after ?admin=1.",

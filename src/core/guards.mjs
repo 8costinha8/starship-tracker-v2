@@ -30,6 +30,8 @@ export function rejectReason(d, ctx) {
   if (home) return home;
   if ((d.status === "done" || d.status === "aborted") && d.at && hoursBetween(now, d.at) > 1) return "finished event dated in the future";
   if (d.vehicle && isTestArticle(d.vehicle) && d.type !== "test_article") return "test article filed as a flight vehicle";
+  if (ctx.caught) return "after its catch: on the pad where it landed, not a roll-out";
+  if (launchDayLoad(d, ctx)) return "launch-day propellant load, not a test";
   if (d.type === "assignment" && (!d.vehicle || !(d.flight ?? (d.detail && d.detail.flight)))) return "assignment without a vehicle or a flight";
   if (d.type === "move" && d.place && d.detail && d.detail.from === d.place) return "move to the place it started from";
   if (d.type === "move" && !d.place) return "move without a destination";
@@ -56,6 +58,16 @@ function comingHomeTooSoon(d, ctx) {
   const said = burnReported(ctx.text, cfg);
   if (said === "done" || (said == null && toBurn != null && -toBurn >= L.comingHomeAnyWordsAfterMinutes)) return null;
   return "ship coming home before its deorbit burn is reported";
+}
+
+/** steps.json > launchNight.notTests: near Launch Library's NET, frost on the flight's own vehicles (or an unnamed one at a pad) is the launch load. */
+function launchDayLoad(d, ctx) {
+  const N = ctx.cfg.raw.steps.launchNight;
+  if (!N || !N.enabled || !(N.notTests || []).includes(d.type) || d.status === "aborted" || !ctx.launchNet) return false;
+  const toGo = hoursBetween(ctx.now, ctx.launchNet);
+  if (toGo > N.fromHours || toGo < -N.toHours) return false;
+  if (d.vehicle) return activeVehicles(ctx.events || [], [ctx.lastFlownFlight + 1]).includes(d.vehicle);
+  return !d.place || (ctx.cfg.places[d.place] || {}).kind === "pad";
 }
 
 /** steps.json > staleNews.flewLongAgoBehind: a step or move for a vehicle far behind every active one of its kind (Ship 24 while Ship 43 is next). */

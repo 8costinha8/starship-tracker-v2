@@ -6,7 +6,7 @@ import { hoursBetween, vehicleKind } from "./util.mjs";
 import { stepStates } from "./steps.mjs";
 import { activeVehicles, fleet } from "./fleet.mjs";
 import { choosePhoto } from "./photos.mjs";
-import { currentPlace, repeatArrivalIdx, tidyMove, stepIdxForMove, absorbMoves, tidyClosurePurpose } from "./moves.mjs";
+import { currentPlace, repeatArrivalIdx, tidyMove, stepIdxForMove, stepOfMove, absorbMoves, tidyClosurePurpose, followPlace, endsTrip } from "./moves.mjs";
 
 export { currentPlace };
 
@@ -69,7 +69,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   if (draft.recap && draft.detail && draft.detail.locationOnly && draft.type === "move" && draft.vehicle && !currentPlace(events, draft.vehicle)) draft = { ...draft, recap: false };
   if (draft.recap) return mergeRecap(events, draft, now, cfg);
   // A post reporting a done test without saying when (atPrecision 'by') joins the latest one already on record.
-  if (draft.atPrecision === "by" && draft.status === "done" && draft.vehicle) {
+  if (draft.atPrecision === "by" && draft.status === "done" && draft.vehicle && !endsTrip(events, draft, (e) => sameEvent(e, draft, cfg))) {
     const k = events.map((e, i) => [e, i]).filter(([e]) => e.vehicle === draft.vehicle && e.type === draft.type && e.status === "done" && Date.parse(e.at) <= Date.parse(draft.at)).sort((a, b) => Date.parse(b[0].at) - Date.parse(a[0].at))[0];
     if (k) return addSource(events, k[1], draft, now, cfg);
   }
@@ -111,6 +111,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   if (ev.type === "pad_work" && cfg.eventTypes.pad_work.otherReplacedByNamed && ev.detail.task === "other" && draft.detail && draft.detail.task && draft.detail.task !== "other") ev.detail.task = draft.detail.task;
   applyNewerValues(ev, prev, draft, cfg);
   if (!ev.place && draft.place && ev.type !== "assignment") ev.place = draft.place; // an assignment has no place
+  followPlace(ev, prev, draft, cfg);
   // a move that got further says where it really went, not where the plan said (a broader place of the same trip keeps the plan's)
   if (ev.type === "move" && draft.type === "move" && draft.place && statusRank(cfg, ev.status) > statusRank(cfg, prev.status) && !tripPlaceOk(prev.place, draft.place, cfg)) ev.place = draft.place;
   tidyMove(ev);
@@ -170,6 +171,7 @@ function newestNoticeStatus(prev, draft, cfg) {
 /** A repeat report (a move to where the vehicle already is): its source joins that arrival; nothing else changes. */
 function addSource(events, idx, draft, now, cfg) {
   const prev = events[idx], ev = structuredClone(prev);
+  followPlace(ev, prev, draft, cfg);
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) { ev.sources.push(draft.source); ev.photo = choosePhoto(ev, cfg, now); ev.updatedAt = now; }
   const next = [...events]; next[idx] = ev;
   return { events: next, event: ev, prev, created: false };
@@ -238,13 +240,38 @@ function landingOnRecord(draft, events, kind, cfg) {
   return vehicles.length === 1 ? vehicles[0] : null;
 }
 
+/** 22 Dec: a post naming no vehicle that repeats something its flight's vehicle has already done and still stands by (merge.repeatOnRecord):
+ * 'Super Heavy moved to the pad ahead of Flight 16', 'Starship stacked for flight!', or a late 'moving to the pad' quoting yesterday's post.
+ * Returns what is on record ({ vehicle, place, status, at, atPrecision }), so the post joins it as one more source, or null.
+ * With no flight named either, only a step done at a pad (stacking) can be told, and only while no other vehicle of that kind is at one.
+ * The place on record stands ('the pad' was read as Pad 1) unless the post itself names another one. */
+export function stepOnRecord(draft, events, flights, cfg, text = "") {
+  const types = (cfg.merge.repeatOnRecord || {}).types || [], type = draft.type === "move" ? stepOfMove(cfg, draft.place) : draft.type;
+  if (draft.vehicle || draft.recap || !types.includes(type) || !["planned", "happening", "done"].includes(draft.status)) return null;
+  const step = cfg.stepById[type], kind = draft.vehicleKind || step.unnamedKind || null, hours = (cfg.merge.matchHours || {})[type] ?? cfg.merge.matchHours.default;
+  const cands = activeVehicles(events, draft.flight ? flights.filter((f) => f === draft.flight) : flights, kind);
+  const near = events.filter((e) => e.type === type && e.status === "done" && cands.includes(e.vehicle) && currentPlace(events, e.vehicle) === e.place && Math.abs(hoursBetween(e.at, draft.at)) <= hours);
+  if (new Set(near.map((e) => e.vehicle)).size !== 1) return null;
+  const on = near.sort((a, b) => Math.abs(hoursBetween(a.at, draft.at)) - Math.abs(hoursBetween(b.at, draft.at)))[0];
+  const atPad = (v) => (cfg.places[currentPlace(events, v)] || {}).kind === step.needsPlaceKind;
+  if (!draft.flight && (!step.needsPlaceKind || cands.some((v) => v !== on.vehicle && atPad(v)))) return null;
+  if (draft.place && on.place && draft.place !== on.place && namesPlace(text, draft.place, cfg)) return null;
+  return { vehicle: on.vehicle, place: on.place, status: on.status, at: on.at, atPrecision: on.atPrecision };
+}
+
+/** The text uses one of the place's own names (places.json > aliases). */
+function namesPlace(text, id, cfg) {
+  const t = String(text || "").toLowerCase();
+  return ((cfg.places[id] || {}).aliases || []).some((a) => new RegExp("(^|[^a-z0-9])" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(t));
+}
+
 /**
  * Unnamed vehicle ('Super Heavy rolled out...'): pick the only plausible vehicle using what the app already knows.
  * Returns the vehicle id, or null (the event then waits as unnamed until a named post claims it).
  */
 export function resolveVehicle(draft, events, flights, cfg) {
   if (draft.vehicle) return draft.vehicle;
-  const kind = draft.vehicleKind || null;
+  const kind = draft.vehicleKind || (cfg.stepById[draft.type] || {}).unnamedKind || null;
   // a post that names its flight is about that flight's vehicles only (21 Dec: 'Liftoff of Starship Flight 16!' went to Ship 44)
   let cands = activeVehicles(events, draft.flight ? flights.filter((f) => f === draft.flight) : flights, kind);
   // a landing belongs to the one vehicle of that kind that has lifted off; without a kind ('caught!') it could be either stage

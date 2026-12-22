@@ -8,6 +8,8 @@
 import { photoCandidates } from "./photos.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { vehicleKind } from "./util.mjs";
+import { account } from "./config.mjs";
+import { creditOf } from "./sources.mjs";
 
 const H = 3600000;
 const pixels = (p) => (p.width && p.height ? p.width * p.height : 0);
@@ -25,35 +27,38 @@ export function liftoffAt(events, flight) {
   return t.length ? new Date(Math.min(...t)).toISOString() : null;
 }
 
-/** Best candidate for one slot from the given events, or null. Photos already used by an earlier slot are skipped. */
-function slotCandidate(events, slot, lift, conf, cfg, used) {
+/** Photos of official posts that name the slot's moment in their own words (slot.words), whatever the AI made of the post. */
+function saidCandidates(posts, slot, cfg) {
+  if (!slot.words) return [];
+  const rx = new RegExp(slot.words, "i");
+  return posts.filter((p) => (p.media || []).length && (account(cfg, p.handle) || {}).photoRank === 1 && rx.test(String(p.text || "").split(/\n\s*@\w+: /)[0]))
+    .flatMap((p) => photoCandidates({ sources: [{ ...creditOf(p, cfg), handle: p.handle, url: p.url, postedAt: p.createdAt, media: p.media }] }, cfg)).map((c) => ({ ...c, said: true }));
+}
+
+/** Best candidate for one slot from the given events and posts, or null. Photos already used by an earlier slot are skipped. */
+function slotCandidate(events, posts, slot, lift, conf, cfg, used) {
   const from = lift - (slot.beforeHours || 0) * H, to = lift + conf.openHours * H;
   const ranks = conf.photoRanks || [1, 2, 3, 4];
-  const all = [];
-  for (const ev of events) {
-    if (!eventFitsSlot(ev, slot) || ev.status !== "done") continue;
-    for (const c of photoCandidates(ev, cfg)) {
-      const t = Date.parse(c.postedAt);
-      if (!ranks.includes(c.rank) || !(t >= from && t <= to) || used.has(c.url)) continue;
-      all.push(c);
-    }
-  }
-  all.sort((a, b) => a.rank - b.rank || pixels(b) - pixels(a) || Date.parse(a.postedAt) - Date.parse(b.postedAt) || (a.url < b.url ? -1 : 1));
+  const told = (ev) => ev.status === "done" || (ev.status === "happening" && (conf.momentTypes || []).includes(ev.type));
+  const open = (c, start) => { const t = Date.parse(c.postedAt); return ranks.includes(c.rank) && t >= start && t <= to && !used.has(c.url); };
+  const all = [...saidCandidates(posts, slot, cfg).filter((c) => open(c, lift)), ...events.filter((ev) => eventFitsSlot(ev, slot) && told(ev)).flatMap((ev) => photoCandidates(ev, cfg)).filter((c) => open(c, from))];
+  all.sort((a, b) => a.rank - b.rank || Boolean(b.said) - Boolean(a.said) || pixels(b) - pixels(a) || Date.parse(a.postedAt) - Date.parse(b.postedAt) || (a.creditUrl === b.creditUrl ? 0 : a.url < b.url ? -1 : 1));
   return all[0] || null;
 }
 
-/** Keep the photo in place unless the new one has a lower rank, or the same rank and more pixels. */
+/** Keep the photo in place unless the new one has a lower rank, or at the same rank names the moment, or is as sure and has more pixels. */
 export function betterStoryPhoto(cur, cand) {
   if (!cand) return cur || null;
   if (!cur) return cand;
   if (cand.url === cur.url) return cur;
   if (cand.rank < cur.rank) return cand;
+  if (cand.rank === cur.rank && Boolean(cand.said) !== Boolean(cur.said)) return cand.said ? cand : cur;
   if (cand.rank === cur.rank && pixels(cand) > pixels(cur)) return cand;
   return cur;
 }
 
-/** One flight's story: { flight, liftoffAt, slots: [{ id, photo }] }. prev = the stored story (kept, only improved). */
-export function buildStory(events, flight, prev, cfg, now) {
+/** posts: the stored posts (data/posts.json), for slot.words. One flight's story: { flight, liftoffAt, slots: [{ id, photo }] }. prev = the stored story (kept, only improved). */
+export function buildStory(events, flight, prev, cfg, now, posts = []) {
   const conf = cfg.cards.flightStory;
   const lift = liftoffAt(events, flight);
   if (!lift) return prev || null;
@@ -65,7 +70,7 @@ export function buildStory(events, flight, prev, cfg, now) {
   const used = new Set();
   const slots = conf.slots.map((slot) => {
     const cur = before[slot.id] || null;
-    const photo = betterStoryPhoto(cur, slotCandidate(mine, slot, liftMs, conf, cfg, used));
+    const photo = betterStoryPhoto(cur, slotCandidate(mine, posts, slot, liftMs, conf, cfg, used));
     if (photo) used.add(photo.url);
     return { id: slot.id, photo };
   });
@@ -73,14 +78,14 @@ export function buildStory(events, flight, prev, cfg, now) {
 }
 
 /** Every flown flight from conf.fromFlight on, from the live record and its archive. Returns the stories map. */
-export function buildStories(events, archived, prevStories, cfg, now) {
+export function buildStories(events, archived, prevStories, cfg, now, posts = []) {
   const conf = cfg.cards && cfg.cards.flightStory;
   const out = { ...(prevStories || {}) };
   if (!conf || !conf.enabled) return out;
   const all = [...events, ...archived];
   const flights = [...new Set(all.filter((e) => e.type === "launch" && e.status === "done" && e.flight >= conf.fromFlight).map((e) => e.flight))];
   for (const f of flights.sort((a, b) => a - b)) {
-    const s = buildStory(all, f, out[String(f)] || null, cfg, now);
+    const s = buildStory(all, f, out[String(f)] || null, cfg, now, posts);
     if (s) out[String(f)] = s;
   }
   return out;

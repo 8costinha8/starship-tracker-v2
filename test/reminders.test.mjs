@@ -29,7 +29,7 @@ function evening({ launch = LL, events = COMING, posted = () => null, xOk = true
   }
   return log.map((r) => [r.at.slice(11, 16), r.title, r.body]);
 }
-const TOLD = ["19:36", "🚀 Flight · Flight 16", "Ship 43 catch at about 19:46 UK. Watch live"];
+const TOLD = ["19:36", "🚀 Flight 16", "Ship 43 catch at about 19:46 UK. Watch live"];
 
 test("reminder: one push 10 minutes before the ship's catch, from the mission's timeline", () => {
   assert.deepEqual(evening(), [TOLD]);

@@ -91,7 +91,9 @@
     "flight": {
       "label": "Flight",
       "colour": "#FFB02E",
-      "icon": "🚀"
+      "icon": "🚀",
+      "pushTitle": "{icon} Flight {flight}",
+      "_pushTitle": "22 Dec: '🚀 Flight · Flight 16' said it twice."
     },
     "other": {
       "label": "Update",
@@ -460,7 +462,8 @@
         ]
       },
       "push": {
-        "planned": "normal",
+        "planned": "silent",
+        "_planned": "22 Dec: 'It will soon be stacked' pushed two hours before the stacking itself did (Flight 16: four pushes for one stack). Under way and done still push.",
         "happening": "normal",
         "done": "normal",
         "aborted": "normal",
@@ -480,7 +483,9 @@
       "purpose": "stacking",
       "needsPlaceKind": "pad",
       "_needsPlaceKind": "Stacking on the launch mount happens at a pad. 'Stacked' away from a pad (ship sections stacked in a Mega Bay) is not this step: it becomes a finished move there, so it says where the vehicle is (guards reshapeAway).",
-      "awayFromPlace": "move"
+      "awayFromPlace": "move",
+      "unnamedKind": "ship",
+      "_unnamedKind": "22 Dec: a stacking post that names no vehicle ('Starship stacked for flight!') is about the ship: the ship going on top is what stacks the rocket. A post saying Super Heavy or the booster keeps its own kind."
     },
     {
       "id": "wdr",
@@ -748,7 +753,7 @@
         "A move that ends at a pad also completes the to_pad step: the step decides the push, not the move."
       ],
       "wording": {
-        "planned": "{vehicle} move to {place} {when}",
+        "planned": "{vehicle} moves to {place} {when}",
         "happening": "{vehicle} is on the move to {place}",
         "done": "{vehicle} arrived at {place}",
         "cancelled": "{vehicle} move to {place} called off"
@@ -1288,6 +1293,10 @@
     "_moveIsStep": "A move (on its way or arrived) to a place of this kind is the same thing as that step (a move to a pad is the roll-out): they merge into one step event within matchHours of the step.",
     "arrivalJoinsTrip": true,
     "_arrivalJoinsTrip": "An update or arrival (happening or done move) joins the open move (planned or under way) of the same vehicle to the same place. For a trip to Florida (a barge trip, the tiles' long-trip rule) the window is eventTypes.move.longTripExpiresAfterHours; otherwise matchHours.move, so one voyage is one entry.",
+    "repeatOnRecord": { "types": ["to_pad", "stacked"] },
+    "_repeatOnRecord": "22 Dec: a post naming its flight but no vehicle, about one of these steps that flight's vehicle has already done (within matchHours) and still stands by, joins that step whatever its tense. SpaceX's 'Super Heavy moved to the pad' had become a roll-out to Pad 1 with no vehicle, and a repost of 'Starship moving to the pad' a second one. Tests are not listed: a second static fire is news.",
+    "afterCatch": { "types": ["to_pad", "stacked"], "hours": 72 },
+    "_afterCatch": "22 Dec: a caught vehicle standing on the pad where it landed is not rolling out or being stacked. 'Booster is now being lowered into the launch mount!', 40 minutes after Booster 23's catch, became Booster 24's roll-out. Counts for this many hours after the landing, until the vehicle leaves the pad.",
     "unnamedLandingHours": 0.5,
     "_unnamedLandingHours": "22 Dec: a landing post that does not say which vehicle ('Mechazilla catches Starship!') joins the landing on record within this many hours. With none, or one of each stage, it is not merged: it used to become a second landing and push 'Caught by the tower' 14 minutes after 'Ship 43: Caught by the tower'.",
     "closurePurposeNeedsOpenStep": true,
@@ -1499,7 +1508,7 @@
   "flightSite": {
     "_about": "Each flight's site comes from Launch Library's pad (matched to places.json aliases), never assumed.",
     "pattern": "{pad}, {site}",
-    "none": "Site to come",
+    "none": "To come",
     "siteNames": {
       "starbase_pads": "Starbase, Texas",
       "florida_pads": "Kennedy Space Center, Florida"
@@ -1545,8 +1554,10 @@
     "_about": "One push per piece of news, however many events or sources tell it (push.mjs newsKey). News is matched on meaning: the same group, vehicle and the fields below. Within windowHours, a push is skipped when the same news already went out at the same or a higher status, or when the exact same sentence was already sent. In a group with quietArrivalHours, the arrival ('done') is silent when its 'on the move' push went out less than that many hours before. Types not listed are their own group. A correction (rev) of the same event is still news. The 08:45 recap lists each piece of news once, by its latest sentence. A group can list members (type, optional status and launch state) instead of types; with anyStatus any push of that news counts; a lead member speaks for the group, so the others stay silent while its event is on record. A post that only quotes another post never pushes news that the quoted post already gave another event.",
     "windowHours": 12,
     "keyFields": ["vehicle", "flight", "round"],
+    "_cancelNeedsTold": "22 Dec: calling something off is news only when its plan was pushed ('Road closure today cancelled' went out for a closure nobody had been told of). A launch keeps its own rules.",
+    "cancelNeedsTold": { "exceptTypes": ["launch", "launch_status"] },
     "groups": {
-      "travel": { "types": ["move", "to_pad"], "keyFields": ["vehicle", "place"], "quietArrivalHours": 2 },
+      "travel": { "_keyFields": "22 Dec: site, not place. Booster 23's one trip home was told as a move to Mega Bay 2, then to the production site. Pads, Massey's and each Florida site are sites of their own (places.json), so a roll to the pad and back stays two trips.", "types": ["move", "to_pad"], "keyFields": ["vehicle", "site"], "quietArrivalHours": 2 },
       "scrub": { "_about": "A propellant load stopped on launch day is the scrub: one push per flight, SpaceX's scrub wording wins (Flight 16 scrub pushed twice, 20 Dec).", "members": [{ "type": "launch_status", "state": "scrub", "lead": true }, { "type": "tanking_test", "status": "aborted" }], "keyFields": ["flight"], "anyStatus": true }
     }
   },
@@ -1586,7 +1597,14 @@
     ],
     "needsTrust": [
       "launch_status"
+    ],
+    "_notTests": "22 Dec: inside the same hours, a post read as one of these for the flight's own vehicles (or an unnamed one at a pad) is the launch-day propellant load, not a test. It is not merged, so it no longer shows in the app either (Ship 43 and Booster 23 each got a false cryo test on 21 Dec). A load stopped early (aborted) still counts: it can be the first word of a scrub.",
+    "notTests": [
+      "cryo",
+      "tanking_test"
     ]
+  },
+  "guards": {
   },
   "liveFlight": {
     "_about": "Live flight alerts (Bernardo, 18 Dec). When Launch Library gives one of liftoffStatuses for the next flight, each of its vehicles gets a launch (done) event from this source, so 'Liftoff!' goes out at the next run. During the launch window Launch Library is read every checker.json > ll2LaunchMinutes.",

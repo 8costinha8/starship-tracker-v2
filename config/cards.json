@@ -114,15 +114,18 @@
     "fromFlight": 16,
     "photoRanks": [1, 2, 3, 4],
     "openHours": 72,
+    "momentTypes": ["launch", "flight_event"],
+    "_momentTypes": "22 Dec: posts tell these moments while they happen, so a 'happening' event fills its slot too. Before, only 'done' counted, and Flight 16's liftoff, hot staging and reentry stayed empty. A landing still needs 'done'.",
+    "_words": "22 Dec: a post by an account with photoRank 1 (SpaceX), from liftoff on, that names the moment in its own words (words) fills the slot even when the AI read nothing in it or filed it as a recap: SpaceX's five photos of Booster 23's launch and catch were left out. At equal rank it goes before a photo that only came through an event, and photos of one post keep their order.",
     "slots": [
       { "id": "rollout", "label": "Rollout", "beforeHours": 240, "match": [{ "type": "to_pad" }] },
-      { "id": "liftoff", "label": "Liftoff", "match": [{ "type": "launch" }] },
+      { "id": "liftoff", "words": "^\\W*liftoff\\b", "label": "Liftoff", "match": [{ "type": "launch" }] },
       { "id": "climbing", "label": "Climbing", "match": [{ "type": "flight_event", "phase": "ascent" }] },
-      { "id": "hot_staging", "label": "Hot staging", "match": [{ "type": "flight_event", "phase": "hot_staging" }] },
-      { "id": "booster_return", "label": "Booster return", "match": [{ "type": "flight_event", "phase": "booster_boostback" }, { "type": "landing", "vehicleKind": "booster" }] },
-      { "id": "ship_in_space", "label": "Ship in space", "match": [{ "type": "flight_event", "phase": "ship_orbit" }, { "type": "flight_event", "phase": "payload_deploy" }] },
-      { "id": "reentry", "label": "Reentry", "match": [{ "type": "flight_event", "phase": "reentry" }] },
-      { "id": "landing", "label": "Landing", "match": [{ "type": "landing", "vehicleKind": "ship" }] }
+      { "id": "hot_staging", "words": "\\bhot[- ]stag", "label": "Hot staging", "match": [{ "type": "flight_event", "phase": "hot_staging" }] },
+      { "id": "booster_return", "words": "\\b(?:super heavy|booster(?: \\d+)?)\\b[^.!?\\n]*\\bcaught\\b|\\bcatches (?:super heavy|(?:the )?booster)\\b", "label": "Booster return", "match": [{ "type": "flight_event", "phase": "booster_boostback" }, { "type": "landing", "vehicleKind": "booster" }] },
+      { "id": "ship_in_space", "words": "\\b(?:orbiting earth|in orbit|from orbit)\\b", "label": "Ship in space", "match": [{ "type": "flight_event", "phase": "ship_orbit" }, { "type": "flight_event", "phase": "payload_deploy" }] },
+      { "id": "reentry", "words": "\\bre-?entering\\b", "label": "Reentry", "match": [{ "type": "flight_event", "phase": "reentry" }] },
+      { "id": "landing", "words": "\\bcatches starship\\b|\\bstarship\\b[^.!?\\n]*\\bcaught\\b", "label": "Landing", "match": [{ "type": "landing", "vehicleKind": "ship" }] }
     ]
   },
   "versions": {

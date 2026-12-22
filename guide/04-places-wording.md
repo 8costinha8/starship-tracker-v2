@@ -9,7 +9,7 @@
 - `siteName` ("Gigabay, Starbase" / "Gigabay, Florida") shows only on moves between sites. `tileName` ("Gigabay, Florida") is used on tiles when set.
 - `production_site` is "vague": the tile shows the building a post named for the same stay, never "Production site" when a post names it.
 - **Florida** needs no special code: the barge, Port Canaveral and LC-39A are just places. `to_pad` at LC-39A is the same step as at Pad 2. Florida is a launch base, so vehicles there don't expire from the tracker.
-- **Each flight's site comes from the data** (`steps.flightSite`, from Launch Library's pad name via place aliases), never hand-written. With no source it says "Site to come". An unknown pad name shows Launch Library's own pad and location. Flight 16 is from Pad 2 at Starbase; Flight 17 is expected from LC-39A.
+- **Each flight's site comes from the data** (`steps.flightSite`, from Launch Library's pad name via place aliases), never hand-written. With no source it says "To come" beside the label Site. An unknown pad name shows Launch Library's own pad and location. Flight 16 is from Pad 2 at Starbase; Flight 17 is expected from LC-39A.
 
 ## Tracker tiles ("Where they are now", `trackerTile()`)
 

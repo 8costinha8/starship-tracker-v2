@@ -71,7 +71,7 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
   const isOpen = (id) => sectionOpen(openMap, fm.flight, id);
   const toggle = (id) => setOpenMap((m) => ({ ...m, [fm.flight + "|" + id]: !sectionOpen(m, fm.flight, id) }));
   const active = fm ? fm.vehicles.filter((v) => !v.removed) : [];
-  const vOpen = fm && tile.flight === fm.flight ? tile.id : null;
+  const vOpen = fm && tile.flight === fm.flight && active.some((v) => v.id === tile.id && v.news) ? tile.id : null; // nothing to open without news
   const feed = (v) => (v.cards.length ? v.cards.map((c, i) => <RoadPost key={(c.event ? c.event.id : c.kind + c.type) + i} c={c} />) : <p className="rtf-soon">{T.nothingYet}</p>);
   const panel = (id) => { const v = active.find((x) => x.id === id); return v ? <><div className="vx-head"><b>{v.name}</b><span>{v.count}</span></div><div className="vx-feed" data-vehicle={v.id}>{feed(v)}</div></> : null; };
   return (
@@ -92,9 +92,15 @@ export default function RoadPage({ flight, model, wide, shown, onBack, scrollRef
               ))}
             </div>
             {fm.flight !== model.flights[0].flight && <p className="road-site"><span>{T.siteLabel}</span>{fm.site}</p>}
-            <h3 className="tiles-title">{T.tilesTitle}</h3>
+            {active.length ? <h3 className="tiles-title">{T.tilesTitle}</h3> : <p className="road-site"><span>{T.vehiclesLabel}</span>{T.toCome}</p>}
             <div className="tiles">
-              {active.map((v) => (
+              {active.map((v) => !v.news ? (
+                <div className={"tile" + (vOpen ? " dim" : "")} key={v.id} data-vehicle={v.id}>
+                  <b className="tile-name">{v.name}</b>
+                  {tileLine(v.tile) && <span className="tile-place">{tileLine(v.tile)}</span>}
+                  {v.nextLine && <span className="next-line">{v.nextLine}</span>}
+                </div>
+              ) : (
                 <button type="button" className={"tile" + (vOpen === v.id ? " on" : vOpen ? " dim" : "")} key={v.id} aria-expanded={vOpen === v.id} onClick={() => setTile({ flight: fm.flight, id: tapTile(vOpen, v.id) })}>
                   <b className="tile-name">{v.name}</b>
                   {tileLine(v.tile) && <span className="tile-place">{tileLine(v.tile)}</span>}

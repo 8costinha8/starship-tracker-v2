@@ -8,7 +8,7 @@ export function updateStories(d, cfg, now, notes) {
     const conf = cfg.cards && cfg.cards.flightStory;
     if (!conf || !conf.enabled) return false;
     const archived = Object.values(d.archive || {}).flatMap((a) => (a && a.events) || []);
-    const stories = buildStories(d.events, archived, d.flightsAuto.stories, cfg, now);
+    const stories = buildStories(d.events, archived, d.flightsAuto.stories, cfg, now, (d.seen && d.seen.posts) || []);
     if (!Object.keys(stories).length) return false;
     d.flightsAuto.stories = stories;
     return true;

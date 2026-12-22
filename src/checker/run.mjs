@@ -1,6 +1,6 @@
 // One checker run (guide section 12). Writes only the data branch checkout in DATA_DIR. Phase 5: pushes go to admin phones only (deliver.mjs).
 // Order: cadence -> Launch Library / news (cached) -> X (since_id) -> filter -> AI -> resolve -> guards -> merge
-// -> push decisions (recorded) -> daily dropped check -> archive flown flights -> write -> commit only if something changed.
+// -> push decisions (recorded) -> daily dropped check -> archive flown flights -> save news -> send alerts -> write -> commit only if something changed.
 import { readdirSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,7 +18,7 @@ import { archiveFlown } from "./archive.mjs";
 import { autoFlown } from "../core/autolog.mjs";
 import { updateStories } from "./story.mjs";
 import { adminAlert } from "./alert.mjs";
-import { deliver, deliverEarly } from "./deliver.mjs";
+import { deliver, deliverEarly, outbox } from "./deliver.mjs";
 import { dateNews } from "../core/datenews.mjs";
 import { dueReminders, postedLanding, returnDelayed } from "../core/reminders.mjs";
 import { newCounters, flushUsage, countReposts } from "./usage.mjs";
@@ -132,6 +132,10 @@ export async function runChecker(o) {
   } else if (ok && d.aiAnswers.rulesVersion == null) d.aiAnswers.rulesVersion = RR.version;
   if (!dryRun && !seeding && mode === "run") {
     try { flightReminders(d, fl, cfg, now, shipLandingAt, ok, usage); } catch (e) { notes.push("reminders: " + String(e.message || e).slice(0, 200)); }
+    const box = cfg.checker.pushes.send === "admin" ? outbox(d, cfg, now) : null;
+    if (box && box.send.length) { // the news is saved first, so an app opened from the alert already shows it; liftoff goes out before this (deliverEarly)
+      try { writeData(dataDir, d); await commit("checker: news saved, alerts next"); } catch (e) { notes.push("save before alerts: " + String(e.message || e).slice(0, 200)); }
+    }
     try { const r = await deliver(d, { cfg, env, fetch, now, notes }); usage.pushesSent += r.sent || 0; }
     catch (e) { notes.push("pushes: " + String(e.message || e).slice(0, 200)); }
   }

@@ -7861,7 +7861,7 @@
       }
     },
     {
-      "name": "site: each flight's site comes from Launch Library's pad; none -> 'Site to come'",
+      "name": "site: each flight's site comes from Launch Library's pad; none -> 'To come'",
       "fn": "flightSiteCases",
       "input": {
         "cases": [
@@ -7882,7 +7882,7 @@
         "texts": [
           "LC-39A, Kennedy Space Center, Florida",
           "Pad 2, Starbase, Texas",
-          "Site to come"
+          "To come"
         ]
       }
     },
@@ -11268,19 +11268,19 @@
       },
       "expect": [
         {
-          "title": "🚀 Flight · Flight 16",
+          "title": "🚀 Flight 16",
           "body": "Liftoff! Flight 16 is on its way"
         },
         {
-          "title": "🚀 Flight · Flight 16",
+          "title": "🚀 Flight 16",
           "body": "Ship 43 is coming home"
         },
         {
-          "title": "🚀 Flight · Flight 16",
+          "title": "🚀 Flight 16",
           "body": "Ship 43: Caught by the tower"
         },
         {
-          "title": "🚀 Flight · Flight 16",
+          "title": "🚀 Flight 16",
           "body": "Booster 23: Splashed down"
         }
       ]
@@ -11376,9 +11376,9 @@
       "expect": {
         "pushes": [
           null,
-          "🚀 Flight · Flight 16 | Booster 23: Caught by the tower",
+          "🚀 Flight 16 | Booster 23: Caught by the tower",
           null,
-          "Correction · 🚀 Flight · Flight 16 | Booster 23: Splashed down"
+          "Correction · 🚀 Flight 16 | Booster 23: Splashed down"
         ]
       }
     },
@@ -11431,7 +11431,7 @@
       "expect": {
         "pushes": [
           null,
-          "🚀 Flight · Flight 16 | Ship 43: Caught by the tower"
+          "🚀 Flight 16 | Ship 43: Caught by the tower"
         ]
       }
     },
@@ -15306,7 +15306,7 @@
       },
       "expect": {
         "pushes": [
-          "🛰️ Update | Booster 24: Back at Gigabay for engine work",
+          "🛰️ Update | Booster 24: Back at the Gigabay for engine work",
           null,
           null,
           "🗼 Stacking · Flight 16 | Stacking under way at Pad 2",
@@ -17581,7 +17581,7 @@
       "expect": {
         "pushes": [
           null,
-          "🚀 Flight · Flight 16 | Flight 16 is holding"
+          "🚀 Flight 16 | Flight 16 is holding"
         ]
       }
     },
@@ -17621,6 +17621,37 @@
             ]
           },
           {
+            "now": "2026-12-20T12:05:55Z",
+            "ev": {
+              "id": "b",
+              "type": "airspace_notice",
+              "flight": 16,
+              "status": "planned",
+              "at": "2026-12-20T12:05:05Z",
+              "detail": {
+                "forStep": "launch",
+                "windowStart": "2026-12-22T19:08:00Z"
+              },
+              "sources": [
+                {
+                  "handle": "StarbaseInfos",
+                  "url": "https://x.com/StarbaseInfos/status/3",
+                  "postedAt": "2026-12-20T12:05:05Z"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "l",
+                "type": "launch",
+                "vehicle": "B22",
+                "flight": 15,
+                "status": "done",
+                "at": "2026-11-01T21:14:00Z"
+              }
+            ]
+          },
+          {
             "now": "2026-12-21T01:05:55Z",
             "ev": {
               "id": "b",
@@ -17656,6 +17687,7 @@
       "expect": {
         "pushes": [
           null,
+          "✈️ Airspace · Flight 16 | Airspace closures posted for a launch on 22 Dec",
           "✈️ Airspace · Flight 16 | Airspace closures lifted for the launch tomorrow"
         ]
       }

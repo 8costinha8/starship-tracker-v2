@@ -88,9 +88,9 @@ test("replay: Flight 15's launch night on Flight 16 gives liftoff, booster resul
   const pushes = JSON.parse(readFileSync(join(dir, "data", "data", "pushes.json"), "utf8")).pushes.filter((p) => p.eventId);
   const got = pushes.map((p) => p.at.slice(5, 16) + " " + p.title + " | " + p.body);
   assert.deepEqual(got.map((g) => g.slice(12)), [
-    "🚀 Flight · Flight 16 | Liftoff! Flight 16 is on its way",
-    "🚀 Flight · Flight 16 | Booster 23: Splashed down",
-    "🚀 Flight · Flight 16 | Ship 43: Caught by the tower",
+    "🚀 Flight 16 | Liftoff! Flight 16 is on its way",
+    "🚀 Flight 16 | Booster 23: Splashed down",
+    "🚀 Flight 16 | Ship 43: Caught by the tower",
   ], got.join("\n"));
   // Mission end: the catch plus 2 hours archives Flight 16 and builds its log card, though posts read the liftoff as "happening"
   const auto = JSON.parse(readFileSync(join(dir, "data", "data", "flights-auto.json"), "utf8")).flights;

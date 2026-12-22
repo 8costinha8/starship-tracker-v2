@@ -42,7 +42,7 @@ function flightModel(events, state, f, now) {
   const vehicles = core.vehiclesForFlight(events, f).map((v) => {
     const next = v.removed ? null : core.vehicleNext(events, v.id, cfg, now);
     const cards = core.displayCards(core.vehicleCards(events, v.id, cfg, next), v.id, cfg, events);
-    return { ...v, count: core.updateCount(cards, cfg), name: core.vehicleName(v.id), tile: core.trackerTile(events, v.id, cfg, now), nextLine: v.removed ? null : core.nextLine(events, v.id, cfg, now), cards };
+    return { ...v, count: core.updateCount(cards, cfg), news: cards.some((c) => c.kind !== "next"), name: core.vehicleName(v.id), tile: core.trackerTile(events, v.id, cfg, now), nextLine: v.removed ? null : core.nextLine(events, v.id, cfg, now), cards };
   });
   const ids = vehicles.map((v) => v.id);
   const posts = events.filter((e) => e.flight === f || ids.includes(e.vehicle)).flatMap((e) => (e.sources || []).map((s) => s.postedAt)).filter(Boolean);
@@ -67,6 +67,7 @@ function flightModel(events, state, f, now) {
 /** { flights: [next, the one after], updates, asOf } or null before the first load. */
 export function liveModel(data, nextFlight, now) {
   if (!data) return null;
+  data = { ...data, events: core.dropRepeatArrivals(data.events) };
   const flights = [nextFlight, nextFlight + 1].map((f) => flightModel(data.events, data.state, f, now));
   const h = data.state.health || {};
   return { flights, updates: core.updatesFeed(data.events, [nextFlight, nextFlight + 1], cfg), asOf: h.lastSuccess || data.state.lastRunAt || null };

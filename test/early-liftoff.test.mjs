@@ -69,3 +69,23 @@ test("live flight: with earlyLiftoff off, Liftoff goes out with the rest at the 
   assert.equal(w.atX.sent, 0, "nothing sent before X");
   assert.equal(w.sent.length, 1, "sent at the end of the run, even though X failed");
 });
+
+test("news is saved before its alert is sent, so an app opened from the alert already shows it; a failed save never stops the alert", async () => {
+  const { w, opts, pushes } = setup();
+  const order = [];
+  const f = w.fetch;
+  w.fetch = opts.fetch = async (url, init) => { if (String(url).startsWith("https://fcm")) order.push("sent"); return f(url, init); };
+  opts.commit = async () => { order.push("saved " + pushes().filter((p) => p.type === "launch_date").length); return true; };
+  await runChecker({ ...opts, now: "2026-12-20T10:00:00Z" });
+  order.length = 0;
+  w.ll2[0].net = "2026-12-22T21:00:00Z";
+  for (const m of [15, 30, 45]) await runChecker({ ...opts, now: `2026-12-20T10:${m}:00Z` });
+  const at = order.indexOf("sent");
+  assert.ok(at > 0, "the new date is sent");
+  assert.equal(order[at - 1], "saved 1");
+  assert.equal(order[at + 1], "saved 1", "and what happened to it is saved after");
+  w.ll2[0].net = "2026-12-24T21:00:00Z"; order.length = 0;
+  opts.commit = async (msg) => { if (/news saved/.test(msg)) { order.push("save failed"); throw new Error("push rejected"); } return true; };
+  for (const m of [15, 30, 45]) await runChecker({ ...opts, now: `2026-12-20T14:${m}:00Z` });
+  assert.deepEqual(order, ["save failed", "sent"]);
+});

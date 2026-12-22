@@ -25,8 +25,47 @@ export function repeatArrivalIdx(events, d, cfg) {
   if (idx !== -1 && arrivalStep && events.some((e) => e.vehicle === d.vehicle && e.type !== "assignment" && e.place && e.place !== d.place && ["happening", "done"].includes(e.status) && Date.parse(e.at) > Date.parse(events[idx].at) && Date.parse(e.at) <= Date.parse(d.at))) return -1;
   // set off again since that arrival (an open trip elsewhere): this is a new arrival, not a repeat
   if (idx !== -1 && events.some((e) => e.vehicle === d.vehicle && e.type === "move" && ["planned", "happening"].includes(e.status) && e.place !== d.place && Date.parse(e.at) > Date.parse(events[idx].at) && Date.parse(e.at) <= Date.parse(d.at))) return -1;
+  // a roll-out it is on again since then is a new one
+  if (idx !== -1 && arrivalStep && events.some((e) => e.vehicle === d.vehicle && e.type === d.type && e.status === "happening" && Date.parse(e.at) > Date.parse(events[idx].at) && Date.parse(e.at) <= Date.parse(d.at))) return -1;
   return idx;
 }
+
+/** The record without roll-outs told twice: a vehicle that never left the pad did not roll out to it again (Booster 24, 17 and 18 Dec). */
+export function dropRepeatArrivals(events) {
+  const done = events.filter((e) => e.vehicle && e.place && e.status === "done" && ["to_pad", "move"].includes(e.type)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const at = {}, twice = new Set();
+  for (const e of done) { if (e.type === "to_pad" && at[e.vehicle] === e.place) twice.add(e); at[e.vehicle] = e.place; }
+  return twice.size ? events.filter((e) => !twice.has(e)) : events;
+}
+
+/**
+ * merge.afterCatch: the caught vehicle a roll-out or stacking post is really about ('Booster is now being lowered into the launch mount!'
+ * after Booster 23's catch), or null. It landed at a pad within `hours` and has not left; the post names it, or only its kind.
+ */
+export function caughtHere(d, events, cfg) {
+  const C = cfg.merge.afterCatch;
+  if (!C || !C.types.includes(d.type) || !["happening", "done"].includes(d.status) || !d.at) return null;
+  const before = (e) => Date.parse(e.at) <= Date.parse(d.at);
+  const hit = events.filter((e) => e.type === "landing" && e.status === "done" && e.vehicle && before(e) && hrs(e.at, d.at) <= C.hours
+    && (d.vehicle ? e.vehicle === d.vehicle : d.vehicleKind && e.vehicleKind === d.vehicleKind)
+    && (cfg.places[e.place] || {}).kind === "pad" && (!d.place || d.place === e.place)
+    && !events.some((m) => m.type === "move" && m.vehicle === e.vehicle && ["happening", "done"].includes(m.status) && before(m) && Date.parse(m.at) > Date.parse(e.at)));
+  return hit.length === 1 ? hit[0].vehicle : null;
+}
+
+/**
+ * Where a trip goes: what posts report beats what was planned, and a building beats a place that names none (places.json 'vague').
+ * Booster 23's plan said Mega Bay 2, the trackers followed it to Mega Bay 1 (22 Dec). Same site only.
+ */
+export function followPlace(ev, prev, draft, cfg) {
+  if (ev.type !== "move" || draft.type !== "move" || !["happening", "done"].includes(draft.status) || !draft.place || draft.place === ev.place) return;
+  const was = cfg.places[ev.place], to = cfg.places[draft.place];
+  if (!was || !to || was.site !== to.site || ((cfg.merge && cfg.merge.arrivalJoinsTripFrom) || []).includes(to.kind)) return;
+  if (prev.status === "planned" || (was.vague && !to.vague)) ev.place = draft.place;
+}
+
+/** Is this vehicle on a trip now that this 'it is back' post ends? Then the post is that arrival, not a repeat of an earlier one. */
+export const endsTrip = (events, d, same) => d.type === "move" && events.some((e) => e.type === "move" && e.status === "happening" && e.vehicle === d.vehicle && same(e));
 
 /** After any merge: a move never starts where it ends (the start was misread; keep the destination). */
 export function tidyMove(ev) {
@@ -35,7 +74,8 @@ export function tidyMove(ev) {
 }
 
 const hrs = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 3600000;
-const stepOfMove = (cfg, place) => { const k = cfg.places[place] && cfg.places[place].kind; return Object.entries((cfg.merge && cfg.merge.moveIsStep) || {}).find(([, kind]) => kind === k)?.[0] || null; };
+/** The step a move to this place is (merge.moveIsStep: a move to a pad is the roll-out), or null. */
+export const stepOfMove = (cfg, place) => { const k = cfg.places[place] && cfg.places[place].kind; return Object.entries((cfg.merge && cfg.merge.moveIsStep) || {}).find(([, kind]) => kind === k)?.[0] || null; };
 
 /**
  * merge.moveIsStep: a move to a pad (on its way or arrived) is the roll-out. Returns the index of the vehicle's matching step event

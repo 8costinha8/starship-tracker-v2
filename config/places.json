@@ -86,6 +86,7 @@
     {
       "id": "production_site",
       "name": "Production site",
+      "inText": "the production site",
       "site": "starbase_build",
       "kind": "production",
       "aliases": [
