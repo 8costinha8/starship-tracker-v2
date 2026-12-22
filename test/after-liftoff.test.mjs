@@ -65,3 +65,11 @@ test("after liftoff: 'on track for a return tomorrow' is not the ship coming hom
   assert.equal(why("2026-12-22T18:50:00Z"), null);
   assert.equal(why("2026-12-21T21:18:00Z", { vehicle: "B23", vehicleKind: "booster" }), null);
 });
+
+test("after liftoff: the pad dot stays full when a flown booster is driven away from the pad", () => {
+  const D = "2026-12-19T12:00:00Z", on = (v) => [ev("p" + v, v, "to_pad", "done", D, 16, { place: "pad_2" }), ev("s" + v, v, "stacked", "done", D, 16, { place: "pad_2" })];
+  const away = ev("m1", "B23", "move", "done", "2026-12-22T12:00:00Z", 16, { place: "production_site" });
+  const pad = (list) => core.progressChip(list, 16, cfg, null, null).dots.find((d) => d.milestone === "pad").fill;
+  assert.equal(pad([...flown, ...on("B23"), ...on("S43"), away]), "full");
+  assert.equal(pad([...crew, ...on("B23"), ...on("S43"), away]), "half"); // not flown yet: rolled back, so not done
+});
