@@ -6934,9 +6934,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "planned",
+   "status": "done",
    "place": null,
-   "at": "2026-12-22T15:15:00.000Z",
+   "at": "2026-12-22T23:28:06.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -6955,18 +6955,37 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135517768149619163",
+     "postedAt": "2026-12-22T23:28:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135517768149619163",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-20T15:55:14.109Z",
-   "updatedAt": "2026-12-20T15:55:14.109Z",
+   "updatedAt": "2026-12-22T23:40:15.212Z",
    "versions": [
     {
      "changedAt": "2026-12-20T15:52:05.000Z",
      "post": "https://x.com/StarbaseInfos/status/2134678231726846202",
      "status": "planned",
      "at": "2026-12-22T15:15:00.000Z",
+     "windowStart": "2026-12-22T15:15:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-22T23:28:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2135517768149619163",
+     "status": "done",
+     "at": "2026-12-22T23:28:06.000Z",
      "windowStart": "2026-12-22T15:15:00.000Z",
      "windowEnd": null
     }
