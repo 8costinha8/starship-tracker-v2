@@ -22279,6 +22279,62 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135460911402144158",
+   "url": "https://x.com/NASASpaceflight/status/2135460911402144158",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Passing over Starbase for the bank into the pad. https://t.co/jrGtgX9Bfc",
+   "createdAt": "2026-12-22T19:42:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135460890812051457/img/C8mSy70tcMOiqsBB.jpg",
+     "width": 1168,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135460890812051457/vid/avc1/1168x656/GeAkOOImw00x0-7X.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135461132861120780",
+   "url": "https://x.com/TrackingTheSB/status/2135461132861120780",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 is now subsonic, next up… the landing burn.\n\nAND GROUND VIEWS!\n\n📸SpaceX\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/pc1RDVbisR",
+   "createdAt": "2026-12-22T19:43:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKujbNW0AA-Oq2.jpg",
+     "width": 1042,
+     "height": 591,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135461133578564043",
+   "url": "https://x.com/CSI_Starbase/status/2135461133578564043",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "You can see when Starship crosses over the border of Texas thanks to the immense scale of oil and gas operations. Each of those brown dots are well sites https://t.co/FduDZTuSC9",
+   "createdAt": "2026-12-22T19:43:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135460826123526144/img/a1pJztZf80AUPsEU.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135460826123526144/vid/avc1/1280x720/tDfQSZ5-zSRmeMRM.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

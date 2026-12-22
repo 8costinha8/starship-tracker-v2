@@ -16482,6 +16482,24 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135461132861120780",
+     "postedAt": "2026-12-22T19:43:03.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135461132861120780",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaKujbNW0AA-Oq2.jpg",
+       "width": 1042,
+       "height": 591,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -16495,7 +16513,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T19:35:17.242Z"
+   "updatedAt": "2026-12-22T19:43:14.220Z"
   },
   {
    "id": "ev_yiff94",
@@ -17268,20 +17286,39 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135460911402144158",
+     "postedAt": "2026-12-22T19:42:10.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/NASASpaceflight/status/2135460911402144158",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135460890812051457/img/C8mSy70tcMOiqsBB.jpg",
+       "width": 1168,
+       "height": 656,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135460890812051457/vid/avc1/1168x656/GeAkOOImw00x0-7X.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
    "photo": {
-    "url": "https://pbs.twimg.com/amplify_video_thumb/2135460460241518592/img/OIZpbWjeHKLTB7k5.jpg",
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135460890812051457/img/C8mSy70tcMOiqsBB.jpg",
     "rank": 2,
-    "postedAt": "2026-12-22T19:40:28.000Z",
+    "postedAt": "2026-12-22T19:42:10.000Z",
     "credit": "NASASpaceflight",
-    "creditUrl": "https://x.com/NASASpaceflight/status/2135460481254989993",
+    "creditUrl": "https://x.com/NASASpaceflight/status/2135460911402144158",
     "width": 1168,
     "height": 656
    },
    "photoLock": false,
    "createdAt": "2026-12-22T19:31:18.808Z",
-   "updatedAt": "2026-12-22T19:41:26.393Z"
+   "updatedAt": "2026-12-22T19:43:14.220Z"
   }
  ]
 }
