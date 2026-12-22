@@ -73,3 +73,19 @@ test("after liftoff: the pad dot stays full when a flown booster is driven away 
   assert.equal(pad([...flown, ...on("B23"), ...on("S43"), away]), "full");
   assert.equal(pad([...crew, ...on("B23"), ...on("S43"), away]), "half"); // not flown yet: rolled back, so not done
 });
+
+test("after liftoff: a catch post that names no vehicle joins the catch on record, and is never a second landing", () => {
+  const land = (id, v, at, result = "caught", status = "done") => ev(id, v, "landing", status, at, 16, { place: "pad_2", detail: status === "done" ? { result } : {} });
+  const b = land("b1", "B23", "2026-12-21T21:21:00Z"), s = land("s1", "S43", "2026-12-22T19:45:48Z");
+  const post = (at, x = {}) => ({ vehicle: null, vehicleKind: null, type: "landing", status: "done", place: "pad_2", at, atPrecision: "minute", flight: 16, detail: { result: "caught" }, ...x });
+  const to = (d, events) => resolveVehicle(d, [...flown, ...events], [16, 17], cfg);
+  assert.equal(to(post("2026-12-22T19:46:57Z"), [b, s]), "S43"); // SpaceX, 22 Dec: 'Mechazilla catches Starship!'
+  assert.equal(to(post("2026-12-21T21:22:00Z", { flight: null }), [b]), "B23");
+  assert.equal(to(post("2026-12-22T19:46:57Z"), [b, land("s1", "S43", "2026-12-22T19:30:00Z", null, "happening")]), "S43"); // under way, now caught
+  assert.equal(to(post("2026-12-22T19:46:57Z"), [b]), null); // the booster's catch was the day before
+  assert.equal(to(post("2026-12-21T21:22:00Z"), [land("b2", "B23", "2026-12-21T21:21:00Z", "splashdown")]), null); // another result
+  assert.equal(to(post("2026-12-21T21:30:00Z"), [b, land("s2", "S43", "2026-12-21T21:40:00Z")]), null); // both stages that close
+  const ctx = { now: "2026-12-22T20:00:00Z", lastFlownFlight: 15, cfg, launchHappened: true, events: flown };
+  assert.equal(rejectReason(post("2026-12-22T19:46:57Z"), ctx), "landing without a vehicle");
+  assert.equal(rejectReason(post("2026-12-22T19:46:57Z", { vehicle: "S43", vehicleKind: "ship" }), ctx), null);
+});

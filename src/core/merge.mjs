@@ -222,6 +222,18 @@ export function localisePlace(draft, events, cfg) {
   return v ? v.use : place;
 }
 
+/** 22 Dec: 'Mechazilla catches Starship!' names no vehicle. It is about the landing already on record within merge.unnamedLandingHours,
+ * unless both stages have one that close, or the results differ. Returns the vehicle id, or null. */
+function landingOnRecord(draft, events, kind, cfg) {
+  const result = draft.detail && draft.detail.result, hours = cfg.merge.unnamedLandingHours;
+  const near = events.filter((e) => e.type === "landing" && e.vehicle && ["happening", "done"].includes(e.status)
+    && (!kind || e.vehicleKind === kind) && (draft.flight == null || e.flight === draft.flight)
+    && (!result || !(e.detail && e.detail.result) || e.detail.result === result)
+    && Math.abs(hoursBetween(e.at, draft.at)) <= hours);
+  const vehicles = [...new Set(near.map((e) => e.vehicle))];
+  return vehicles.length === 1 ? vehicles[0] : null;
+}
+
 /**
  * Unnamed vehicle ('Super Heavy rolled out...'): pick the only plausible vehicle using what the app already knows.
  * Returns the vehicle id, or null (the event then waits as unnamed until a named post claims it).
@@ -234,7 +246,7 @@ export function resolveVehicle(draft, events, flights, cfg) {
   // a landing belongs to the one vehicle of that kind that has lifted off; without a kind ('caught!') it could be either stage
   if (draft.type === "landing") {
     const up = kind ? cands.filter((v) => events.some((e) => e.type === "launch" && e.vehicle === v && e.status === "done")) : [];
-    return up.length === 1 ? up[0] : null;
+    return up.length === 1 ? up[0] : landingOnRecord(draft, events, kind, cfg);
   }
   const where = (v) => currentPlace(events, v);
   const from = draft.detail && draft.detail.from;

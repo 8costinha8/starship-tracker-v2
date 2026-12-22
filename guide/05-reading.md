@@ -45,7 +45,7 @@ Read from the post's own words: launch days ("NET December 20", a NOTAM's start 
 A roundup or recap post (the AI's `recap` flag, or a title in `words.json > recapPosts`; a pattern match beats the AI's "false") can only add a source to an event already recorded. It never creates an event or moves a date; if nothing matches it goes to `review.json > rejected`.
 
 ## Unnamed vehicles (`resolveVehicle()`)
-A post that names its flight only considers that flight's vehicles. A landing goes to the one vehicle of that kind that has lifted off, and to none when the post does not say booster or ship; without a flight number it takes its vehicle's flight, so it joins the landing on record.
+A post that names its flight only considers that flight's vehicles. A landing goes to the one vehicle of that kind that has lifted off, and otherwise ('Mechazilla catches Starship!') to the landing on record within `steps.json > merge.unnamedLandingHours` (0.5) with no conflicting result. If that leaves none or both stages, the post is rejected, so a nameless landing is never stored, shown or pushed; without a flight number it takes its vehicle's flight, so it joins the landing on record.
 
 "Super Heavy rolled out", "the ship is on the move": the AI returns `vehicle: null` + `vehicleKind`. The app picks the only plausible active vehicle using where vehicles are and which steps are open (`detail.from` = Gigabay → only Booster 24 is there). If two fit, the event is stored unnamed and is **claimed later** by the first named post about the same thing (`sameEvent()` allows an unnamed event to merge with a named draft). Unnamed after 72 h → `review.json > unnamed`.
 
@@ -56,6 +56,7 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 - a test article (`S43.1`) filed as a flight vehicle
 - unknown type / status / place
 - an assignment with no vehicle or flight, or a move whose start and end are the same place
+- a landing whose vehicle can't be told
 - a step away from the place it needs (`needsPlaceKind`)
 
 ## Merge (`mergeDraft()`): earliest first, best later

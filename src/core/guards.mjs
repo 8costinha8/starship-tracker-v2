@@ -32,6 +32,8 @@ export function rejectReason(d, ctx) {
   if (d.type === "move" && !d.place) return "move without a destination";
   if (d.type === "launch_date" && !/^\d{4}-\d{2}-\d{2}$/.test(String((d.detail && d.detail.net) || ""))) return "launch date without a day";
   if (d.type === "move" && !d.vehicle && !d.vehicleKind) return "move without a vehicle";
+  // 22 Dec: SpaceX's 'Mechazilla catches Starship!' became a second, nameless landing and pushed the catch again.
+  if (d.type === "landing" && !d.vehicle) return "landing without a vehicle";
   const need = cfg.stepById[d.type] && cfg.stepById[d.type].needsPlaceKind;
   if (need && d.place && cfg.places[d.place] && cfg.places[d.place].kind !== need && d.status !== "planned") return "step away from the place it needs";
   return null;
