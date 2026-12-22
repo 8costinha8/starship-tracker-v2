@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T21:55:14.654Z",
+ "lastRunAt": "2026-12-22T22:10:13.275Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135491927021932996",
+ "sinceId": "2135497692138598415",
  "health": {
-  "lastRun": "2026-12-22T21:55:14.654Z",
-  "lastRunMs": 14406,
-  "lastSuccess": "2026-12-22T21:55:14.654Z",
+  "lastRun": "2026-12-22T22:10:13.275Z",
+  "lastRunMs": 6664,
+  "lastSuccess": "2026-12-22T22:10:13.275Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T21:25:32.020Z",
+  "fetchedAt": "2026-12-22T22:10:13.275Z",
   "articles": [
    {
     "id": 41524,
@@ -3207,20 +3207,20 @@
   ]
  },
  "sinceIds": {
-  "all": "2135491927021932996",
+  "all": "2135497692138598415",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
  "lastRecapDay": "2026-12-22",
  "dateNews": {
-  "flight": 16,
+  "flight": 17,
   "shown": {
-   "net": "2026-12-21T21:10:35Z",
-   "day": "2026-12-21",
-   "confirmed": true,
-   "line": "21 Dec · 21:10 UK"
+   "net": "2027-01-31T00:00:00Z",
+   "day": null,
+   "confirmed": false,
+   "line": "NET January"
   },
   "pending": null,
-  "pushedAt": "2026-12-21T18:20:13.899Z"
+  "pushedAt": null
  }
 }

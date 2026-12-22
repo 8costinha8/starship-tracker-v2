@@ -7914,6 +7914,48 @@
    "photoLock": false,
    "createdAt": "2026-12-22T12:45:17.442Z",
    "updatedAt": "2026-12-22T12:45:17.442Z"
+  },
+  {
+   "id": "seed-b23",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "assignment",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-22T22:10:13.275Z",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "flight": 16,
+    "seeded": true
+   },
+   "certainty": "confirmed",
+   "sources": [],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T22:10:13.275Z",
+   "updatedAt": "2026-12-22T22:10:13.275Z"
+  },
+  {
+   "id": "seed-s43",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "assignment",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-22T22:10:13.275Z",
+   "atPrecision": "day",
+   "flight": 16,
+   "detail": {
+    "flight": 16,
+    "seeded": true
+   },
+   "certainty": "confirmed",
+   "sources": [],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T22:10:13.275Z",
+   "updatedAt": "2026-12-22T22:10:13.275Z"
   }
  ]
 }

@@ -23011,6 +23011,42 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135496373546225926",
+   "url": "https://x.com/NASASpaceflight/status/2135496373546225926",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "NASA Update: \n\nUp to three EVAs on the ISS over Christmas to restore functionality to one of the ISS' two external cooling loops, which help regulate temperatures, after one of the loops shutdown unexpectedly on Dec. 21. \n\nThe first spacewalk is scheduled to begin at 7 a.m. EST on Thursday, Dec. 24.\n\n\"The crew is safe, and the station remains in a stable operational configuration with a second cooling loop, Loop A, operating normally. \n\nRestoring both loops to full operations provide critical redundancy for safe operations. During the spacewalks, the crew will replace a faulty pump on the station’s truss with a spare already at the space station.\"\n\nUS EVA 102: NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk will exit the space station’s Quest airlock to begin work to replace the failed pump module. \n\n\"The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.\"\n\nUS EVA 103: Dec. 26: The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.\n\n\"A third potential spacewalk is possible on Tuesday, Dec. 29, which would be U.S. spacewalk 104, to complete storage of the failed pump module and any final clean-up tasks required.\"",
+   "createdAt": "2026-12-22T22:03:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaLOnnYXIAEb_ar.jpg",
+     "width": 1920,
+     "height": 1280,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135497692138598415",
+   "url": "https://x.com/LabPadre/status/2135497692138598415",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "S43...2 for 2. Just another day at Starbase. https://t.co/aRyzsMIdot",
+   "createdAt": "2026-12-22T22:08:20.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaLPt0-WsAAWy8M.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

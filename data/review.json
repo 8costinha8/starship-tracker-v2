@@ -128,39 +128,11 @@
    "post": "https://x.com/VickiCocks15/status/2133928671606194437"
   },
   {
-   "eventId": "ev_1fh442c",
-   "type": "static_fire",
-   "vehicleKind": "booster",
-   "at": "2026-12-18T15:38:58.000Z",
-   "post": "https://x.com/Blobifie/status/2133950154634092792"
-  },
-  {
-   "eventId": "ev_30r4h8",
-   "type": "move",
-   "vehicleKind": "booster",
-   "at": "2026-12-18T18:39:09.000Z",
-   "post": "https://x.com/SpaceX/status/2133995501670592889"
-  },
-  {
-   "eventId": "ev_1sr4g1a",
-   "type": "to_pad",
-   "vehicleKind": "booster",
-   "at": "2026-12-18T18:39:09.000Z",
-   "post": "https://x.com/SpaceX/status/2133995501670592889"
-  },
-  {
    "eventId": "ev_ykqi10",
    "type": "test_article",
    "vehicleKind": "ship",
    "at": "2026-12-19T20:33:55.000Z",
    "post": "https://x.com/VickiCocks15/status/2134386770565292327"
-  },
-  {
-   "eventId": "ev_w00s5g",
-   "type": "tanking_test",
-   "vehicleKind": "booster",
-   "at": "2026-12-21T09:48:49.000Z",
-   "post": "https://x.com/Flight2Starship/status/2134949202107285747"
   },
   {
    "eventId": "ev_ivp6ud",
