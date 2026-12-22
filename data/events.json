@@ -16413,10 +16413,10 @@
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "move",
-   "status": "planned",
+   "status": "happening",
    "place": "production_site",
-   "at": "2026-12-22T09:29:12.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-22T10:03:29.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "from": "pad_2"
@@ -16444,18 +16444,44 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135315279739810159",
+     "postedAt": "2026-12-22T10:03:29.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135315279739810159",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaIp7fObsAA3xQB.jpg",
+       "width": 1174,
+       "height": 1010,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T09:30:14.692Z",
-   "updatedAt": "2026-12-22T09:35:17.179Z",
+   "updatedAt": "2026-12-22T10:05:12.976Z",
    "versions": [
     {
      "changedAt": "2026-12-22T09:29:12.000Z",
      "post": "https://x.com/TrackingTheSB/status/2135306649665757587",
      "status": "planned",
      "at": "2026-12-22T09:29:12.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-22T10:03:29.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2135315279739810159",
+     "status": "happening",
+     "at": "2026-12-22T10:03:29.000Z",
      "windowStart": null,
      "windowEnd": null
     }
