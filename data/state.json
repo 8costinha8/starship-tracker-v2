@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T04:30:14.570Z",
+ "lastRunAt": "2026-12-22T05:30:14.476Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135230438121910690",
+ "sinceId": "2135245631547654408",
  "health": {
-  "lastRun": "2026-12-22T04:30:14.570Z",
-  "lastRunMs": 12173,
-  "lastSuccess": "2026-12-22T04:30:14.570Z",
+  "lastRun": "2026-12-22T05:30:14.476Z",
+  "lastRunMs": 11107,
+  "lastSuccess": "2026-12-22T05:30:14.476Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-18T20:15:20.256Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T04:30:14.570Z",
+  "fetchedAt": "2026-12-22T05:30:14.476Z",
   "launches": [
    {
     "flight": 16,
@@ -219,7 +219,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-22T04:20:17.482Z",
+  "fetchedAt": "2026-12-22T05:30:14.476Z",
   "articles": [
    {
     "id": 41524,
@@ -553,6 +553,18 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135245631547654408",
+   "url": "https://x.com/CSI_Starbase/status/2135245631547654408",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@RichR67 @abwin2 purging is always done with gas\n\n@RichR67: @CSI_Starbase @abwin2 Zack do they use liquid nitrogen to purge or nitrogen gas?",
+   "createdAt": "2026-12-22T05:26:44.000Z",
+   "inReplyToUserId": "179367252",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-21",
@@ -3427,7 +3439,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135230438121910690",
+  "all": "2135245631547654408",
   "Blobifie": "2135227091385987582",
   "elonmusk": "2135210947665125883"
  },
