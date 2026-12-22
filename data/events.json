@@ -16146,10 +16146,10 @@
    "vehicle": "B23",
    "vehicleKind": "booster",
    "type": "pad_work",
-   "status": "planned",
+   "status": "done",
    "place": "pad_2",
-   "at": "2026-12-22T07:31:05.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-22T07:43:17.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {
     "task": "removed_from_mount"
@@ -16166,12 +16166,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135279997237813344",
+     "postedAt": "2026-12-22T07:43:17.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135276928273969163",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaIJylDb0AAipdo.jpg",
+       "width": 1349,
+       "height": 759,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T07:35:14.196Z",
-   "updatedAt": "2026-12-22T07:35:14.196Z"
+   "updatedAt": "2026-12-22T07:45:15.053Z"
   }
  ]
 }

@@ -26846,6 +26846,41 @@
      "phase": null
     }
    ]
+  },
+  "2135279997237813344": {
+   "v": 1,
+   "at": "2026-12-22T07:45:15.053Z",
+   "drafts": [
+    {
+     "post": "2135279997237813344",
+     "photoOfThis": true,
+     "vehicle": "B23",
+     "vehicleKind": "booster",
+     "type": "pad_work",
+     "status": "done",
+     "place": "pad_2",
+     "from": null,
+     "at": "2026-12-22T07:43:17.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "removed_from_mount",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
