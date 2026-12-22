@@ -22129,6 +22129,62 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2135109818964717922"
    }
+  },
+  {
+   "id": "2135456860895629491",
+   "url": "https://x.com/NASASpaceflight/status/2135456860895629491",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Starship Flight 16: Ship 43 riding the plasma. Big shout-out to the TPS team for Ship, which has evolved into something super impressive. https://t.co/Dm1NEMXg0s",
+   "createdAt": "2026-12-22T19:26:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135456779211276288/img/iK_oWWx1OX4LEQbq.jpg",
+     "width": 1168,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135456779211276288/vid/avc1/1168x656/8ZV7YiGzUQn8Z9lD.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135456917824696570",
+   "url": "https://x.com/SpaceX/status/2135456917824696570",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Starship is reentering Earth’s atmosphere https://t.co/jqgkNmItvK",
+   "createdAt": "2026-12-22T19:26:18.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135456785905459201/img/XHhjPHUvQyP_abUO.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135456785905459201/vid/avc1/1280x720/Jxr8BPcyKoHvvN2P.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135456965060882742",
+   "url": "https://x.com/LabPadre/status/2135456965060882742",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "T+22:05:12 As plasma starts to build up, Ship 43 begins reentry phase https://t.co/4MyKcSuAiW",
+   "createdAt": "2026-12-22T19:26:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaKqyvPXkAA0hFY.jpg",
+     "width": 2559,
+     "height": 1439,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
