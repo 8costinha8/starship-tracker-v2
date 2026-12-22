@@ -16910,6 +16910,1145 @@
           ]
         ]
       }
+    },
+    {
+      "name": "times: a clock time with no time zone is the site's own time, and 'tomorrow' is counted from the day it is there; a time with a zone is left alone",
+      "fn": "localTimeCases",
+      "input": {
+        "cases": [
+          {
+            "post": {
+              "id": "1",
+              "url": "https://x.com/VickiCocks15/status/1",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-22T01:26:48Z",
+              "text": "Booster 23 scheduled to head back to MB-2 between 03:00 and 08:00 tomorrow morning. Plus there's a move from Production to Massey's between 23:59 and 04:00 tomorrow night, likely Booster 25 for cryo testing...or a stand! lol",
+              "media": []
+            },
+            "draft": {
+              "type": "move",
+              "vehicle": "B23",
+              "status": "planned",
+              "place": "mega_bay_2",
+              "from": "pad_2",
+              "at": "2026-12-23T03:00:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "1",
+              "url": "https://x.com/VickiCocks15/status/1",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-22T01:26:48Z",
+              "text": "Booster 23 scheduled to head back to MB-2 between 03:00 and 08:00 tomorrow morning. Plus there's a move from Production to Massey's between 23:59 and 04:00 tomorrow night, likely Booster 25 for cryo testing...or a stand! lol",
+              "media": []
+            },
+            "draft": {
+              "type": "move",
+              "vehicleKind": "booster",
+              "status": "planned",
+              "place": "masseys",
+              "at": "2026-12-23T23:59:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "2",
+              "url": "https://x.com/VickiCocks15/status/2",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-16T16:28:00Z",
+              "text": "Booster 23 to the Pad tomorrow, 17th December, between 10:00 and 14:00.",
+              "media": []
+            },
+            "draft": {
+              "type": "road_closure",
+              "status": "planned",
+              "at": "2026-12-17T10:00:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "3",
+              "url": "https://x.com/VickiCocks15/status/3",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-19T09:44:00Z",
+              "text": "A Massey's to Production move for tonight between 23:59 and 04:00.",
+              "media": []
+            },
+            "draft": {
+              "type": "move",
+              "status": "planned",
+              "place": "production_site",
+              "at": "2026-12-19T23:59:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "4",
+              "url": "https://x.com/VickiCocks15/status/4",
+              "handle": "VickiCocks15",
+              "createdAt": "2026-12-19T20:00:00Z",
+              "text": "Rollout tonight between 02:00 and 04:00.",
+              "media": []
+            },
+            "draft": {
+              "type": "move",
+              "status": "planned",
+              "place": "pad_2",
+              "at": "2026-12-19T02:00:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "5",
+              "url": "https://x.com/NASASpaceflight/status/5",
+              "handle": "NASASpaceflight",
+              "createdAt": "2026-12-16T17:21:00Z",
+              "text": "Wet Dress Rehearsal of Booster 24 at LC-39A tomorrow, between 12:00-20:00 EST (17:00–01:00 UTC)",
+              "media": []
+            },
+            "draft": {
+              "type": "wdr",
+              "status": "planned",
+              "place": "lc39a",
+              "at": "2026-12-17T17:00:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "6",
+              "url": "https://x.com/efraser77/status/6",
+              "handle": "efraser77",
+              "createdAt": "2026-12-16T17:21:00Z",
+              "text": "Booster 24 rolls to LC-39A tomorrow at 10:00 PM.",
+              "media": []
+            },
+            "draft": {
+              "type": "to_pad",
+              "status": "planned",
+              "place": "lc39a",
+              "at": "2026-12-17T22:00:00.000Z",
+              "atPrecision": "hour"
+            }
+          },
+          {
+            "post": {
+              "id": "7",
+              "url": "https://x.com/StarbaseInfos/status/7",
+              "handle": "StarbaseInfos",
+              "createdAt": "2026-12-22T00:28:00Z",
+              "text": "Starbase road delay\nPad to Production\n🕒 Dec 22, 3:00 AM → 8:00 AM CT\n🌐 Dec 22, 09:00 → 14:00 UTC",
+              "media": []
+            },
+            "draft": {
+              "type": "road_closure",
+              "status": "planned",
+              "at": "2026-12-22T09:00:00.000Z",
+              "atPrecision": "minute"
+            }
+          },
+          {
+            "post": {
+              "id": "8",
+              "url": "https://x.com/TrackingTheSB/status/8",
+              "handle": "TrackingTheSB",
+              "createdAt": "2026-12-20T20:50:21Z",
+              "text": "The countdown clock has entered a hold. T-00:20:54",
+              "media": []
+            },
+            "draft": {
+              "type": "launch_status",
+              "status": "happening",
+              "at": "2026-12-20T20:50:21.000Z",
+              "atPrecision": "minute"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "at": [
+          "2026-12-22T09:00",
+          "2026-12-23T05:59",
+          "2026-12-17T16:00",
+          "2026-12-20T05:59",
+          "2026-12-20T08:00",
+          "2026-12-17T17:00",
+          "2026-12-18T03:00",
+          "2026-12-22T09:00",
+          "2026-12-20T20:50"
+        ]
+      }
+    },
+    {
+      "name": "pads: a post about a flight that names no pad ('moved to the pad') means the pad that flight launches from, never a guess; a named pad stands",
+      "fn": "unnamedPadCases",
+      "input": {
+        "pads": {
+          "16": "pad_2",
+          "17": "lc39a"
+        },
+        "cases": [
+          {
+            "text": "Super Heavy moved to the pad at Starbase ahead of Starship Flight 16",
+            "draft": {
+              "type": "to_pad",
+              "vehicleKind": "booster",
+              "status": "done",
+              "place": "pad_1",
+              "flight": 16
+            }
+          },
+          {
+            "text": "Booster moved to Pad 1 ahead of Flight 16 testing",
+            "draft": {
+              "type": "to_pad",
+              "vehicleKind": "booster",
+              "status": "done",
+              "place": "pad_1",
+              "flight": 16
+            }
+          },
+          {
+            "text": "Booster 23 rolled to the pad",
+            "draft": {
+              "type": "to_pad",
+              "vehicle": "B23",
+              "status": "done",
+              "place": "pad_1",
+              "flight": null
+            }
+          },
+          {
+            "text": "The booster for Flight 18 moved to the pad",
+            "draft": {
+              "type": "to_pad",
+              "vehicleKind": "booster",
+              "status": "done",
+              "place": "pad_1",
+              "flight": 18
+            }
+          },
+          {
+            "text": "Super Heavy back inside the Mega Bay after Flight 16",
+            "draft": {
+              "type": "move",
+              "vehicleKind": "booster",
+              "status": "done",
+              "place": "mega_bay_1",
+              "flight": 16
+            }
+          }
+        ]
+      },
+      "expect": {
+        "places": [
+          "pad_2",
+          "pad_1",
+          "pad_1",
+          "pad_1",
+          "mega_bay_1"
+        ]
+      }
+    },
+    {
+      "name": "resolve: a post that names its flight and says booster or ship is about that flight's one booster or ship, wherever it already is",
+      "fn": "resolveVehicle",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-18T18:45:00Z",
+      "events": [
+        {
+          "id": "r1",
+          "vehicle": "B23",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-18T08:00:00Z"
+        }
+      ],
+      "input": {
+        "flights": [
+          16,
+          17
+        ],
+        "draft": {
+          "vehicle": null,
+          "vehicleKind": "booster",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-18T18:39:09Z"
+        }
+      },
+      "expect": {
+        "vehicle": "B23"
+      }
+    },
+    {
+      "name": "guards: news about a vehicle that flew long ago is a slip of the pen (Ship 24 for Booster 24) and is never recorded; recent, reflown and scrapped vehicles still are",
+      "fn": "guardCases",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-20T04:10:00Z",
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "type": "move",
+            "vehicle": "S24",
+            "status": "done",
+            "place": "gigabay_florida",
+            "at": "2026-12-20T04:09:00Z"
+          },
+          {
+            "type": "tanking_test",
+            "vehicle": "S24",
+            "status": "done",
+            "place": "lc39a",
+            "at": "2026-12-20T04:09:00Z"
+          },
+          {
+            "type": "static_fire",
+            "vehicle": "S24",
+            "status": "planned",
+            "at": "2027-01-01T00:00:00Z"
+          },
+          {
+            "type": "move",
+            "vehicle": "B24",
+            "status": "done",
+            "place": "gigabay_florida",
+            "at": "2026-12-20T04:09:00Z"
+          },
+          {
+            "type": "move",
+            "vehicle": "S42",
+            "status": "done",
+            "place": "mega_bay_2",
+            "at": "2026-12-20T04:09:00Z"
+          },
+          {
+            "type": "move",
+            "vehicle": "S46",
+            "status": "done",
+            "place": "mega_bay_2",
+            "at": "2026-12-20T04:09:00Z"
+          },
+          {
+            "type": "move",
+            "vehicle": "B14-2",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-20T04:09:00Z"
+          },
+          {
+            "type": "scrapped",
+            "vehicle": "S24",
+            "status": "done",
+            "at": "2026-12-20T04:09:00Z"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "guards: a plan that names no day, for a step its vehicle has just finished, is old news; a plan with its own day, or once the vehicle has left, is not",
+      "fn": "guardCases",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-19T17:20:00Z",
+      "events": [
+        {
+          "id": "st",
+          "vehicle": "S43",
+          "type": "stacked",
+          "status": "done",
+          "place": "pad_2",
+          "at": "2026-12-19T12:03:00Z"
+        },
+        {
+          "id": "sf",
+          "vehicle": "S44",
+          "type": "static_fire",
+          "status": "done",
+          "place": "masseys",
+          "at": "2026-12-19T08:00:00Z"
+        },
+        {
+          "id": "mv",
+          "vehicle": "S44",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "at": "2026-12-19T14:00:00Z"
+        }
+      ],
+      "input": {
+        "lastFlownFlight": 15,
+        "cases": [
+          {
+            "type": "stacked",
+            "vehicle": "S43",
+            "status": "planned",
+            "place": "pad_2",
+            "at": "2026-12-19T17:15:19Z",
+            "atPrecision": "by"
+          },
+          {
+            "type": "stacked",
+            "vehicle": "S43",
+            "status": "planned",
+            "place": "pad_2",
+            "at": "2026-12-20T09:00:00Z",
+            "atPrecision": "hour"
+          },
+          {
+            "type": "static_fire",
+            "vehicle": "S44",
+            "status": "planned",
+            "at": "2026-12-19T17:15:19Z",
+            "atPrecision": "by"
+          },
+          {
+            "type": "stacked",
+            "vehicle": "S44",
+            "status": "planned",
+            "at": "2026-12-19T17:15:19Z",
+            "atPrecision": "by"
+          }
+        ]
+      },
+      "expect": {
+        "rejected": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "push: a plan that names no day never says 'today'; it pushes once a post gives the day",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-16T10:30:00Z",
+            "ev": {
+              "id": "p1",
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "type": "to_pad",
+              "status": "planned",
+              "place": "lc39a",
+              "flight": 17,
+              "at": "2026-12-16T10:15:00Z",
+              "atPrecision": "by",
+              "sources": [
+                {
+                  "handle": "Blobifie",
+                  "url": "https://x.com/Blobifie/status/1",
+                  "postedAt": "2026-12-16T10:15:00Z"
+                }
+              ]
+            }
+          },
+          {
+            "now": "2026-12-16T18:00:00Z",
+            "prev": {
+              "id": "p1",
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "type": "to_pad",
+              "status": "planned",
+              "place": "lc39a",
+              "flight": 17,
+              "at": "2026-12-16T10:15:00Z",
+              "atPrecision": "by"
+            },
+            "ev": {
+              "id": "p1",
+              "vehicle": "B24",
+              "vehicleKind": "booster",
+              "type": "to_pad",
+              "status": "planned",
+              "place": "lc39a",
+              "flight": 17,
+              "at": "2026-12-17T12:00:00Z",
+              "atPrecision": "day",
+              "sources": [
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/2",
+                  "postedAt": "2026-12-16T17:58:00Z"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          null,
+          "🏗️ Pad · Flight 17 | Booster 24 roll to LC-39A tomorrow"
+        ]
+      }
+    },
+    {
+      "name": "merge: a plan that named no day takes the day a later post gives",
+      "fn": "undatedPlanMerge",
+      "now": "2026-12-16T18:00:00Z",
+      "input": {
+        "drafts": [
+          {
+            "type": "to_pad",
+            "vehicle": "B24",
+            "status": "planned",
+            "place": "lc39a",
+            "flight": 17,
+            "at": "2026-12-16T10:15:00Z",
+            "atPrecision": "by",
+            "detail": {},
+            "source": {
+              "handle": "Blobifie",
+              "url": "https://x.com/Blobifie/status/1",
+              "postedAt": "2026-12-16T10:15:00Z",
+              "credit": "Blobifie",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "type": "to_pad",
+            "vehicle": "B24",
+            "status": "planned",
+            "place": "lc39a",
+            "flight": 17,
+            "at": "2026-12-17T12:00:00Z",
+            "atPrecision": "day",
+            "detail": {},
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/2",
+              "postedAt": "2026-12-16T17:58:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 2,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "count": 1,
+        "at": "2026-12-17T12:00:00Z",
+        "atPrecision": "day"
+      }
+    },
+    {
+      "name": "push: a hold that a trusted scrub has already overtaken is not sent; a hold on its own, or before one lone tracker's scrub, still is",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-20T20:55:00Z",
+            "ev": {
+              "id": "h",
+              "type": "launch_status",
+              "flight": 16,
+              "status": "happening",
+              "at": "2026-12-20T20:50:21Z",
+              "detail": {
+                "state": "hold"
+              },
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "postedAt": "2026-12-20T20:50:21Z",
+                  "status": "happening"
+                },
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/2",
+                  "postedAt": "2026-12-20T20:52:06Z",
+                  "status": "happening"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "h",
+                "type": "launch_status",
+                "flight": 16,
+                "status": "happening",
+                "at": "2026-12-20T20:50:21Z",
+                "detail": {
+                  "state": "hold"
+                }
+              },
+              {
+                "id": "s",
+                "type": "launch_status",
+                "flight": 16,
+                "status": "done",
+                "at": "2026-12-20T20:51:47Z",
+                "detail": {
+                  "state": "scrub"
+                },
+                "sources": [
+                  {
+                    "handle": "SpaceX",
+                    "url": "https://x.com/SpaceX/status/3",
+                    "postedAt": "2026-12-20T20:53:50Z",
+                    "status": "done"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "now": "2026-12-20T20:55:00Z",
+            "ev": {
+              "id": "h2",
+              "type": "launch_status",
+              "flight": 16,
+              "status": "happening",
+              "at": "2026-12-20T20:50:21Z",
+              "detail": {
+                "state": "hold"
+              },
+              "sources": [
+                {
+                  "handle": "TrackingTheSB",
+                  "url": "https://x.com/TrackingTheSB/status/1",
+                  "postedAt": "2026-12-20T20:50:21Z",
+                  "status": "happening"
+                },
+                {
+                  "handle": "NASASpaceflight",
+                  "url": "https://x.com/NASASpaceflight/status/2",
+                  "postedAt": "2026-12-20T20:52:06Z",
+                  "status": "happening"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "s",
+                "type": "launch_status",
+                "flight": 16,
+                "status": "done",
+                "at": "2026-12-20T20:53:00Z",
+                "detail": {
+                  "state": "scrub"
+                },
+                "sources": [
+                  {
+                    "handle": "Blobifie",
+                    "url": "https://x.com/Blobifie/status/4",
+                    "postedAt": "2026-12-20T20:53:00Z",
+                    "status": "done"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          null,
+          "🚀 Flight · Flight 16 | Flight 16 is holding"
+        ]
+      }
+    },
+    {
+      "name": "push: launch closures lifted after that flight has lifted off are not news; before liftoff they are",
+      "fn": "pushSequence",
+      "input": {
+        "steps": [
+          {
+            "now": "2026-12-22T01:05:55Z",
+            "ev": {
+              "id": "a",
+              "type": "airspace_notice",
+              "flight": 16,
+              "status": "cancelled",
+              "at": "2026-12-22T01:05:05Z",
+              "detail": {
+                "forStep": "launch"
+              },
+              "sources": [
+                {
+                  "handle": "StarbaseInfos",
+                  "url": "https://x.com/StarbaseInfos/status/1",
+                  "postedAt": "2026-12-22T01:05:05Z"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "l",
+                "type": "launch",
+                "vehicle": "B23",
+                "flight": 16,
+                "status": "done",
+                "at": "2026-12-21T21:14:00Z"
+              }
+            ]
+          },
+          {
+            "now": "2026-12-21T01:05:55Z",
+            "ev": {
+              "id": "b",
+              "type": "airspace_notice",
+              "flight": 16,
+              "status": "cancelled",
+              "at": "2026-12-21T01:05:05Z",
+              "detail": {
+                "forStep": "launch",
+                "windowStart": "2026-12-22T19:08:00Z"
+              },
+              "sources": [
+                {
+                  "handle": "StarbaseInfos",
+                  "url": "https://x.com/StarbaseInfos/status/2",
+                  "postedAt": "2026-12-21T01:05:05Z"
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "l",
+                "type": "launch",
+                "vehicle": "B22",
+                "flight": 15,
+                "status": "done",
+                "at": "2026-11-01T21:14:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          null,
+          "✈️ Airspace · Flight 16 | Airspace closures lifted for the launch tomorrow"
+        ]
+      }
+    },
+    {
+      "name": "airspace notices: a lifted closure is dated by the window it was for ('Was: Dec 23, 19:08 → 22:29 UTC'), not by the post",
+      "fn": "noticeWindowCases",
+      "input": {
+        "cases": [
+          {
+            "text": "❌ REMOVED · Starbase airspace restriction (TFR)\nSpace operations · Starbase, TX\nWas: Dec 23, 19:08 → 22:29 UTC\nFDC 6/4612 is no longer on the FAA list.",
+            "status": "cancelled"
+          },
+          {
+            "text": "🆕 NEW · Starbase airspace restriction (TFR)\n🌐 Dec 23, 19:08 → 22:29 UTC",
+            "status": "planned"
+          }
+        ]
+      },
+      "expect": {
+        "windows": [
+          "2026-12-23T19:08:00.000Z",
+          null
+        ]
+      }
+    },
+    {
+      "name": "merge: a late 'moving to the pad' post about a vehicle already standing there joins its roll-out; it is not a second trip and never pushes",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-19T19:05:00Z",
+      "events": [
+        {
+          "id": "r",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-19T08:10:00Z",
+          "atPrecision": "minute",
+          "detail": {},
+          "certainty": "reported",
+          "photo": null,
+          "photoLock": false,
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/1",
+              "postedAt": "2026-12-19T08:10:00Z",
+              "credit": "LabPadre",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "resolve": true,
+        "drafts": [
+          {
+            "vehicleKind": "ship",
+            "type": "move",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-19T19:03:09Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-19T19:03:09Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          },
+          {
+            "vehicleKind": "ship",
+            "type": "to_pad",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-19T19:03:09Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-19T19:03:09Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          null,
+          null
+        ],
+        "newEvents": 0
+      }
+    },
+    {
+      "name": "merge: rolling to the pad again after going back to a bay is a new roll-out",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-19T19:05:00Z",
+      "events": [
+        {
+          "id": "r",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-19T08:10:00Z",
+          "atPrecision": "minute",
+          "detail": {},
+          "certainty": "reported",
+          "photo": null,
+          "photoLock": false,
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/1",
+              "postedAt": "2026-12-19T08:10:00Z",
+              "credit": "LabPadre",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "flight": 16,
+          "at": "2026-12-19T15:00:00Z",
+          "atPrecision": "minute",
+          "detail": {
+            "from": "pad_2"
+          },
+          "certainty": "reported",
+          "photo": null,
+          "photoLock": false,
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/3",
+              "postedAt": "2026-12-19T15:00:00Z",
+              "credit": "LabPadre",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "resolve": true,
+        "drafts": [
+          {
+            "vehicleKind": "ship",
+            "type": "to_pad",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-19T19:03:09Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-19T19:03:09Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "pushes": [
+          "normal"
+        ],
+        "newEvents": 1
+      }
+    },
+    {
+      "name": "merge: a new roll-out is never folded into an earlier visit to the same pad, even when its 'rolling out' post came first",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-19T19:05:00Z",
+      "events": [
+        {
+          "id": "r",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "to_pad",
+          "status": "done",
+          "place": "pad_2",
+          "flight": 16,
+          "at": "2026-12-19T08:10:00Z",
+          "atPrecision": "minute",
+          "detail": {},
+          "certainty": "reported",
+          "photo": null,
+          "photoLock": false,
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/1",
+              "postedAt": "2026-12-19T08:10:00Z",
+              "credit": "LabPadre",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            },
+            {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/7",
+              "postedAt": "2026-12-19T08:10:00Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "vehicle": "S43",
+          "vehicleKind": "ship",
+          "type": "move",
+          "status": "done",
+          "place": "mega_bay_2",
+          "flight": 16,
+          "at": "2026-12-19T15:00:00Z",
+          "atPrecision": "minute",
+          "detail": {
+            "from": "pad_2"
+          },
+          "certainty": "reported",
+          "photo": null,
+          "photoLock": false,
+          "sources": [
+            {
+              "handle": "LabPadre",
+              "url": "https://x.com/LabPadre/status/3",
+              "postedAt": "2026-12-19T15:00:00Z",
+              "credit": "LabPadre",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            }
+          ]
+        }
+      ],
+      "input": {
+        "resolve": true,
+        "drafts": [
+          {
+            "vehicleKind": "ship",
+            "type": "to_pad",
+            "status": "happening",
+            "place": "pad_2",
+            "at": "2026-12-19T19:03:09Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "SpaceX",
+              "url": "https://x.com/SpaceX/status/2",
+              "postedAt": "2026-12-19T19:03:09Z",
+              "credit": "SpaceX",
+              "factTier": "confirmed",
+              "photoRank": 1,
+              "media": []
+            }
+          },
+          {
+            "vehicleKind": "ship",
+            "type": "to_pad",
+            "status": "done",
+            "place": "pad_2",
+            "at": "2026-12-19T19:04:30Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {},
+            "source": {
+              "handle": "NASASpaceflight",
+              "url": "https://x.com/NASASpaceflight/status/9",
+              "postedAt": "2026-12-19T19:04:30Z",
+              "credit": "NASASpaceflight",
+              "factTier": "reported",
+              "photoRank": 1,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "vehicle": "S43",
+          "place": "pad_2",
+          "sources": 2
+        }
+      }
+    },
+    {
+      "name": "merge: a finished move says where the arrival post says, not where the plan said (planned for Mega Bay 2, 'back at Production')",
+      "fn": "mergeSequence",
+      "use": [
+        "fleet"
+      ],
+      "now": "2026-12-22T12:00:00Z",
+      "events": [],
+      "input": {
+        "drafts": [
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "planned",
+            "place": "mega_bay_2",
+            "at": "2026-12-22T09:00:00Z",
+            "atPrecision": "hour",
+            "flight": 16,
+            "detail": {
+              "from": "pad_2"
+            },
+            "source": {
+              "handle": "VickiCocks15",
+              "url": "https://x.com/VickiCocks15/status/1",
+              "postedAt": "2026-12-22T01:26:00Z",
+              "credit": "VickiCocks15",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          },
+          {
+            "vehicle": "B23",
+            "type": "move",
+            "status": "done",
+            "place": "production_site",
+            "at": "2026-12-22T11:59:55Z",
+            "atPrecision": "minute",
+            "flight": 16,
+            "detail": {
+              "from": "pad_2"
+            },
+            "source": {
+              "handle": "VickiCocks15",
+              "url": "https://x.com/VickiCocks15/status/2",
+              "postedAt": "2026-12-22T11:59:55Z",
+              "credit": "VickiCocks15",
+              "factTier": "reported",
+              "photoRank": 4,
+              "media": []
+            }
+          }
+        ]
+      },
+      "expect": {
+        "newEvents": 1,
+        "last": {
+          "status": "done",
+          "place": "production_site",
+          "sources": 2
+        }
+      }
     }
   ]
 }

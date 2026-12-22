@@ -1,8 +1,10 @@
 // Posts -> events: filter -> AI (batches) -> post media rule -> resolve -> guards -> merge -> push decision (recorded only).
 import { passesFilter } from "../core/sources.mjs";
-import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace } from "../core/merge.mjs";
+import { applyPostMediaRule, mergeDraft, resolveVehicle, localisePlace, currentPlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
 import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays } from "../core/readers.mjs";
+import { fixLocalTimes, fixUnnamedPads } from "../core/localtime.mjs";
+import { flightPad } from "../core/dates.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
 import { pushDecision, pushLogEntry } from "../core/push.mjs";
 import { liftoffDrafts, liftoffTakeBack } from "../core/live.mjs";
@@ -38,8 +40,10 @@ export async function processPosts(d, posts, ctx) {
     const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
     const raw = ctx.store ? await storedDraftsFor(d, batch, tracker, ctx.nextFlights, ctx, draftsFor) : await draftsFor(ctx.ai, batch, tracker, ctx.nextFlights);
     // launch days are read by rule as well (the AI can miss a day named in a long post)
+    const padOf = (flight) => flightPad(((d.state.ll2 && d.state.ll2.launches) || []).find((l) => l.flight === flight), cfg);
     const drafts = applyPostMediaRule(batch.flatMap((p) => {
-      let ds = addLaunchDates(p, raw.filter((a) => a.post === p.id), cfg, ctx.nextFlights[0]);
+      const read = fixLocalTimes(p, raw.filter((a) => a.post === p.id), cfg, (v) => currentPlace(d.events, v)); // wall times with no zone; a pad nobody named
+      let ds = addLaunchDates(p, fixUnnamedPads(p, read, cfg, padOf), cfg, ctx.nextFlights[0]);
       ds = addArrivals(p, addNotices(p, ds, cfg, ctx.nextFlights[0]), cfg);
       ds = addPadTasks(p, keepNamedDays(p, ds, cfg), cfg); // pad work named from the post's words; launch days only when the post names them
       return addSections(p, ds, cfg);

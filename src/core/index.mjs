@@ -20,6 +20,7 @@ export * from "./views.mjs";
 export * from "./cadence.mjs";
 export * from "./overview.mjs";
 export * from "./readers.mjs";
+export * from "./localtime.mjs";
 export * from "./wording.mjs";
 export * from "./moves.mjs";
 export * from "./history.mjs";

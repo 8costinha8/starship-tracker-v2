@@ -3,7 +3,7 @@
 // strict) and the prompt. The network call lives in the checker (src/checker/ai.mjs), not here.
 import { creditOf } from "./sources.mjs";
 import { normaliseVehicle, vehicleKind } from "./util.mjs";
-import { closureFacts } from "./readers.mjs";
+import { closureFacts, liftedWindow } from "./readers.mjs";
 
 const ids = (list) => Object.keys(list || {}).filter((k) => !k.startsWith("_"));
 
@@ -108,6 +108,8 @@ export function toMergeDraft(a, post, cfg) {
     if (f.status) { status = f.status; detail.statusFrom = "post"; }
     if (f.windowStart) detail.windowStart = f.windowStart;
   }
+  const lifted = a.type === "airspace_notice" && status === "cancelled" ? liftedWindow(post.text, post.createdAt, cfg) : null;
+  if (lifted) detail.windowStart = lifted;
   return {
     post: a.post, photoOfThis: a.photoOfThis, recap: a.recap === true || isRecapPost(post.text, cfg),
     vehicle, vehicleKind: vehicle ? vehicleKind(vehicle) : a.vehicleKind || null,

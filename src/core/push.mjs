@@ -25,6 +25,7 @@ export function pushDecision(prev, ev, cfg, ctx) {
   if (statusRank(cfg, ev.status) <= bestSent) return null; // same or lower status already pushed
   if (sameNewsSent(ev, cfg, ctx)) return null; // another event or source already told this news
   if (quotesOldNews(ev, cfg, ctx)) return null; // a new post quoting news another event already has
+  if (overtaken(ev, cfg, ctx)) return null; // a hold after its scrub, closures lifted after liftoff
   const night = launchNight(cfg, ctx);
   if (night && !night.types.includes(ev.type)) return null; // launch night: only the launch itself
   const nightTrust = !!night && night.needsTrust.includes(ev.type);
@@ -32,7 +33,8 @@ export function pushDecision(prev, ev, cfg, ctx) {
   const trusted = (e) => trustedResult(nightTrust ? sameStatus(e) : e, cfg);
   if (needsTrust && !trusted(ev)) return null; // a result needs SpaceX or two core trackers
   const nowTrusted = needsTrust && prev && prev.status === ev.status && !trusted(prev);
-  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted) return null; // only new sources, no news
+  const nowDated = prev && undated(prev, cfg) && !undated(ev, cfg); // the plan has a day at last
+  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted && !nowDated) return null; // only new sources, no news
   if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
   let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);
@@ -90,6 +92,21 @@ function quotesOldNews(ev, cfg, ctx) {
   const own = (ev.sources || []).filter((s) => !s.status || s.status === ev.status);
   const told = (url) => ctx.events.some((e) => e.id !== ev.id && (newsKey(e, cfg) || e.type) === key && (e.sources || []).some((s) => s.url === url && (s.status || e.status) === ev.status));
   return own.length > 0 && own.every((s) => s.creditUrl && s.creditUrl !== s.url && told(s.creditUrl));
+}
+
+/** steps.json > staleNews.undatedPlanWaits: a plan whose post named no day (its 'at' is only the post's time). */
+const undated = (e, cfg) => Boolean(cfg.raw.steps.staleNews.undatedPlanWaits && e.status === "planned" && e.atPrecision === "by" && !(e.detail && e.detail.windowStart));
+
+/** steps.json > staleNews: events have moved on. A trusted later state replaced this one, or this flight's launch closures end because it has flown. */
+function overtaken(ev, cfg, ctx) {
+  const S = cfg.raw.steps.staleNews, d = ev.detail || {}, all = ctx.events || [];
+  if (ev.flight == null) return false;
+  if (ev.type === "launch_status") {
+    const by = S.overtakenStates[d.state] || [];
+    const first = (e) => { const t = (e.sources || []).map((s) => Date.parse(s.postedAt)).filter(Number.isFinite); return t.length ? Math.min(...t) : Date.parse(e.at); };
+    return all.some((e) => e.id !== ev.id && e.type === ev.type && e.flight === ev.flight && e.status !== "cancelled" && e.detail && by.includes(e.detail.state) && first(e) >= first(ev) && trustedResult(sameStatus(e), cfg));
+  }
+  return S.launchClosureTypes.includes(ev.type) && d.forStep === "launch" && ["cancelled", "done"].includes(ev.status) && all.some((e) => e.type === "launch" && e.flight === ev.flight && ["happening", "done"].includes(e.status));
 }
 
 /** steps.json > launchNight, while now is inside its hours around Launch Library's NET for the next flight, or around the ship's return
@@ -153,7 +170,7 @@ export function pushText(ev, cfg, now) {
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
-  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: d.windowStart ? relativeWhen(d.windowStart, now) : ev.at ? relativeWhen(ev.at, now, ev.atPrecision) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
+  const vars = { vehicle: vehicleName(ev.vehicle), place: place ? place.name : "", flight: ev.flight, when: d.windowStart ? relativeWhen(d.windowStart, now) : ev.at && !undated(ev, cfg) ? relativeWhen(ev.at, now, ev.atPrecision) : "", purpose: purposeOf(cfg, d.forStep), date: d.net ? shortDate(d.net + "T12:00:00Z") : "" };
   let tpl = (ev.rev && w.moved) || w[ev.status] || w.done || "";
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
   const link = ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates";

@@ -75,7 +75,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   }
   // a landing without a flight number is its vehicle's own flight, so a later post joins the catch on record (21 Dec: B23's catch showed twice)
   if (draft.type === "landing" && draft.flight == null && draft.vehicle && fleet(events)[draft.vehicle]) draft = { ...draft, flight: fleet(events)[draft.vehicle].flight };
-  const again = repeatArrivalIdx(events, draft);
+  const again = repeatArrivalIdx(events, draft, cfg);
   if (again !== -1) return addSource(events, again, draft, now, cfg);
   const idx = asStep !== -1 ? asStep : closestMatch(events, draft, cfg);
   if (idx === -1) {
@@ -104,11 +104,15 @@ function mergeDraft0(events, draft0, cfg, now) {
   if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
   // a more exact time only sharpens the date it already has (within its period), never moves it days later
   if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status && Math.abs(hoursBetween(ev.at, draft.at)) <= (PERIOD_HOURS[ev.atPrecision] ?? 0)) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
+  // a plan that named no day takes the day a later post gives (its own 'at' was only the post's time)
+  if (prev.status === "planned" && ev.status === "planned" && ev.atPrecision === "by" && draft.status === "planned" && draft.at && draft.atPrecision && draft.atPrecision !== "by") { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   if (draft.source && draft.source.factTier === "confirmed") ev.certainty = "confirmed";
   for (const [k, v] of Object.entries(draft.detail || {})) if (ev.detail[k] === undefined || ev.detail[k] === null) ev.detail[k] = v;
   if (ev.type === "pad_work" && cfg.eventTypes.pad_work.otherReplacedByNamed && ev.detail.task === "other" && draft.detail && draft.detail.task && draft.detail.task !== "other") ev.detail.task = draft.detail.task;
   applyNewerValues(ev, prev, draft, cfg);
   if (!ev.place && draft.place && ev.type !== "assignment") ev.place = draft.place; // an assignment has no place
+  // a move that got further says where it really went, not where the plan said (a broader place of the same trip keeps the plan's)
+  if (ev.type === "move" && draft.type === "move" && draft.place && statusRank(cfg, ev.status) > statusRank(cfg, prev.status) && !tripPlaceOk(prev.place, draft.place, cfg)) ev.place = draft.place;
   tidyMove(ev);
   const before = ev.photo && ev.photo.url;
   ev.photo = choosePhoto(ev, cfg, now);
@@ -248,6 +252,8 @@ export function resolveVehicle(draft, events, flights, cfg) {
     const up = kind ? cands.filter((v) => events.some((e) => e.type === "launch" && e.vehicle === v && e.status === "done")) : [];
     return up.length === 1 ? up[0] : landingOnRecord(draft, events, kind, cfg);
   }
+  // a flight has one booster and one ship: a post naming its flight and the kind is about that one, wherever it already is
+  if (draft.flight && kind && cands.length === 1) return cands[0];
   const where = (v) => currentPlace(events, v);
   const from = draft.detail && draft.detail.from;
   if (from) cands = cands.filter((v) => where(v) === from);

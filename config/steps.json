@@ -1550,6 +1550,19 @@
       "scrub": { "_about": "A propellant load stopped on launch day is the scrub: one push per flight, SpaceX's scrub wording wins (Flight 16 scrub pushed twice, 20 Dec).", "members": [{ "type": "launch_status", "state": "scrub", "lead": true }, { "type": "tanking_test", "status": "aborted" }], "keyFields": ["flight"], "anyStatus": true }
     }
   },
+  "staleNews": {
+    "_about": "22 Dec, from the first weekly check: news that events have already overtaken is not told as new.",
+    "undatedPlanAfterDone": true,
+    "_undatedPlanAfterDone": "A plan that names no day, for a step its vehicle finished within merge.matchHours at the place it still is, is an old post quoted again ('Ship 43: Stacking today' went out five hours after it was stacked).",
+    "undatedPlanWaits": true,
+    "_undatedPlanWaits": "A plan that names no day has no 'today': nothing is pushed until a post gives the day, then that day is pushed once.",
+    "flewLongAgoBehind": 10,
+    "_flewLongAgoBehind": "A step or move for a vehicle numbered more than this many below every active vehicle of its kind is a slip of the pen (Ship 24 for Booster 24): not merged, listed for review. Reflown vehicles (B14-2) are never affected.",
+    "overtakenStates": { "hold": ["scrub"] },
+    "_overtakenStates": "A launch status is not pushed once a trusted one of these states came after it for the same flight ('holding' went out in the same minute as 'scrubbed').",
+    "launchClosureTypes": ["airspace_notice", "road_closure"],
+    "_launchClosureTypes": "These closures being lifted or cancelled for a launch is not news once that flight has lifted off."
+  },
   "launchNight": {
     "_about": "Bernardo, 21 Dec: no more wrong pushes on launch night ('Ship 43 is in a cryo test' was frost from the propellant load, 20 min before liftoff). From fromHours before Launch Library's NET until toHours after it, only these types push. needsTrust types also need SpaceX, FAA, Elon, Launch Library or two core trackers (pushTrust). Liftoff does not: one tracker's early 'liftoff' would then keep Launch Library's from pushing. Everything else still shows in the app. The launch date push is separate and not affected.",
     "enabled": true,

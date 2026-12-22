@@ -41,6 +41,11 @@ Generous on purpose. Pass if: official account (Elon only with Starship words) O
 ## Fixed readers (no AI, `src/core/readers.mjs`, patterns in `words.json > readers`)
 Read from the post's own words: launch days ("NET December 20", a NOTAM's start date, never another NOTAM date, never a day in a sentence about another rocket such as New Glenn or Falcon 9 unless it also names Starship or a flight number: `words.json > readers.launchDate.otherRockets`; after changing that rule, `node scripts/reread-launch-days.mjs <data dir>` lists what changes in stored launch dates and `--apply` writes it), closure notices (status, window), structured "New NOTAM" notices, arrivals and sections ([04-places-wording.md](04-places-wording.md)). Closures with a known window are one closure per window; the newest notice sets the status.
 
+**Corrections to the AI's reading** (`src/core/localtime.mjs`, `words.json > readers.localTime`; the stored answers never change):
+- A planned time with no time zone ("between 03:00 and 08:00 tomorrow morning") is the site's own wall time (Texas, or Florida for Florida places), and today, tonight and tomorrow count from the day it is there. A post that names any zone is left alone, and so is launch news.
+- A post that names a flight but no pad ("moved to the pad ahead of Flight 16") means the pad that flight launches from (Launch Library), never a guess.
+- A lifted airspace notice is dated by the window it was for ("Was: Dec 23, 19:08 → 22:29 UTC", `readers.notam.wasWindow`).
+
 ## Roundups
 A roundup or recap post (the AI's `recap` flag, or a title in `words.json > recapPosts`; a pattern match beats the AI's "false") can only add a source to an event already recorded. It never creates an event or moves a date; if nothing matches it goes to `review.json > rejected`.
 
@@ -48,6 +53,8 @@ A roundup or recap post (the AI's `recap` flag, or a title in `words.json > reca
 A post that names its flight only considers that flight's vehicles. A landing goes to the one vehicle of that kind that has lifted off, and otherwise ('Mechazilla catches Starship!') to the landing on record within `steps.json > merge.unnamedLandingHours` (0.5) with no conflicting result. If that leaves none or both stages, the post is rejected, so a nameless landing is never stored, shown or pushed; without a flight number it takes its vehicle's flight, so it joins the landing on record.
 
 "Super Heavy rolled out", "the ship is on the move": the AI returns `vehicle: null` + `vehicleKind`. The app picks the only plausible active vehicle using where vehicles are and which steps are open (`detail.from` = Gigabay → only Booster 24 is there). If two fit, the event is stored unnamed and is **claimed later** by the first named post about the same thing (`sameEvent()` allows an unnamed event to merge with a named draft). Unnamed after 72 h → `review.json > unnamed`.
+
+When a post names its flight and also says booster or ship, it is that flight's one booster or ship, wherever it already is.
 
 ## Guards (`rejectReason()`)
 Rejected drafts go to `review.json > rejected` with the reason. Never merged:
@@ -58,10 +65,13 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 - an assignment with no vehicle or flight, or a move whose start and end are the same place
 - a landing whose vehicle can't be told
 - a step away from the place it needs (`needsPlaceKind`)
+- a step or move for a vehicle that flew long ago ("Ship 24" for Booster 24; `steps.json > staleNews.flewLongAgoBehind`)
+- a plan that names no day, for a step its vehicle has just finished where it still is (`staleNews.undatedPlanAfterDone`)
 
 ## Merge (`mergeDraft()`): earliest first, best later
 - Same event = same type + same vehicle (or unnamed of the same kind) + within the type's time window + no conflicting detail (a 1-engine and a 6-engine static fire on the same day are TWO firings; v1 merged them and swallowed the big push).
 - Same-event windows are in `steps.json > merge.matchHours` (test steps 48 h); the closest match wins. A different engine count, place or flight phase (`detail.phase`: ascent, hot staging, ship in space…) is always a different event (so is a different launch state: `merge.sameDetail`, a go never joins a scrub), so each phase keeps its own slot in the log card's photo story. Ids include place and status, and a clash gets `-2`. A closure's purpose counts only for an open step (`merge.closurePurposeNeedsOpenStep`).
+- A late "moving to the pad" post about a vehicle already standing there joins that roll-out; once it has been anywhere else since, it is a new one. A finished move says where the arrival post says, not where the plan said. A plan that named no day takes the day a later post gives.
 - A backfill rebuild that lands on the same event keeps its first-seen stamps, so a re-run writes the same bytes.
 - On merge: add the source (dedupe by URL), raise the status if higher, take a more precise time, raise certainty if a confirmed source arrives, recompute the photo. The sentence never changes.
 
