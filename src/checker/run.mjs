@@ -175,7 +175,9 @@ function launchNetOf(st, flight) {
 }
 
 /** When the next flight's ship is due to start its deorbit burn (cadence.mjs), from Launch Library's timeline; null when unknown. */
-const deorbitDueOf = (st, flight, cfg) => deorbitDue(((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight), cfg);
+function deorbitDueOf(st, flight, cfg) { // a function, not a const: main() above runs before a const here exists
+  return deorbitDue(((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight), cfg);
+}
 
 /** Launch date pushes: compares the next flight's Launch Library date with the last one told (state.dateNews). */
 function launchDateNews(d, st, flight, cfg, now, quiet, usage) {
