@@ -27443,6 +27443,41 @@
    "v": 1,
    "at": "2026-12-22T10:25:11.584Z",
    "drafts": []
+  },
+  "2135329526007714060": {
+   "v": 1,
+   "at": "2026-12-22T11:00:33.878Z",
+   "drafts": [
+    {
+     "post": "2135329526007714060",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-22T11:00:06.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

@@ -21256,6 +21256,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135329526007714060",
+   "url": "https://x.com/StarbaseInfos/status/2135329526007714060",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Starbase road delay\nPad to Production\nWas: Dec 22, 3:00 AM → 8:00 AM CT\nRemoved from the city's list 2h 59 before the scheduled end.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/ac0bGqMdrQ",
+   "createdAt": "2026-12-22T11:00:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaI242hXwAAcGhw.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
