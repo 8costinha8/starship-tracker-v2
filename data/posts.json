@@ -21745,6 +21745,39 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135436148877246477",
+   "url": "https://x.com/RGVaerialphotos/status/2135436148877246477",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Booster 23 was rolled back to Megabay 1 last night ahead of Ship 43's return from orbit.\n\nShip will land at ~1:47 PM Central. https://t.co/ZI4NJtUpsh",
+   "createdAt": "2026-12-22T18:03:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135435945667391488/img/Aj9Mm_8_jcBT3QG0.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135435945667391488/vid/avc1/1280x720/9AY1IEEc-NieAWbl.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135436168946676112",
+   "url": "https://x.com/elonmusk/status/2135436168946676112",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Starship is about to reentry the atmosphere and attempt to be caught by the tower! https://t.co/TO1mtzTDnU\n\n@SpaceX: Watch Starship Flight 16 https://t.co/Hn6kdGP8w2",
+   "createdAt": "2026-12-22T18:03:51.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135109818964717922"
+   }
   }
  ]
 }

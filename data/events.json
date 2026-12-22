@@ -16336,12 +16336,34 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "happening"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135436148877246477",
+     "postedAt": "2026-12-22T18:03:47.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135436148877246477",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "planned"
+    },
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2135436168946676112",
+     "postedAt": "2026-12-22T18:03:51.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135109818964717922",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T04:15:24.207Z",
-   "updatedAt": "2026-12-22T17:50:14.886Z"
+   "updatedAt": "2026-12-22T18:04:16.117Z"
   },
   {
    "id": "ev_yiff94",
@@ -16644,12 +16666,38 @@
      "media": [],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135436148877246477",
+     "postedAt": "2026-12-22T18:03:47.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135436148877246477",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135435945667391488/img/Aj9Mm_8_jcBT3QG0.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135435945667391488/vid/avc1/1280x720/9AY1IEEc-NieAWbl.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135435945667391488/img/Aj9Mm_8_jcBT3QG0.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-22T18:03:47.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2135436148877246477",
+    "width": 1920,
+    "height": 1080
+   },
    "photoLock": false,
    "createdAt": "2026-12-22T09:30:14.692Z",
-   "updatedAt": "2026-12-22T16:45:16.794Z",
+   "updatedAt": "2026-12-22T18:04:16.117Z",
    "versions": [
     {
      "changedAt": "2026-12-22T09:29:12.000Z",
@@ -16823,6 +16871,38 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_u8fioy",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "flight_event",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-22T18:03:51.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "phase": "reentry"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "elonmusk",
+     "url": "https://x.com/elonmusk/status/2135436168946676112",
+     "postedAt": "2026-12-22T18:03:51.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135109818964717922",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-22T18:04:16.117Z",
+   "updatedAt": "2026-12-22T18:04:16.117Z"
   }
  ]
 }
