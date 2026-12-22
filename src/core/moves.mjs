@@ -8,10 +8,12 @@ export function currentPlace(events, vehicle, asOf = null) {
 
 /**
  * A move to where the vehicle already is repeats its arrival (a late post, or a later 'on its way' after it got there).
+ * The same goes for a step that is itself an arrival (merge.moveIsStep: the roll-out), once it is under way or done.
  * Returns the index of that arrival (the latest finished move or roll-out to that place), or -1.
  */
-export function repeatArrivalIdx(events, d) {
-  if (d.type !== "move" || !d.vehicle || !d.place || d.recap) return -1;
+export function repeatArrivalIdx(events, d, cfg) {
+  const arrivalStep = Boolean(cfg && cfg.merge && (cfg.merge.moveIsStep || {})[d.type]) && ["happening", "done"].includes(d.status);
+  if ((d.type !== "move" && !arrivalStep) || !d.vehicle || !d.place || d.recap) return -1;
   if (currentPlace(events, d.vehicle, d.at) !== d.place) return -1;
   let idx = -1;
   events.forEach((e, i) => {
@@ -19,6 +21,8 @@ export function repeatArrivalIdx(events, d) {
     if (Date.parse(e.at) > Date.parse(d.at)) return; // only an arrival before this post
     if (idx === -1 || Date.parse(e.at) > Date.parse(events[idx].at)) idx = i;
   });
+  // it has been somewhere else since that arrival (a visit days ago to the same pad): this is a new trip
+  if (idx !== -1 && arrivalStep && events.some((e) => e.vehicle === d.vehicle && e.type !== "assignment" && e.place && e.place !== d.place && ["happening", "done"].includes(e.status) && Date.parse(e.at) > Date.parse(events[idx].at) && Date.parse(e.at) <= Date.parse(d.at))) return -1;
   // set off again since that arrival (an open trip elsewhere): this is a new arrival, not a repeat
   if (idx !== -1 && events.some((e) => e.vehicle === d.vehicle && e.type === "move" && ["planned", "happening"].includes(e.status) && e.place !== d.place && Date.parse(e.at) > Date.parse(events[idx].at) && Date.parse(e.at) <= Date.parse(d.at))) return -1;
   return idx;

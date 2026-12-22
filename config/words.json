@@ -336,7 +336,9 @@
       "zones": {
         "UTC": 0,
         "CST": -6,
-        "CDT": -5
+        "CDT": -5,
+        "EST": -5,
+        "EDT": -4
       },
       "centralSummerMonths": [
         3,
@@ -360,7 +362,9 @@
         "Indian Ocean",
         "Mauritius",
         "Pacific"
-      ]
+      ],
+      "_wasWindow": "A lifted airspace notice names the window it was for ('Was: Dec 23, 19:08 → 22:29 UTC'): that window dates it, not the post.",
+      "wasWindow": "Was:\\s*([A-Z][a-z]{2})\\s+(\\d{1,2}),\\s*(\\d{1,2}):(\\d{2})\\s*→[^\\n]*?\\b(UTC|CT|CST|CDT)\\b"
     },
     "arrival": {
       "_about": "A plain arrival post the AI read nothing from ('Super Heavy has arrived at NASA's Kennedy Space Center') still becomes a finished move: the vehicle named (or its kind), the place by its places.json alias in the words after 'arrived at/in'.",
@@ -385,6 +389,29 @@
       "_about": "A section post ('Ship 44's A2:4 section rolled into MB2') says where that vehicle is being built: a finished move there, used only while the vehicle has no known place (roundups).",
       "pattern": "\\b(Ship|Booster)\\s+(\\d+)(?:['’]s)?\\s+[A-Z0-9:\\-]+\\s+sections?\\s+(?:was\\s+|were\\s+)?(?:rolled|moved|stacked|lifted)\\s+(?:in|into|to|inside)\\b",
       "placeChars": 30
+    },
+    "localTime": {
+      "_about": "A planned time with no time zone ('between 03:00 and 08:00 tomorrow morning') is the site's own wall time, not UTC, and 'today', 'tonight' and 'tomorrow' are counted from the day it is there. A post that names any zone is left alone (zoneWords). Launch news is left alone too (notTypes): its times come from Launch Library.",
+      "zoneWords": "\\b(?:UTC|GMT|CT|CST|CDT|ET|EST|EDT|PT|PST|PDT|CET|BST)\\b|\\d\\s?[zZ]\\b|\\b(?:[Ll]ocal|[Cc]entral|[Ee]astern|[Tt]exas|[Ff]lorida) time\\b",
+      "notTypes": [
+        "launch",
+        "launch_date",
+        "launch_status",
+        "landing",
+        "flight_event",
+        "airspace_notice"
+      ],
+      "defaultZone": "CT",
+      "siteZones": {
+        "florida": "ET",
+        "florida_pads": "ET"
+      },
+      "zoneNames": {
+        "CT": "America/Chicago",
+        "ET": "America/New_York"
+      },
+      "dayWords": "\\b(tomorrow|tonight|today|this (?:morning|afternoon|evening))(?:\\s+(night|evening))?",
+      "nightEndsHour": 6
     }
   }
 }

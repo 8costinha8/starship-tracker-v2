@@ -11,6 +11,11 @@
 
 **One push per piece of news, not per event** (19 Dec, after Ship 43's roll to Pad 2 pushed three times: once from a `move` event, once from the `to_pad` step, once on arrival). Each push log line carries a `news` key: the group, vehicle and the group's key fields (`steps.json > pushDedupe`; `move` and `to_pad` are one `travel` group keyed on vehicle and place; everything else on vehicle, flight and round). Within `windowHours` (12) a push is skipped when the same news already went out at the same or a higher status from any event, or when the exact same sentence was already sent. In the travel group the arrival is silent if the "on the move" push went out under 2 hours before (`quietArrivalHours`). A correction of the same event still goes out. **A scrub is one push** (20 Dec, Flight 16 pushed "Loading test stopped early" beside "Flight 16 scrubbed for today"): the `scrub` group joins a launch_status scrub and a stopped propellant load (`tanking_test` aborted) on the flight; any push of it counts, and the scrub is the `lead`, so while its event is on record the stopped load stays silent. **Quoted old news never pushes** (21 Dec 09:50, a Flight2Starship post quoting last night's abort pushed it again): when every source for the event's status is a post quoting another post, and that quoted post is already a source of the same news at the same status on another event, there is no push (`push.mjs > quotesOldNews`). `test/replay.test.mjs` replays Flight 15's launch night on Flight 16 through the whole checker and must give exactly liftoff, booster result, ship heads-up and catch: run it before every launch.
 
+**Old news is not sent as new** (22 Dec, from the first weekly check; `steps.json > staleNews`):
+- A plan that names no day never says "today". Nothing is pushed until a post gives the day, then that day is pushed once.
+- A hold is not pushed once a trusted scrub came after it for the same flight.
+- Launch closures being lifted is not news once that flight has lifted off.
+
 ## Format (like v1)
 Title: `{milestone icon} {milestone label} · Flight {n}` e.g. `💥 Static fires · Flight 16`. Body: the card sentence with the vehicle, e.g. `Ship 43: Fired all six engines in a full-duration static fire`. Link: `#/road/16/S43` or `#/updates`.
 

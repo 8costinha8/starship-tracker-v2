@@ -13,7 +13,7 @@ function yearFor(month, postedAt) {
 }
 
 /** Sentences with their start offsets (a day is judged within its own sentence). */
-function sentences(text) {
+export function sentences(text) {
   const out = []; const re = /(?:[^.!?\n]|[.!?](?=[^\s.!?]))+[.!?]*/g; let m; // "NG-4.1" or "v3.1" does not end a sentence
   while ((m = re.exec(text))) out.push({ s: m[0], i: m.index });
   return out;
@@ -88,9 +88,18 @@ export function addNotices(post, drafts, cfg, nextFlight = null) {
   return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "airspace_notice", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "minute", flight: nextFlight, forStep: launch ? "launch" : null, windowStart, recap: null }];
 }
 
-/** UTC ISO for a wall time in a named zone ('CT' = Central time, summer months from config). */
-function toUtc(y, month, day, h, mi, zone, R) {
-  const z = zone === "CT" ? (R.centralSummerMonths.includes(month + 1) ? "CDT" : "CST") : zone;
+/** The start of the window a lifted airspace notice was for (readers.notam.wasWindow); null when none or several are named. */
+export function liftedWindow(text, postedAt, cfg) {
+  const rx = new RegExp(cfg.words.readers.notam.wasWindow, "g"), out = new Set();
+  let m;
+  while ((m = rx.exec(String(text || "")))) { const mo = monthOf(m[1]); if (mo >= 0) out.add(toUtc(yearFor(mo, postedAt), mo, +m[2], +m[3], +m[4], m[5], cfg.words.readers.closure)); }
+  return out.size === 1 ? [...out][0] : null;
+}
+
+/** UTC ISO for a wall time in a named zone ('CT' = Central time, 'ET' = Eastern; summer months from config). */
+export function toUtc(y, month, day, h, mi, zone, R) {
+  const summer = R.centralSummerMonths.includes(month + 1);
+  const z = zone === "CT" ? (summer ? "CDT" : "CST") : zone === "ET" ? (summer ? "EDT" : "EST") : zone;
   const off = R.zones[z] ?? 0;
   return new Date(Date.UTC(y, month, day, h - off, mi)).toISOString();
 }

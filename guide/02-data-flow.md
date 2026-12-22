@@ -60,6 +60,7 @@ starship-tracker-v2/
       live.mjs           live flight alerts: liftoff from Launch Library
       views.mjs          General card, Updates feed, upcoming-card dots
       readers.mjs        fixed readers: launch days, closures, arrivals, sections (no AI)
+      localtime.mjs      corrects the AI from the post's words: times with no zone, pads nobody named
       wording.mjs        record-card text from config patterns only
       moves.mjs          where a vehicle is; repeat arrivals; journeys
       overview.mjs       upcoming overview rows (overviewRows), archivedRoad(), trackerDatesOf()

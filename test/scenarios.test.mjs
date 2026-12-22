@@ -243,6 +243,14 @@ const RUN = {
     assert.deepEqual(got, sc.expect);
   },
   recapDetectCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.toMergeDraft({ post: "1", type: "static_fire", status: "done", at: "2026-12-06T21:00:00Z", recap: c.recap }, { handle: "TrackingTheSB", url: "https://x.com/a/status/1", createdAt: "2026-12-06T21:00:00Z", text: c.text, media: [] }, cfg).recap), sc.expect.recap),
+  localTimeCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.fixLocalTimes(c.post, [c.draft], cfg)[0].at.slice(0, 16)), sc.expect.at),
+  unnamedPadCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.fixUnnamedPads({ text: c.text }, [c.draft], cfg, (f) => sc.input.pads[f] || null)[0].place), sc.expect.places),
+  noticeWindowCases: (sc) => assert.deepEqual(sc.input.cases.map((c) => core.toMergeDraft({ post: "1", type: "airspace_notice", status: c.status, at: "2026-12-22T01:05:07Z" }, { handle: "StarbaseInfos", url: "https://x.com/a/status/1", createdAt: "2026-12-22T01:05:07Z", text: c.text, media: [] }, cfg).detail.windowStart ?? null), sc.expect.windows),
+  undatedPlanMerge: (sc) => {
+    const events = sc.input.drafts.reduce((l, d) => core.mergeDraft(l, d, cfg, sc.now).events, []);
+    assert.equal(events.length, sc.expect.count);
+    assert.equal(events[0].at, sc.expect.at); assert.equal(events[0].atPrecision, sc.expect.atPrecision);
+  },
   guardCases: (sc, ev) => {
     const got = sc.input.cases.map((d) => core.rejectReason(norm(d), { now: sc.now, lastFlownFlight: sc.input.lastFlownFlight, cfg, launchNet: sc.input.launchNet, launchHappened: sc.input.launchHappened, events: ev }) !== null);
     assert.deepEqual(got, sc.expect.rejected);

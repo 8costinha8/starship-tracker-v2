@@ -1,6 +1,8 @@
 // Sanity guards: a draft that fails one is NOT merged; it goes to data/review.json > rejected with the reason.
 // Each guard exists because v1 got it wrong once.
 import { hoursBetween, isTestArticle } from "./util.mjs";
+import { activeVehicles } from "./fleet.mjs";
+import { currentPlace } from "./moves.mjs";
 
 /**
  * @param ctx { now, lastFlownFlight, cfg }
@@ -34,7 +36,27 @@ export function rejectReason(d, ctx) {
   if (d.type === "move" && !d.vehicle && !d.vehicleKind) return "move without a vehicle";
   const need = cfg.stepById[d.type] && cfg.stepById[d.type].needsPlaceKind;
   if (need && d.place && cfg.places[d.place] && cfg.places[d.place].kind !== need && d.status !== "planned") return "step away from the place it needs";
+  if (flewLongAgo(d, ctx)) return "vehicle flew long ago (a slip of the pen?)";
+  if (alreadyDone(d, ctx)) return "undated plan for a step already finished";
   return null;
+}
+
+/** steps.json > staleNews.flewLongAgoBehind: a step or move for a vehicle far behind every active one of its kind (Ship 24 while Ship 43 is next). */
+function flewLongAgo(d, { events, lastFlownFlight, cfg }) {
+  const behind = cfg.raw.steps.staleNews.flewLongAgoBehind, m = /^([BS])(\d+)$/.exec(d.vehicle || "");
+  if (behind == null || !m || !events || !(cfg.stepById[d.type] || d.type === "move")) return false;
+  const nums = activeVehicles(events, [lastFlownFlight + 1, lastFlownFlight + 2], m[1] === "B" ? "booster" : "ship").map((v) => parseInt(v.slice(1), 10));
+  return nums.length > 0 && Math.min(...nums) - Number(m[2]) > behind;
+}
+
+/** steps.json > staleNews.undatedPlanAfterDone: a plan with no day of its own, for a step its vehicle has just finished where it still is. */
+function alreadyDone(d, { events, cfg }) {
+  if (!cfg.raw.steps.staleNews.undatedPlanAfterDone || d.status !== "planned" || d.atPrecision !== "by" || !d.vehicle || !cfg.stepById[d.type] || !events) return false;
+  const win = cfg.merge.matchHours[d.type] ?? cfg.merge.matchHours.default, here = currentPlace(events, d.vehicle, d.at);
+  return events.some((e) => {
+    const gap = (Date.parse(d.at) - Date.parse(e.at)) / 36e5;
+    return e.vehicle === d.vehicle && e.type === d.type && e.status === "done" && gap >= 0 && gap <= win && (!e.place || !d.place || e.place === d.place) && (!e.place || here === e.place);
+  });
 }
 
 /** A step reported done away from the place kind it needs, whose step says awayFromPlace: 'move' (ship sections stacked in a
