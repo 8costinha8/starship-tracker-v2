@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-22T21:25:32.020Z",
+ "lastRunAt": "2026-12-22T21:40:13.098Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135482766712328336",
+ "sinceId": "2135489218180952197",
  "health": {
-  "lastRun": "2026-12-22T21:25:32.020Z",
-  "lastRunMs": 1148,
-  "lastSuccess": "2026-12-22T21:25:32.020Z",
+  "lastRun": "2026-12-22T21:40:13.098Z",
+  "lastRunMs": 3137,
+  "lastSuccess": "2026-12-22T21:40:13.098Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -318,6 +318,18 @@
    "text": "@andyman2805 @LabPadre @SpaceX Thank you! Merry Christmas to you too!\n\n@andyman2805: @VickiCocks15 @LabPadre @SpaceX With all the crap that is going on, spacex gives me so much hope for a fantastic future.\nHave yourself a wonderful Christmas",
    "createdAt": "2026-12-22T20:58:42.000Z",
    "inReplyToUserId": "584664788",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135488642147819616",
+   "url": "https://x.com/NASASpaceflight/status/2135488642147819616",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@_Booster9 Totally got the feels.\n\n@_Booster9: the resemblance is there. https://t.co/2FXNLWadqg",
+   "createdAt": "2026-12-22T21:32:22.000Z",
+   "inReplyToUserId": "1521920259376222208",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3195,7 +3207,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135482766712328336",
+  "all": "2135489218180952197",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
