@@ -1249,8 +1249,9 @@
    "body": "Booster 25 arrived at Massey's",
    "link": "#/road//B25",
    "at": "2026-12-23T09:25:14.912Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T09:25:14.912Z"
   }
  ]
 }
