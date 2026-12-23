@@ -1187,8 +1187,9 @@
    "body": "Ship 43 is on the move to the production site",
    "link": "#/road/16/S43",
    "at": "2026-12-23T05:25:16.402Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T05:25:16.402Z"
   }
  ]
 }
