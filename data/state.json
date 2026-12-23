@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-23T08:25:17.383Z",
+ "lastRunAt": "2026-12-23T08:40:26.119Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2135651577365164354",
  "health": {
-  "lastRun": "2026-12-23T08:25:17.383Z",
-  "lastRunMs": 29151,
-  "lastSuccess": "2026-12-23T08:25:17.383Z",
+  "lastRun": "2026-12-23T08:40:26.119Z",
+  "lastRunMs": 9269,
+  "lastSuccess": "2026-12-23T08:40:26.119Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-23T08:25:17.383Z",
+  "fetchedAt": "2026-12-23T08:40:26.119Z",
   "launches": [
    {
     "flight": 17,
@@ -129,280 +129,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2135399116209590375",
-   "url": "https://x.com/VickiCocks15/status/2135399116209590375",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@jofredrick @LabPadre Thank you!\n\n@jofredrick: @VickiCocks15 @LabPadre Nice, Vicki….💕",
-   "createdAt": "2026-12-22T15:36:37.000Z",
-   "inReplyToUserId": "85827231",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135413992436748494",
-   "url": "https://x.com/elonmusk/status/2135413992436748494",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "Tesla went from zero to 2M cars/year, SpaceX delivers ~90% of total Earth payload to orbit and will soon exceed 2M phased array Starlink terminals per month https://t.co/y5R2zmqY96\n\n@cb_doge: 🚨ASHLEE VANCE: For the last 20 years, Elon's companies are the only ones that have proven they can scale manufacturing from thousands to tens of thousands\n\n\"I'm sorry if people think this is like some pro Elon thing. I know he's polarizing to say the least, but between Tesla, SpaceX, even Neuralink for all the reasons we outlined, all the gigafactories, he's the only one that's doing stuff on what I would consider Chinese scale and pushing manufacturing forward. … They have to get from that era of making hundreds and thousands of things to tens of thousands, and that's the leap that has to take place. And so far for the last 20 years, Elon's companies have sort of been the only ones that have proven they can do that.\"",
-   "createdAt": "2026-12-22T16:35:44.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": {
-    "handle": "cb_doge",
-    "url": "https://x.com/cb_doge/status/2135403541460078755"
-   }
-  },
-  {
-   "id": "2135416083859304544",
-   "url": "https://x.com/NASASpaceflight/status/2135416083859304544",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "And YT:\nhttps://t.co/jIcm9m7r8B",
-   "createdAt": "2026-12-22T16:44:03.000Z",
-   "inReplyToUserId": "21292523",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135438175476535773",
-   "url": "https://x.com/NASASpaceflight/status/2135438175476535773",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@BradSco74081315 Yeah, it's really cool! I got one myself :)\n\n@BradSco74081315: @NASASpaceflight you nailed the tumbler!!!  So realistic! https://t.co/ctI67vbqiv",
-   "createdAt": "2026-12-22T18:11:50.000Z",
-   "inReplyToUserId": "1595933616239960066",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135462030283087932",
-   "url": "https://x.com/VickiCocks15/status/2135462030283087932",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "'scuse me while I sob like a baby for a while....",
-   "createdAt": "2026-12-22T19:46:37.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135462163229675547",
-   "url": "https://x.com/VickiCocks15/status/2135462163229675547",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "Happy Christmas @SpaceX WOW!",
-   "createdAt": "2026-12-22T19:47:09.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135463105979105480",
-   "url": "https://x.com/NASASpaceflight/status/2135463105979105480",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@thejackbeyer Concur!\n\n@thejackbeyer: @NASASpaceflight AAAAAAAAAA",
-   "createdAt": "2026-12-22T19:50:54.000Z",
-   "inReplyToUserId": "290710248",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135464722963333148",
-   "url": "https://x.com/CSI_Starbase/status/2135464722963333148",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "Congrats to SpaceX and everyone involved on pulling off the trifecta! Absolutely flawless!\n\nExciting times ahead.... https://t.co/XCD06EPEOH",
-   "createdAt": "2026-12-22T19:57:19.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135464377017135104/img/H7yc6wNdlcnmltjA.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135464377017135104/vid/avc1/1280x720/yTS4u138njjPS6iC.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135465737422848089",
-   "url": "https://x.com/CSI_Starbase/status/2135465737422848089",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "Reposted this with the correct video clip",
-   "createdAt": "2026-12-22T20:01:21.000Z",
-   "inReplyToUserId": "108167190",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135467963884978451",
-   "url": "https://x.com/VickiCocks15/status/2135467963884978451",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "This ain't NEVER gettin old! Nope! Still sobbin...still grinnin...Happiest gal in my village rn! Christmas really did come early!\n@LabPadre @SpaceX https://t.co/aMtm6b1SZl",
-   "createdAt": "2026-12-22T20:10:12.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135467565077979136/img/AL90CPr763IqI5Eu.jpg",
-     "width": 1280,
-     "height": 720,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135467565077979136/vid/avc1/1280x720/MHgvcJ5ZaZYDr4Aq.mp4?tag=14"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135468924460532145",
-   "url": "https://x.com/VickiCocks15/status/2135468924460532145",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@andyman2805 @LabPadre @SpaceX Yes it was! And will be for a LONG time!\n\n@andyman2805: @VickiCocks15 @LabPadre @SpaceX Now that was fricking awesome \n🫡🚀🇺🇸 https://t.co/0Qi6XStTR5",
-   "createdAt": "2026-12-22T20:14:01.000Z",
-   "inReplyToUserId": "584664788",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135469838198030564",
-   "url": "https://x.com/VickiCocks15/status/2135469838198030564",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@MarcusHouse Merry Christmas Marcus! Nobody ever got an early gift quite like we did!! Luckiest people ever! xx\n\n@MarcusHouse: Merry F'ing Christmas y'all! 🥲 https://t.co/Wl1hdaiKf6",
-   "createdAt": "2026-12-22T20:17:39.000Z",
-   "inReplyToUserId": "718325771392172033",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135474433292898325",
-   "url": "https://x.com/elonmusk/status/2135474433292898325",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "Catch as catch can  https://t.co/qqgi5gF8yZ",
-   "createdAt": "2026-12-22T20:35:54.000Z",
-   "inReplyToUserId": null,
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2135461960460242945/img/nUUAyMR4035AW6qJ.jpg",
-     "width": 3840,
-     "height": 2160,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2135461960460242945/vid/avc1/1280x720/R_qnlf1zgeFHPt86.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2135478359689937348",
-   "url": "https://x.com/CSI_Starbase/status/2135478359689937348",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@TeslaPatriot Isn’t that what I said?\n\n@TeslaPatriot: @CSI_Starbase Yes.  I'd describe them as white dots but that's the clearing around an oil well.",
-   "createdAt": "2026-12-22T20:51:30.000Z",
-   "inReplyToUserId": "1557031555368984579",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135480168328376466",
-   "url": "https://x.com/VickiCocks15/status/2135480168328376466",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@andyman2805 @LabPadre @SpaceX Thank you! Merry Christmas to you too!\n\n@andyman2805: @VickiCocks15 @LabPadre @SpaceX With all the crap that is going on, spacex gives me so much hope for a fantastic future.\nHave yourself a wonderful Christmas",
-   "createdAt": "2026-12-22T20:58:42.000Z",
-   "inReplyToUserId": "584664788",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135488642147819616",
-   "url": "https://x.com/NASASpaceflight/status/2135488642147819616",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@_Booster9 Totally got the feels.\n\n@_Booster9: the resemblance is there. https://t.co/2FXNLWadqg",
-   "createdAt": "2026-12-22T21:32:22.000Z",
-   "inReplyToUserId": "1521920259376222208",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135530891132989891",
-   "url": "https://x.com/VickiCocks15/status/2135530891132989891",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@CowboyDanPaasch I'm rubbish at accents! 😂\n\n@CowboyDanPaasch: @VickiCocks15 u gotta good texas drawl yet?",
-   "createdAt": "2026-12-23T00:20:15.000Z",
-   "inReplyToUserId": "279782041",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135563276033655161",
-   "url": "https://x.com/efraser77/status/2135563276033655161",
-   "handle": "efraser77",
-   "authorId": "16477736",
-   "text": "@BoosterTribe @SpaceX Congrats to all there Mark. A historic day.\n\n@BoosterTribe: Congrats to everyone past and present who worked towards this @SpaceX !! https://t.co/yvf1RcUn7a",
-   "createdAt": "2026-12-23T02:28:56.000Z",
-   "inReplyToUserId": "1868107298293350400",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135568607035928611",
-   "url": "https://x.com/CSI_Starbase/status/2135568607035928611",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@ArtmanMD Huh?\n\n@ArtmanMD: @CSI_Starbase Yes but... the earth is healing because the democrats are taking over.  GFY",
-   "createdAt": "2026-12-23T02:50:07.000Z",
-   "inReplyToUserId": "280324737",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135599085226979540",
-   "url": "https://x.com/CSI_Starbase/status/2135599085226979540",
-   "handle": "CSI_Starbase",
-   "authorId": "108167190",
-   "text": "@ArtmanMD Still salty about that huh? Here let me help you out....\n\n@ArtmanMD: @CSI_Starbase \"you listen carefully you can hear the entire planet breathing a sigh of relief.\"\n\nGFY",
-   "createdAt": "2026-12-23T04:51:14.000Z",
-   "inReplyToUserId": "280324737",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135602913674248301",
-   "url": "https://x.com/TrackingTheSB/status/2135602913674248301",
-   "handle": "TrackingTheSB",
-   "authorId": "1855669627998593024",
-   "text": "@david_e_lang @NASASpaceflight 1,000.\n\n@david_e_lang: @TrackingTheSB @NASASpaceflight minor quibble, 1000 miles or 100 miles? I can easily believe 100 miles, but 1000 seems a stretch.",
-   "createdAt": "2026-12-23T05:06:26.000Z",
-   "inReplyToUserId": "1604709034262597632",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-22",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-23",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
