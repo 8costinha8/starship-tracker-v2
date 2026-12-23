@@ -1203,8 +1203,9 @@
    "body": "Booster 25 is on the move to Massey's",
    "link": "#/road//B25",
    "at": "2026-12-23T06:10:16.701Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T06:10:16.701Z"
   }
  ]
 }
