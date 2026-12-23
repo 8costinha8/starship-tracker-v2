@@ -24460,6 +24460,50 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135875814420033725",
+   "url": "https://x.com/NASASpaceflight/status/2135875814420033725",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SCRUB - Aircraft Range Violation - SpaceX Falcon 9 B1095-10 was T-30 seconds from the Starlink Group 15-21 launch from SLC-4E, Vandenberg. https://t.co/fkt65OIbDf https://t.co/KsmXYyrL5T\n\n@SpaceX: Watch Falcon 9 launch 27 @Starlink satellites to orbit from California https://t.co/zE0QHc7vRO",
+   "createdAt": "2026-12-23T23:10:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135875519300112385/img/XkgsXsuku6RP3g6n.jpg",
+     "width": 1256,
+     "height": 696,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135875519300112385/vid/avc1/1256x696/VgBIh_xX7J1nBprE.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135872561263280290"
+   }
+  },
+  {
+   "id": "2135878192128803298",
+   "url": "https://x.com/NASASpaceflight/status/2135878192128803298",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Who is the Smartest NSF Host of 2026? - Flame Trench Extravaganza https://t.co/QOCHD6nSMJ",
+   "createdAt": "2026-12-23T23:20:18.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2135878237242679518",
+   "url": "https://x.com/NASASpaceflight/status/2135878237242679518",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Who is the Smartest NSF Host of 2026? - Flame Trench Extravaganza https://t.co/JZ9jdeZJTM",
+   "createdAt": "2026-12-23T23:20:29.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
