@@ -8506,9 +8506,9 @@
    "vehicle": "B25",
    "vehicleKind": "booster",
    "type": "move",
-   "status": "happening",
+   "status": "done",
    "place": "masseys",
-   "at": "2026-12-23T06:01:19.000Z",
+   "at": "2026-12-23T09:18:06.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -8564,6 +8564,24 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135666247316709695",
+     "postedAt": "2026-12-23T09:18:06.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135666247316709695",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaNpG3PaoAAK80D.jpg",
+       "width": 854,
+       "height": 492,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -8577,7 +8595,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-23T03:55:16.437Z",
-   "updatedAt": "2026-12-23T07:55:12.810Z",
+   "updatedAt": "2026-12-23T09:25:14.912Z",
    "versions": [
     {
      "changedAt": "2026-12-23T03:54:38.000Z",
@@ -8592,6 +8610,14 @@
      "post": "https://x.com/TrackingTheSB/status/2135616725693681874",
      "status": "happening",
      "at": "2026-12-23T06:01:19.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-23T09:18:06.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2135666247316709695",
+     "status": "done",
+     "at": "2026-12-23T09:18:06.000Z",
      "windowStart": null,
      "windowEnd": null
     }
