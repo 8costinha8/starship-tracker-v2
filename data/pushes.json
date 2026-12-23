@@ -1123,8 +1123,9 @@
    "body": "Ship 44 moves to the production site today",
    "link": "#/road/17/S44",
    "at": "2026-12-23T00:10:13.106Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T00:10:13.106Z"
   },
   {
    "eventId": "ev_yx0gyt",
@@ -1138,8 +1139,9 @@
    "body": "Ship 43 moves to the production site today",
    "link": "#/road/16/S43",
    "at": "2026-12-23T00:10:13.106Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T00:10:13.106Z"
   }
  ]
 }
