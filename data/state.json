@@ -5,7 +5,7 @@
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135619436266619008",
+ "sinceId": "2135643690748236014",
  "health": {
   "lastRun": "2026-12-23T07:40:19.088Z",
   "lastRunMs": 1152,
@@ -3274,8 +3274,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135619436266619008",
-  "Blobifie": "2135607296436903980",
+  "all": "2135642177321750973",
+  "Blobifie": "2135643690748236014",
   "elonmusk": "2135474433292898325"
  },
  "lastRecapDay": "2026-12-22",

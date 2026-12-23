@@ -8508,12 +8508,39 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "postedAt": "2026-12-23T07:42:28.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135641922136121344/img/hnfPJIZw9FD1lT-n.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135641922136121344/vid/avc1/1280x720/-zit1k_rNsocyMfk.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2135641922136121344/img/hnfPJIZw9FD1lT-n.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-23T07:42:28.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+    "width": 3840,
+    "height": 2160
+   },
    "photoLock": false,
    "createdAt": "2026-12-23T03:55:16.437Z",
-   "updatedAt": "2026-12-23T06:10:16.701Z",
+   "updatedAt": "2026-12-23T07:55:12.810Z",
    "versions": [
     {
      "changedAt": "2026-12-23T03:54:38.000Z",
@@ -8613,6 +8640,86 @@
      "status": "happening",
      "at": "2026-12-23T05:59:00.000Z",
      "windowStart": "2026-12-23T05:59:00.000Z",
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1r751oo",
+   "vehicle": "B25",
+   "vehicleKind": "booster",
+   "type": "cryo",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-12-23T07:42:28.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "postedAt": "2026-12-23T07:42:28.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T07:55:12.810Z",
+   "updatedAt": "2026-12-23T07:55:12.810Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-23T07:42:28.000Z",
+     "post": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "status": "planned",
+     "at": "2026-12-23T07:42:28.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_8qvohq",
+   "vehicle": "S43-2",
+   "vehicleKind": "ship",
+   "type": "move",
+   "status": "done",
+   "place": "production_site",
+   "at": "2026-12-23T07:42:28.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "postedAt": "2026-12-23T07:42:28.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T07:55:12.810Z",
+   "updatedAt": "2026-12-23T07:55:12.810Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-23T07:42:28.000Z",
+     "post": "https://x.com/RGVaerialphotos/status/2135642177321750973",
+     "status": "done",
+     "at": "2026-12-23T07:42:28.000Z",
+     "windowStart": null,
      "windowEnd": null
     }
    ]

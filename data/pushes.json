@@ -1206,6 +1206,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T06:10:16.701Z"
+  },
+  {
+   "eventId": "ev_8qvohq",
+   "news": "travel|S43-2|starbase_build",
+   "type": "move",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move",
+   "body": "Ship 43-2 arrived at the production site",
+   "link": "#/road//S43-2",
+   "at": "2026-12-23T07:55:12.810Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }
