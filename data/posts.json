@@ -24264,6 +24264,25 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2135780179980992920"
    }
+  },
+  {
+   "id": "2135788229072703788",
+   "url": "https://x.com/NASASpaceflight/status/2135788229072703788",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "NASA's Pegasus Barge is arriving at the KSC Turn Basin. SpaceX's You'll Thank Me Later is berthed at the side.\n\nhttps://t.co/2y8guyW0pi https://t.co/esHVDJxpzf",
+   "createdAt": "2026-12-23T17:22:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135788169987579904/img/3tC-oXt-zI1qKFx6.jpg",
+     "width": 1144,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135788169987579904/vid/avc1/1144x648/IDNLRGl4nP6dj7Zp.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
