@@ -24025,6 +24025,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135746674811089247",
+   "url": "https://x.com/FAANews/status/2135746674811089247",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "✈️Traffic Report: Strong storms are bringing heavy 🌧️ and high 🌬️across the central and southern US today. Flight delays from low ☁️ and gusty 🌬️ are possible at @fly2midway, @fly2ohare, @mspairport, @ATLairport, @CLTAirport, @iah, @phl_airport and in New York. https://t.co/IW4aqfiw6w\nThe system is moving eastward and will impact much of the country this week, with heavy ❄️ forecast in central and northern parts of the country. Check your flight status with your airline and get real-time airport updates at https://t.co/HuHHVn1YaE.",
+   "createdAt": "2026-12-23T14:37:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaOxlSQWQAAwEkQ.jpg",
+     "width": 680,
+     "height": 454,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
