@@ -23970,6 +23970,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135722300154511851",
+   "url": "https://x.com/FAANews/status/2135722300154511851",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "Santa is not the only one sending gifts this year! 🎅🎁 From digital radios to electronic flight strips, the FAA and @USDOT are gifting safety upgrades across our nation. See what’s on the nice list for America’s skies at https://t.co/v8RgUzNUOQ. https://t.co/wEr4JcJVrx",
+   "createdAt": "2026-12-23T13:00:50.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaOcHHHWUAAnqI5.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135722168512098304/vid/avc1/1280x720/DwABHBIa57FeDlca.mp4?tag=16"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
