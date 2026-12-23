@@ -1265,8 +1265,9 @@
    "body": "Ship 43 arrived at Mega Bay 2",
    "link": "#/road/16/S43",
    "at": "2026-12-23T10:10:13.668Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T10:10:13.668Z"
   }
  ]
 }
