@@ -23397,6 +23397,58 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135597001849139420",
+   "url": "https://x.com/Blobifie/status/2135597001849139420",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 has been disconnected from the SQD arm and has been lowered onto a transport stand! https://t.co/XeZtF2gDtN https://t.co/JaZR7AQw6u\n\n@Blobifie: Ship 43 has been lowered and the SQD has been connected! https://t.co/vM0uWytzMa https://t.co/6CLzSWDkIL",
+   "createdAt": "2026-12-23T04:42:57.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135596878930853888/img/yOcd4StKqi1Yom0I.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135596878930853888/vid/avc1/1280x720/WJS6tZXVqibeJxoz.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135473543492272522"
+   }
+  },
+  {
+   "id": "2135599085226979540",
+   "url": "https://x.com/CSI_Starbase/status/2135599085226979540",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@ArtmanMD Still salty about that huh? Here let me help you out....\n\n@ArtmanMD: @CSI_Starbase \"you listen carefully you can hear the entire planet breathing a sigh of relief.\"\n\nGFY",
+   "createdAt": "2026-12-23T04:51:14.000Z",
+   "inReplyToUserId": "280324737",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135599304660189627",
+   "url": "https://x.com/StarbaseInfos/status/2135599304660189627",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ CANCELLED · Starbase road delay\nPad to Production\nWas: Dec 22, 11:59 PM → Dec 23, 6:00 AM CT\nRemoved from the city's list before the window started.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/J1dfDXAgf2",
+   "createdAt": "2026-12-23T04:52:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaMsQChXMAA9PBh.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

@@ -7745,9 +7745,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "planned",
+   "status": "cancelled",
    "place": "highway_4",
-   "at": "2026-12-23T05:59:00.000Z",
+   "at": "2026-12-23T04:52:06.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -7806,18 +7806,44 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135599304660189627",
+     "postedAt": "2026-12-23T04:52:06.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135599304660189627",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaMsQChXMAA9PBh.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "cancelled"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T00:40:16.752Z",
-   "updatedAt": "2026-12-23T00:10:13.106Z",
+   "updatedAt": "2026-12-23T04:55:11.653Z",
    "versions": [
     {
      "changedAt": "2026-12-22T00:36:05.000Z",
      "post": "https://x.com/StarbaseInfos/status/2135172487470051460",
      "status": "planned",
      "at": "2026-12-23T05:59:00.000Z",
+     "windowStart": "2026-12-23T05:59:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-23T04:52:06.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2135599304660189627",
+     "status": "cancelled",
+     "at": "2026-12-23T04:52:06.000Z",
      "windowStart": "2026-12-23T05:59:00.000Z",
      "windowEnd": null
     }
@@ -8300,6 +8326,46 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1tl8mjg",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_1",
+   "at": "2026-12-23T04:42:57.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "task": "removed_from_mount"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135597001849139420",
+     "postedAt": "2026-12-23T04:42:57.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135473543492272522",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135596878930853888/img/yOcd4StKqi1Yom0I.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135596878930853888/vid/avc1/1280x720/WJS6tZXVqibeJxoz.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T04:55:11.653Z",
+   "updatedAt": "2026-12-23T04:55:11.653Z"
   }
  ]
 }

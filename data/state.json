@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T04:40:19.393Z",
+ "lastRunAt": "2026-12-23T04:55:11.653Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135595516289495303",
+ "sinceId": "2135599304660189627",
  "health": {
-  "lastRun": "2026-12-23T04:40:19.393Z",
-  "lastRunMs": 4285,
-  "lastSuccess": "2026-12-23T04:40:19.393Z",
+  "lastRun": "2026-12-23T04:55:11.653Z",
+  "lastRunMs": 10304,
+  "lastSuccess": "2026-12-23T04:55:11.653Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -372,6 +372,18 @@
    "authorId": "108167190",
    "text": "@ArtmanMD Huh?\n\n@ArtmanMD: @CSI_Starbase Yes but... the earth is healing because the democrats are taking over.  GFY",
    "createdAt": "2026-12-23T02:50:07.000Z",
+   "inReplyToUserId": "280324737",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135599085226979540",
+   "url": "https://x.com/CSI_Starbase/status/2135599085226979540",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@ArtmanMD Still salty about that huh? Here let me help you out....\n\n@ArtmanMD: @CSI_Starbase \"you listen carefully you can hear the entire planet breathing a sigh of relief.\"\n\nGFY",
+   "createdAt": "2026-12-23T04:51:14.000Z",
    "inReplyToUserId": "280324737",
    "media": [],
    "quoted": null,
@@ -3250,8 +3262,8 @@
   ]
  },
  "sinceIds": {
-  "all": "2135588983036129761",
-  "Blobifie": "2135595516289495303",
+  "all": "2135599304660189627",
+  "Blobifie": "2135597001849139420",
   "elonmusk": "2135474433292898325"
  },
  "lastRecapDay": "2026-12-22",
