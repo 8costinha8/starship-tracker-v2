@@ -110,23 +110,32 @@
     ]
   },
   "flightStory": {
-    "_about": "Flight log photo story (Bernardo, 19 Dec 2026). Eight slots per flown flight, in this order, shown in the flight's existing photo carousel. Only new X photos: any source with a photoRank can fill a slot, lower rank wins (SpaceX 1 replaces any lower-ranked photo), equal rank goes to the larger landscape photo, and a tie keeps the photo in place. A slot with no photo stays an empty box, never a standard photo. A photo reaches a slot only through an event it shows (photoOfThis) that matches the slot, posted between beforeHours before liftoff and openHours after it; after that the story is frozen. enabled: false switches the checker step and the strip off together. Built by src/core/story.mjs into data/flights-auto.json > stories.",
+    "_about": "Flight log photo story (Bernardo, 19 Dec 2026). Eight slots per flown flight, in this order, shown in the flight's existing photo carousel. Only new X photos: any source with a photoRank can fill a slot, lower rank wins (SpaceX 1 replaces any lower-ranked photo), equal rank goes to a photo over a video frame, then to the larger landscape photo, and a tie keeps the photo in place. A slot with no photo stays an empty box, never a standard photo. A photo reaches a slot only through an event it shows (photoOfThis) that matches the slot, posted between beforeHours before liftoff and openHours after it; after that the story is frozen. enabled: false switches the checker step and the strip off together. Built by src/core/story.mjs into data/flights-auto.json > stories.",
     "enabled": true,
     "fromFlight": 16,
     "photoRanks": [1, 2, 3, 4],
     "openHours": 72,
     "momentTypes": ["launch", "flight_event"],
     "_momentTypes": "22 Dec: posts tell these moments while they happen, so a 'happening' event fills its slot too. Before, only 'done' counted, and Flight 16's liftoff, hot staging and reentry stayed empty. A landing still needs 'done'.",
+    "_picks": "Photos Bernardo picked for a flight's story (23 Dec 2026): flight > slot > the post's id and which of its photos (1 = first). A pick is final: no rule replaces it, and it goes in even after the story is frozen. The post must be in data/posts.json when the checker first applies it.",
+    "picks": {
+      "16": {
+        "rollout": { "post": "2134363928826159404", "photo": 8 },
+        "climbing": { "post": "2135169835537469642", "photo": 2 },
+        "ship_in_space": { "post": "2135127636913377552", "photo": 1 },
+        "landing": { "post": "2135462114399494413", "photo": 1 }
+      }
+    },
     "_words": "22 Dec: a post by an account with photoRank 1 (SpaceX), from liftoff on, that names the moment in its own words (words) fills the slot even when the AI read nothing in it or filed it as a recap: SpaceX's five photos of Booster 23's launch and catch were left out. At equal rank it goes before a photo that only came through an event, and photos of one post keep their order.",
     "slots": [
       { "id": "rollout", "label": "Rollout", "beforeHours": 240, "match": [{ "type": "to_pad" }] },
       { "id": "liftoff", "words": "^\\W*liftoff\\b", "label": "Liftoff", "match": [{ "type": "launch" }] },
       { "id": "climbing", "label": "Climbing", "match": [{ "type": "flight_event", "phase": "ascent" }] },
       { "id": "hot_staging", "words": "\\bhot[- ]stag", "label": "Hot staging", "match": [{ "type": "flight_event", "phase": "hot_staging" }] },
-      { "id": "booster_return", "words": "\\b(?:super heavy|booster(?: \\d+)?)\\b[^.!?\\n]*\\bcaught\\b|\\bcatches (?:super heavy|(?:the )?booster)\\b", "label": "Booster return", "match": [{ "type": "flight_event", "phase": "booster_boostback" }, { "type": "landing", "vehicleKind": "booster" }] },
+      { "id": "booster_return", "words": "\\b(?:super heavy|booster(?: \\d+)?)\\b[^.!?\\n]*\\bcaught\\b|\\b(?:catches|catching) (?:the )?(?:super heavy|booster)\\b|\\b(?:super heavy|booster(?: \\d+)?)\\b returning\\b[^.!?\\n]*\\bcatch\\b", "label": "Booster return", "match": [{ "type": "flight_event", "phase": "booster_boostback" }, { "type": "landing", "vehicleKind": "booster" }] },
       { "id": "ship_in_space", "words": "\\b(?:orbiting earth|in orbit|from orbit)\\b", "label": "Ship in space", "match": [{ "type": "flight_event", "phase": "ship_orbit" }, { "type": "flight_event", "phase": "payload_deploy" }] },
       { "id": "reentry", "words": "\\bre-?entering\\b", "label": "Reentry", "match": [{ "type": "flight_event", "phase": "reentry" }] },
-      { "id": "landing", "words": "\\bcatches starship\\b|\\bstarship\\b[^.!?\\n]*\\bcaught\\b", "label": "Landing", "match": [{ "type": "landing", "vehicleKind": "ship" }] }
+      { "id": "landing", "words": "\\b(?:catches|catching) starship\\b|\\bstarship\\b[^.!?\\n]*\\bcaught\\b|\\bstarship(?: \\d+)? landing burn\\b", "label": "Landing", "match": [{ "type": "landing", "vehicleKind": "ship" }] }
     ]
   },
   "versions": {
