@@ -52,18 +52,10 @@
      },
      {
       "milestone": "pad",
-      "vehicle": "Ship 43",
+      "vehicle": "Full stack",
       "lines": [
-       "Rolled out to Pad 2",
-       "Completed 19 Dec"
-      ]
-     },
-     {
-      "milestone": "pad",
-      "vehicle": "Booster 23",
-      "lines": [
-       "Rolled out to Pad 2",
-       "Completed 18 Dec"
+       "Ship 43 on Booster 23",
+       "Stacked 19 Dec"
       ]
      },
      {
