@@ -8582,6 +8582,42 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135676334085124509",
+     "postedAt": "2026-12-23T09:58:11.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135676334085124509",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135675771175763968/img/bDKDVpvzT85cJNNk.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135675771175763968/vid/avc1/1280x720/4Kg6A4fRgpInVkGR.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135678096737222879",
+     "postedAt": "2026-12-23T10:05:11.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135678096737222879",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135677860048236544/img/wH3rwE6LaMNHGtyv.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135677860048236544/vid/avc1/1280x720/bh0d8vvsyeHwU-ya.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -8595,7 +8631,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-23T03:55:16.437Z",
-   "updatedAt": "2026-12-23T09:25:14.912Z",
+   "updatedAt": "2026-12-23T10:10:13.668Z",
    "versions": [
     {
      "changedAt": "2026-12-23T03:54:38.000Z",
@@ -8730,12 +8766,23 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "planned"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135676334085124509",
+     "postedAt": "2026-12-23T09:58:11.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135676334085124509",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-23T07:55:12.810Z",
-   "updatedAt": "2026-12-23T07:55:12.810Z",
+   "updatedAt": "2026-12-23T10:10:13.668Z",
    "versions": [
     {
      "changedAt": "2026-12-23T07:42:28.000Z",
@@ -8792,14 +8839,12 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "move",
-   "status": "happening",
-   "place": "production_site",
-   "at": "2026-12-23T08:19:49.000Z",
+   "status": "done",
+   "place": "mega_bay_2",
+   "at": "2026-12-23T09:55:47.000Z",
    "atPrecision": "minute",
    "flight": 16,
-   "detail": {
-    "from": "mega_bay_2"
-   },
+   "detail": {},
    "certainty": "reported",
    "sources": [
     {
@@ -8820,18 +8865,45 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135675730034123067",
+     "postedAt": "2026-12-23T09:55:47.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135675730034123067",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135675385320718336/img/ix2FqcHpnKEMdtPE.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135675385320718336/vid/avc1/1280x720/pixv2mSHbxn9gdz4.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-23T08:25:17.383Z",
-   "updatedAt": "2026-12-23T08:25:17.383Z",
+   "updatedAt": "2026-12-23T10:10:13.668Z",
    "versions": [
     {
      "changedAt": "2026-12-23T08:19:49.000Z",
      "post": "https://x.com/Blobifie/status/2135651577365164354",
      "status": "happening",
      "at": "2026-12-23T08:19:49.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-23T09:55:47.000Z",
+     "post": "https://x.com/VickiCocks15/status/2135675730034123067",
+     "status": "done",
+     "at": "2026-12-23T09:55:47.000Z",
      "windowStart": null,
      "windowEnd": null
     }
