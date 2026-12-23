@@ -23277,6 +23277,37 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135571757767737749",
+   "url": "https://x.com/efraser77/status/2135571757767737749",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@TheAstroN8 That is an amazing tryptich bro. If you sell that I will buy it.\n\n@TheAstroN8: Three. For. Three. SpaceX launched and recovered an entire launch vehicle, a feat which has never been achieved in human history, paving the way for rapid reuse in 2027. Incredibly thankful to have been a part of telling this story! 🚀 https://t.co/RxYIO3dmE7",
+   "createdAt": "2026-12-23T03:02:38.000Z",
+   "inReplyToUserId": "786650911967883266",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135573199718867123",
+   "url": "https://x.com/NASASpaceflight/status/2135573199718867123",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 is being lowered on Pad 2 following its triumphant return. \n\nhttps://t.co/HSumkyMfYU https://t.co/h3orbuLyT8",
+   "createdAt": "2026-12-23T03:08:22.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135573147239825408/img/5SVp0PWwm45fc14X.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135573147239825408/vid/avc1/1168x648/YcE6NPbxNBpkw3Yd.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

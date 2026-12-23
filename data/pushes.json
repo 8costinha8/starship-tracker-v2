@@ -1142,6 +1142,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T00:10:13.106Z"
+  },
+  {
+   "eventId": "ev_yx0gyt",
+   "news": "travel|S43|starbase_pads",
+   "type": "move",
+   "flight": 16,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Ship 43 is on the move to Pad 2",
+   "link": "#/road/16/S43",
+   "at": "2026-12-23T03:10:38.407Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }
