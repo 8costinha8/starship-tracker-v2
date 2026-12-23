@@ -2,7 +2,8 @@
 // Rules live in config/cards.json > flightStory. No AI looks at images: a photo reaches a slot through the event
 // it was attached to (draft.photoOfThis), the slot's match list (event type, phase, vehicle kind) and its time window.
 // - any ranked source can fill a slot; lower photoRank wins, so SpaceX (1) replaces any lower-ranked photo;
-// - equal rank: the cleaner photo, read as the larger landscape image (more pixels); a tie keeps the photo in place;
+// - equal rank: a photo beats a video frame, then the cleaner one, read as the larger landscape image (more pixels); a tie keeps the photo in place;
+// - a photo Bernardo picked (flightStory.picks) is final: no rule replaces it, and it goes in even after the story is frozen;
 // - a slot with no photo stays empty (never a standard photo); a photo already in a slot is never removed;
 // - slots change only until openHours after liftoff, then the story is frozen.
 import { photoCandidates } from "./photos.mjs";
@@ -13,6 +14,7 @@ import { creditOf } from "./sources.mjs";
 
 const H = 3600000;
 const pixels = (p) => (p.width && p.height ? p.width * p.height : 0);
+const isStill = (p) => !/video_thumb\//.test(p.url || ""); // X's thumbnail of a video, shown as a frame of it
 
 /** Does this event belong to the slot? match: [{ type, phase?, vehicleKind? }]. */
 export function eventFitsSlot(ev, slot) {
@@ -42,33 +44,49 @@ function slotCandidate(events, posts, slot, lift, conf, cfg, used) {
   const told = (ev) => ev.status === "done" || (ev.status === "happening" && (conf.momentTypes || []).includes(ev.type));
   const open = (c, start) => { const t = Date.parse(c.postedAt); return ranks.includes(c.rank) && t >= start && t <= to && !used.has(c.url); };
   const all = [...saidCandidates(posts, slot, cfg).filter((c) => open(c, lift)), ...events.filter((ev) => eventFitsSlot(ev, slot) && told(ev)).flatMap((ev) => photoCandidates(ev, cfg)).filter((c) => open(c, from))];
-  all.sort((a, b) => a.rank - b.rank || Boolean(b.said) - Boolean(a.said) || pixels(b) - pixels(a) || Date.parse(a.postedAt) - Date.parse(b.postedAt) || (a.creditUrl === b.creditUrl ? 0 : a.url < b.url ? -1 : 1));
+  all.sort((a, b) => a.rank - b.rank || Boolean(b.said) - Boolean(a.said) || isStill(b) - isStill(a) || pixels(b) - pixels(a) || Date.parse(a.postedAt) - Date.parse(b.postedAt) || (a.creditUrl === b.creditUrl ? 0 : a.url < b.url ? -1 : 1));
   return all[0] || null;
 }
 
-/** Keep the photo in place unless the new one has a lower rank, or at the same rank names the moment, or is as sure and has more pixels. */
+/** Keep the photo in place unless the new one has a lower rank, or at the same rank names the moment, or is as sure and is a photo instead of a video frame, or has more pixels. */
 export function betterStoryPhoto(cur, cand) {
   if (!cand) return cur || null;
   if (!cur) return cand;
   if (cand.url === cur.url) return cur;
   if (cand.rank < cur.rank) return cand;
   if (cand.rank === cur.rank && Boolean(cand.said) !== Boolean(cur.said)) return cand.said ? cand : cur;
+  if (cand.rank === cur.rank && isStill(cand) !== isStill(cur)) return isStill(cand) ? cand : cur;
   if (cand.rank === cur.rank && pixels(cand) > pixels(cur)) return cand;
   return cur;
 }
 
-/** posts: the stored posts (data/posts.json), for slot.words. One flight's story: { flight, liftoffAt, slots: [{ id, photo }] }. prev = the stored story (kept, only improved). */
+/** Bernardo's pick for a slot ({ post, photo: 1 = the post's first }), read from the stored post. Null when there is none, or the post is not stored. */
+function pickedPhoto(posts, pick, cfg) {
+  const p = pick && posts.find((x) => x.id === pick.post), m = p && (p.media || [])[pick.photo - 1];
+  if (!m) return null;
+  const { credit, creditUrl } = creditOf(p, cfg);
+  return { url: m.url, rank: (account(cfg, p.handle) || {}).photoRank, postedAt: p.createdAt, credit: credit || p.handle, creditUrl: creditUrl || p.url, width: m.width, height: m.height, picked: pick.post + "/" + pick.photo };
+}
+
+/** posts: the stored posts (data/posts.json), for slot.words and picks. One flight's story: { flight, liftoffAt, slots: [{ id, photo }] }. prev = the stored story (kept, only improved). */
 export function buildStory(events, flight, prev, cfg, now, posts = []) {
   const conf = cfg.cards.flightStory;
   const lift = liftoffAt(events, flight);
   if (!lift) return prev || null;
   const liftMs = Date.parse(lift);
-  if (prev && Date.parse(now) > liftMs + conf.openHours * H) return prev; // frozen: the flight is over
+  const picks = (conf.picks || {})[String(flight)] || {};
+  const before = Object.fromEntries(((prev && prev.slots) || []).map((s) => [s.id, s.photo || null]));
+  // A pick already in place stays, also once its post is no longer stored
+  const kept = (slot) => { const pick = picks[slot.id], cur = before[slot.id]; return pick && cur && cur.picked === pick.post + "/" + pick.photo ? cur : pickedPhoto(posts, pick, cfg); };
+  const picked = Object.fromEntries(conf.slots.map((slot) => [slot.id, kept(slot)]));
+  if (prev && Date.parse(now) > liftMs + conf.openHours * H) { // frozen: the flight is over, only picks still go in
+    return { ...prev, slots: prev.slots.map((s) => (picked[s.id] ? { ...s, photo: picked[s.id] } : s)) };
+  }
   const vehicles = vehiclesForFlight(events, flight).map((v) => v.id);
   const mine = events.filter((e) => e.flight === flight || (e.vehicle && vehicles.includes(e.vehicle)));
-  const before = Object.fromEntries(((prev && prev.slots) || []).map((s) => [s.id, s.photo || null]));
-  const used = new Set();
+  const used = new Set(Object.values(picked).filter(Boolean).map((p) => p.url));
   const slots = conf.slots.map((slot) => {
+    if (picked[slot.id]) return { id: slot.id, photo: picked[slot.id] };
     const cur = before[slot.id] || null;
     const photo = betterStoryPhoto(cur, slotCandidate(mine, posts, slot, liftMs, conf, cfg, used));
     if (photo) used.add(photo.url);

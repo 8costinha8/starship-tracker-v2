@@ -42,3 +42,32 @@ test("SpaceX's own words name the moment, even when the AI read nothing or filed
   assert.equal(story(launch, [{ ...posts[3], handle: "VickiCocks15" }]).landing, null, "only official accounts are read by their words");
   assert.equal(story(launch, [{ ...posts[0], createdAt: "2026-12-20T17:05:00Z" }]).liftoff, null, "nothing from before the flight");
 });
+
+test("SpaceX's photos posted the day after replace the webcast frames of both catches", () => {
+  const frame = (id) => pic("https://pbs.twimg.com/amplify_video_thumb/" + id + "/img/x.jpg");
+  const night = [post("2026-12-21T21:21:35Z", "Super Heavy has been caught by Mechazilla!", frame(1)), post("2026-12-22T19:46:57Z", "Mechazilla catches Starship!", frame(2))];
+  const later = [
+    post("2026-12-23T16:34:10Z", "Catching the Super Heavy booster on Starship Flight 16", frame(3)),
+    post("2026-12-23T16:36:18Z", "Super Heavy Booster 23 returning to the pad at Starbase for catch", pic("booster-photo", 2048, 1152, "photo")),
+    post("2026-12-23T16:50:50Z", "Starship 43 landing burn and catch on Flight 16", frame(4)),
+    post("2026-12-23T16:53:47Z", "Catching Starship 43 and completing the first full recovery of an orbital launch system", pic("ship-photo", 2048, 1365, "photo")),
+  ];
+  const now = "2026-12-23T18:00:00Z", open = { ...cfg, cards: { ...cfg.cards, flightStory: { ...cfg.cards.flightStory, picks: {} } } };
+  const first = core.buildStories(launch, [], {}, open, NOW, night), url = (st, id) => st["16"].slots.find((s) => s.id === id).photo.url;
+  const after = core.buildStories(launch, [], first, open, now, [...night, ...later]);
+  assert.deepEqual([url(after, "booster_return"), url(after, "landing")], ["booster-photo", "ship-photo"]);
+  assert.deepEqual(core.buildStories(launch, [], after, open, now, [...night, ...later]), after, "two refreshes are the same");
+});
+
+test("a photo Bernardo picked is final: over any rule, after the story froze, and once its post is gone", () => {
+  const posts = [post("2026-12-22T19:46:57Z", "Mechazilla catches Starship!", pic("auto", 4096, 2731, "photo")), { ...post("2026-12-23T16:53:47Z", "More views", pic("one"), pic("two")), id: "77" }];
+  const withPick = { ...cfg, cards: { ...cfg.cards, flightStory: { ...cfg.cards.flightStory, picks: { 16: { landing: { post: "77", photo: 2 } } } } } };
+  const without = { ...cfg, cards: { ...cfg.cards, flightStory: { ...cfg.cards.flightStory, picks: {} } } };
+  const landing = (st) => st["16"].slots.at(-1).photo.url, LATE = "2026-12-30T00:00:00Z";
+  assert.equal(landing(core.buildStories(launch, [], {}, withPick, NOW, posts)), "two");
+  const frozen = core.buildStories(launch, [], {}, without, NOW, posts);
+  assert.equal(landing(frozen), "auto");
+  const late = core.buildStories(launch, [], frozen, withPick, LATE, posts);
+  assert.equal(landing(late), "two");
+  assert.deepEqual(core.buildStories(launch, [], late, withPick, LATE, []), late);
+});
