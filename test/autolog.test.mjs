@@ -97,3 +97,12 @@ test("autolog: a card already filed with no pad gets it from its own record once
   assert.equal(known.flightsAuto.flights[0].log.pad, "pad_1");
   const once = JSON.stringify(d); archiveFlown(d, cfg, "2026-12-23T12:05:00Z"); assert.equal(JSON.stringify(d), once, "two refreshes, same output");
 });
+
+test("autolog: a Road filed with a pad box per vehicle is rebuilt once with the single Full stack box", async () => {
+  const { archiveFlown } = await import("../src/checker/archive.mjs");
+  const box = (vehicle) => ({ milestone: "pad", vehicle, lines: ["Rolled out to Pad 2", "Completed 19 Dec"] });
+  const d = { events: [], state: {}, archive: { "flight-16.json": { flight: 16, events: night() } }, flightsAuto: { flights: [{ flight: 16, log: { pad: "pad_2" }, road: { done: ["pad"], total: 5, boxes: [box("Ship 43"), box("Booster 23")] } }] } };
+  archiveFlown(d, cfg, "2026-12-23T12:00:00Z");
+  assert.deepEqual(d.flightsAuto.flights[0].road.boxes.filter((b) => b.milestone === "pad").map((b) => b.vehicle), ["Full stack"]);
+  const once = JSON.stringify(d); archiveFlown(d, cfg, "2026-12-23T12:05:00Z"); assert.equal(JSON.stringify(d), once, "two refreshes, same output");
+});

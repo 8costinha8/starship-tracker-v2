@@ -24,8 +24,10 @@ export function archiveFlown(d, cfg, now) {
   const done = [];
   // A card filed with no pad gets it from its own record; a known pad never changes
   for (const f of d.flightsAuto.flights) {
-    const kept = f.log && !f.log.pad && d.archive["flight-" + f.flight + ".json"];
-    if (kept) f.log.pad = logFacts(kept.events || [], f.flight, cfg, null).pad;
+    const kept = d.archive["flight-" + f.flight + ".json"];
+    if (kept && f.log && !f.log.pad) f.log.pad = logFacts(kept.events || [], f.flight, cfg, null).pad;
+    // A Road filed with a pad box per vehicle is rebuilt once with the single Full stack box
+    if (kept && f.road && f.road.boxes.filter((b) => b.milestone === "pad").length > 1) f.road = archivedRoad(kept.events || [], f.flight, cfg);
   }
   for (const l of launches) {
     if (d.flightsAuto.flights.some((f) => f.flight === l.flight)) continue;

@@ -119,6 +119,7 @@ function subCards(events, active, m, flight, cfg, ll2 = null) {
 /**
  * The past card's Road for a launched flight, from its (archived) record: { done: [milestones], total, boxes: [{ milestone, vehicle, lines: [2] }] }.
  * Ships first, then boosters. A milestone with no record gets no box (never guessed). Launch date counts as done (the flight flew).
+ * Pad is one Full stack box, as on Flight 15's card, never a box per vehicle.
  */
 export function archivedRoad(events, flight, cfg) {
   const A = cfg.raw.steps.archivedRoad, dots = cfg.raw.steps.progressChip.dots;
@@ -127,7 +128,8 @@ export function archivedRoad(events, flight, cfg) {
   const done = [], boxes = [];
   for (const d of dots) {
     const m = d.milestone, [src, what] = d.from.split(":");
-    if (src === "steps") {
+    const stack = m === "pad" && fullStackBox(events, flight, vs, cfg, A);
+    if (stack) { boxes.push(stack); done.push(m); } else if (src === "steps") {
       let all = vs.length > 0;
       for (const v of vs) {
         const s = stepStates(events, v, cfg)[what];
@@ -144,6 +146,17 @@ export function archivedRoad(events, flight, cfg) {
     } else done.push(m);
   }
   return { done, total: dots.length, boxes };
+}
+
+/** 'Full stack: Ship 43 on Booster 23, Stacked 19 Dec'. No stacking on record: it still flew stacked, so 'Stacked by' the liftoff day. Null until both vehicles are known. */
+function fullStackBox(events, flight, vs, cfg, A) {
+  const ship = vs.find((v) => vehicleKind(v) === "ship"), booster = vs.find((v) => vehicleKind(v) === "booster");
+  if (!ship || !booster) return null;
+  const launch = events.filter((e) => e.type === "launch" && e.flight === flight && e.status === "done").sort(byTimeAsc)[0];
+  const stacked = stepStates(events, ship, cfg).stacked.events.filter((e) => e.status === "done" && (!launch || Date.parse(e.at) <= Date.parse(launch.at))).sort(byTimeDesc)[0];
+  if (!stacked && !launch) return null;
+  const when = stacked ? fill(A.when.stack, { date: shortDate(stacked.at) }) : fill(A.when.stackBy, { date: shortDate(launch.at) });
+  return { milestone: "pad", vehicle: A.pad.stackVehicle, lines: [fill(A.pad.stack, { ship: vehicleName(ship), booster: vehicleName(booster) }), when] };
 }
 
 function firstLine(m, evs, v, cfg, A) {

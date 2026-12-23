@@ -1400,7 +1400,7 @@
     }
   },
   "archivedRoad": {
-    "_about": "Past card's Road boxes built from the archived record (archivedRoad, from Flight 16 on). Two short lines per box; a milestone with no record gets no box. Ships first, then boosters, like Flight 15's card.",
+    "_about": "Past card's Road boxes built from the archived record (archivedRoad, from Flight 16 on). Two short lines per box; a milestone with no record gets no box. Ships first, then boosters, and one Full stack box for the pad, like Flight 15's card.",
     "cryo": {
       "one": "Cryo test",
       "many": "{n} rounds of Cryo tests",
@@ -1429,7 +1429,8 @@
     "when": {
       "done": "Completed {date}",
       "implied": "By {date}",
-      "stack": "Stacked {date}"
+      "stack": "Stacked {date}",
+      "stackBy": "Stacked by {date}"
     }
   },
   "updates": {
