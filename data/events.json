@@ -8344,7 +8344,7 @@
    "vehicleKind": "ship",
    "type": "move",
    "status": "done",
-   "place": "production_site",
+   "place": "mega_bay_2",
    "at": "2026-12-23T06:09:11.000Z",
    "atPrecision": "minute",
    "flight": 16,
@@ -8442,6 +8442,24 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135651577365164354",
+     "postedAt": "2026-12-23T08:19:49.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135607296436903980",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135651266454048768/img/Mkum11bTckqgUPyb.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135651266454048768/vid/avc1/1280x720/xiaF1Thlwnr-n9Mg.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -8455,7 +8473,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-23T03:55:16.437Z",
-   "updatedAt": "2026-12-23T06:10:16.701Z",
+   "updatedAt": "2026-12-23T08:25:17.383Z",
    "versions": [
     {
      "changedAt": "2026-12-23T03:54:38.000Z",
@@ -8738,6 +8756,56 @@
      "post": "https://x.com/RGVaerialphotos/status/2135642177321750973",
      "status": "done",
      "at": "2026-12-23T07:42:28.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_h1hhmm",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "move",
+   "status": "happening",
+   "place": "production_site",
+   "at": "2026-12-23T08:19:49.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "from": "mega_bay_2"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135651577365164354",
+     "postedAt": "2026-12-23T08:19:49.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135607296436903980",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135651266454048768/img/Mkum11bTckqgUPyb.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135651266454048768/vid/avc1/1280x720/xiaF1Thlwnr-n9Mg.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T08:25:17.383Z",
+   "updatedAt": "2026-12-23T08:25:17.383Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-23T08:19:49.000Z",
+     "post": "https://x.com/Blobifie/status/2135651577365164354",
+     "status": "happening",
+     "at": "2026-12-23T08:19:49.000Z",
      "windowStart": null,
      "windowEnd": null
     }

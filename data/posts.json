@@ -23844,6 +23844,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135651577365164354",
+   "url": "https://x.com/Blobifie/status/2135651577365164354",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Ship 43 has arrived at the build site and has returned to Megabay 2!!\n\nElon musk has hinted towards this ship being refurbished and reflown on a future flight!! https://t.co/hcuClRHrdB https://t.co/2DDnXscPV7\n\n@Blobifie: And Ship 43 is now heading back to the build site!! https://t.co/fV2A4QVSBU https://t.co/L8S4DJT1mW",
+   "createdAt": "2026-12-23T08:19:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135651266454048768/img/Mkum11bTckqgUPyb.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135651266454048768/vid/avc1/1280x720/xiaF1Thlwnr-n9Mg.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135607296436903980"
+   }
   }
  ]
 }
