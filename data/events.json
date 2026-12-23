@@ -7745,9 +7745,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "cancelled",
+   "status": "planned",
    "place": "highway_4",
-   "at": "2026-12-23T04:52:06.000Z",
+   "at": "2026-12-23T05:59:00.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -7824,12 +7824,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "cancelled"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2135605844762894742",
+     "postedAt": "2026-12-23T05:18:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2135605844762894742",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaMyMuoXMAElURa.png",
+       "width": 1200,
+       "height": 675,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T00:40:16.752Z",
-   "updatedAt": "2026-12-23T04:55:11.653Z",
+   "updatedAt": "2026-12-23T05:25:16.402Z",
    "versions": [
     {
      "changedAt": "2026-12-22T00:36:05.000Z",
@@ -7844,6 +7862,14 @@
      "post": "https://x.com/StarbaseInfos/status/2135599304660189627",
      "status": "cancelled",
      "at": "2026-12-23T04:52:06.000Z",
+     "windowStart": "2026-12-23T05:59:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-23T05:18:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2135605844762894742",
+     "status": "planned",
+     "at": "2026-12-23T05:59:00.000Z",
      "windowStart": "2026-12-23T05:59:00.000Z",
      "windowEnd": null
     }
@@ -8252,10 +8278,10 @@
    "vehicle": "S43",
    "vehicleKind": "ship",
    "type": "move",
-   "status": "planned",
+   "status": "happening",
    "place": "production_site",
-   "at": "2026-12-23T03:54:38.000Z",
-   "atPrecision": "hour",
+   "at": "2026-12-23T05:20:48.000Z",
+   "atPrecision": "minute",
    "flight": 16,
    "detail": {},
    "certainty": "reported",
@@ -8270,18 +8296,68 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2135606529105506809",
+     "postedAt": "2026-12-23T05:20:48.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2135606529105506809",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaMywUqWIAA3hG8.jpg",
+       "width": 724,
+       "height": 982,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135607296436903980",
+     "postedAt": "2026-12-23T05:23:51.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2135597001849139420",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaMzcmdbUAAVMBJ.jpg",
+       "width": 1349,
+       "height": 759,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaMzdXQa8AAWR7p.jpg",
+       "width": 1349,
+       "height": 759,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-23T03:55:16.437Z",
-   "updatedAt": "2026-12-23T03:55:16.437Z",
+   "updatedAt": "2026-12-23T05:25:16.402Z",
    "versions": [
     {
      "changedAt": "2026-12-23T03:54:38.000Z",
      "post": "https://x.com/efraser77/status/2135584842314293276",
      "status": "planned",
      "at": "2026-12-23T03:54:38.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-23T05:20:48.000Z",
+     "post": "https://x.com/TrackingTheSB/status/2135606529105506809",
+     "status": "happening",
+     "at": "2026-12-23T05:20:48.000Z",
      "windowStart": null,
      "windowEnd": null
     }

@@ -23461,6 +23461,134 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135605598976909715",
+   "url": "https://x.com/Blobifie/status/2135605598976909715",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "After seeing this launch be \"NET Next Month\" for the past 2 years its nice that we FINALLY get to see NASA's LOXsat fly!! https://t.co/rb94EUr9Fn",
+   "createdAt": "2026-12-23T05:17:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaMx49tbsAAGH76.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaMx6Cxa4AAURNH.jpg",
+     "width": 1979,
+     "height": 1113,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135605617054433522",
+   "url": "https://x.com/NASASpaceflight/status/2135605617054433522",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "LAUNCH! Rocket Lab Electron with LOXSAT 1 from LC-1B. A technology demonstration satellite that will test a series of cryogenic fluid management technologies in space. https://t.co/aBuIhYd6sV https://t.co/XwS3KilAnq\n\n@RocketLab: We're LIVE for our 104th launch: \"LOX'd And Loaded\" for @eta_space and @NASA_Marshall https://t.co/lxGi3I86Ez",
+   "createdAt": "2026-12-23T05:17:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135605588281143296/img/Ah2-e-iJWkknb3V3.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135605588281143296/vid/avc1/1168x648/6I6RsU-zRaoiyQip.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "RocketLab",
+    "url": "https://x.com/RocketLab/status/2135600119919816866"
+   }
+  },
+  {
+   "id": "2135605844762894742",
+   "url": "https://x.com/StarbaseInfos/status/2135605844762894742",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nPad to Production\n🕒 Dec 22, 11:59 PM → Dec 23, 6:00 AM CT\n🌐 Dec 23, 05:59 → 12:00 UTC\n⏳ Starts in 40 min\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/5V6siPoYTc",
+   "createdAt": "2026-12-23T05:18:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaMyMuoXMAElURa.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135606211961925941",
+   "url": "https://x.com/NASASpaceflight/status/2135606211961925941",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Staging 1-2. https://t.co/Ry2JadS3Au",
+   "createdAt": "2026-12-23T05:19:33.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135606179782909952/img/2GI9APHD_Hq-6AvM.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135606179782909952/vid/avc1/1168x648/xRmjRSdRGROyVkgp.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135606529105506809",
+   "url": "https://x.com/TrackingTheSB/status/2135606529105506809",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 has entered Highway 4 and is rolling towards the Production Site.\n\nFollow Our Journey: https://t.co/UqJI1NPL4M\n\n📸NSF | Starbase Live | https://t.co/PX4wBcoGos\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/0GikRdHRXZ",
+   "createdAt": "2026-12-23T05:20:48.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaMywUqWIAA3hG8.jpg",
+     "width": 724,
+     "height": 982,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135607296436903980",
+   "url": "https://x.com/Blobifie/status/2135607296436903980",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "And Ship 43 is now heading back to the build site!! https://t.co/fV2A4QVSBU https://t.co/L8S4DJT1mW\n\n@Blobifie: Ship 43 has been disconnected from the SQD arm and has been lowered onto a transport stand! https://t.co/XeZtF2gDtN https://t.co/JaZR7AQw6u",
+   "createdAt": "2026-12-23T05:23:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaMzcmdbUAAVMBJ.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaMzdXQa8AAWR7p.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135597001849139420"
+   }
   }
  ]
 }
