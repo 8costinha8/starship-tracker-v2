@@ -1110,6 +1110,36 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-22T20:00:14.319Z"
+  },
+  {
+   "eventId": "ev_2wkjxi",
+   "news": "travel|S44|starbase_build",
+   "type": "move",
+   "flight": 17,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 17",
+   "body": "Ship 44 moves to the production site today",
+   "link": "#/road/17/S44",
+   "at": "2026-12-23T00:10:13.106Z",
+   "sent": false,
+   "note": "recorded"
+  },
+  {
+   "eventId": "ev_yx0gyt",
+   "news": "travel|S43|starbase_build",
+   "type": "move",
+   "flight": 16,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move · Flight 16",
+   "body": "Ship 43 moves to the production site today",
+   "link": "#/road/16/S43",
+   "at": "2026-12-23T00:10:13.106Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }

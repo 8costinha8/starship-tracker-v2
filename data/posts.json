@@ -23143,6 +23143,56 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135525313517924834",
+   "url": "https://x.com/StarbaseInfos/status/2135525313517924834",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nPad to Production\n🕒 Dec 22, 11:59 PM → Dec 23, 6:00 AM CT\n🌐 Dec 23, 05:59 → 12:00 UTC\n⏳ Starts in 6h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/qACmiJJLkM",
+   "createdAt": "2026-12-22T23:58:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaLo9L9W4AAa1jl.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135526655451930733",
+   "url": "https://x.com/VickiCocks15/status/2135526655451930733",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Ship due to head back to the barn sometime between 23:59 and 06:00... https://t.co/hxhDz97rMN",
+   "createdAt": "2026-12-23T00:03:25.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaLqBcmWsAAmkHD.png",
+     "width": 530,
+     "height": 202,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135526918892273664",
+   "url": "https://x.com/efraser77/status/2135526918892273664",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Ship 42 got a hero's welcome daytime parade back to Production. \n\nShip 43 will return to prod under cover of night.\n\nWhen it does, @NASASpaceflight will be live.\n\nhttps://t.co/U5mmqMAp4x https://t.co/AyJ28Pa4fb\n\n@SpaceNotices: A road delay for Ship 43's rollback to the production site between 23:59 and 06:00 CT tonight has been published following the second Starship upper stage catch\n\nhttps://t.co/uhw2aLcNO0 https://t.co/WWX7eWTaBP",
+   "createdAt": "2026-12-23T00:04:28.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceNotices",
+    "url": "https://x.com/SpaceNotices/status/2135525721372037234"
+   }
   }
  ]
 }
