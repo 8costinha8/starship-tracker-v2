@@ -30422,6 +30422,76 @@
    "v": 1,
    "at": "2026-12-23T05:40:38.103Z",
    "drafts": []
+  },
+  "2135612396890689741": {
+   "v": 1,
+   "at": "2026-12-23T05:55:12.914Z",
+   "drafts": [
+    {
+     "post": "2135612396890689741",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "cancelled",
+     "place": "masseys",
+     "from": "production_site",
+     "at": "2026-12-23T05:44:07.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135613742679253348": {
+   "v": 1,
+   "at": "2026-12-23T05:55:12.914Z",
+   "drafts": [
+    {
+     "post": "2135613742679253348",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "unknown",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-23T05:49:28.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

@@ -23622,6 +23622,43 @@
     "handle": "NASASpaceflight",
     "url": "https://x.com/NASASpaceflight/status/2135608224124383345"
    }
+  },
+  {
+   "id": "2135612396890689741",
+   "url": "https://x.com/StarbaseInfos/status/2135612396890689741",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "❌ CANCELLED · Starbase road delay\nProduction to Masseys\nWas: Dec 22, 11:59 PM → Dec 23, 4:00 AM CT\nRemoved from the city's list before the window started.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/kS8H5K9iGc",
+   "createdAt": "2026-12-23T05:44:07.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaM4KHGXsAAgLO5.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135613742679253348",
+   "url": "https://x.com/NASASpaceflight/status/2135613742679253348",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Ship 43 TPS scan:\n\nhttps://t.co/HSumkyMfYU https://t.co/BbJO8WKfaq",
+   "createdAt": "2026-12-23T05:49:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135613434930565120/img/is248MLnfWdz12nu.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135613434930565120/vid/avc1/1168x648/SK1tgbqoL8PZFCG5.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
