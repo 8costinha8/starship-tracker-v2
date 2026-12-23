@@ -8095,12 +8095,31 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2135584842314293276",
+     "postedAt": "2026-12-23T03:54:38.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2135584842314293276",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135584377925259264/img/DZbjShm2z3ouNnfN.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135584377925259264/vid/avc1/1280x720/0yPOzyGhjIHMq95j.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-23T01:55:14.073Z",
-   "updatedAt": "2026-12-23T01:55:14.073Z",
+   "updatedAt": "2026-12-23T03:55:16.437Z",
    "round": 1
   },
   {
@@ -8197,6 +8216,86 @@
      "post": "https://x.com/NASASpaceflight/status/2135573199718867123",
      "status": "happening",
      "at": "2026-12-23T03:08:22.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_xw2qw7",
+   "vehicle": "S43",
+   "vehicleKind": "ship",
+   "type": "move",
+   "status": "planned",
+   "place": "production_site",
+   "at": "2026-12-23T03:54:38.000Z",
+   "atPrecision": "hour",
+   "flight": 16,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2135584842314293276",
+     "postedAt": "2026-12-23T03:54:38.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2135584842314293276",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T03:55:16.437Z",
+   "updatedAt": "2026-12-23T03:55:16.437Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-23T03:54:38.000Z",
+     "post": "https://x.com/efraser77/status/2135584842314293276",
+     "status": "planned",
+     "at": "2026-12-23T03:54:38.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
+  },
+  {
+   "id": "ev_1w0hsuw",
+   "vehicle": "B25",
+   "vehicleKind": "booster",
+   "type": "move",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-12-23T03:54:38.000Z",
+   "atPrecision": "hour",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2135584842314293276",
+     "postedAt": "2026-12-23T03:54:38.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2135584842314293276",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "planned"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T03:55:16.437Z",
+   "updatedAt": "2026-12-23T03:55:16.437Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-23T03:54:38.000Z",
+     "post": "https://x.com/efraser77/status/2135584842314293276",
+     "status": "planned",
+     "at": "2026-12-23T03:54:38.000Z",
      "windowStart": null,
      "windowEnd": null
     }
