@@ -1297,8 +1297,9 @@
    "body": "Ship 43: Caught by the tower",
    "link": "#/road/16/S43",
    "at": "2026-12-23T16:55:15.834Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T16:55:15.834Z"
   }
  ]
 }
