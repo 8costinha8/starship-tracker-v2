@@ -8300,6 +8300,16 @@
      "factTier": "confirmed",
      "photoRank": 1,
      "status": "done"
+    },
+    {
+     "handle": "NASASpaceflight",
+     "url": "https://x.com/NASASpaceflight/status/2135782961131716887",
+     "postedAt": "2026-12-23T17:01:53.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135780179980992920",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": {
@@ -8313,7 +8323,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-23T01:55:14.073Z",
-   "updatedAt": "2026-12-23T16:55:15.834Z",
+   "updatedAt": "2026-12-23T17:10:17.551Z",
    "round": 1
   },
   {
