@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T04:55:11.653Z",
+ "lastRunAt": "2026-12-23T05:10:13.203Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135599304660189627",
+ "sinceId": "2135602913674248301",
  "health": {
-  "lastRun": "2026-12-23T04:55:11.653Z",
-  "lastRunMs": 10304,
-  "lastSuccess": "2026-12-23T04:55:11.653Z",
+  "lastRun": "2026-12-23T05:10:13.203Z",
+  "lastRunMs": 1232,
+  "lastSuccess": "2026-12-23T05:10:13.203Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-23T04:40:19.393Z",
+  "fetchedAt": "2026-12-23T05:10:13.203Z",
   "launches": [
    {
     "flight": 17,
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-23T04:25:16.486Z",
+  "fetchedAt": "2026-12-23T05:10:13.203Z",
   "articles": [
    {
     "id": 41547,
@@ -385,6 +385,18 @@
    "text": "@ArtmanMD Still salty about that huh? Here let me help you out....\n\n@ArtmanMD: @CSI_Starbase \"you listen carefully you can hear the entire planet breathing a sigh of relief.\"\n\nGFY",
    "createdAt": "2026-12-23T04:51:14.000Z",
    "inReplyToUserId": "280324737",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135602913674248301",
+   "url": "https://x.com/TrackingTheSB/status/2135602913674248301",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "@david_e_lang @NASASpaceflight 1,000.\n\n@david_e_lang: @TrackingTheSB @NASASpaceflight minor quibble, 1000 miles or 100 miles? I can easily believe 100 miles, but 1000 seems a stretch.",
+   "createdAt": "2026-12-23T05:06:26.000Z",
+   "inReplyToUserId": "1604709034262597632",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3262,7 +3274,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135599304660189627",
+  "all": "2135602913674248301",
   "Blobifie": "2135597001849139420",
   "elonmusk": "2135474433292898325"
  },
