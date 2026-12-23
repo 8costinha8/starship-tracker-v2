@@ -24283,6 +24283,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135805341401329983",
+   "url": "https://x.com/elonmusk/status/2135805341401329983",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Just three Starship early production flights, carrying about half standard load, exceeded payload to orbit of all other rockets, apart from Falcon https://t.co/6uofRaDQ9f\n\n@ApoStructura: With only 3 launches Starship has already launched more mass to orbit than his year than any other rocket (except Falcon 9) https://t.co/UL5JruzFuY",
+   "createdAt": "2026-12-23T18:30:49.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "ApoStructura",
+    "url": "https://x.com/ApoStructura/status/2135783084335448267"
+   }
   }
  ]
 }
