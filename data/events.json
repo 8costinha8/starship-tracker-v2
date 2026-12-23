@@ -9107,6 +9107,87 @@
    "createdAt": "2026-12-23T16:40:15.145Z",
    "updatedAt": "2026-12-23T16:40:15.145Z",
    "round": 1
+  },
+  {
+   "id": "ev_x4m0ft",
+   "vehicle": "B26",
+   "vehicleKind": "booster",
+   "type": "test_article",
+   "status": "done",
+   "place": "mega_bay_1",
+   "at": "2026-12-23T18:43:42.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "from": "production_site"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135808585632293134",
+     "postedAt": "2026-12-23T18:43:42.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135808585632293134",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135808360167387137/img/cVj91hWD8hjCKeWQ.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135808360167387137/vid/avc1/1280x720/NpyEvFnzCwMURvEN.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T18:55:37.895Z",
+   "updatedAt": "2026-12-23T18:55:37.895Z"
+  },
+  {
+   "id": "ev_w43dcp",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "done",
+   "place": "pad_1",
+   "at": "2026-12-23T18:44:31.000Z",
+   "atPrecision": "day",
+   "flight": null,
+   "detail": {
+    "task": "deluge_test",
+    "what": "Deluge Apex Manifold delivered"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135808787982451171",
+     "postedAt": "2026-12-23T18:44:31.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135808787982451171",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135808630360342530/img/02FWIhl4qDXIa7JX.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135808630360342530/vid/avc1/1280x720/99D1YcHmF556fEMV.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T18:55:37.895Z",
+   "updatedAt": "2026-12-23T18:55:37.895Z"
   }
  ]
 }

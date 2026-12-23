@@ -24297,6 +24297,44 @@
     "handle": "ApoStructura",
     "url": "https://x.com/ApoStructura/status/2135783084335448267"
    }
+  },
+  {
+   "id": "2135808585632293134",
+   "url": "https://x.com/VickiCocks15/status/2135808585632293134",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The LOX landing tank for Booster 26 has been moved from Starfactory...presumably straight (?) into MB-1.\n@LabPadre https://t.co/IOBN5vnTTD",
+   "createdAt": "2026-12-23T18:43:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135808360167387137/img/cVj91hWD8hjCKeWQ.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135808360167387137/vid/avc1/1280x720/NpyEvFnzCwMURvEN.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135808787982451171",
+   "url": "https://x.com/VickiCocks15/status/2135808787982451171",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The Deluge Apex Manifold for Pad-1 has been delivered to the LC this morning.\n@LabPadre https://t.co/wrbcBK5seT",
+   "createdAt": "2026-12-23T18:44:31.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135808630360342530/img/02FWIhl4qDXIa7JX.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135808630360342530/vid/avc1/1280x720/99D1YcHmF556fEMV.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
