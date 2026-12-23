@@ -354,6 +354,22 @@
    "vehicle": null,
    "status": "done",
    "reason": "landing without a vehicle"
+  },
+  {
+   "at": "2026-12-23T19:25:24.287Z",
+   "post": "https://x.com/NASASpaceflight/status/2135816515991560670",
+   "type": "launch",
+   "vehicle": null,
+   "status": "done",
+   "reason": "liftoff before the launch window"
+  },
+  {
+   "at": "2026-12-23T19:25:24.287Z",
+   "post": "https://x.com/NASASpaceflight/status/2135816515991560670",
+   "type": "landing",
+   "vehicle": null,
+   "status": "done",
+   "reason": "landing without a vehicle"
   }
  ],
  "photoReview": [

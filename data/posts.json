@@ -24335,6 +24335,26 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135816515991560670",
+   "url": "https://x.com/NASASpaceflight/status/2135816515991560670",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@AJamesMcCarthy https://t.co/LctZmypa2e\n\n@AJamesMcCarthy: Here’s my composite image of yesterday’s historic event, showing the launch and both catches. Captured from a sound-triggered camera about a mile from the launch pad. \n\nI’ll be offering this as a hand-signed print for a short time here: https://t.co/57QglaZrng https://t.co/yBvjgiRl8k",
+   "createdAt": "2026-12-23T19:15:13.000Z",
+   "inReplyToUserId": "2492039959",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HaPxzFaWQAAM9ia.jpg",
+     "width": 480,
+     "height": 266,
+     "type": "animated_gif",
+     "video": "https://video.twimg.com/tweet_video/HaPxzFaWQAAM9ia.mp4"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
