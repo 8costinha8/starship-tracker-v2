@@ -30382,6 +30382,46 @@
      "phase": null
     }
    ]
+  },
+  "2135608224124383345": {
+   "v": 1,
+   "at": "2026-12-23T05:40:38.103Z",
+   "drafts": [
+    {
+     "post": "2135608224124383345",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "move",
+     "status": "happening",
+     "place": "production_site",
+     "from": "pad_2",
+     "at": "2026-12-23T05:27:32.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135609504029159515": {
+   "v": 1,
+   "at": "2026-12-23T05:40:38.103Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

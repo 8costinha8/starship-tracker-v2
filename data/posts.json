@@ -23589,6 +23589,39 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2135597001849139420"
    }
+  },
+  {
+   "id": "2135608224124383345",
+   "url": "https://x.com/NASASpaceflight/status/2135608224124383345",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "After returning from space, Ship 43 is returning from Pad 2, heading to the Production Site.\n\nhttps://t.co/HSumkyMfYU https://t.co/En16f8MxZJ",
+   "createdAt": "2026-12-23T05:27:32.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135608012182056960/img/DW9TzJWG9zX-S3Pj.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135608012182056960/vid/avc1/1168x648/ZAJEQPMMSVnpPcJW.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135609504029159515",
+   "url": "https://x.com/efraser77/status/2135609504029159515",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Not even waiting for the delay to start...RUDE Ship 43! https://t.co/kpYGeXzcm3\n\n@NASASpaceflight: After returning from space, Ship 43 is returning from Pad 2, heading to the Production Site.\n\nhttps://t.co/HSumkyMfYU https://t.co/En16f8MxZJ",
+   "createdAt": "2026-12-23T05:32:38.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2135608224124383345"
+   }
   }
  ]
 }
