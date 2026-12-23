@@ -1268,6 +1268,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T10:10:13.668Z"
+  },
+  {
+   "eventId": "ev_19m6zxz",
+   "news": "landing|B23|16|1",
+   "type": "landing",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "🚀 Flight 16",
+   "body": "Booster 23: Caught by the tower",
+   "link": "#/road/16/B23",
+   "at": "2026-12-23T16:40:15.145Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }

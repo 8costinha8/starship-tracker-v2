@@ -8908,6 +8908,118 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_19m6zxz",
+   "vehicle": "B23",
+   "vehicleKind": "booster",
+   "type": "landing",
+   "status": "done",
+   "place": "pad_1",
+   "at": "2026-12-23T16:34:10.000Z",
+   "atPrecision": "minute",
+   "flight": 16,
+   "detail": {
+    "result": "caught"
+   },
+   "certainty": "confirmed",
+   "sources": [
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135775985538830724",
+     "postedAt": "2026-12-23T16:34:10.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135775985538830724",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135772839949025280/img/8tjaL4HdCehP0WLS.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135772839949025280/vid/avc1/1280x720/9A47EpdIHxT_yNhL.mp4"
+      },
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135772839953235969/img/pztAL6k2uBLO6lbk.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135772839953235969/vid/avc1/1280x720/aGbZozhxZ7tM0YPV.mp4"
+      },
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135773041816641536/img/FSAcbQ5dYzBlRyH7.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135773041816641536/vid/avc1/1280x720/-khl9QKdLb7ZPmwQ.mp4"
+      },
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135773041854484480/img/a9cem4htXXBkjcOk.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135773041854484480/vid/avc1/1280x720/YNi4Sa6hkQ4I4nJ4.mp4"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "done"
+    },
+    {
+     "handle": "SpaceX",
+     "url": "https://x.com/SpaceX/status/2135776521587409221",
+     "postedAt": "2026-12-23T16:36:18.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135776521587409221",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaPNLvIXEAAKqC6.jpg",
+       "width": 4096,
+       "height": 2304,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaPNSg5WYAA50kc.jpg",
+       "width": 4096,
+       "height": 2304,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaPNShAWMAAjBV-.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaPNShEXEAAnwRw.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/HaPNVPfXgAAxLEn.jpg",
+       "width": 4096,
+       "height": 2304,
+       "type": "photo"
+      }
+     ],
+     "factTier": "confirmed",
+     "photoRank": 1,
+     "status": "happening"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HaPNLvIXEAAKqC6.jpg",
+    "rank": 1,
+    "postedAt": "2026-12-23T16:36:18.000Z",
+    "credit": "SpaceX",
+    "creditUrl": "https://x.com/SpaceX/status/2135776521587409221",
+    "width": 4096,
+    "height": 2304
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-23T16:40:15.145Z",
+   "updatedAt": "2026-12-23T16:40:15.145Z",
+   "round": 1
   }
  ]
 }
