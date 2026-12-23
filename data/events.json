@@ -9204,9 +9204,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "pad_work",
-   "status": "happening",
-   "place": null,
-   "at": "2026-12-23T19:34:47.000Z",
+   "status": "done",
+   "place": "pad_2",
+   "at": "2026-12-23T23:41:02.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -9232,12 +9232,31 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135883411470299278",
+     "postedAt": "2026-12-23T23:41:02.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135883411470299278",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135883030040375296/img/jq_ENxlx8PdJWili.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135883030040375296/vid/avc1/1280x720/Visa10raSZ-UHzZO.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-23T19:40:13.175Z",
-   "updatedAt": "2026-12-23T19:40:13.175Z"
+   "updatedAt": "2026-12-23T23:55:16.030Z"
   }
  ]
 }

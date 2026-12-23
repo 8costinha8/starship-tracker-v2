@@ -24504,6 +24504,25 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135883411470299278",
+   "url": "https://x.com/VickiCocks15/status/2135883411470299278",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The Launch Mount Service Structure has moved back to Pad-2 but has not, as yet, been lifted, probably because it is a tad windy out there rn.\n@LabPadre https://t.co/Z71fMNhgwu",
+   "createdAt": "2026-12-23T23:41:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135883030040375296/img/jq_ENxlx8PdJWili.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135883030040375296/vid/avc1/1280x720/Visa10raSZ-UHzZO.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
