@@ -24355,6 +24355,70 @@
    ],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2135820189447188909",
+   "url": "https://x.com/NASASpaceflight/status/2135820189447188909",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Blue Origin's New Glenn GS-2 is being offloaded from NASA's Pegasus Barge in the KSC Turn Basin after arriving back from Stennis.\n\nCould it be the GS-2 that will ride with Never Tell Me The Odds on New Glenn's return at 36A @davill?\n\nhttps://t.co/2y8guyWyeQ https://t.co/2n8iV7WHA6",
+   "createdAt": "2026-12-23T19:29:49.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135819809203912704/img/hnePhbt5OyiceOOo.jpg",
+     "width": 1152,
+     "height": 644,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135819809203912704/vid/avc1/1152x644/TNC01CqGTjyIOuLo.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135821439701782776",
+   "url": "https://x.com/VickiCocks15/status/2135821439701782776",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Chopsticks are up...likely so that a crane has access to put the Launch Mount Service Structure in place for detailed pad-checkouts...and a crew lift has been lowered into the trench for checkouts inside there too.\n@LabPadre https://t.co/qzobbJQLmw",
+   "createdAt": "2026-12-23T19:34:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135820993121660929/img/aTvw5_awlpb-hQhL.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135820993121660929/vid/avc1/1280x720/n19E0yBS7JSJPWWe.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135821613295640844",
+   "url": "https://x.com/NASASpaceflight/status/2135821613295640844",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@anamorphicolin You continue to raise the bar. That first one was crazy good.\n\n@anamorphicolin: And the shots start dropping… https://t.co/P9n8HZoeQu",
+   "createdAt": "2026-12-23T19:35:28.000Z",
+   "inReplyToUserId": "203828050",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135822589620850848",
+   "url": "https://x.com/VickiCocks15/status/2135822589620850848",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Woahhhh! That first angle...madness! https://t.co/0eMilhcYId\n\n@SpaceX: Starship 43 landing burn and catch on Flight 16 https://t.co/zOn1p9yTOx",
+   "createdAt": "2026-12-23T19:39:21.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135780179980992920"
+   }
   }
  ]
 }

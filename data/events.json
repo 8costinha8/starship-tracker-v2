@@ -8310,6 +8310,16 @@
      "media": [],
      "factTier": "confirmed",
      "photoRank": 1
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135822589620850848",
+     "postedAt": "2026-12-23T19:39:21.000Z",
+     "credit": "SpaceX",
+     "creditUrl": "https://x.com/SpaceX/status/2135780179980992920",
+     "media": [],
+     "factTier": "confirmed",
+     "photoRank": 1
     }
    ],
    "photo": {
@@ -8323,7 +8333,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-23T01:55:14.073Z",
-   "updatedAt": "2026-12-23T17:10:17.551Z",
+   "updatedAt": "2026-12-23T19:40:13.175Z",
    "round": 1
   },
   {
@@ -9188,6 +9198,46 @@
    "photoLock": false,
    "createdAt": "2026-12-23T18:55:37.895Z",
    "updatedAt": "2026-12-23T18:55:37.895Z"
+  },
+  {
+   "id": "ev_16kzmbp",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-23T19:34:47.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "task": "mount_work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2135821439701782776",
+     "postedAt": "2026-12-23T19:34:47.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2135821439701782776",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2135820993121660929/img/aTvw5_awlpb-hQhL.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2135820993121660929/vid/avc1/1280x720/n19E0yBS7JSJPWWe.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-23T19:40:13.175Z",
+   "updatedAt": "2026-12-23T19:40:13.175Z"
   }
  ]
 }

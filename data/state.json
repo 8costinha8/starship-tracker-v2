@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T19:25:24.287Z",
+ "lastRunAt": "2026-12-23T19:40:13.175Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135816515991560670",
+ "sinceId": "2135822589620850848",
  "health": {
-  "lastRun": "2026-12-23T19:25:24.287Z",
-  "lastRunMs": 12535,
-  "lastSuccess": "2026-12-23T19:25:24.287Z",
+  "lastRun": "2026-12-23T19:40:13.175Z",
+  "lastRunMs": 30034,
+  "lastSuccess": "2026-12-23T19:40:13.175Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-23T18:55:37.895Z",
+  "fetchedAt": "2026-12-23T19:40:13.175Z",
   "articles": [
    {
     "id": 41547,
@@ -149,6 +149,18 @@
    "text": "@vicing71 @LabPadre @SpaceX Sure was!\n\n@vicing71: @VickiCocks15 @LabPadre @SpaceX Это было великолепно!!!",
    "createdAt": "2026-12-23T13:23:14.000Z",
    "inReplyToUserId": "1585315580290244610",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135821613295640844",
+   "url": "https://x.com/NASASpaceflight/status/2135821613295640844",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@anamorphicolin You continue to raise the bar. That first one was crazy good.\n\n@anamorphicolin: And the shots start dropping… https://t.co/P9n8HZoeQu",
+   "createdAt": "2026-12-23T19:35:28.000Z",
+   "inReplyToUserId": "203828050",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3026,7 +3038,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135816515991560670",
+  "all": "2135822589620850848",
   "Blobifie": "2135740966598492435",
   "elonmusk": "2135805341401329983"
  },
