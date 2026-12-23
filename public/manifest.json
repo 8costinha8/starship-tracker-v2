@@ -1,6 +1,6 @@
 {
   "name": "Starship Tracker",
-  "short_name": "Starship",
+  "short_name": "Starship Tracker",
   "description": "A timeline of Starship flights, outcomes and the road to the next launch.",
   "start_url": "./",
   "scope": "./",
