@@ -1284,6 +1284,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T16:40:15.145Z"
+  },
+  {
+   "eventId": "ev_14ryvir",
+   "news": "landing|S43|16|1",
+   "type": "landing",
+   "flight": 16,
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "🚀 Flight 16",
+   "body": "Ship 43: Caught by the tower",
+   "link": "#/road/16/S43",
+   "at": "2026-12-23T16:55:15.834Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }
