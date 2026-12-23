@@ -24061,6 +24061,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135761281906839882",
+   "url": "https://x.com/FAANews/status/2135761281906839882",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "The FAA’s weather and air traffic pros are tracking challenging weather that could affect holiday travelers. We’re here to help get you to your destination safely but when weather takes a turn, safety will always guide our decisions. \n\nBe sure to check your flight status with your airline and get the latest airport info at https://t.co/VqEb1yxibs.\n\n@foxweather: NASTY HOLIDAY STORM SLAMMING THE EASTERN US: Blizzard Warnings, Tornado Watches and Flash Flood Warnings have all been issued east of the Rocky Mountains this morning. Watch FOX Weather LIVE to track all sides of this monster Christmas week storm: https://t.co/D89sfcAWvc",
+   "createdAt": "2026-12-23T15:35:44.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "foxweather",
+    "url": "https://x.com/foxweather/status/2135752329492365615"
+   }
   }
  ]
 }
