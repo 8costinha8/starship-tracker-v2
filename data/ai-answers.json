@@ -29930,6 +29930,76 @@
      "phase": null
     }
    ]
+  },
+  "2135552720467632163": {
+   "v": 1,
+   "at": "2026-12-23T01:55:14.073Z",
+   "drafts": [
+    {
+     "post": "2135552720467632163",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "landing",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-23T01:46:59.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": "caught",
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135553421604454636": {
+   "v": 1,
+   "at": "2026-12-23T01:55:14.073Z",
+   "drafts": [
+    {
+     "post": "2135553421604454636",
+     "photoOfThis": true,
+     "vehicle": "B25",
+     "vehicleKind": "booster",
+     "type": "cryo",
+     "status": "planned",
+     "place": "mega_bay_1",
+     "from": null,
+     "at": "2026-12-23T01:49:47.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
