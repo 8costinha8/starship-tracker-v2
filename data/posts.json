@@ -23659,6 +23659,97 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135615697178755576",
+   "url": "https://x.com/NASASpaceflight/status/2135615697178755576",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 25 has decided to say hello to Ship 43! \n\nB25 is going to Massey's ahead of what is currently Flight 18, pending assignment confirmation.\n\nhttps://t.co/HSumkyMfYU https://t.co/3LzJjx8h9d",
+   "createdAt": "2026-12-23T05:57:14.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135615643751747584/img/-wfU7gOF0Bbyzz_N.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135615643751747584/vid/avc1/1168x648/PVVayWfO6kTOXOL8.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135615925986717868",
+   "url": "https://x.com/NASASpaceflight/status/2135615925986717868",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "B25 is in festive spirits! https://t.co/BCHMIjKRyH",
+   "createdAt": "2026-12-23T05:58:09.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaM7SEUWIAA6Qr2.jpg",
+     "width": 1169,
+     "height": 651,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135616725693681874",
+   "url": "https://x.com/TrackingTheSB/status/2135616725693681874",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Booster 25 has entered Highway 4 and is rolling towards Massey's ahead of its cryogenic testing campaign.\n\n📸NSF | Starbase Live | https://t.co/PX4wBcpee0\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/5qvr0C1EmN",
+   "createdAt": "2026-12-23T06:01:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaM8Dp_XwAAR30R.jpg",
+     "width": 240,
+     "height": 310,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135618427146375679",
+   "url": "https://x.com/StarbaseInfos/status/2135618427146375679",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Masseys\n🕒 Dec 22, 11:59 PM → Dec 23, 4:00 AM CT\n🌐 Dec 23, 05:59 → 10:00 UTC\n⏳ In progress, ends in 3h 51\nLikely vehicle transport to/from the Massey's test site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/EP7HZZaCKB",
+   "createdAt": "2026-12-23T06:08:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaM9pHDW8AAtp4v.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2135618705178390595",
+   "url": "https://x.com/TrackingTheSB/status/2135618705178390595",
+   "handle": "TrackingTheSB",
+   "authorId": "1855669627998593024",
+   "text": "Ship 43 has arrived back at the Production Site.\n\nFollow Our Journey: https://t.co/UqJI1NPL4M\n\n📸NSF | Starbase Live | https://t.co/PX4wBcoGos\n\n#Tracking ⁠#Starship #Starbase #SpaceX https://t.co/FzklcmTEjU",
+   "createdAt": "2026-12-23T06:09:11.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaM9063WUAAwWMX.jpg",
+     "width": 836,
+     "height": 706,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

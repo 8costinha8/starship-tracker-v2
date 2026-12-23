@@ -1190,6 +1190,21 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T05:25:16.402Z"
+  },
+  {
+   "eventId": "ev_1w0hsuw",
+   "news": "travel|B25|masseys",
+   "type": "move",
+   "flight": null,
+   "status": "happening",
+   "rev": 0,
+   "level": "normal",
+   "title": "🚚 On the move",
+   "body": "Booster 25 is on the move to Massey's",
+   "link": "#/road//B25",
+   "at": "2026-12-23T06:10:16.701Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }

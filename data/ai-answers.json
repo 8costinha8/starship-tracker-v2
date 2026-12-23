@@ -30492,6 +30492,121 @@
      "phase": null
     }
    ]
+  },
+  "2135615697178755576": {
+   "v": 1,
+   "at": "2026-12-23T06:10:16.701Z",
+   "drafts": []
+  },
+  "2135615925986717868": {
+   "v": 1,
+   "at": "2026-12-23T06:10:16.701Z",
+   "drafts": []
+  },
+  "2135616725693681874": {
+   "v": 1,
+   "at": "2026-12-23T06:10:16.701Z",
+   "drafts": [
+    {
+     "post": "2135616725693681874",
+     "photoOfThis": true,
+     "vehicle": "B25",
+     "vehicleKind": "booster",
+     "type": "move",
+     "status": "happening",
+     "place": "masseys",
+     "from": "highway_4",
+     "at": "2026-12-23T06:01:19.000Z",
+     "atPrecision": "minute",
+     "flight": 18,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "cryo",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135618427146375679": {
+   "v": 1,
+   "at": "2026-12-23T06:10:16.701Z",
+   "drafts": [
+    {
+     "post": "2135618427146375679",
+     "photoOfThis": false,
+     "vehicle": "B25",
+     "vehicleKind": "booster",
+     "type": "road_closure",
+     "status": "happening",
+     "place": "highway_4",
+     "from": null,
+     "at": "2026-12-23T05:59:00.000Z",
+     "atPrecision": "hour",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": "B25",
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2135618705178390595": {
+   "v": 1,
+   "at": "2026-12-23T06:10:16.701Z",
+   "drafts": [
+    {
+     "post": "2135618705178390595",
+     "photoOfThis": true,
+     "vehicle": "S43",
+     "vehicleKind": "ship",
+     "type": "move",
+     "status": "done",
+     "place": "production_site",
+     "from": null,
+     "at": "2026-12-23T06:09:11.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
