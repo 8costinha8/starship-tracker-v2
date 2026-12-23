@@ -1222,6 +1222,20 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T07:55:12.810Z"
+  },
+  {
+   "eventId": null,
+   "status": "done",
+   "rev": 0,
+   "type": "recap",
+   "level": "normal",
+   "title": "☀️ Overnight at Starbase",
+   "body": "Ship 44 moves to the production site today · Ship 43 is on the move to Pad 2 · Ship 43 is on the move to the production site and 2 more",
+   "link": "#/updates",
+   "at": "2026-12-23T08:55:17.416Z",
+   "sent": true,
+   "sentAt": "2026-12-23T08:55:17.416Z",
+   "note": "sent to admin"
   }
  ]
 }
