@@ -1281,8 +1281,9 @@
    "body": "Booster 23: Caught by the tower",
    "link": "#/road/16/B23",
    "at": "2026-12-23T16:40:15.145Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T16:40:15.145Z"
   }
  ]
 }
