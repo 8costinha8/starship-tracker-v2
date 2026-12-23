@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T02:40:12.996Z",
+ "lastRunAt": "2026-12-23T02:55:12.842Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135563276033655161",
+ "sinceId": "2135568607035928611",
  "health": {
-  "lastRun": "2026-12-23T02:40:12.996Z",
-  "lastRunMs": 597,
-  "lastSuccess": "2026-12-23T02:40:12.996Z",
+  "lastRun": "2026-12-23T02:55:12.842Z",
+  "lastRunMs": 732,
+  "lastSuccess": "2026-12-23T02:55:12.842Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-23T02:25:38.713Z",
+  "fetchedAt": "2026-12-23T02:55:12.842Z",
   "launches": [
    {
     "flight": 17,
@@ -361,6 +361,18 @@
    "text": "@BoosterTribe @SpaceX Congrats to all there Mark. A historic day.\n\n@BoosterTribe: Congrats to everyone past and present who worked towards this @SpaceX !! https://t.co/yvf1RcUn7a",
    "createdAt": "2026-12-23T02:28:56.000Z",
    "inReplyToUserId": "1868107298293350400",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135568607035928611",
+   "url": "https://x.com/CSI_Starbase/status/2135568607035928611",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "@ArtmanMD Huh?\n\n@ArtmanMD: @CSI_Starbase Yes but... the earth is healing because the democrats are taking over.  GFY",
+   "createdAt": "2026-12-23T02:50:07.000Z",
+   "inReplyToUserId": "280324737",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3238,7 +3250,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135563276033655161",
+  "all": "2135568607035928611",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
