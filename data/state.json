@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T02:10:13.058Z",
+ "lastRunAt": "2026-12-23T02:40:12.996Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135554917771477026",
+ "sinceId": "2135563276033655161",
  "health": {
-  "lastRun": "2026-12-23T02:10:13.058Z",
-  "lastRunMs": 3034,
-  "lastSuccess": "2026-12-23T02:10:13.058Z",
+  "lastRun": "2026-12-23T02:40:12.996Z",
+  "lastRunMs": 597,
+  "lastSuccess": "2026-12-23T02:40:12.996Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-23T01:55:14.073Z",
+  "fetchedAt": "2026-12-23T02:25:38.713Z",
   "launches": [
    {
     "flight": 17,
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-23T01:55:14.073Z",
+  "fetchedAt": "2026-12-23T02:25:38.713Z",
   "articles": [
    {
     "id": 41547,
@@ -349,6 +349,18 @@
    "text": "@CowboyDanPaasch I'm rubbish at accents! 😂\n\n@CowboyDanPaasch: @VickiCocks15 u gotta good texas drawl yet?",
    "createdAt": "2026-12-23T00:20:15.000Z",
    "inReplyToUserId": "279782041",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135563276033655161",
+   "url": "https://x.com/efraser77/status/2135563276033655161",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@BoosterTribe @SpaceX Congrats to all there Mark. A historic day.\n\n@BoosterTribe: Congrats to everyone past and present who worked towards this @SpaceX !! https://t.co/yvf1RcUn7a",
+   "createdAt": "2026-12-23T02:28:56.000Z",
+   "inReplyToUserId": "1868107298293350400",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3226,7 +3238,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135554917771477026",
+  "all": "2135563276033655161",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
