@@ -1155,8 +1155,9 @@
    "body": "Ship 43 is on the move to Pad 2",
    "link": "#/road/16/S43",
    "at": "2026-12-23T03:10:38.407Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-23T03:10:38.407Z"
   }
  ]
 }
