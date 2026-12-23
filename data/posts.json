@@ -23327,6 +23327,64 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2135588983036129761",
+   "url": "https://x.com/efraser77/status/2135588983036129761",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@stargzer42 @NASASpaceflight My guess at this point is Flight 17 is 24/44 from Florida, 18 is 25/45 from Starbase, and 19 is 23/43 again.\n\n@stargzer42: @efraser77 @NASASpaceflight I wonder which booster will be used for the next launch out of Starbase - B23 or B25",
+   "createdAt": "2026-12-23T04:11:05.000Z",
+   "inReplyToUserId": "1068971606",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135589653520765005",
+   "url": "https://x.com/Blobifie/status/2135589653520765005",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@motrawn Bro S35 was my favorite ship at the time and now not a single person remembers it at all 😭\n\n@motrawn: What the fuck was I smoking https://t.co/HZtPI9GWx8",
+   "createdAt": "2026-12-23T04:13:45.000Z",
+   "inReplyToUserId": "1731126587838382080",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135590678688412122",
+   "url": "https://x.com/Blobifie/status/2135590678688412122",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@_Testflight_ V1 - Ship and booster had major issues that were both quickly solved\nV2 - Booster worked perfectly but ship had tons of issues\nV3 - Ship worked perfectly but booster had tons of issues\nV4 - Ship and booster have major issues that are both quickly solved\n\n@_Testflight_: Imagine V4 shits the bed like Block 2 did and we have to do this all over again 😭 https://t.co/9pSdB0VDrA",
+   "createdAt": "2026-12-23T04:17:49.000Z",
+   "inReplyToUserId": "1513306897666875394",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135591601120616698",
+   "url": "https://x.com/Blobifie/status/2135591601120616698",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The ship catch video looks so much like S31's bouy cam https://t.co/druiYzcbqy https://t.co/YCMV5Jf4Ug\n\n@SpaceX: Humanity now has a fully reusable rocket.\n \nStarship Flight 16 marked the first time that an orbital rocket has been recovered in its entirety, the fundamental breakthrough needed to make life multiplanetary → https://t.co/nMgQ5gtfUi https://t.co/GisEzMkHH4",
+   "createdAt": "2026-12-23T04:21:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135591522817232896/img/3rVW2S9Bu1HxyGIe.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135591522817232896/vid/avc1/1280x720/KvdtZ24vgFVYP_AS.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2135491927021932996"
+   }
   }
  ]
 }
