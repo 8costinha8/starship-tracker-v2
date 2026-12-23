@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T13:10:12.819Z",
+ "lastRunAt": "2026-12-23T13:25:32.965Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135722300154511851",
+ "sinceId": "2135727934736666979",
  "health": {
-  "lastRun": "2026-12-23T13:10:12.819Z",
-  "lastRunMs": 3851,
-  "lastSuccess": "2026-12-23T13:10:12.819Z",
+  "lastRun": "2026-12-23T13:25:32.965Z",
+  "lastRunMs": 1062,
+  "lastSuccess": "2026-12-23T13:25:32.965Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-23T12:55:26.201Z",
+  "fetchedAt": "2026-12-23T13:25:32.965Z",
   "launches": [
    {
     "flight": 17,
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-23T12:40:14.957Z",
+  "fetchedAt": "2026-12-23T13:25:32.965Z",
   "articles": [
    {
     "id": 41547,
@@ -140,6 +140,18 @@
    "inReplyToUserId": "3363111953",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2135727934736666979",
+   "url": "https://x.com/VickiCocks15/status/2135727934736666979",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@vicing71 @LabPadre @SpaceX Sure was!\n\n@vicing71: @VickiCocks15 @LabPadre @SpaceX Это было великолепно!!!",
+   "createdAt": "2026-12-23T13:23:14.000Z",
+   "inReplyToUserId": "1585315580290244610",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-23",
@@ -3014,7 +3026,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135722300154511851",
+  "all": "2135727934736666979",
   "Blobifie": "2135651577365164354",
   "elonmusk": "2135474433292898325"
  },
