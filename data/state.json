@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-23T00:10:13.106Z",
+ "lastRunAt": "2026-12-23T00:25:14.641Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2135526918892273664",
+ "sinceId": "2135530891132989891",
  "health": {
-  "lastRun": "2026-12-23T00:10:13.106Z",
-  "lastRunMs": 25627,
-  "lastSuccess": "2026-12-23T00:10:13.106Z",
+  "lastRun": "2026-12-23T00:25:14.641Z",
+  "lastRunMs": 922,
+  "lastSuccess": "2026-12-23T00:25:14.641Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-22T12:25:20.996Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-22T23:55:15.043Z",
+  "fetchedAt": "2026-12-23T00:25:14.641Z",
   "launches": [
    {
     "flight": 17,
@@ -337,6 +337,18 @@
    "text": "@_Booster9 Totally got the feels.\n\n@_Booster9: the resemblance is there. https://t.co/2FXNLWadqg",
    "createdAt": "2026-12-22T21:32:22.000Z",
    "inReplyToUserId": "1521920259376222208",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2135530891132989891",
+   "url": "https://x.com/VickiCocks15/status/2135530891132989891",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "@CowboyDanPaasch I'm rubbish at accents! 😂\n\n@CowboyDanPaasch: @VickiCocks15 u gotta good texas drawl yet?",
+   "createdAt": "2026-12-23T00:20:15.000Z",
+   "inReplyToUserId": "279782041",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3214,7 +3226,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2135526918892273664",
+  "all": "2135530891132989891",
   "Blobifie": "2135473543492272522",
   "elonmusk": "2135474433292898325"
  },
