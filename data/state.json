@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-24T03:25:17.362Z",
+ "lastRunAt": "2026-12-24T03:40:13.806Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,10 +7,10 @@
  },
  "sinceId": "2135883411470299278",
  "health": {
-  "lastRun": "2026-12-24T03:25:17.362Z",
-  "lastRunMs": 1118,
-  "lastSuccess": "2026-12-24T02:40:14.469Z",
-  "failuresInRow": 1,
+  "lastRun": "2026-12-24T03:40:13.806Z",
+  "lastRunMs": 440,
+  "lastSuccess": "2026-12-24T03:40:13.806Z",
+  "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
    "reason": "X API error (HTTP 402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}",
