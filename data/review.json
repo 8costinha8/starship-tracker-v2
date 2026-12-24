@@ -157,13 +157,6 @@
    "post": "https://x.com/Blobifie/status/2135134944112656839"
   },
   {
-   "eventId": "ev_1fphb9",
-   "type": "move",
-   "vehicleKind": "booster",
-   "at": "2026-12-23T23:59:00.000Z",
-   "post": "https://x.com/VickiCocks15/status/2135185251450388565"
-  },
-  {
    "eventId": "ev_vo5jpm-2",
    "type": "flight_event",
    "vehicleKind": "ship",
