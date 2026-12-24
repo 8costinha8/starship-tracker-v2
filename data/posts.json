@@ -24804,6 +24804,20 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2136227019411370486",
+   "url": "https://x.com/NASASpaceflight/status/2136227019411370486",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Yeah, it's time to track Santa via NORAD!\n\nhttps://t.co/NaqW6o2Lsc https://t.co/7dkmWRtVuA\n\n@dpoddolphinpro: What do the elves in mission control do before Santa departs\n\nPole Go",
+   "createdAt": "2026-12-24T22:26:25.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "dpoddolphinpro",
+    "url": "https://x.com/dpoddolphinpro/status/2136226349786567143"
+   }
   }
  ]
 }
