@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-24T07:10:14.308Z",
+ "lastRunAt": "2026-12-24T08:40:18.221Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2135974338885304485",
  "health": {
-  "lastRun": "2026-12-24T07:10:14.308Z",
-  "lastRunMs": 479,
-  "lastSuccess": "2026-12-24T07:10:14.308Z",
+  "lastRun": "2026-12-24T08:40:18.221Z",
+  "lastRunMs": 11916,
+  "lastSuccess": "2026-12-24T08:40:18.221Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-24T06:55:15.959Z",
+  "fetchedAt": "2026-12-24T08:40:18.221Z",
   "launches": [
    {
     "flight": 17,
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-24T06:40:15.247Z",
+  "fetchedAt": "2026-12-24T08:40:18.221Z",
   "articles": [
    {
     "id": 41547,
@@ -129,44 +129,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2135676534522569170",
-   "url": "https://x.com/VickiCocks15/status/2135676534522569170",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "*brought OUT OF MB-1",
-   "createdAt": "2026-12-23T09:58:59.000Z",
-   "inReplyToUserId": "3363111953",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2135727934736666979",
-   "url": "https://x.com/VickiCocks15/status/2135727934736666979",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@vicing71 @LabPadre @SpaceX Sure was!\n\n@vicing71: @VickiCocks15 @LabPadre @SpaceX Это было великолепно!!!",
-   "createdAt": "2026-12-23T13:23:14.000Z",
-   "inReplyToUserId": "1585315580290244610",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2135821613295640844",
-   "url": "https://x.com/NASASpaceflight/status/2135821613295640844",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@anamorphicolin You continue to raise the bar. That first one was crazy good.\n\n@anamorphicolin: And the shots start dropping… https://t.co/P9n8HZoeQu",
-   "createdAt": "2026-12-23T19:35:28.000Z",
-   "inReplyToUserId": "203828050",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-23",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-24",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
