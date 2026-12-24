@@ -24685,6 +24685,40 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2136126486205587559",
+   "url": "https://x.com/NASASpaceflight/status/2136126486205587559",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "This would be Flight 17 (though SpaceX is expected to drop the flight numbering and use only mission names as Starship ramps up).\n\nShip 44 requires a static fire at Massey's, followed by a trip to Florida on YTML. Booster 24 will receive its Raptors in the Roberts Road Gigabay before undergoing a static fire on Pad 39A.\n\nIntegrated stack ops at 39A will be tested for the first time, so we'd expect a wet dress rehearsal (WDR), so there's a lot to do, though a launch by the end of January is not impossible.\n\nIf February, we might get two, as the next Starbase flight vehicles could be ready for that month!\n\n@SpaceNotices: Starlink Group 30-1, which is expected to be Starship’s first launch from LC-39a, has been readded to the CADENA high profile missions slide with a NET date of January 27\n\nhttps://t.co/PghqL3vYi4 https://t.co/QgudOkoxmb",
+   "createdAt": "2026-12-24T15:46:56.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "SpaceNotices",
+    "url": "https://x.com/SpaceNotices/status/2136124153828962762"
+   }
+  },
+  {
+   "id": "2136128436888342759",
+   "url": "https://x.com/NASASpaceflight/status/2136128436888342759",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@Alexphysics13 Notice is about one.\n\nI note there could be two.\n\nAlex raises and says, \"It could be three.\"\n\nNever play poker with Alex 😅 https://t.co/qLerH9WKhX\n\n@Alexphysics13: One could be Starlink 30-1 with B24 and S44, then another one from Starbase with B25 and S45, and there could be time for them to turn around B23 and S43 for reuse on a third flight within February. Will it happen? Hey, maybe not, but the chances are there.",
+   "createdAt": "2026-12-24T15:54:41.000Z",
+   "inReplyToUserId": "790329657665224704",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HaUNfd7WMAAQr2O.jpg",
+     "width": 480,
+     "height": 200,
+     "type": "animated_gif",
+     "video": "https://video.twimg.com/tweet_video/HaUNfd7WMAAQr2O.mp4"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
