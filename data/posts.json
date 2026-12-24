@@ -24559,6 +24559,25 @@
     "url": "https://x.com/Blobifie/status/2125222150252675155"
    },
    "replyContext": true
+  },
+  {
+   "id": "2135958896858796133",
+   "url": "https://x.com/efraser77/status/2135958896858796133",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "When I first posted my Booster 23 catch track, during the stream, it was hastily done with no audio and an abrupt end. Decided to redo it, if only so I can watch it again whenever I want. :)\n\n🎥: @NASASpaceflight Starship Flight 16 Launch Stream https://t.co/okDXTHlS79",
+   "createdAt": "2026-12-24T04:40:59.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2135958068630630401/img/CimZmY_RPDsOQR6_.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2135958068630630401/vid/avc1/1280x720/SMcUsU-ckwTvPefj.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
