@@ -24719,6 +24719,26 @@
    ],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2136135969862811846",
+   "url": "https://x.com/NASASpaceflight/status/2136135969862811846",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@jdeshetler @_MaxQ_ https://t.co/TtP8mF6ZiS\n\n@jdeshetler: @_MaxQ_ So your spare tire is retiring, too? :)",
+   "createdAt": "2026-12-24T16:24:37.000Z",
+   "inReplyToUserId": "153106195",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/HaUUV9sWIAAAd8D.jpg",
+     "width": 400,
+     "height": 256,
+     "type": "animated_gif",
+     "video": "https://video.twimg.com/tweet_video/HaUUV9sWIAAAd8D.mp4"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
