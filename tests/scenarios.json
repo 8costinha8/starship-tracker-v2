@@ -2245,7 +2245,7 @@
       }
     },
     {
-      "name": "updates: record entries only (no moves), newest first, grouped by UK day",
+      "name": "updates: one stream of milestones and moves between sites (21 Dec, option 3A), newest first, grouped by UK day",
       "fn": "updatesFeed",
       "use": [
         "fleet",
@@ -2261,9 +2261,15 @@
       "expect": {
         "days": [
           "8 Dec",
+          "7 Dec",
+          "6 Dec",
           "5 Dec",
+          "4 Dec",
+          "1 Dec",
           "23 Nov",
+          "22 Nov",
           "21 Nov",
+          "30 Oct",
           "26 Oct",
           "22 Oct",
           "15 Oct"
@@ -5324,7 +5330,7 @@
       }
     },
     {
-      "name": "updates: completed milestones of vehicles on the flights only (no moves, closures, notices, launch dates, no flight-less vehicles)",
+      "name": "updates: moves and airspace notices are in the stream; a closure for no known reason and a vehicle on no flight are not (21 Dec, option 3A)",
       "fn": "updatesTexts",
       "use": [
         "fleet"
@@ -5397,6 +5403,8 @@
       },
       "expect": {
         "texts": [
+          "Airspace closures posted for a launch",
+          "Booster 23 arrived at the production site",
           "Booster 23: Fired all 33 engines in a full-duration static fire at Pad 2"
         ]
       }
@@ -8547,7 +8555,7 @@
       "expect": {
         "state": "progress",
         "fill": "half",
-        "text": "Deluge test at Pad 2.",
+        "text": "Deluge test at Pad 2, 12 Dec.",
         "groups": [
           [
             "Pad 2",
@@ -10094,7 +10102,7 @@
       }
     },
     {
-      "name": "b41 pill Pad activity: site pad work only, never a vehicle's pad work; tasks joined naturally",
+      "name": "b41 pill Pad activity: site pad work only, never a vehicle's pad work; one short line: how many, and the latest (21 Dec)",
       "fn": "padOverview",
       "use": [
         "fleet"
@@ -10179,7 +10187,7 @@
       "expect": {
         "state": "progress",
         "fill": "half",
-        "text": "Chopstick test and deluge test at Pad 2.",
+        "text": "Chopstick test, 12 Dec · 2 updates.",
         "groups": [
           [
             "Pad 2",
@@ -16895,10 +16903,10 @@
           ]
         ],
         "pills": [
-          "Deluge test at Pad 2.",
-          "Deluge test at Pad 2.",
+          "Deluge test at Pad 2, 5 Dec.",
+          "Deluge test at Pad 2, 5 Dec.",
           "Starship fully stacked on Pad 2.",
-          "Chopstick test and deluge test at Pad 2.",
+          "Chopstick test, 20 Dec · 2 updates.",
           "Starship fully stacked on Pad 2.",
           "Starship fully stacked on Pad 2."
         ],

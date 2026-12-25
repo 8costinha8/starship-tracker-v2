@@ -1,19 +1,18 @@
 // Screen helpers built on the core rules. Still pure: the app passes events, cfg, now and the cached Launch Library answer.
 import { byTimeDesc, shortDate, vehicleName, fill, hoursBetween, relativeWhen, londonParts } from "./util.mjs";
-import { stepStates, stepSentence, padWorkText, padWorkShown, padVehicle, histLine } from "./steps.mjs";
+import { stepStates, padWorkText, padWorkShown, padVehicle, histLine } from "./steps.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
 import { launchDateLine, flightPad, dateConfirmed } from "./dates.mjs";
-import { recordText, recordShown } from "./wording.mjs";
 import { currentPlace } from "./moves.mjs";
-import { removedCategory } from "./cards.mjs";
 import { launchDateHistory } from "./history.mjs";
+import { launchStops } from "./stream.mjs";
 
 /**
  * The General card (Bernardo, 14 Dec): exactly three rows, each once: launch date, FAA licence, airspace.
  * Airspace = the most recently posted notice for the flight (planned or happening) whose window has not passed by more
  * than expiresAfterHours; older or replaced notices disappear.
  */
-export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
+export function generalCards(events, flight, cfg, now, ll2, trackerDates, dateLog = null) {
   const date = launchDateLine(ll2, trackerDates, cfg);
   const lw = cfg.eventTypes.licence.wording, aw = cfg.eventTypes.airspace_notice;
   const lic = events.filter((e) => e.type === "licence" && e.flight === flight && e.status === "done").sort(byTimeDesc)[0];
@@ -25,13 +24,19 @@ export function generalCards(events, flight, cfg, now, ll2, trackerDates) {
     .sort((a, b) => posted(b) - posted(a))[0];
   const purpose = (e) => { const st = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep]; return st ? (st.purpose || st.wording.card || st.id).toLowerCase() : "launch"; };
   return [
-    { kind: "date", milestone: "date", text: date.text, at: null, confirmed: dateConfirmed(ll2, cfg), history: launchDateHistory(events, flight, cfg) },
+    { kind: "date", milestone: "date", text: date.text, at: null, confirmed: dateConfirmed(ll2, cfg), history: dateStory(events, flight, cfg, dateLog) },
     lic ? { kind: "event", milestone: "licence", text: fill(lw.done, { flight }), date: shortDate(lic.at), at: lic.at, event: lic, confirmed: true }
         : { kind: "none", milestone: "licence", text: fill(lw.none, { flight }), at: null },
     notice ? { kind: "live", milestone: aw.milestone, text: airspaceText(notice, purpose(notice), shortDate(when(notice)), when(notice), cfg), date: shortDate(notice.at), at: notice.at, event: notice, confirmed: true }
            : { kind: "none", milestone: aw.milestone, text: aw.wording.none, at: null },
     padRow(events, cfg, flightPad(ll2, cfg)),
   ];
+}
+
+/** The Launch date card's earlier updates: each date, and the scrubs and holds between them (Bernardo, 21 Dec, option 3A), newest first. */
+function dateStory(events, flight, cfg, dateLog) {
+  const stops = launchStops(events, flight, cfg).map((s) => ({ ...histLine(s.text, s.at, cfg, s.url, s.prec), eventId: s.eventId }));
+  return [...launchDateHistory(events, flight, cfg, dateLog), ...stops].sort(byTimeDesc);
 }
 
 /** The General card's Pad row (14 Dec): site-wide pad work worth showing (no vehicle, cardTasks), the newest as the text, all of it as its history. */
@@ -59,40 +64,6 @@ function airspaceText(e, purpose, date, iso, cfg) {
 export function updateCount(cards, cfg) {
   const n = cards.filter((c) => c.kind !== "next").length, W = cfg.raw.steps.roadCount;
   return fill(n === 1 ? W.one : W.many, { n });
-}
-
-/** Record entries for the given flights, newest first, grouped by Europe/London day: [{ day: '9 Dec', items: [...] }]. */
-export function updatesFeed(events, flights, cfg) {
-  const items = [];
-  const rounds = {}, totals = {};
-  for (const e of events) if (cfg.stepById[e.type] && e.status === "done" && e.vehicle) totals[e.vehicle + "|" + e.type] = (totals[e.vehicle + "|" + e.type] || 0) + 1;
-  const onFlights = new Set(flights.flatMap((f) => vehiclesForFlight(events, f).map((v) => v.id)));
-  const extra = new Set((cfg.raw.steps.updates || {}).eventTypes || []);
-  for (const e of [...events].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
-    if (e.flight != null && !flights.includes(e.flight)) continue;
-    if (e.vehicle && !onFlights.has(e.vehicle)) continue; // a vehicle with no flight on show never appears
-    if (!cfg.stepById[e.type] && !extra.has(e.type)) continue; // completed milestones only (config steps.json > updates)
-    const step = cfg.stepById[e.type];
-    const def = cfg.eventTypes[e.type];
-    if (removedCategory(cfg, (step || def || {}).milestone)) continue; // a category taken out of the app (Raptor, 19 Dec)
-    if (step && e.status === "done" && e.vehicle) {
-      const k = `${e.vehicle}|${e.type}`;
-      rounds[k] = (rounds[k] || 0) + 1;
-      items.push({ at: e.at, milestone: step.milestone, vehicle: e.vehicle, text: `${vehicleName(e.vehicle)}: ${stepSentence(e, rounds[k] || 1, cfg, totals[k] || 1)}`, event: e });
-    } else if (def && (def.layer === "record" || def.layer === "both") && def.section !== "hidden" && def.section !== "none" && e.status === "done") {
-      if (!recordShown(def, e) || (e.type === "pad_work" && !padWorkShown(e, cfg))) continue;
-      const text = recordText(def, { ...e, status: "done" }, cfg);
-      items.push({ at: e.at, milestone: def.milestone, vehicle: e.vehicle, text, event: e });
-    }
-  }
-  items.sort(byTimeDesc);
-  const groups = [];
-  for (const it of items) {
-    const day = shortDate(it.at);
-    if (!groups.length || groups[groups.length - 1].day !== day) groups.push({ day, items: [] });
-    groups[groups.length - 1].items.push(it);
-  }
-  return groups;
 }
 
 /**

@@ -10,7 +10,7 @@ Pure rules (no network, no DOM, no clock): pass `cfg` and `now`. Import from `in
 - vehicleNext(events, vehicle, cfg, now) -> {step, text} or null: one vehicle's own next (tiles, next card).
 - candidates(), nextText(): the parts of nextMove; no screen calls them.
 - generalCards(events, flight, cfg, now, ll2, trackerDates) -> General card rows (Road).
-- updatesFeed(events, flights, cfg) -> [{day, items}] newest first (#/updates).
+- updatesFeed(events, flights, cfg, now, dateLog) -> [{day, items}] newest first (#/updates).
 - progressChip(events, flight, cfg, dateLine) -> {dots, done, total, label}: six-dot chip (upcoming card).
 - launchDateLine(ll2, trackerDates, cfg) -> {text, official, day}: "NET 16 Dec", "NET December" or "No date yet"; once dateConfirmed, "20 Dec · 21:00 UK".
 - fleet(events), vehiclesForFlight(events, flight), activeVehicles(events, flights, kind): who flies which flight (Road).

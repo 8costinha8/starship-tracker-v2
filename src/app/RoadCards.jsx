@@ -45,6 +45,13 @@ function HistRow({ h }) {
     ? <a href={h.url} target="_blank" rel="noopener noreferrer" aria-label={(h.line || h.text) + ", " + (isX(h.url) ? T.viewOnX : T.viewSource)}>{body}<span className="bu-go">{LINK}</span></a>
     : <div className="bu-nolink">{body}</div>}</li>;
 }
+/** Updates page row: the same timeline row, with the time on the left (its day is the heading), the category in its colour and the news. */
+export function UpdateRow({ it }) {
+  const body = <><span className="bu-when">{it.timed && <b>{ukTime(it.at)}</b>}</span><span className="bu-text"><span className="upd-cat">{it.label}</span>{it.text}</span></>;
+  return <li className="bu-row" style={milestoneVars(it.milestone)} data-entry={it.event && it.event.id}>{it.url
+    ? <a href={it.url} target="_blank" rel="noopener noreferrer" aria-label={it.label + ": " + it.text + ", " + (isX(it.url) ? T.viewOnX : T.viewSource)}>{body}<span className="bu-go">{LINK}</span></a>
+    : <div className="bu-nolink">{body}</div>}</li>;
+}
 function History({ items }) {
   if (!items || !items.length) return null;
   return (

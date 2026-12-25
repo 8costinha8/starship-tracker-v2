@@ -39,8 +39,7 @@ export function pushDecision(prev, ev, cfg, ctx) {
   if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted && !nowDated) return null; // only new sources, no news
   if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
-  let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);
-  level = applyRules(level, prev, ev, cfg);
+  const level = newsLevel(ev, cfg);
   if (!level || level === "silent") return null;
   const text = pushText(ev, cfg, ctx.now, ctx.launch);
   if (!complete(text.said) || !complete(text.body)) return null; // a missing name or place: say less, never send a broken sentence
@@ -134,7 +133,13 @@ function launchNight(cfg, ctx) {
 /** Every source counts for the event's status: a scrub told as 'happening' by one and 'planned' (the retry) by another is one scrub. */
 const sameStatus = (e) => ({ ...e, sources: (e.sources || []).map((x) => ({ ...x, status: e.status })) });
 
-function applyRules(level, prev, ev, cfg) {
+/** How big this news is at its current status: big | normal | silent | null, whatever was already sent. The Updates page lists what is not silent. */
+export function newsLevel(ev, cfg) {
+  const def = cfg.stepById[ev.type] || cfg.eventTypes[ev.type] || {};
+  return applyRules((def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status), ev, cfg);
+}
+
+function applyRules(level, ev, cfg) {
   const d = ev.detail || {};
   switch (ev.type) {
     case "move": {

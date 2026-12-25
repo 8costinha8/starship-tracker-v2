@@ -73,12 +73,8 @@ function padWorkSummary(events, active, W, cfg, ll2) {
   if (full) return full.text + "."; // the same final line as the General card (Bernardo, 21 Dec)
   const site = sitePadWork(events, pad, cfg);
   if (!site.length) return W.none;
-  const tasks = [];
-  for (const e of site) { const t = (e.detail && e.detail.task) || "other"; if (!tasks.includes(t)) tasks.push(t); }
-  const count = (t) => site.filter((e) => ((e.detail && e.detail.task) || "other") === t).length;
-  const names = tasks.map((t) => { const base = P.tasks[t] || P.tasks.other; return (count(t) > 1 && S.plural[t] ? S.plural[t] : base).toLowerCase(); });
-  const list = names.length > 1 ? names.slice(0, -1).join(S.comma) + S.and + names[names.length - 1] : names[0];
-  return fill(S.part, { tasks: list.charAt(0).toUpperCase() + list.slice(1), place: cfg.places[pad].name }) + ".";
+  const task = P.tasks[(site[0].detail && site[0].detail.task) || "other"] || P.tasks.other, date = shortDate(site[0].at);
+  return site.length === 1 ? fill(S.one, { task, place: cfg.places[pad].name, date }) + "." : fill(S.many, { n: site.length, task, date }) + ".";
 }
 
 /** The flight's full stack (cards.mjs fullStack), or null. */

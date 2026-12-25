@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { BACK_ICON } from "./Header.jsx";
-import { Section, RoadPost, Chip, SourceLink, cardTap } from "./RoadCards.jsx";
-import { milestoneVars, reduceMotion } from "./theme.js";
-import { T, fill, agoText, ukTime, mainSource } from "./live.js";
+import { Section, RoadPost, UpdateRow } from "./RoadCards.jsx";
+import { reduceMotion } from "./theme.js";
+import { T, fill, agoText } from "./live.js";
 import { tileLine } from "../core/index.mjs";
 import { MorphPanel, TILE_CHEV } from "./VehicleMorph.jsx";
 import { linkedPanel, tapTile, sectionOpen } from "./panels.js";
@@ -10,7 +10,7 @@ import { linkedPanel, tapTile, sectionOpen } from "./panels.js";
 /** A General card row as a Road card (date line, licence, notices). */
 const generalCard = (g) => ({ history: g.history || null, kind: g.kind, confirmed: g.confirmed, milestone: g.milestone, text: g.text, date: g.date || "", event: g.event || null, photo: g.photo, type: g.event ? g.event.type : g.milestone === "date" ? "launch_date" : g.milestone });
 
-/** Updates page (#/updates): record entries, newest first, grouped by London day. */
+/** Updates page (#/updates): one stream of all the news (core/stream.mjs), newest first, grouped by London day. */
 function UpdatesList({ groups, onRoad, flight }) {
   return (
     <>
@@ -18,13 +18,7 @@ function UpdatesList({ groups, onRoad, flight }) {
       {groups.length ? groups.map((g) => (
         <React.Fragment key={g.day}>
           <div className="fdiv"><span><b>{g.day}</b></span></div>
-          {g.items.map((it, i) => (
-            <article key={i} onClick={cardTap} className="post post-done upd-row post-tap" style={milestoneVars(it.milestone)} data-entry={it.event ? it.event.id : undefined}>
-              <div className="post-top"><Chip milestone={it.milestone} /><span className="post-date">{ukTime(it.at)}</span></div>
-              <p className="post-text">{it.text}</p>
-              <div className="card-foot"><SourceLink url={(mainSource(it.event) || {}).url} /></div>
-            </article>
-          ))}
+          <ul className="bu-line upd-line">{g.items.map((it, i) => <UpdateRow key={i} it={it} />)}</ul>
         </React.Fragment>
       )) : <p className="rtf-soon">{T.nothingYet}</p>}
     </>

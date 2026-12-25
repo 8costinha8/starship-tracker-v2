@@ -19,6 +19,7 @@ export * from "./mission.mjs";
 export * from "./guards.mjs";
 export * from "./extract.mjs";
 export * from "./views.mjs";
+export * from "./stream.mjs";
 export * from "./cadence.mjs";
 export * from "./overview.mjs";
 export * from "./readers.mjs";
