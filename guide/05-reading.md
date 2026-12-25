@@ -56,7 +56,11 @@ A post that names its flight only considers that flight's vehicles. A landing go
 
 When a post names its flight and also says booster or ship, it is that flight's one booster or ship, wherever it already is.
 
-A post about a roll-out or stacking that names no vehicle first joins that step on record when its flight's vehicle has done it and still stands there (`merge.repeatOnRecord`, `stepOnRecord()`). After a catch, "being lowered into the launch mount" is about the caught vehicle, not a roll-out (`merge.afterCatch`, `caughtHere()`), and is not merged.
+A post about a roll-out or stacking that names no vehicle first joins that step on record when its flight's vehicle has done it and still stands there (`merge.repeatOnRecord`, `stepOnRecord()`). After a catch, "being lowered into the launch mount" is about the caught vehicle, not a roll-out (`merge.afterCatch`, `caughtHere()`), and is not merged; nor is a move ending on the pad it was caught at.
+
+A flight is archived 2 h after its last catch, while the ship still stands on the pad. So for `afterCatch.hours` the checker also looks at the archived landings (`filedLandings()`), and a nameless move can be the caught vehicle's ("Ship due to head back to the barn"). A vehicle already in a building of the production site is not going "back to the production site". If two vehicles still fit, it waits for a post with a name, and alerts then.
+
+"Ship 43-2" (the trackers' name after a first flight) is Ship 43: `normaliseVehicle()` drops the count, so a vehicle keeps one id for life. Hand-written log cards may still show `B14-2`.
 
 ## Where a trip ends (`followPlace()` in `moves.mjs`)
 What posts report beats what was planned (Booster 23's plan said Mega Bay 2; it went to Mega Bay 1), and a named building beats "production site". An arrival with no time ends the trip under way, never an older one.

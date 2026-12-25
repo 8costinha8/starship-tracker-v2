@@ -3,13 +3,16 @@
 const HOUR = 3600e3;
 export const hoursBetween = (a, b) => (Date.parse(b) - Date.parse(a)) / HOUR;
 
-/** Vehicle ids: "Booster 23" / "B-23" / "b23" -> "B23"; "Ship 43" -> "S43"; reflights keep "-2" ("B14-2"); test articles keep ".1". */
+/** Vehicle ids: "Booster 23" / "B-23" / "b23" -> "B23"; "Ship 43" -> "S43"; test articles keep ".1".
+ * "Ship 43-2" (the trackers' name after its first flight) is still Ship 43: one vehicle, one id. */
 export function normaliseVehicle(raw) {
   if (!raw) return null;
   const m = String(raw).trim().match(/^(b|booster|s|ship)\s*-?\s*(\d{1,3})([-.]\d)?$/i);
   if (!m) return null;
-  return (m[1][0].toUpperCase()) + m[2] + (m[3] || "");
+  return (m[1][0].toUpperCase()) + m[2] + (m[3] && m[3][0] === "." ? m[3] : "");
 }
+/** The post wrote a flight count after the number ("Booster 23-2"): this vehicle has flown. */
+export const saysReflown = (raw) => /\d-\d$/.test(String(raw || "").trim());
 export const vehicleKind = (id) => (!id ? null : id[0] === "B" ? "booster" : id[0] === "S" ? "ship" : null);
 export const isTestArticle = (id) => /\.\d$/.test(id || "");
 export function vehicleName(id) {
