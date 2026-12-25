@@ -78,7 +78,8 @@ function sameNewsSent(ev, cfg, ctx) {
   const D = cfg.raw.steps.pushDedupe, key = newsKey(ev, cfg);
   if (!D || !key) return false;
   const group = D.groups[key.split("|")[0]] || {};
-  const same = ctx.pushLog.filter((p) => (p.news === key || p.eventId === ev.id) && within(p, ctx, cfg));
+  const ever = group.oncePerFlight && ev.flight != null; // no time limit: it can only happen once on a flight
+  const same = ctx.pushLog.filter((p) => (p.news === key || p.eventId === ev.id) && (ever || within(p, ctx, cfg)));
   const rank = statusRank(cfg, ev.status);
   if (same.some((p) => p.eventId !== ev.id && (group.anyStatus || statusRank(cfg, p.status) >= rank))) return true;
   if (group.members && !leads(ev, D) && (ctx.events || []).some((e) => e.id !== ev.id && leads(e, D) && newsKey(e, cfg) === key && within({ at: e.updatedAt || e.createdAt || ctx.now }, ctx, cfg))) return true; // the lead tells it (the scrub, not the stopped load)

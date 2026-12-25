@@ -1559,7 +1559,8 @@
     "cancelNeedsTold": { "exceptTypes": ["launch", "launch_status"] },
     "groups": {
       "travel": { "_keyFields": "22 Dec: site, not place. Booster 23's one trip home was told as a move to Mega Bay 2, then to the production site. Pads, Massey's and each Florida site are sites of their own (places.json), so a roll to the pad and back stays two trips.", "types": ["move", "to_pad"], "keyFields": ["vehicle", "site"], "quietArrivalHours": 2 },
-      "scrub": { "_about": "A propellant load stopped on launch day is the scrub: one push per flight, SpaceX's scrub wording wins (Flight 16 scrub pushed twice, 20 Dec).", "members": [{ "type": "launch_status", "state": "scrub", "lead": true }, { "type": "tanking_test", "status": "aborted" }], "keyFields": ["flight"], "anyStatus": true }
+      "scrub": { "_about": "A propellant load stopped on launch day is the scrub: one push per flight, SpaceX's scrub wording wins (Flight 16 scrub pushed twice, 20 Dec).", "members": [{ "type": "launch_status", "state": "scrub", "lead": true }, { "type": "tanking_test", "status": "aborted" }], "keyFields": ["flight"], "anyStatus": true },
+      "landing": { "_about": "23 Dec: a vehicle lands once per flight, so its result is told once, however late another post comes (no windowHours). SpaceX's catch videos, posted after Flight 16 was archived, became new landings and pushed both catches again 43 and 21 hours later. No round: the archive resets it.", "types": ["landing"], "keyFields": ["vehicle", "flight"], "oncePerFlight": true }
     }
   },
   "staleNews": {
