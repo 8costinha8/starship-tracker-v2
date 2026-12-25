@@ -8,13 +8,109 @@
   "ship": "S29",
   "outcome": "success",
   "headline": "Both stages come home",
-  "story": "For the first time both stages made a controlled splashdown: the booster in the Gulf of Mexico, the ship in the Indian Ocean. On the way down one of the ship's flaps visibly burned through on camera, yet it kept steering and landed near its target. It was the dress rehearsal for catching the booster.",
+  "story": "For the first time both stages made a soft splashdown: Booster 11 in the Gulf of Mexico, Ship 29 in the Indian Ocean. On the way down one of the ship's flaps visibly burned through on camera, yet it kept steering and still managed its landing burn. On the next flight, SpaceX would try to catch the booster.",
   "highlights": "https://www.youtube.com/watch?v=j2BdNDTlWbo",
   "photo": {
     "thumb": "images/thumbs/f4.jpg",
     "gallery": [
       "images/f4-b.jpg",
       "images/f4-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing",
+        "src": "images/f4-b.jpg"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return",
+        "src": "images/f4-a.jpg"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 29",
+        "lines": [
+          "Cryo tests",
+          "Completed by Oct 2023"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 11",
+        "lines": [
+          "2 cryo tests",
+          "Completed 18 Oct 2023"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 29",
+        "lines": [
+          "2 static fires",
+          "Completed 27 Mar"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 11",
+        "lines": [
+          "33-engine static fire",
+          "Completed 5 Apr"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 29 on Booster 11",
+          "Stacked 5 Jun"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "4 Jun"
+        ]
+      }
     ]
   }
 }

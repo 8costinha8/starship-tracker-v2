@@ -6,15 +6,103 @@
   "block": "V1",
   "booster": "B9",
   "ship": "S25",
-  "outcome": "failure",
+  "outcome": "partial",
   "headline": "Hot staging works",
-  "story": "All 33 booster engines ran the full ascent, and the new hot-staging separation, where the ship lights its engines while still attached, worked first time. The booster broke apart during its boostback burn soon after. The ship climbed to the edge of space before it was lost late in its engine burn.",
+  "story": "All 33 booster engines ran the full ascent, and the new hot-staging separation, where the ship lights its engines while still attached, worked first time. The booster broke apart during its boostback burn soon after. Ship 25 became the first Starship to reach space, about 150 km up, before a fire that started while it was venting liquid oxygen ended the flight about eight minutes in.",
   "highlights": "https://www.youtube.com/watch?v=C3iHAgwIYtI",
   "photo": {
     "thumb": "images/thumbs/f2.jpg",
     "gallery": [
       "images/f2-b.jpg",
       "images/f2-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing",
+        "src": "images/f2-a.jpg"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging",
+        "src": "images/f2-b.jpg"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 25",
+        "lines": [
+          "5 cryo tests",
+          "Completed 5 May"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 9",
+        "lines": [
+          "3 cryo tests",
+          "Completed 23 Jul"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 25",
+        "lines": [
+          "6-engine static fire",
+          "Completed 27 Jun"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 9",
+        "lines": [
+          "2 static fires",
+          "Completed 25 Aug"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 25 on Booster 9",
+          "Stacked 17 Nov"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "15 Nov"
+        ]
+      }
     ]
   }
 }
