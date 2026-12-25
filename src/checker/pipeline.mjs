@@ -7,6 +7,7 @@ import { caughtHere } from "../core/moves.mjs";
 import { fixLocalTimes, fixUnnamedPads } from "../core/localtime.mjs";
 import { flightPad } from "../core/dates.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
+import { ownFlight, lookBack } from "../core/flown.mjs";
 import { pushDecision, pushLogEntry } from "../core/push.mjs";
 import { liftoffDrafts, liftoffTakeBack } from "../core/live.mjs";
 import { photoReviewItem, needsFill } from "../core/photos.mjs";
@@ -20,7 +21,7 @@ const WORDS_DROP = new Set(["no Starship words", "not about Starship"]);
 const cap = (arr, n) => { if (arr.length > n) arr.splice(0, arr.length - n); return arr; };
 
 /**
- * ctx = { cfg, now, seeding, nextFlights, lastFlownFlight, ai (askJson ctx), skipFilter, stats }
+ * ctx = { cfg, now, seeding, nextFlights, lastFlownFlight, flown (core/flown.mjs), ai (askJson ctx), skipFilter, stats }
  * Mutates d.events, d.pushes, d.review, d.state.dropped.
  */
 export async function processPosts(d, posts, ctx) {
@@ -34,7 +35,7 @@ export async function processPosts(d, posts, ctx) {
     if (WORDS_DROP.has(f.why) && !ctx.noDroppedList && !known) d.state.dropped = cap([...(d.state.dropped || []), { ...p }], cfg.checker.droppedCheck.keep);
   }
   s.passed += passed.length;
-  const firstPrev = new Map(), touched = new Map(), fed = new Set();
+  const firstPrev = new Map(), touched = new Map(), fed = new Set(), news = new Set(); // news: events a post told as new, not only looking back
   const size = cfg.checker.ai.batchSize;
   for (let i = 0; i < passed.length; i += size) {
     const batch = passed.slice(i, i + size), byId = Object.fromEntries(batch.map((p) => [p.id, p]));
@@ -53,13 +54,15 @@ export async function processPosts(d, posts, ctx) {
     for (const a of drafts) {
       const post = byId[a.post];
       if (!post) continue;
-      const m = reshapeAway(toMergeDraft(a, post, cfg), cfg);
+      const about = { events: d.events, nextFlights: ctx.nextFlights, lastFlownFlight: ctx.lastFlownFlight, flown: ctx.flown, cfg, text: post.text };
+      const m = ownFlight(reshapeAway(toMergeDraft(a, post, cfg), cfg), about); // "B18 flight 2" is not Starship Flight 2
       const caught = caughtHere(m, d.events, cfg); // the vehicle just caught, being lowered onto the mount
       if (!m.vehicle) Object.assign(m, caught ? { vehicle: caught } : stepOnRecord(m, d.events, ctx.nextFlights, cfg, post.text)); // a nameless post repeating a finished step
       if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
       m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
       const launchHappened = d.events.some((e) => e.type === "launch" && (e.status === "done" || e.status === "happening") && e.flight === ctx.lastFlownFlight + 1);
-      const why = rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened, launchNet: ctx.launchNet, deorbitAt: ctx.deorbitAt, events: d.events, text: post.text, caught });
+      const past = lookBack(m, about); // the flown flight it looks back at: never news, and no part of a story already closed
+      const why = past && ctx.flown[past].card ? "looks back at a flight that has flown" : rejectReason(m, { now, lastFlownFlight: ctx.lastFlownFlight, cfg, launchHappened, launchNet: ctx.launchNet, deorbitAt: ctx.deorbitAt, events: d.events, text: post.text, caught });
       if (why) {
         s.rejected++;
         const item = { at: now, post: post.url, type: m.type, vehicle: m.vehicle, status: m.status, reason: why };
@@ -76,10 +79,11 @@ export async function processPosts(d, posts, ctx) {
       if (post.reposted) { fed.add(post.id); noteRepost(d.usage, post, r.event, now, cfg); }
       if (!firstPrev.has(r.event.id)) firstPrev.set(r.event.id, r.prev);
       touched.set(r.event.id, r.event);
+      if (!past) news.add(r.event.id);
     }
   }
   for (const p of passed) if (p.reposted && !fed.has(p.id)) noteRepost(d.usage, p, null, now, cfg); // read, but no news from it
-  recordPushes(d, touched, firstPrev, ctx);
+  recordPushes(d, touched, firstPrev, ctx, news);
 }
 
 /** Launch Library went back from In Flight to a pre-launch status: its liftoff is taken back (core/live.mjs). Returns the admin alert text, or null. */
@@ -105,10 +109,10 @@ export function mergeLiftoff(d, ll2Launches, ctx) {
   return ctx.stats.pushesRecorded - before;
 }
 
-function recordPushes(d, touched, firstPrev, ctx) {
+function recordPushes(d, touched, firstPrev, ctx, news = touched) {
   const { cfg, now } = ctx, s = ctx.stats;
   for (const [id, ev] of touched) {
-    const p = pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding, events: d.events, launchNet: ctx.launchNet, windows: d.fast && d.fast.windows });
+    const p = news.has(id) && pushDecision(firstPrev.get(id), ev, cfg, { now, pushLog: d.pushes.pushes, seeding: ctx.seeding, events: d.events, launchNet: ctx.launchNet, windows: d.fast && d.fast.windows });
     if (p) { d.pushes.pushes.push(pushLogEntry(ev, p, now, cfg)); s.pushesRecorded++; }
     const item = photoReviewItem(ev, cfg, now);
     d.review.photoReview = d.review.photoReview.filter((x) => x.eventId !== id);

@@ -73,6 +73,7 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 - a step away from the place it needs (`needsPlaceKind`)
 - a step or move for a vehicle that flew long ago ("Ship 24" for Booster 24; `steps.json > staleNews.flewLongAgoBehind`)
 - a plan that names no day, for a step its vehicle has just finished where it still is (`staleNews.undatedPlanAfterDone`)
+- news about a flight whose log card is written by hand, Flights 1 to 15 (`steps.json > flownFlights`, `core/flown.mjs`)
 
 ## Merge (`mergeDraft()`): earliest first, best later
 - Same event = same type + same vehicle (or unnamed of the same kind) + within the type's time window + no conflicting detail (a 1-engine and a 6-engine static fire on the same day are TWO firings; v1 merged them and swallowed the big push).
