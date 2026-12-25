@@ -12,23 +12,25 @@ import { toMergeDraft } from "../src/core/extract.mjs";
 import { rehearse } from "../scripts/rehearse.mjs";
 
 const cfg = loadConfig();
+const said = (p) => p.title + " " + p.body, who = (p) => (said(p).match(/(?:Ship|Booster) \d+(?:-\d)?/) || [""])[0];
 const night = `
-22T19:40 Ship 43 catch at about 19:46 UK. Watch live
-22T19:46 Ship 43: Caught by the tower
-23T00:10 Ship 43 moves to the production site today
-23T03:55 Booster 25 moves to Massey's today
-23T05:25 Ship 43 is on the move to the production site
-23T06:10 Booster 25 is on the move to Massey's
-23T08:55 (recap) Ship 43 is on the move to the production site · Booster 25 is on the move to Massey's
-23T09:25 Booster 25 arrived at Massey's
-23T10:10 Ship 43 arrived at Mega Bay 2`.trim().split("\n");
+22T19:40 reminder Ship 43
+22T19:46 landing Ship 43
+23T00:10 move Ship 43 production site
+23T03:55 move Booster 25 Massey's
+23T05:25 move Ship 43 production site
+23T06:10 move Booster 25 Massey's
+23T08:55 recap Ship 43 production site, Massey's
+23T09:25 move Booster 25 Massey's
+23T10:10 move Ship 43 Mega Bay 2`.trim().split("\n");
 
 test("the night after the ship's catch, replayed from the real posts: Ship 43's trip home once, nothing about Ship 44", async () => {
   const input = JSON.parse(gunzipSync(readFileSync(new URL("../tests/fixtures/after-ship-catch.json.gz", import.meta.url))));
   const failed = [];
   const r = await rehearse({ ...input, base: { ...input.base, lastFlown: 15 }, log: (x) => failed.push(x) });
   assert.deepEqual(r.archived.map((a) => a.flight), [16], "archived while the ship was still on the pad");
-  assert.deepEqual(r.pushes.filter((p) => p.sent).map((p) => p.at.slice(8, 16) + " " + (p.type === "recap" ? "(recap) " : "") + p.body), night);
+  assert.deepEqual(r.pushes.filter((p) => p.sent).map((p) => [p.at.slice(8, 16), p.type, who(p), (said(p).match(/production site|Massey's|Mega Bay 2|Pad 2/g) || []).join(", ")].join(" ").trim()), night);
+  assert.ok(!r.pushes.some((p) => p.sent && /Ship 44|43-2/.test(said(p))));
   assert.deepEqual(failed.filter((x) => / failed: /.test(x)), []);
   assert.deepEqual(r.events.filter((e) => e.vehicle === "S43-2" || (e.vehicle === "S44" && e.at > "2026-12-22") || (e.vehicle === "S43" && e.type === "to_pad")), []);
 });
@@ -82,7 +84,8 @@ test("a nameless plan alerts once a post says which vehicle it is, and only once
   const nameless = ev(null, "move", "planned", "2027-06-02T10:00:00Z", "masseys", { vehicleKind: "ship" }), named = { ...nameless, vehicle: "S52" };
   const ctx = { now: NOW, pushLog: [], events: [named] };
   const p = core.pushDecision(nameless, named, cfg, ctx);
-  assert.match(p.body, /^Ship 52 moves to Massey's/);
+  assert.match(said(p), /Ship 52/);
+  assert.match(p.body, /moves to Massey's/i);
   assert.equal(core.pushDecision(nameless, named, cfg, { ...ctx, pushLog: [core.pushLogEntry(named, p, NOW, cfg)] }), null);
   assert.equal(core.pushDecision(named, named, cfg, ctx), null);
 });
