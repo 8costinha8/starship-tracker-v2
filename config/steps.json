@@ -1563,8 +1563,17 @@
       "landing": { "_about": "23 Dec: a vehicle lands once per flight, so its result is told once, however late another post comes (no windowHours). SpaceX's catch videos, posted after Flight 16 was archived, became new landings and pushed both catches again 43 and 21 hours later. No round: the archive resets it.", "types": ["landing"], "keyFields": ["vehicle", "flight"], "oncePerFlight": true }
     }
   },
+  "placeJumps": {
+    "_about": "24 Dec: Booster 24 'moved' from the Florida Gigabay to Mega Bay 1 in Texas on one fan account's reply. A vehicle changes region (places.json > regions) only when it was last at one of crossingPlaces, a trip there is under way, or SpaceX, FAA, Elon or an account with one of trustedRoles says so. Otherwise the post goes to the review list. Off switch: enabled.",
+    "enabled": true,
+    "crossingPlaces": ["port_brownsville", "port_canaveral", "barge"],
+    "trustedRoles": ["official", "core"],
+    "notFor": ["assignment", "launch", "landing", "flight_event"]
+  },
   "staleNews": {
     "_about": "22 Dec, from the first weekly check: news that events have already overtaken is not told as new.",
+    "quotedArrival": { "olderThanHours": 24, "onRecordWithinHours": 48 },
+    "_quotedArrival": "24 Dec: an arrival told only by an older post that the new one quotes, and already on record from about that time, is not a new arrival (a reply quoting 'Booster 24 has returned to Megabay 1' from 24 Nov).",
     "undatedPlanAfterDone": true,
     "_undatedPlanAfterDone": "A plan that names no day, for a step its vehicle finished within merge.matchHours at the place it still is, is an old post quoted again ('Ship 43: Stacking today' went out five hours after it was stacked).",
     "undatedPlanWaits": true,

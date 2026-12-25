@@ -6,6 +6,8 @@
 - `site` groups places: a move between two places of the SAME site (Mega Bay 2 → Gigabay) is a shuffle: tracker only, **silent**.
 - `kind`: `production`, `test`, `pad`, `transit`, `sea`, `display`. KSC is a transit place, not a pad.
 - `variants`: a place becomes its variant when the vehicle is already at that site (`localisePlace()`): Gigabay for a vehicle in Florida is `gigabay_florida`.
+- `regions`: Texas and Florida, days apart by barge. A vehicle changes region only when it was last at a port or on the barge, a trip there is under way, or SpaceX, FAA, Elon or a core tracker says so; other posts go to the review list (`steps.json > placeJumps`, `core/jumps.mjs`; off switch `enabled`).
+- An arrival told only by an older post that the new one quotes, and already on record from that time, is not a new arrival (`steps.json > staleNews.quotedArrival`). `node scripts/fold-quoted-arrivals.mjs <data dir>` corrects stored ones (dry run first, then `--apply`; no X or AI calls).
 - `siteName` ("Gigabay, Starbase" / "Gigabay, Florida") shows only on moves between sites. `tileName` ("Gigabay, Florida") is used on tiles when set.
 - `production_site` is "vague": the tile shows the building a post named for the same stay, never "Production site" when a post names it.
 - **Florida** needs no special code: the barge, Port Canaveral and LC-39A are just places. `to_pad` at LC-39A is the same step as at Pad 2. Florida is a launch base, so vehicles there don't expire from the tracker.
