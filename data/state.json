@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-25T07:40:14.155Z",
+ "lastRunAt": "2026-12-25T08:40:16.520Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2136343980849946888",
  "health": {
-  "lastRun": "2026-12-25T07:40:14.155Z",
-  "lastRunMs": 3786,
-  "lastSuccess": "2026-12-25T07:40:14.155Z",
+  "lastRun": "2026-12-25T08:40:16.520Z",
+  "lastRunMs": 5875,
+  "lastSuccess": "2026-12-25T08:40:16.520Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-25T07:40:14.155Z",
+  "fetchedAt": "2026-12-25T08:40:16.520Z",
   "launches": [
    {
     "flight": 17,
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-25T07:25:13.368Z",
+  "fetchedAt": "2026-12-25T08:10:22.713Z",
   "articles": [
    {
     "id": 41547,
@@ -129,21 +129,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2136343980849946888",
-   "url": "https://x.com/RGVaerialphotos/status/2136343980849946888",
-   "handle": "RGVaerialphotos",
-   "authorId": "752724282925412352",
-   "text": "@956SpaceCowboy @RocketRanchTX Awesome!!\n\n@956SpaceCowboy: @RGVaerialphotos @RocketRanchTX Looks even better on my tv at 2160p using airplay. My rigged version of X tv 🤩 https://t.co/62xn2PL0Hm",
-   "createdAt": "2026-12-25T06:11:11.000Z",
-   "inReplyToUserId": "1069993100",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-24",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-25",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
