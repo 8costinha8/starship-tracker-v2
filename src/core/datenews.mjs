@@ -4,6 +4,7 @@
 // must be seen on two Launch Library reads in a row before it pushes, so a value that flips back never goes out.
 import { launchDateLine, dateConfirmed } from "./dates.mjs";
 import { londonParts, fill } from "./util.mjs";
+import { headline } from "./headline.mjs";
 
 const FINE = ["day", "hour", "minute", "second"];
 
@@ -43,7 +44,6 @@ export function dateNews(launch, memo, cfg, fetchedAt, quiet = false, now = fetc
   if (!p || p.net !== cur.net || p.line !== cur.line) return { memo: { ...memo, pending: { net: cur.net, line: cur.line, at: fetchedAt } }, push: null };
   if (p.at === fetchedAt) return { memo, push: null }; // the same read again: wait for the next one
   if (memo.pushedAt && Date.parse(now) - Date.parse(memo.pushedAt) < C.calmHours * 3600000) return { memo, push: null }; // kept calm: the latest date goes out when the gap is up
-  const m = cfg.milestones.date || {};
-  const vars = { flight: launch.flight, line: cur.line, icon: m.icon || "", label: m.label || "" };
-  return { memo: { flight: launch.flight, shown: cur, pending: null, pushedAt: now }, push: { kind, level: C.level, title: fill(C.title, vars), body: fill(C.text[kind], vars), link: fill(C.link, vars) } };
+  const vars = { flight: launch.flight, line: cur.line };
+  return { memo: { flight: launch.flight, shown: cur, pending: null, pushedAt: now }, push: { kind, level: C.level, ...headline(fill(C.text[kind], vars), { type: "launch_date", flight: launch.flight }, cfg), link: fill(C.link, vars) } };
 }

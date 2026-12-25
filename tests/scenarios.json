@@ -1774,8 +1774,8 @@
         }
       },
       "expect": {
-        "title": "💥 Static fires · Flight 16",
-        "body": "Ship 43: Fired all six engines in a full-duration static fire at Massey's"
+        "title": "Ship 43 · Flight 16",
+        "body": "Fired all six engines in a full-duration static fire at Massey's"
       }
     },
     {
@@ -2403,7 +2403,7 @@
         },
         "pushBodies": [
           "NET 16 Dec",
-          "Flight 16 moved to NET 20 Dec",
+          "Moved to NET 20 Dec",
           null,
           null
         ]
@@ -11420,20 +11420,20 @@
       },
       "expect": [
         {
-          "title": "🚀 Flight 16",
-          "body": "Liftoff! Flight 16 is on its way"
+          "title": "Flight 16",
+          "body": "Liftoff! Starship is on its way"
         },
         {
-          "title": "🚀 Flight 16",
-          "body": "Ship 43 is coming home"
+          "title": "Ship 43 · Flight 16",
+          "body": "Coming home"
         },
         {
-          "title": "🚀 Flight 16",
-          "body": "Ship 43: Caught by the tower"
+          "title": "Ship 43 · Flight 16",
+          "body": "Caught by the tower"
         },
         {
-          "title": "🚀 Flight 16",
-          "body": "Booster 23: Splashed down"
+          "title": "Booster 23 · Flight 16",
+          "body": "Splashed down"
         }
       ]
     },
@@ -11528,9 +11528,9 @@
       "expect": {
         "pushes": [
           null,
-          "🚀 Flight 16 | Booster 23: Caught by the tower",
+          "Booster 23 · Flight 16 | Caught by the tower",
           null,
-          "Correction · 🚀 Flight 16 | Booster 23: Splashed down"
+          "Correction · Booster 23 · Flight 16 | Splashed down"
         ]
       }
     },
@@ -11583,7 +11583,7 @@
       "expect": {
         "pushes": [
           null,
-          "🚀 Flight 16 | Ship 43: Caught by the tower"
+          "Ship 43 · Flight 16 | Caught by the tower"
         ]
       }
     },
@@ -11665,7 +11665,7 @@
       },
       "expect": {
         "pushes": [
-          "🚚 On the move · Flight 16 | Ship 43 is on the move to Pad 2",
+          "Ship 43 · Flight 16 | On the move to Pad 2",
           null,
           null
         ]
@@ -14717,7 +14717,7 @@
         }
       },
       "expect": {
-        "title": "✈️ Airspace",
+        "title": "Starbase",
         "body": "Airspace closures posted for a launch tomorrow"
       }
     },
@@ -14739,8 +14739,8 @@
         }
       },
       "expect": {
-        "title": "💥 Static fires",
-        "body": "Ship 24 static fire in January"
+        "title": "Ship 24",
+        "body": "Static fire in January"
       }
     },
     {
@@ -15458,12 +15458,12 @@
       },
       "expect": {
         "pushes": [
-          "🛰️ Update | Booster 24: Back at the Gigabay for engine work",
+          "Booster 24 | Back at the Gigabay for engine work",
           null,
           null,
-          "🗼 Stacking · Flight 16 | Stacking under way at Pad 2",
-          "🗼 Stacking · Flight 17 | Booster 23: Stacking under way at Pad 2",
-          "❄️ Cryo tests · Flight 16 | Loading test stopped early",
+          "Flight 16 | Stacking under way at Pad 2",
+          "Booster 23 · Flight 17 | Stacking under way at Pad 2",
+          "Flight 16 | Loading test stopped early",
           null,
           null
         ]
@@ -17563,7 +17563,7 @@
       "expect": {
         "pushes": [
           null,
-          "🏗️ Pad · Flight 17 | Booster 24 roll to LC-39A tomorrow"
+          "Booster 24 · Flight 17 | Roll to LC-39A tomorrow"
         ]
       }
     },
@@ -17733,7 +17733,7 @@
       "expect": {
         "pushes": [
           null,
-          "🚀 Flight 16 | Flight 16 is holding"
+          "Flight 16 | Countdown on hold"
         ]
       }
     },
@@ -17839,8 +17839,8 @@
       "expect": {
         "pushes": [
           null,
-          "✈️ Airspace · Flight 16 | Airspace closures posted for a launch on 22 Dec",
-          "✈️ Airspace · Flight 16 | Airspace closures lifted for the launch tomorrow"
+          "Flight 16 | Airspace closures posted for a launch on 22 Dec",
+          "Flight 16 | Airspace closures lifted for the launch tomorrow"
         ]
       }
     },

@@ -53,11 +53,11 @@ test("live flight: Liftoff is sent and saved before X is read, so a slow or fail
   const r = await runChecker({ ...opts, now: "2026-12-20T21:02:00Z" });
   assert.equal(r.ok, false, "X down fails the run");
   assert.deepEqual(w.atX, { sent: 1, saved: "checker: liftoff sent", pushesOnDisk: 1 }, "Liftoff was sent and saved before X was asked");
-  assert.deepEqual(w.sent.map((m) => m.webpush.notification.body), ["Liftoff! Flight 16 is on its way"]);
+  assert.deepEqual(w.sent.map((m) => m.webpush.notification.body), ["Liftoff! Starship is on its way"]);
   w.xDown = false;
   await runChecker({ ...opts, now: "2026-12-20T21:03:00Z" });
   assert.equal(w.sent.length, 1, "the end of the run and the next run don't send it again");
-  assert.deepEqual(pushes().map((p) => [p.body, p.sent]), [["Liftoff! Flight 16 is on its way", true]]);
+  assert.deepEqual(pushes().map((p) => [p.body, p.sent]), [["Liftoff! Starship is on its way", true]]);
 });
 
 test("live flight: with earlyLiftoff off, Liftoff goes out with the rest at the end of the run", async () => {

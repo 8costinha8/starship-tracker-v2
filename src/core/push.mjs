@@ -1,10 +1,11 @@
 // Push decisions. One push per event per status step UP (planned < happening < done). Implied never pushes.
 // Levels: big | normal | silent (agreed 9 Dec). Plus the 08:45 UK overnight recap.
-import { configuredPushLevel, statusRank, wordingOf, milestoneOf, purposeOf } from "./config.mjs";
+import { configuredPushLevel, statusRank, wordingOf, purposeOf } from "./config.mjs";
 import { hoursBetween, vehicleName, fill, relativeWhen, londonParts, londonToUtc, shortDate } from "./util.mjs";
 import { stepSentence } from "./steps.mjs";
 import { trustedResult } from "./live.mjs";
 import { recordText } from "./wording.mjs";
+import { headline } from "./headline.mjs";
 
 const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancelled: 12 };
 
@@ -41,8 +42,8 @@ export function pushDecision(prev, ev, cfg, ctx) {
   level = applyRules(level, prev, ev, cfg);
   if (!level || level === "silent") return null;
   const text = pushText(ev, cfg, ctx.now);
-  if (!complete(text.body)) return null; // a missing name or place: say less, never send a broken sentence
-  if (recentNews(ctx, cfg).some((p) => p.body === text.body)) return null; // the same sentence again, whatever event it came from
+  if (!complete(text.said) || !complete(text.body)) return null; // a missing name or place: say less, never send a broken sentence
+  if (recentNews(ctx, cfg).some((p) => (p.said || p.body) === text.said)) return null; // the same sentence again, whatever event it came from
   return { level, rev, ...text };
 }
 
@@ -68,7 +69,7 @@ const leads = (ev, D) => { const g = D.groups[newsGroup(ev, D)]; return !!g && (
 
 /** The push log line for a decision, the same in the checker and the tests. */
 export function pushLogEntry(ev, p, now, cfg) {
-  return { eventId: ev.id, news: newsKey(ev, cfg), type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, link: p.link || null, at: now, sent: false, note: "recorded" };
+  return { eventId: ev.id, news: newsKey(ev, cfg), type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, said: p.said, link: p.link || null, at: now, sent: false, note: "recorded" };
 }
 
 const within = (p, ctx, cfg) => p.at && hoursBetween(p.at, ctx.now) < cfg.raw.steps.pushDedupe.windowHours;
@@ -175,10 +176,8 @@ function namesWho(body, ev, cfg) {
 /** A place inside a sentence: 'the production site', 'the Gigabay', 'Pad 2' (places.json > inText, the). */
 const placeInText = (p) => (!p ? "" : p.inText || (p.the ? "the " : "") + p.name);
 
-/** Title like v1: '💥 Static fires · Flight 16'. Body is a fixed wording pattern. */
+/** Title = who ('Ship 43 · Flight 16'), body = the news, both from one fixed wording pattern (headline.mjs). */
 export function pushText(ev, cfg, now) {
-  const m = milestoneOf(cfg, ev.type);
-  const title = ev.flight ? fill(m.pushTitle || "{icon} {label} · Flight {flight}", { icon: m.icon, label: m.label, flight: ev.flight }) : `${m.icon} ${m.label}`;
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
@@ -187,13 +186,14 @@ export function pushText(ev, cfg, now) {
   if (ev.type === "launch_status" && w[d.state]) tpl = w[d.state];
   const link = ev.vehicle ? `#/road/${ev.flight || ""}/${ev.vehicle}` : "#/updates";
   const pushTpl = w["push" + ev.status[0].toUpperCase() + ev.status.slice(1)]; // a push-only sentence (live flight alerts)
-  if (pushTpl) return { title, body: fill(pushTpl, vars), link };
+  if (pushTpl) return { ...headline(fill(pushTpl, vars), ev, cfg), link };
   const def = cfg.eventTypes[ev.type] || {};
   let body = def.layer === "record" ? recordText(def, ev, cfg, { now, place: placeInText(place) }) : fill(tpl, vars); // record ids (reason, task) become their config words
   if (cfg.stepById[ev.type] && (ev.status === "done" || ev.status === "aborted")) body = stepSentence(ev, ev.round || 1, cfg);
   body = namesWho(body, ev, cfg);
   const corrected = ev.rev && cfg.stepById[ev.type] && (cfg.stepById[ev.type].newerValueWins || []).length;
-  return { title: corrected ? fill(cfg.raw.steps.pushTrust.correctionTitle, { title }) : title, body, link };
+  const h = headline(body, ev, cfg);
+  return { ...h, title: corrected ? fill(cfg.raw.steps.pushTrust.correctionTitle, { title: h.title }) : h.title, link };
 }
 
 /**
@@ -212,10 +212,10 @@ export function recap(pushLog, now, lastRecapDay) {
   const start = londonToUtc(y.getUTCFullYear(), y.getUTCMonth() + 1, y.getUTCDate(), 23, 0);
   const night = pushLog.filter((x) => !["recap", "more", "reminder"].includes(x.type) && (x.level === "big" || x.level === "normal") && x.at >= start && x.at < end);
   const latest = new Map(); // each piece of news once, by its latest sentence
-  for (const x of [...night].sort((m, n) => (m.at < n.at ? -1 : 1))) { const k = x.news || x.eventId || x.body; latest.delete(k); latest.set(k, x); }
+  for (const x of [...night].sort((m, n) => (m.at < n.at ? -1 : 1))) { const k = x.news || x.eventId || x.said || x.body; latest.delete(k); latest.set(k, x); }
   const items = [...latest.values()];
   if (!items.length) return { day: today, push: null };
-  const shown = items.slice(0, 3).map((x) => x.body);
+  const shown = items.slice(0, 3).map((x) => x.said || x.body); // whole sentences: one push, several names
   const more = items.length - shown.length;
   return { day: today, push: { level: "normal", title: "☀️ Overnight at Starbase", body: shown.join(" · ") + (more > 0 ? ` and ${more} more` : ""), link: "#/updates" } };
 }

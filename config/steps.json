@@ -91,9 +91,7 @@
     "flight": {
       "label": "Flight",
       "colour": "#FFB02E",
-      "icon": "🚀",
-      "pushTitle": "{icon} Flight {flight}",
-      "_pushTitle": "22 Dec: '🚀 Flight · Flight 16' said it twice."
+      "icon": "🚀"
     },
     "other": {
       "label": "Update",
@@ -669,13 +667,13 @@
         "doneBy": "Launched by {date}",
         "next": "Launch next",
         "nextWhen": "Launch {when}",
-        "happening": "Liftoff! Flight {flight} is on its way",
+        "happening": "Flight {flight}: Liftoff! Starship is on its way",
         "planned": "Flight {flight} launch {when}",
         "aborted": "Launch attempt scrubbed",
         "card": "Launch",
         "nextLine": "Launch",
-        "pushDone": "Liftoff! Flight {flight} is on its way",
-        "pushHappening": "Liftoff! Flight {flight} is on its way"
+        "pushDone": "Flight {flight}: Liftoff! Starship is on its way",
+        "pushHappening": "Flight {flight}: Liftoff! Starship is on its way"
       },
       "purpose": "launch",
       "pushOncePerFlight": true,
@@ -985,7 +983,7 @@
       ],
       "wording": {
         "scrub": "Flight {flight} scrubbed for today",
-        "hold": "Flight {flight} is holding",
+        "hold": "Flight {flight} countdown on hold",
         "recycle": "Flight {flight} recycling the count",
         "go": "Flight {flight} is go"
       }
@@ -1541,7 +1539,16 @@
     "correctionTitle": "Correction · {title}"
   },
   "pushWho": {
-    "_about": "21 Dec: every vehicle push says who it is about. A step, or a type listed here, names its vehicle ('Booster 24: Back at Gigabay for engine work'); with no vehicle the title names the flight ('Stacking · Flight 16'); with neither it is not sent. A body that already names the vehicle is left as it is.",
+    "_about": "21 Dec: every vehicle push says who it is about. A step, or a type listed here, names its vehicle ('Booster 24: Back at Gigabay for engine work'); with no vehicle the title names the flight; with neither it is not sent. A body that already names the vehicle is left as it is.",
+    "headline": {
+      "_about": "Bernardo, 21 Dec (option 1A): the title is who ('Ship 43 · Flight 16', no icon), the body is the news. The names in the title leave the start of the sentence, with the words in dropAfterName after them; ' for Flight 16' leaves the end. flightTypes are news of the whole flight, whatever vehicle a post named. nobody: news of no vehicle or flight, such as a road closure.",
+      "flight": "Flight {flight}",
+      "join": " · ",
+      "nobody": "Starbase",
+      "flightTypes": ["launch", "launch_status", "launch_date", "licence", "airspace_notice", "road_closure", "mishap_investigation", "mission_plan"],
+      "dropAfterName": ["has been", "is", "was"],
+      "dropBeforeFlight": ["for"]
+    },
     "types": [
       "move",
       "return_for_work",
