@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-25T18:25:13.139Z",
+ "lastRunAt": "2026-12-25T18:40:13.156Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2136525236174487604",
+ "sinceId": "2136529374543507752",
  "health": {
-  "lastRun": "2026-12-25T18:25:13.139Z",
-  "lastRunMs": 527,
-  "lastSuccess": "2026-12-25T18:25:13.139Z",
+  "lastRun": "2026-12-25T18:40:13.156Z",
+  "lastRunMs": 885,
+  "lastSuccess": "2026-12-25T18:40:13.156Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-25T18:10:14.020Z",
+  "fetchedAt": "2026-12-25T18:40:13.156Z",
   "launches": [
    {
     "flight": 17,
@@ -138,6 +138,18 @@
    "text": "@stats_feed Tonnage to orbit is what matters\n\n@stats_feed: Annual orbital rocket launches: SpaceX vs. every nation on Earth (1957–2026) 🚀\n\nFor 42 years, the Soviet Union's 108 launches in 1982 stood as the all-time record.\n\nSpaceX broke it in 2024 (137), hit 170 in 2025 (over HALF of all orbital launches on Earth) and leads again in 2026 (140 vs. China's 96).",
    "createdAt": "2026-12-25T18:11:25.000Z",
    "inReplyToUserId": "1335132884278108161",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2136529374543507752",
+   "url": "https://x.com/NASASpaceflight/status/2136529374543507752",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@AJamesMcCarthy @MarsResident027 I want this as a video wall!\n\n@AJamesMcCarthy: @MarsResident027 It's a seamless loop so you can run it as long as you want 😎",
+   "createdAt": "2026-12-25T18:27:52.000Z",
+   "inReplyToUserId": "2492039959",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3015,7 +3027,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2136431790952796646",
+  "all": "2136529374543507752",
   "Blobifie": "2136442852297335291",
   "elonmusk": "2136525236174487604"
  },
