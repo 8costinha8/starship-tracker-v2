@@ -24848,6 +24848,45 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2136442852297335291",
+   "url": "https://x.com/Blobifie/status/2136442852297335291",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "After more than 40 since Booster 22 aborted its catch attempt and exploded over the gulf, SpaceX has deployed ships to begin recovering the large peices of booster 22's aft section that still pose a risk to marine vessels in the area https://t.co/bPDHNqMfu3 https://t.co/r3LLVZ4HRs\n\n@Blobifie: Dan huot has come on stream to clear up some info on B22's landing.\n\n&gt; The issue was not with the GNC but it did call the abort after the booster was \"not where it was supposed to be\" (Boostback issues?)\n\n&gt; The aft section of B22 has since sunk and teams are cleaning debris https://t.co/IwEmv4tmpm https://t.co/mNXJXVHsEq",
+   "createdAt": "2026-12-25T12:44:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaYqqe2bcAAhvia.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaYrEAZbsAAqvQ4.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaYrJDlakAA02Qe.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaYrKVbaIAAeVEn.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2121627431102783745"
+   }
   }
  ]
 }

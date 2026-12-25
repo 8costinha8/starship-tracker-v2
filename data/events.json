@@ -9543,6 +9543,36 @@
    "photoLock": false,
    "createdAt": "2026-12-24T15:55:12.556Z",
    "updatedAt": "2026-12-24T15:55:12.556Z"
+  },
+  {
+   "id": "ev_1eckvec",
+   "vehicle": "B22",
+   "vehicleKind": "booster",
+   "type": "mishap_investigation",
+   "status": "happening",
+   "place": "gulf",
+   "at": "2026-12-25T12:44:03.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2136442852297335291",
+     "postedAt": "2026-12-25T12:44:03.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2121627431102783745",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-25T12:56:49.629Z",
+   "updatedAt": "2026-12-25T12:56:49.629Z"
   }
  ]
 }
