@@ -73,7 +73,7 @@ export async function runChecker(o) {
     if (mode === "backfill") await backfill(d, ctx);
     else {
       if (!env.X_BEARER_TOKEN) throw new ProviderFault("X_BEARER_TOKEN is not set");
-      const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
+      const feeds = { cfg, fetch, now, usage, notes, nextFlights, events: d.events, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       ctx.launchNet = launchNetOf(st, nextFlights[0]); // fresh NET: a post can't call liftoff hours before it
       ctx.deorbitAt = deorbitDueOf(st, nextFlights[0], cfg); // nor the ship's return hours before its burn
