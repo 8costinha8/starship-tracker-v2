@@ -1538,6 +1538,12 @@
     "reportedMin": 2,
     "correctionTitle": "Correction · {title}"
   },
+  "nextTry": {
+    "_about": "Bernardo, 21 Dec (option 2A): the scrub alert says when the next try is, once it is known: the day a trusted scrub post named, else Launch Library's new date. Nothing is added when nobody has said. The launch date alert then stays quiet about that same date. false = off.",
+    "enabled": true,
+    "timed": "{said}. Next try {date} · {time} UK",
+    "day": "{said}. Next try {date}"
+  },
   "pushWho": {
     "_about": "21 Dec: every vehicle push says who it is about. A step, or a type listed here, names its vehicle ('Booster 24: Back at Gigabay for engine work'); with no vehicle the title names the flight; with neither it is not sent. A body that already names the vehicle is left as it is.",
     "headline": {

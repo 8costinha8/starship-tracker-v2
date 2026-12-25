@@ -22,12 +22,9 @@ const week = `
 20T07:25 Booster 24 is on the move to the Gigabay
 20T08:45 (recap) Booster 24 is on the move to the Gigabay
 20T09:50 Booster 24 arrived at the Gigabay
-20T20:55 Flight 16 scrubbed for today
-20T21:00 Flight 16 moved to NET 21 Dec
+20T20:55 Flight 16 scrubbed for today. Next try 21 Dec · 21:00 UK
 20T22:10 Road closure tomorrow for a launch
 20T22:10 Airspace closures posted for a launch tomorrow
-21T01:15 Flight 16 confirmed for 21 Dec · 21:00 UK
-21T08:45 (recap) Flight 16 confirmed for 21 Dec · 21:00 UK
 21T21:15 Flight 16: Liftoff! Starship is on its way
 21T21:21 Booster 23: Caught by the tower
 22T01:30 Booster 23 moves to Mega Bay 2 today

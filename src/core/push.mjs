@@ -6,13 +6,14 @@ import { stepSentence } from "./steps.mjs";
 import { trustedResult } from "./live.mjs";
 import { recordText } from "./wording.mjs";
 import { headline } from "./headline.mjs";
+import { nextTry } from "./nexttry.mjs";
 
 const MAX_AGE_HOURS = { planned: 48, happening: 6, done: 24, aborted: 24, cancelled: 12 };
 
 /**
  * @param prev  the event as it was before this run (null if new)
  * @param ev    the event after merging this run's posts
- * @param ctx   { now, pushLog: [{eventId,status,level,at}], seeding: bool }
+ * @param ctx   { now, pushLog: [{eventId,status,level,at}], seeding: bool, launch: Launch Library's entry for the event's flight }
  * @returns { level, title, body, link } or null (no push)
  */
 export function pushDecision(prev, ev, cfg, ctx) {
@@ -41,7 +42,7 @@ export function pushDecision(prev, ev, cfg, ctx) {
   let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);
   level = applyRules(level, prev, ev, cfg);
   if (!level || level === "silent") return null;
-  const text = pushText(ev, cfg, ctx.now);
+  const text = pushText(ev, cfg, ctx.now, ctx.launch);
   if (!complete(text.said) || !complete(text.body)) return null; // a missing name or place: say less, never send a broken sentence
   if (recentNews(ctx, cfg).some((p) => (p.said || p.body) === text.said)) return null; // the same sentence again, whatever event it came from
   return { level, rev, ...text };
@@ -69,7 +70,7 @@ const leads = (ev, D) => { const g = D.groups[newsGroup(ev, D)]; return !!g && (
 
 /** The push log line for a decision, the same in the checker and the tests. */
 export function pushLogEntry(ev, p, now, cfg) {
-  return { eventId: ev.id, news: newsKey(ev, cfg), type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, said: p.said, link: p.link || null, at: now, sent: false, note: "recorded" };
+  return { eventId: ev.id, news: newsKey(ev, cfg), type: ev.type, flight: ev.flight ?? null, status: ev.status, rev: p.rev, level: p.level, title: p.title, body: p.body, said: p.said, link: p.link || null, at: now, sent: false, note: "recorded", ...(p.nextTry ? { nextTry: p.nextTry } : {}) };
 }
 
 const within = (p, ctx, cfg) => p.at && hoursBetween(p.at, ctx.now) < cfg.raw.steps.pushDedupe.windowHours;
@@ -177,7 +178,7 @@ function namesWho(body, ev, cfg) {
 const placeInText = (p) => (!p ? "" : p.inText || (p.the ? "the " : "") + p.name);
 
 /** Title = who ('Ship 43 · Flight 16'), body = the news, both from one fixed wording pattern (headline.mjs). */
-export function pushText(ev, cfg, now) {
+export function pushText(ev, cfg, now, launch = null) {
   const w = wordingOf(cfg, ev.type);
   const place = cfg.places[ev.place];
   const d = ev.detail || {};
@@ -192,8 +193,10 @@ export function pushText(ev, cfg, now) {
   if (cfg.stepById[ev.type] && (ev.status === "done" || ev.status === "aborted")) body = stepSentence(ev, ev.round || 1, cfg);
   body = namesWho(body, ev, cfg);
   const corrected = ev.rev && cfg.stepById[ev.type] && (cfg.stepById[ev.type].newerValueWins || []).length;
+  const retry = nextTry(ev, launch, cfg); // a scrub: when it tries again
+  if (retry && body) body = fill(retry.text, { said: body });
   const h = headline(body, ev, cfg);
-  return { ...h, title: corrected ? fill(cfg.raw.steps.pushTrust.correctionTitle, { title: h.title }) : h.title, link };
+  return { ...h, title: corrected ? fill(cfg.raw.steps.pushTrust.correctionTitle, { title: h.title }) : h.title, link, ...(retry ? { nextTry: { net: retry.net, timed: retry.timed } } : {}) };
 }
 
 /**
