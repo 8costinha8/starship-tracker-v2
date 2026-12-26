@@ -3,7 +3,7 @@ import { passesFilter } from "../core/sources.mjs";
 import { applyPostMediaRule, mergeDraft, resolveVehicle, stepOnRecord, localisePlace, currentPlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
 import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays, fixMonthOnly } from "../core/readers.mjs";
-import { caughtHere } from "../core/moves.mjs";
+import { caughtHere, filedLandings } from "../core/moves.mjs";
 import { fixLocalTimes, fixUnnamedPads } from "../core/localtime.mjs";
 import { flightPad } from "../core/dates.mjs";
 import { rejectReason, reshapeAway } from "../core/guards.mjs";
@@ -37,6 +37,7 @@ export async function processPosts(d, posts, ctx) {
   s.passed += passed.length;
   const firstPrev = new Map(), touched = new Map(), fed = new Set(), news = new Set(); // news: events a post told as new, not only looking back
   const size = cfg.checker.ai.batchSize;
+  const filed = filedLandings(d.archive, cfg, now); // a flight just archived: its ship may still stand on the pad
   for (let i = 0; i < passed.length; i += size) {
     const batch = passed.slice(i, i + size), byId = Object.fromEntries(batch.map((p) => [p.id, p]));
     const tracker = activeVehicles(d.events, ctx.nextFlights).map((v) => ({ vehicle: v, ...pick(trackerTile(d.events, v, cfg, now)) }));
@@ -56,9 +57,9 @@ export async function processPosts(d, posts, ctx) {
       if (!post) continue;
       const about = { events: d.events, nextFlights: ctx.nextFlights, lastFlownFlight: ctx.lastFlownFlight, flown: ctx.flown, cfg, text: post.text };
       const m = ownFlight(reshapeAway(toMergeDraft(a, post, cfg), cfg), about); // "B18 flight 2" is not Starship Flight 2
-      const caught = caughtHere(m, d.events, cfg); // the vehicle just caught, being lowered onto the mount
+      const known = [...filed, ...d.events], caught = caughtHere(m, known, cfg); // the vehicle just caught, being lowered onto the mount
       if (!m.vehicle) Object.assign(m, caught ? { vehicle: caught } : stepOnRecord(m, d.events, ctx.nextFlights, cfg, post.text)); // a nameless post repeating a finished step
-      if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, d.events, ctx.nextFlights, cfg);
+      if (!m.vehicle && (m.vehicleKind || cfg.stepById[m.type])) m.vehicle = resolveVehicle(m, known, ctx.nextFlights, cfg);
       m.place = localisePlace(m, d.events, cfg); // Gigabay for a vehicle already in Florida = Gigabay, Florida
       const launchHappened = d.events.some((e) => e.type === "launch" && (e.status === "done" || e.status === "happening") && e.flight === ctx.lastFlownFlight + 1);
       const past = lookBack(m, about); // the flown flight it looks back at: never news, and no part of a story already closed
