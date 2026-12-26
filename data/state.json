@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-26T22:50:32.712Z",
+ "lastRunAt": "2026-12-26T23:35:14.852Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2136957448745591253",
+ "sinceId": "2136968018433642959",
  "health": {
-  "lastRun": "2026-12-26T22:50:32.712Z",
-  "lastRunMs": 25984,
-  "lastSuccess": "2026-12-26T22:50:32.712Z",
+  "lastRun": "2026-12-26T23:35:14.852Z",
+  "lastRunMs": 2956,
+  "lastSuccess": "2026-12-26T23:35:14.852Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-26T22:50:32.712Z",
+  "fetchedAt": "2026-12-26T23:20:19.217Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-26T22:35:16.498Z",
+  "fetchedAt": "2026-12-26T23:20:19.217Z",
   "articles": [
    {
     "id": 41547,
@@ -165,7 +165,20 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2136965341930799585",
+   "url": "https://x.com/efraser77/status/2136965341930799585",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@EricIdle I was hoping for the expurgated version of Olsen’s Standard Book of British Birds\n\n@EricIdle: What about my bloody books? https://t.co/DS6ArBKa5o",
+   "createdAt": "2026-12-26T23:20:15.000Z",
+   "inReplyToUserId": "862483279",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  }
+ ],
  "droppedCheckDay": "2026-12-26",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3038,7 +3051,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2136957448745591253",
+  "all": "2136968018433642959",
   "Blobifie": "2136955065332318394",
   "elonmusk": "2136618129723654397"
  },
