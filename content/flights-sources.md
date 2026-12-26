@@ -4,6 +4,8 @@ Researched 25 and 26 Dec 2026 for Phase 7, from free sources only (no X reads). 
 
 SpaceX's own flight pages were read on 26 Dec and agree with the stories: spacex.com/launches/ [starship-flight-test](https://www.spacex.com/launches/starship-flight-test), [starship-flight-2](https://www.spacex.com/launches/starship-flight-2), [starship-flight-3](https://www.spacex.com/launches/starship-flight-3), [starship-flight-4](https://www.spacex.com/launches/starship-flight-4). FAA and Launch Library were read directly. Next Spaceflight and the outlets below are not in the "SpaceX, FAA, Launch Library" list: those three do not publish cryo, static fire or stacking dates.
 
+The text of SpaceX's pages for Flights 9 to 14 was read the same day and agrees with the stories ([9](https://content.spacex.com/api/spacex-website/missions/starship-flight-9), [10](https://content.spacex.com/api/spacex-website/missions/starship-flight-10), [11](https://content.spacex.com/api/spacex-website/missions/starship-flight-11), [12](https://content.spacex.com/api/spacex-website/missions/starship-flight-12), [13](https://content.spacex.com/api/spacex-website/missions/starship-flight-13), [14](https://content.spacex.com/api/spacex-website/missions/starship-flight-14)). It calls the Flight 12 and 13 booster landings "a hard splashdown".
+
 Not checked: the highlights video links (kept from v1).
 
 ## Photos
@@ -38,6 +40,49 @@ Webcast stills come from the full videos on [SpaceX's content hub](https://www.s
 | 4 | Ship in space | webcast, T+9:20, 156 km up |
 | 4 | Reentry | webcast, T+54:40 |
 | 4 | Landing | webcast, T+1:05:51, the burned flap just before splashdown |
+| 9 | Rollout, Liftoff | v1 photos, photographer not known |
+| 9 | Climbing | webcast, T+0:23 |
+| 9 | Hot staging | webcast, T+2:34, from the ground |
+| 9 | Booster return | webcast, T+4:41, booster venting on the way down |
+| 9 | Ship in space | webcast, T+10:32, 158 km up |
+| 9 | Reentry | webcast, T+35:52, 147 km up |
+| 10 | Rollout | webcast, T-45 min, on the pad |
+| 10 | Liftoff | webcast, T+0:12 |
+| 10 | Climbing, Ship in space | v1 photos, photographer not known |
+| 10 | Hot staging | webcast, T+2:49, from the ship |
+| 10 | Booster return | webcast, T+4:25, from the booster |
+| 10 | Reentry | webcast, T+49:01 |
+| 10 | Landing | webcast, T+1:06:33, the ship above its own steam |
+| 11 | Rollout | webcast, T-22 min, on the pad |
+| 11 | Liftoff | webcast, T+0:12 |
+| 11 | Climbing | webcast, T+0:58 |
+| 11 | Hot staging | webcast, T+2:49, from the ship |
+| 11 | Booster return, Landing | v1 photos, photographer not known |
+| 11 | Ship in space | webcast, T+8:39, 148 km up |
+| 11 | Reentry | webcast, T+44:39 |
+| 12 | Rollout | webcast, T-25 min, on the pad |
+| 12 | Liftoff, Ship in space | v1 photos, photographer not known |
+| 12 | Climbing | webcast, T+0:18 |
+| 12 | Hot staging | webcast, T+2:34, from the ship |
+| 12 | Booster return | webcast, T+5:55, from the booster |
+| 12 | Reentry | webcast, T+58:40 |
+| 12 | Landing | webcast, T+1:06:16, landing burn |
+| 13 | Rollout | webcast, T-6 min, on the pad |
+| 13 | Liftoff | webcast, T+0:08 |
+| 13 | Climbing | webcast, T+0:38, from the ship |
+| 13 | Hot staging | webcast, T+2:31, the ship's engine bay |
+| 13 | Booster return | webcast, T+5:25, from the booster |
+| 13 | Ship in space | webcast, T+8:49, 152 km up |
+| 13 | Reentry | webcast, T+56:49 |
+| 13 | Landing, After splashdown | v1 photos, photographer not known |
+| 14 | Rollout | webcast, T-20 min, on the pad |
+| 14 | Liftoff | webcast, T+0:09 |
+| 14 | Climbing | webcast, T+0:18 |
+| 14 | Hot staging | webcast, T+2:30, from the ship |
+| 14 | Booster return | webcast, T+6:55, landing burn, from the booster |
+| 14 | Ship in space, Satellites deployed | v1 photos, photographer not known |
+| 14 | Reentry | webcast, T+3:00:24 |
+| 14 | Landing | webcast, T+3:08:26, just before splashdown |
 
 ## Flight 1
 
@@ -210,7 +255,7 @@ Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches
 Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/41068e09-4097-448f-ac7c-421c19b6aab9/).
 
 - Last V2, last from Pad 1 before its rebuild, tiles removed on purpose, relight: [Space.com](https://www.space.com/space-exploration/private-spaceflight/spacex-starship-rocket-flight-11-launch-success). Booster engine that failed to relight, then the Gulf: [NASASpaceflight](https://www.nasaspaceflight.com/2025/10/starship-flight-11-the-end-beginning-new/). Eight simulators: [Wikipedia launch list](https://en.wikipedia.org/wiki/List_of_Starship_launches).
-- "Landing on target" was taken out: only Wikipedia says it. Outcome: Success (both stages splashed down).
+- "Landing on target" was taken out: SpaceX says only "the pre-planned splashdown zone". Outcome: Success (both stages splashed down).
 
 | Box | Text | Source | Note |
 |---|---|---|---|

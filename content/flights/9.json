@@ -29,23 +29,28 @@
       },
       {
         "id": "climbing",
-        "label": "Climbing"
+        "label": "Climbing",
+        "src": "images/flights-9-14/f9-climbing.jpg"
       },
       {
         "id": "hot_staging",
-        "label": "Hot staging"
+        "label": "Hot staging",
+        "src": "images/flights-9-14/f9-hot-staging.jpg"
       },
       {
         "id": "booster_return",
-        "label": "Booster return"
+        "label": "Booster return",
+        "src": "images/flights-9-14/f9-booster-return.jpg"
       },
       {
         "id": "ship_in_space",
-        "label": "Ship in space"
+        "label": "Ship in space",
+        "src": "images/flights-9-14/f9-ship-in-space.jpg"
       },
       {
         "id": "reentry",
-        "label": "Reentry"
+        "label": "Reentry",
+        "src": "images/flights-9-14/f9-reentry.jpg"
       }
     ]
   },

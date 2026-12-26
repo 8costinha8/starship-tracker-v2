@@ -19,19 +19,23 @@
     "slots": [
       {
         "id": "rollout",
-        "label": "Rollout"
+        "label": "Rollout",
+        "src": "images/flights-9-14/f11-rollout.jpg"
       },
       {
         "id": "liftoff",
-        "label": "Liftoff"
+        "label": "Liftoff",
+        "src": "images/flights-9-14/f11-liftoff.jpg"
       },
       {
         "id": "climbing",
-        "label": "Climbing"
+        "label": "Climbing",
+        "src": "images/flights-9-14/f11-climbing.jpg"
       },
       {
         "id": "hot_staging",
-        "label": "Hot staging"
+        "label": "Hot staging",
+        "src": "images/flights-9-14/f11-hot-staging.jpg"
       },
       {
         "id": "booster_return",
@@ -40,11 +44,13 @@
       },
       {
         "id": "ship_in_space",
-        "label": "Ship in space"
+        "label": "Ship in space",
+        "src": "images/flights-9-14/f11-ship-in-space.jpg"
       },
       {
         "id": "reentry",
-        "label": "Reentry"
+        "label": "Reentry",
+        "src": "images/flights-9-14/f11-reentry.jpg"
       },
       {
         "id": "landing",
