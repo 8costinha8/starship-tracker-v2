@@ -6,7 +6,7 @@ import { hoursBetween, vehicleKind } from "./util.mjs";
 import { stepStates } from "./steps.mjs";
 import { activeVehicles, fleet } from "./fleet.mjs";
 import { choosePhoto } from "./photos.mjs";
-import { currentPlace, repeatArrivalIdx, tidyMove, stepIdxForMove, stepOfMove, absorbMoves, tidyClosurePurpose, followPlace, endsTrip } from "./moves.mjs";
+import { currentPlace, justCaught, repeatArrivalIdx, tidyMove, stepIdxForMove, stepOfMove, absorbMoves, tidyClosurePurpose, followPlace, endsTrip } from "./moves.mjs";
 
 export { currentPlace };
 
@@ -267,6 +267,12 @@ function namesPlace(text, id, cfg) {
   return ((cfg.places[id] || {}).aliases || []).some((a) => new RegExp("(^|[^a-z0-9])" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(t));
 }
 
+/** Already there: a building of the site a vague place names ('back to the production site' is not about a ship in Mega Bay 2). */
+function withinPlace(at, place, cfg) {
+  const a = cfg.places[at], p = cfg.places[place];
+  return Boolean(a && p && p.vague && a.site === p.site);
+}
+
 /**
  * Unnamed vehicle ('Super Heavy rolled out...'): pick the only plausible vehicle using what the app already knows.
  * Returns the vehicle id, or null (the event then waits as unnamed until a named post claims it).
@@ -283,10 +289,12 @@ export function resolveVehicle(draft, events, flights, cfg) {
   }
   // a flight has one booster and one ship: a post naming its flight and the kind is about that one, wherever it already is
   if (draft.flight && kind && cands.length === 1) return cands[0];
+  // a ship caught in the last days moves too, though its flight is over (23 Dec: 'Ship due to head back to the barn' was Ship 43, not Ship 44)
+  if (draft.type === "move" && !draft.flight) cands = [...new Set([...cands, ...justCaught(events, kind, draft.at, cfg)])];
   const where = (v) => currentPlace(events, v);
   const from = draft.detail && draft.detail.from;
   if (from) cands = cands.filter((v) => where(v) === from);
-  if (draft.type === "move" && draft.place) cands = cands.filter((v) => where(v) !== draft.place);
+  if (draft.type === "move" && draft.place) cands = cands.filter((v) => where(v) !== draft.place && !withinPlace(where(v), draft.place, cfg));
   // an unnamed arrival: the one vehicle whose open trip is heading to that site
   if (draft.type === "move" && draft.status === "done" && draft.place && cands.length > 1 && cfg.places[draft.place]) {
     const site = cfg.places[draft.place].site;

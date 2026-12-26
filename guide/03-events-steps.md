@@ -34,7 +34,7 @@ Every fact in the app is one of these. Shape (stored in `data/events.json` as `{
 
 | Field | Meaning |
 |---|---|
-| `vehicle` | `B23`, `S43`, reflights `B14-2`, test articles `S43.1`. `null` = unnamed (waits for a named post) |
+| `vehicle` | `B23`, `S43`, test articles `S43.1`. `null` = unnamed (waits for a named post) |
 | `type` | a step id (`cryo`, `engines`, `static_fire`, `to_pad`, `stacked`, `wdr`, `spin_prime`, `tanking_test`, `payload_loading`, `launch`, `landing`) or an event type (`move`, `road_closure`, `airspace_notice`, `assignment`, `return_for_work`, `scrapped`, `retired`, `lost_on_ground`, `mishap_investigation`, `licence`, `launch_date`, `launch_status`, `flight_event`, `pad_work`, `mission_plan`, `test_article`) |
 | `status` | `planned` / `happening` / `done` / `aborted` / `cancelled` |
 | `place` | an id from `config/places.json`. For a `move`: the destination; `detail.from` = origin |
