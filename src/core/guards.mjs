@@ -5,6 +5,7 @@ import { burnReported, dayGone } from "./readers.mjs";
 import { trustedResult } from "./live.mjs";
 import { activeVehicles } from "./fleet.mjs";
 import { currentPlace } from "./moves.mjs";
+import { impossibleJump, quotedArrival } from "./jumps.mjs";
 
 /**
  * @param ctx { now, lastFlownFlight, cfg, text } text = the post's words
@@ -43,6 +44,8 @@ export function rejectReason(d, ctx) {
   const need = cfg.stepById[d.type] && cfg.stepById[d.type].needsPlaceKind;
   if (need && d.place && cfg.places[d.place] && cfg.places[d.place].kind !== need && d.status !== "planned") return "step away from the place it needs";
   if (flewLongAgo(d, ctx)) return "vehicle flew long ago (a slip of the pen?)";
+  if (quotedArrival(d, ctx)) return "old arrival quoted again";
+  if (impossibleJump(d, ctx)) return "jump between Texas and Florida with no trip on record";
   if (alreadyDone(d, ctx)) return "undated plan for a step already finished";
   return null;
 }

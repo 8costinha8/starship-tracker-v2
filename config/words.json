@@ -289,7 +289,7 @@
   },
   "starshipWordsForElon": "\\b(?:starship|super ?heavy|booster|ship \\d|raptor|starbase|flight \\d+|mechazilla|chopsticks|hls|moon|mars)\\b",
   "recapPosts": {
-    "_about": "Roundup and recap posts (weekly 'This Week at Starbase', 'week in review'). They restate events from earlier days, so core never lets them create an event or move a date: they can only add a source to an event already recorded. The AI also sets 'recap' itself; either one is enough. Keep to titles: 'this week' alone also appears in real news. News headlines that sum up milestones already reported ('has achieved', 'double milestone') count too; a pattern match wins over the AI's own 'false'.",
+    "_about": "Roundup and recap posts (weekly 'This Week at Starbase', 'week in review'). They restate events from earlier days, so core never lets them create an event or move a date: they can only add a source to an event already recorded. The AI also sets 'recap' itself; either one is enough. Keep to titles: 'this week' alone also appears in real news. News headlines that sum up milestones already reported ('has achieved', 'double milestone') count too; a pattern match wins over the AI's own 'false'. 25 Dec: 'On this day', 'a year ago today' and throwback posts too.",
     "patterns": [
       "\\b(?:starbase|starship|spacex)\\s+this\\s+week\\b",
       "\\bweekly\\s+(?:round-?up|recap|update|review)\\b",
@@ -297,10 +297,19 @@
       "\\b(?:round-?up|recap)\\s*:",
       "\\b(?:has|have)\\s+achieved\\b",
       "\\b(?:double|triple|twin)\\s+milestones?\\b",
-      "^\\W*Starbase today\\b"
+      "^\\W*Starbase today\\b",
+      "\\bthrow-?back\\b",
+      "#tbt\\b",
+      "\\bon this day\\b",
+      "\\b(?:years?|months?) ago today\\b"
     ]
   },
   "readers": {
+    "flownFlights": {
+      "_about": "25 Dec: ownFlight = a flight number that counts the vehicle's own flights ('B18 flight 2', \"Booster 18's Flight 2\"). afterFlight = work reported after a flown flight ('static fire after Flight 16'), which is news.",
+      "ownFlight": "\\b((?:booster|ship|b|s)\\s*-?\\s*\\d{1,3}(?:-\\d)?)(?:['’]s)?[\\s,(]*(?:flight|flt)[\\s#-]*{flight}\\b",
+      "afterFlight": "\\b(?:after|following|since|post)[\\s-]+(?:[\\w'’]+\\s+){0,4}?(?:flight|flt)[\\s#-]*{flight}\\b"
+    },
     "_about": "Facts read straight from a post's words by fixed rules, no AI. launchDate: a day named next to launch words ('NET December 20', 'Launch is still set for December 16th') gives a launch_date draft; a NOTAM's start date counts too ('This NOTAM is now set to start December 20th'), but no other NOTAM date (a revised or listed NOTAM day is not a launch day). No flight number in the post: the flight of its other drafts, else the next flight. A sentence with a notIn word (road and beach closures) never counts. closure: the status and window of a road or beach closure notice; the first status pattern that matches wins; times are converted from the zone named in the notice (CT = Central time).",
     "yearTurn": {
       "_about": "A day named without a year is in the post's year, unless its month is more than this many months behind the post's (next year: 'January 4' in December) or ahead of it (last year: 'Dec 30' in January).",
