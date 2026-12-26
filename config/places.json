@@ -1,6 +1,11 @@
 {
   "_about": "Every place the app recognises. 'site' groups places: a move between two places of the SAME site is a shuffle (silent, tracker only). 'kind' drives logic (pad = completes to_pad; transit = 'On the move'). 'tracker' is the phrase shown in the 'Where they are now' tile. Aliases are matched case-insensitively as whole words by the filter and given to the AI as the only allowed place ids. Add a place here before writing any code for it. A place with 'variants' is replaced by the variant when the vehicle is already at one of the listed sites (core localisePlace): 'Gigabay' for a vehicle in Florida means Gigabay, Florida.",
   "version": 1,
+  "regions": {
+    "_about": "Which sites are a drive apart. Between two regions a vehicle goes by barge, for days (steps.json > placeJumps).",
+    "texas": { "sites": ["starbase_build", "starbase_pads", "masseys"], "places": ["highway_4", "port_brownsville"] },
+    "florida": { "sites": ["florida", "florida_pads"], "places": [] }
+  },
   "places": [
     {
       "id": "mega_bay_1",
