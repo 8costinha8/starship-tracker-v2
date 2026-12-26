@@ -311,6 +311,12 @@
       "afterFlight": "\\b(?:after|following|since|post)[\\s-]+(?:[\\w'’]+\\s+){0,4}?(?:flight|flt)[\\s#-]*{flight}\\b"
     },
     "_about": "Facts read straight from a post's words by fixed rules, no AI. launchDate: a day named next to launch words ('NET December 20', 'Launch is still set for December 16th') gives a launch_date draft; a NOTAM's start date counts too ('This NOTAM is now set to start December 20th'), but no other NOTAM date (a revised or listed NOTAM day is not a launch day). No flight number in the post: the flight of its other drafts, else the next flight. A sentence with a notIn word (road and beach closures) never counts. closure: the status and window of a road or beach closure notice; the first status pattern that matches wins; times are converted from the zone named in the notice (CT = Central time).",
+    "yearTurn": {
+      "_about": "A day named without a year is in the post's year, unless its month is more than this many months behind the post's (next year: 'January 4' in December) or ahead of it (last year: 'Dec 30' in January).",
+      "nextYearOverMonthsBehind": 6,
+      "lastYearOverMonthsAhead": 8
+    },
+    "firstOfMonth": "\\bnew year(?:['’]?s)? day\\b|\\bfirst (?:day )?of\\b",
     "launchDate": {
       "flight": "\\b(?:starship\\s+)?(?:flight|flt)[\\s-]*(\\d{1,2})\\b",
       "context": "\\b(?:NET|no earlier than|launch(?:es|ing)?|lift-?off|target(?:s|ed|ing)?|set for|slip(?:s|ped)?|moved to)\\b",
@@ -348,17 +354,7 @@
         "CDT": -5,
         "EST": -5,
         "EDT": -4
-      },
-      "centralSummerMonths": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ]
+      }
     },
     "notam": {
       "_about": "A structured 'New NOTAM' notice the AI did not read still becomes an airspace notice for the next flight, with its window start; launchAreas (downrange regions) make it 'for a launch'.",
