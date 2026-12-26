@@ -2,7 +2,7 @@
 
 Researched 25 and 26 Dec 2026 for Phase 7, from free sources only (no X reads). Dates are UK time.
 
-SpaceX's own flight pages were read on 26 Dec and agree with the stories: spacex.com/launches/ [starship-flight-test](https://www.spacex.com/launches/starship-flight-test), [starship-flight-2](https://www.spacex.com/launches/starship-flight-2), [starship-flight-3](https://www.spacex.com/launches/starship-flight-3), [starship-flight-4](https://www.spacex.com/launches/starship-flight-4). FAA and Launch Library were read directly. Next Spaceflight and the outlets below are not in the "SpaceX, FAA, Launch Library" list: those three do not publish cryo, static fire or stacking dates.
+SpaceX's own flight pages were read on 26 Dec and agree with the stories: spacex.com/launches/ [starship-flight-test](https://www.spacex.com/launches/starship-flight-test), [starship-flight-2](https://www.spacex.com/launches/starship-flight-2), [starship-flight-3](https://www.spacex.com/launches/starship-flight-3), [starship-flight-4](https://www.spacex.com/launches/starship-flight-4), and starship-flight-5 to starship-flight-8 the same way. Flight 6: SpaceX says tower "health checks" stopped the catch; the lost contact with the tower computer is from Elon Musk. FAA and Launch Library were read directly. Next Spaceflight and the outlets below are not in the "SpaceX, FAA, Launch Library" list: those three do not publish cryo, static fire or stacking dates.
 
 The text of SpaceX's pages for Flights 9 to 14 was read the same day and agrees with the stories ([9](https://content.spacex.com/api/spacex-website/missions/starship-flight-9), [10](https://content.spacex.com/api/spacex-website/missions/starship-flight-10), [11](https://content.spacex.com/api/spacex-website/missions/starship-flight-11), [12](https://content.spacex.com/api/spacex-website/missions/starship-flight-12), [13](https://content.spacex.com/api/spacex-website/missions/starship-flight-13), [14](https://content.spacex.com/api/spacex-website/missions/starship-flight-14)). It calls the Flight 12 and 13 booster landings "a hard splashdown".
 
@@ -40,6 +40,32 @@ Webcast stills come from the full videos on [SpaceX's content hub](https://www.s
 | 4 | Ship in space | webcast, T+9:20, 156 km up |
 | 4 | Reentry | webcast, T+54:40 |
 | 4 | Landing | webcast, T+1:05:51, the burned flap just before splashdown |
+| 5 | Rollout | webcast, T-8:58, on the pad at dawn |
+| 5 | Liftoff | webcast, T+0:08 |
+| 5 | Climbing | webcast, T+0:19 |
+| 5 | Hot staging | webcast, T+2:42, from the booster |
+| 5 | Booster return, Booster catch | v1 photos, photographer not known |
+| 5 | Ship in space | webcast, T+23:59, 212 km up |
+| 5 | Reentry | webcast, T+46:58 |
+| 5 | Landing | webcast, T+1:05:32, the landing burn, in the dark |
+| 6 | Rollout | v1 photo, photographer not known |
+| 6 | Liftoff | webcast, T+0:09 |
+| 6 | Climbing | webcast, T+0:16 |
+| 6 | Hot staging | webcast, T+2:40 |
+| 6 | Booster return | webcast, T+6:38, landing burn over the Gulf |
+| 6 | Ship in space | v1 photo; matches the webcast at T+25:59 |
+| 6 | Reentry | webcast, T+57:00 |
+| 6 | Landing | webcast, T+1:05:24, landing burn |
+| 7 | Rollout | webcast, about T-21 min, on the pad |
+| 7 | Liftoff | webcast, T+0:08 |
+| 7 | Climbing | webcast, T+0:15 |
+| 7 | Hot staging | webcast, T+2:42, from the ship |
+| 7 | Booster return, Breakup | v1 photos, photographer not known |
+| 8 | Rollout | webcast, T-0:40, on the pad |
+| 8 | Liftoff | webcast, T+0:11 |
+| 8 | Climbing | webcast, T+0:16 |
+| 8 | Hot staging | webcast, T+2:44, the booster falling away from the ship |
+| 8 | Booster return, Breakup | v1 photos, photographer not known |
 | 9 | Rollout, Liftoff | v1 photos, photographer not known |
 | 9 | Climbing | webcast, T+0:23 |
 | 9 | Hot staging | webcast, T+2:34, from the ground |

@@ -15,7 +15,6 @@ for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
     const section = sources.split("## Flight ").find((s) => s.startsWith(n + "\n"));
     for (const b of road.boxes) assert.ok(section.includes("| " + b.vehicle + " | " + b.lines.join(", ") + " |"), n + ": no source row for " + b.vehicle + ", " + b.lines.join(", "));
   });
-  if (n > 4 && n < 9) continue; // Flights 5 to 8 get their photos in PR 128
   test("Flight " + n + ": every moment has a photo, and the two first photos are still there", () => {
     const f = card(n), slots = writtenSlots(f), urls = slots.map((s) => s.photo && s.photo.url);
     assert.equal(f.photo.gallery.length, 2);
