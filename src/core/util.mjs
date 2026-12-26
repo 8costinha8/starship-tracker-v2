@@ -51,6 +51,12 @@ export const shortDate = (iso) => { const p = londonParts(iso); return `${p.d} $
 export const monthName = (iso) => MONTHS_LONG[new Date(iso).getUTCMonth()];
 /** A history row's day: '11 Dec', or just 'Jan' when the post named only the month (it never becomes the 1st). */
 export const dayLabel = (iso, prec) => (prec === "month" ? MONTHS[new Date(iso).getUTCMonth()] : shortDate(iso));
+/** When a plan's time is up: its own time, or the end of the month when only the month is known. */
+export function planEnds(e) {
+  if (e.atPrecision !== "month") return e.at;
+  const d = new Date(e.at);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString();
+}
 /** 'today' / 'tonight' / 'tomorrow' / 'on 11 Dec' relative to now, in London time; 'in January' when only the month is known. */
 export function relativeWhen(iso, now, prec = null) {
   if (prec === "month") return `in ${monthName(iso)}`;

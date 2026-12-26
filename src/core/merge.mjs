@@ -44,6 +44,8 @@ export function sameEvent(ex, d, cfg) {
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
   if (a.phase && b.phase && a.phase !== b.phase) return false; // ascent, hot staging, ship in space = three moments of one flight
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
+  // 'static fire in January' and what happens on the 14th are one plan: a date given only as a month spans that month
+  if (ex.status === "planned" && [ex, d].some((x) => x.atPrecision === "month") && String(ex.at).slice(0, 7) === String(d.at).slice(0, 7)) return d.type !== "move" || !ex.place || !d.place || tripPlaceOk(ex.place, d.place, cfg);
   const hours = (cfg && cfg.merge && cfg.merge.matchHours) || { default: 12 };
   return Math.abs(hoursBetween(ex.at, d.at)) <= (hours[d.type] ?? hours.default);
 }
@@ -104,7 +106,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   const ev = structuredClone(prev);
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push({ ...draft.source, status: draft.status });
   if (!ev.vehicle && draft.vehicle) { ev.vehicle = draft.vehicle; ev.vehicleKind = vehicleKind(draft.vehicle); }
-  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
+  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; if (prev.atPrecision === "month" && draft.at) ev.atPrecision = draft.atPrecision || "minute"; }
   // a more exact time only sharpens the date it already has (within its period), never moves it days later
   if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status && Math.abs(hoursBetween(ev.at, draft.at)) <= (PERIOD_HOURS[ev.atPrecision] ?? 0)) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   // a plan that named no day takes the day a later post gives (its own 'at' was only the post's time)

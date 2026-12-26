@@ -2,7 +2,7 @@
 import { passesFilter } from "../core/sources.mjs";
 import { applyPostMediaRule, mergeDraft, resolveVehicle, stepOnRecord, localisePlace, currentPlace } from "../core/merge.mjs";
 import { toMergeDraft } from "../core/extract.mjs";
-import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays } from "../core/readers.mjs";
+import { addLaunchDates, addNotices, addArrivals, addSections, addPadTasks, keepNamedDays, fixMonthOnly } from "../core/readers.mjs";
 import { caughtHere } from "../core/moves.mjs";
 import { fixLocalTimes, fixUnnamedPads } from "../core/localtime.mjs";
 import { flightPad } from "../core/dates.mjs";
@@ -43,7 +43,7 @@ export async function processPosts(d, posts, ctx) {
     // launch days are read by rule as well (the AI can miss a day named in a long post)
     const padOf = (flight) => flightPad(((d.state.ll2 && d.state.ll2.launches) || []).find((l) => l.flight === flight), cfg);
     const drafts = applyPostMediaRule(batch.flatMap((p) => {
-      const read = fixLocalTimes(p, raw.filter((a) => a.post === p.id), cfg, (v) => currentPlace(d.events, v)); // wall times with no zone; a pad nobody named
+      const read = fixLocalTimes(p, fixMonthOnly(p, raw.filter((a) => a.post === p.id), cfg), cfg, (v) => currentPlace(d.events, v)); // wall times with no zone; a pad nobody named
       let ds = addLaunchDates(p, fixUnnamedPads(p, read, cfg, padOf), cfg, ctx.nextFlights[0]);
       ds = addArrivals(p, addNotices(p, ds, cfg, ctx.nextFlights[0]), cfg);
       ds = addPadTasks(p, keepNamedDays(p, ds, cfg), cfg); // pad work named from the post's words; launch days only when the post names them
