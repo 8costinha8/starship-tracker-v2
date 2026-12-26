@@ -2,7 +2,7 @@
 // No sentences are written by the AI. This file builds the JSON schema (xAI Responses API, text.format json_schema,
 // strict) and the prompt. The network call lives in the checker (src/checker/ai.mjs), not here.
 import { creditOf } from "./sources.mjs";
-import { normaliseVehicle, vehicleKind } from "./util.mjs";
+import { normaliseVehicle, saysReflown, vehicleKind } from "./util.mjs";
 import { closureFacts, liftedWindow } from "./readers.mjs";
 
 const ids = (list) => Object.keys(list || {}).filter((k) => !k.startsWith("_"));
@@ -102,6 +102,7 @@ export function toMergeDraft(a, post, cfg) {
   const c = creditOf(post, cfg);
   if (detail.official && c.factTier !== "confirmed") detail.official = false;
   const vehicle = normaliseVehicle(a.vehicle);
+  if (saysReflown(detail.forVehicle)) detail.forVehicle = normaliseVehicle(detail.forVehicle) || detail.forVehicle;
   let status = a.status;
   if (a.type === "road_closure") { // the notice's own status and window beat the AI's reading
     const f = closureFacts(post.text, post.createdAt, cfg);
@@ -113,6 +114,7 @@ export function toMergeDraft(a, post, cfg) {
   return {
     post: a.post, photoOfThis: a.photoOfThis, recap: a.recap === true || isRecapPost(post.text, cfg),
     vehicle, vehicleKind: vehicle ? vehicleKind(vehicle) : a.vehicleKind || null,
+    ...(vehicle && saysReflown(a.vehicle) ? { reflown: true } : {}),
     type: a.type, status, place: a.place || null,
     at: a.at || post.createdAt, atPrecision: a.atPrecision || "minute",
     flight: a.flight ?? null, detail,
