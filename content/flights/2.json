@@ -6,7 +6,7 @@
   "block": "V1",
   "booster": "B9",
   "ship": "S25",
-  "outcome": "partial",
+  "outcome": "failure",
   "headline": "Hot staging works",
   "story": "All 33 booster engines ran the full ascent, and the new hot-staging separation, where the ship lights its engines while still attached, worked first time. The booster broke apart during its boostback burn soon after. Ship 25 became the first Starship to reach space, about 150 km up, before a fire that started while it was venting liquid oxygen ended the flight about eight minutes in.",
   "highlights": "https://www.youtube.com/watch?v=C3iHAgwIYtI",

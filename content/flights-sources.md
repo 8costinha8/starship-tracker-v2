@@ -27,7 +27,7 @@ Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches
 Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/04b91bb8-38a7-4868-b025-4bbe05d1fbfe/).
 
 - First Starship in space, about 150 km, fire while venting oxygen: [NASASpaceflight](https://www.nasaspaceflight.com/2024/02/mishap-investigation-flight-2-closed-spacex-tries-wdr/), reporting SpaceX.
-- Outcome changed from Failure to Partial: the app's own rule (cards.json > autoLog) says a ship lost after reaching space is Partial, and Launch Library says partial failure.
+- Outcome stays Failure: the app's rule (cards.json > autoLog) counts space only from the coast phase, and Ship 25 was lost during its engine burn, like Flights 7 and 8. Launch Library calls it a partial failure.
 - The old text said "edge of space"; the ship went well past it.
 
 | Box | Text | Source | Note |
