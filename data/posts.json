@@ -25056,6 +25056,95 @@
     "handle": "SpaceX",
     "url": "https://x.com/SpaceX/status/2136950232176906556"
    }
+  },
+  {
+   "id": "2136954419711279171",
+   "url": "https://x.com/NASASpaceflight/status/2136954419711279171",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And touchdown. https://t.co/rTk1qNvHnH",
+   "createdAt": "2026-12-26T22:36:51.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2136954393018646528/img/_pswl9jn91IsQ4RX.jpg",
+     "width": 1256,
+     "height": 696,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2136954393018646528/vid/avc1/1256x696/Ec0-ZG0QaCTlpOHz.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2136955065332318394",
+   "url": "https://x.com/Blobifie/status/2136955065332318394",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "SpaceX is just now pulling Booster 22's gridfin bracket structure along with whatevers left of the forward section out of the ocean!\n\nThis is the first time we've been able to see this structure in its entirety! https://t.co/rb2MCPIhA6 https://t.co/4WQlHikrJn\n\n@Blobifie: After more than 40 since Booster 22 aborted its catch attempt and exploded over the gulf, SpaceX has deployed ships to begin recovering the large peices of booster 22's aft section that still pose a risk to marine vessels in the area https://t.co/bPDHNqMfu3 https://t.co/r3LLVZ4HRs",
+   "createdAt": "2026-12-26T22:39:24.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Haf8jdcacAEfPoB.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf8mXYasAAOkt9.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf8xqmagAA1nn7.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf9QmbbUAAo6mQ.jpg",
+     "width": 1989,
+     "height": 1119,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2136442852297335291"
+   }
+  },
+  {
+   "id": "2136955113612669232",
+   "url": "https://x.com/NASASpaceflight/status/2136955113612669232",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Meanwhile, just off the coast of Starbase, SpaceX has been out fishing this holiday period.\n\nSo far, they've caught Booster 22's three grid fins and the cross-brace.\n\nhttps://t.co/HSumkyMfYU https://t.co/NIzq6Wa7tx",
+   "createdAt": "2026-12-26T22:39:36.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2136954945106477056/img/gGhfigtgR6Vy9wdM.jpg",
+     "width": 1168,
+     "height": 648,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2136954945106477056/vid/avc1/1168x648/y6Awb_s6075paLNT.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2136957448745591253",
+   "url": "https://x.com/efraser77/status/2136957448745591253",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@AdrianThurlwell @SpaceX @NASASpaceflight No ship in Florida yet, only Booster 24. This ship will ship Ship 44 over next 😁\n\n@AdrianThurlwell: @efraser77 @SpaceX @NASASpaceflight Is there a Ship at Florida? Or do they need to ship one?",
+   "createdAt": "2026-12-26T22:48:53.000Z",
+   "inReplyToUserId": "1562796769246793729",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

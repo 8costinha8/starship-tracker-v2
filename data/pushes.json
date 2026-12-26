@@ -1300,6 +1300,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-23T16:55:15.834Z"
+  },
+  {
+   "eventId": "ev_erna61",
+   "news": "lost_on_ground|B22||",
+   "type": "lost_on_ground",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "Booster 22",
+   "body": "Lost at Gulf",
+   "said": "Booster 22 was lost at Gulf",
+   "link": "#/road//B22",
+   "at": "2026-12-26T22:50:32.712Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }
