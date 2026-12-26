@@ -12,6 +12,7 @@
 - **Quiet runs commit nothing**: their run time and usage row wait in the Actions cache and are written with the next real change, or after an hour at most. A run that fails keeps its since_ids, so the same posts are read again.
 - Secrets: `X_BEARER_TOKEN`, `XAI_API_KEY`, `FIREBASE_SERVICE_ACCOUNT`. Never print them. Never put them in files.
 - Health: `state.health` = last run, last success, failures in a row, posts read, drafts, rejects. 3 failures in a row → one admin push "Checker failing: <reason>". X returns HTTP 402 "credits depleted" when Bernardo's X credits run out; only he can top up.
+- **Watchdog** (`watchdog.yml`, `src/checker/watchdog.mjs`, `checker.json > watchdog`): its own loop, apart from the checker and the keeper. Every 2 minutes it looks up the last good Checker run; after 20 minutes without one (10 in a launch-night window) it sends one push, "Checker stopped", and one when checks are back. It catches a crash at start (22 Dec), a dead keeper and a stuck queue. It does not catch GitHub Actions itself being down, because it runs there too. A fault the checker told itself (X credits) is not told twice.
 - **`npm run status`** (`src/status.mjs`) answers "is the checker working?" in five lines: health, today's X and AI calls, the next launch. Use it instead of reading workflow logs.
 - Manual runs: Actions → Checker → Run workflow (`mode: backfill` or `force`). Seeding mode (`SEEDING=1`) processes posts without sending any push.
 

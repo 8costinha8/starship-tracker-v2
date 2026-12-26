@@ -193,7 +193,7 @@ function deorbitDueOf(st, flight, cfg) { // a function, not a const: main() abov
 /** Launch date pushes: compares the next flight's Launch Library date with the last one told (state.dateNews). */
 function launchDateNews(d, st, flight, cfg, now, quiet, usage) {
   const l = ((st.ll2 && st.ll2.launches) || []).find((x) => x.flight === flight) || null;
-  const r = dateNews(l, st.dateNews, cfg, st.ll2 && st.ll2.fetchedAt, quiet, now);
+  const r = dateNews(l, st.dateNews, cfg, st.ll2 && st.ll2.fetchedAt, quiet, now, d.pushes.pushes);
   if (r.memo) st.dateNews = r.memo;
   if (!r.push) return;
   const { kind, ...p } = r.push;

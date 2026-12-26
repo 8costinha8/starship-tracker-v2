@@ -29,7 +29,7 @@ function evening({ launch = LL, events = COMING, posted = () => null, xOk = true
   }
   return log.map((r) => [r.at.slice(11, 16), r.title, r.body]);
 }
-const TOLD = ["19:36", "🚀 Flight 16", "Ship 43 catch at about 19:46 UK. Watch live"];
+const TOLD = ["19:36", "Ship 43 · Flight 16", "Catch at about 19:46 UK. Watch live"];
 
 test("reminder: one push 10 minutes before the ship's catch, from the mission's timeline", () => {
   assert.deepEqual(evening(), [TOLD]);
@@ -37,7 +37,7 @@ test("reminder: one push 10 minutes before the ship's catch, from the mission's 
 
 test("reminder: follows Launch Library when liftoff slips, and says UK time in summer", () => {
   const launch = { ...LL, net: "2027-06-21T21:13:57Z" };
-  assert.deepEqual(evening({ launch, from: "2027-06-22T18:00:15Z" }).map((x) => x[2]), ["Ship 43 catch at about 20:46 UK. Watch live"]);
+  assert.deepEqual(evening({ launch, from: "2027-06-22T18:00:15Z" }).map((x) => x[2]), ["Catch at about 20:46 UK. Watch live"]);
 });
 
 test("reminder: none without a timeline, before liftoff, once the ship is home or lost, or when switched off", () => {
@@ -49,18 +49,18 @@ test("reminder: none without a timeline, before liftoff, once the ship is home o
 });
 
 test("reminder: waits for a trusted report that the ship is coming home, unless X can't be read", () => {
-  const catches = (o) => evening(o).filter((x) => x[2].includes("catch"));
+  const catches = (o) => evening(o).filter((x) => /catch/i.test(x[2]));
   assert.deepEqual(catches({ events: [] }), []);
   assert.deepEqual(catches({ events: [landing("happening", "LabPadre")] }), [], "one tracker alone is not enough");
   assert.deepEqual(catches({ events: [], xOk: false }), [TOLD]);
 });
 
 test("reminder: says splashdown when that is the plan", () => {
-  assert.equal(evening({ launch: { ...LL, mission: "The ship will splash down in the Indian Ocean." } })[0][2], "Ship 43 splashdown at about 19:46 UK. Watch live");
+  assert.equal(evening({ launch: { ...LL, mission: "The ship will splash down in the Indian Ocean." } })[0][2], "Splashdown at about 19:46 UK. Watch live");
 });
 
 test("reminder: a new time from posts moves it, and a time that moves after the push is told again", () => {
-  assert.deepEqual(evening({ posted: () => "2026-12-22T21:20:00Z" }).map((x) => [x[0], x[2]]), [["21:09", "Ship 43 catch at about 21:20 UK. Watch live"]]);
+  assert.deepEqual(evening({ posted: () => "2026-12-22T21:20:00Z" }).map((x) => [x[0], x[2]]), [["21:09", "Catch at about 21:20 UK. Watch live"]]);
   assert.deepEqual(evening({ posted: (now) => (now > "2026-12-22T19:40" ? "2026-12-22T21:20:00Z" : null) }).map((x) => x[0]), ["19:36", "21:09"]);
   assert.deepEqual(evening({ posted: (now) => (now > "2026-12-22T19:37" ? "2026-12-22T19:48:00Z" : null) }).map((x) => x[0]), ["19:36"], "a nudge is not told twice");
 });
@@ -77,11 +77,11 @@ function whole({ burnAt = PLAN, delayed = false, launch = LL } = {}) {
 }
 
 test("burn reminder: 5 minutes before the deorbit burn, then the catch 10 minutes before, once each", () => {
-  assert.deepEqual(whole(), ["18:44 Ship 43 deorbit burn at about 18:49 UK. Watch live", "19:36 Ship 43 catch at about 19:46 UK. Watch live"]);
+  assert.deepEqual(whole(), ["18:44 Deorbit burn at about 18:49 UK. Watch live", "19:36 Catch at about 19:46 UK. Watch live"]);
 });
 
 test("burn reminder: none once the burn is reported early, when the return is delayed, or without a timeline", () => {
-  assert.deepEqual(whole({ burnAt: "2026-12-22T18:30:00Z" }), ["19:36 Ship 43 catch at about 19:46 UK. Watch live"]);
+  assert.deepEqual(whole({ burnAt: "2026-12-22T18:30:00Z" }), ["19:36 Catch at about 19:46 UK. Watch live"]);
   assert.deepEqual(whole({ burnAt: null, delayed: true }), []);
   assert.deepEqual(whole({ launch: { ...LL, timeline: [] } }), []);
 });
@@ -148,6 +148,6 @@ test("checker: the reminder reaches the phone once, even with X down", async () 
   };
   const opts = { cfg, lastFlownFlight: 15, dataDir: join(dir, "data"), cacheDir: join(dir, "cache"), env: { X_BEARER_TOKEN: "x", XAI_API_KEY: "k", FIREBASE_SERVICE_ACCOUNT: SA }, mode: "run", force: true, fetch, commit: async () => true, log: () => {} };
   for (const now of ["2026-12-22T19:30:15Z", "2026-12-22T19:36:15Z", "2026-12-22T19:37:15Z"]) await runChecker({ ...opts, now });
-  assert.deepEqual(sent.filter((b) => b.includes("catch")), [TOLD[2]]);
+  assert.deepEqual(sent.filter((b) => b.toLowerCase().includes("catch")), [TOLD[2]]);
   assert.equal(JSON.parse(readFileSync(join(dir, "data", "data", "pushes.json"), "utf8")).pushes.filter((p) => p.type === "reminder" && p.sent).length, 1);
 });

@@ -36,6 +36,7 @@ export const watchBadge = (ll2, now, liftoff, home, vids, webcastLive) => core.w
 export const isX = (url) => /^https?:\/\/(x|twitter)\.com\//i.test(url || "");
 
 function flightModel(events, state, f, now) {
+  const dateLog = state.dateNews || null;
   const ll2 = ((state.ll2 && state.ll2.launches) || []).find((l) => l.flight === f) || null;
   const trackers = core.trackerDatesOf(events, f);
   const dateLine = core.launchDateLine(ll2, trackers, cfg);
@@ -50,9 +51,10 @@ function flightModel(events, state, f, now) {
   return {
     flight: f, ll2, dateLine, vehicles, lastPost,
     site: core.flightSite(ll2, cfg),
+    tryMark: core.liftoffTime(events, ll2, f, cfg) ? null : core.tryMark(events, f, ll2 && ll2.net, cfg),
     mission: core.missionStory(ll2, events, cfg),
     nextLines: core.flightNextLines(events, f, cfg, now),
-    general: core.generalSection(core.generalCards(events, f, cfg, now, ll2, trackers), core.generalFromVehicles(core.vehiclesForFlight(events, f).filter((v) => !v.removed).map((v) => ({ id: v.id, cards: core.vehicleCards(events, v.id, cfg) })), cfg, events), cfg),
+    general: core.generalSection(core.generalCards(events, f, cfg, now, ll2, trackers, dateLog), core.generalFromVehicles(core.vehiclesForFlight(events, f).filter((v) => !v.removed).map((v) => ({ id: v.id, cards: core.vehicleCards(events, v.id, cfg) })), cfg, events), cfg),
     rows: core.overviewRows(events, f, cfg, now, ll2),
     chip: core.progressChip(events, f, cfg, dateLine, ll2),
     next: core.nextMove(events, f, cfg, now),
@@ -70,5 +72,5 @@ export function liveModel(data, nextFlight, now) {
   data = { ...data, events: core.dropRepeatArrivals(data.events) };
   const flights = [nextFlight, nextFlight + 1].map((f) => flightModel(data.events, data.state, f, now));
   const h = data.state.health || {};
-  return { flights, updates: core.updatesFeed(data.events, [nextFlight, nextFlight + 1], cfg), asOf: h.lastSuccess || data.state.lastRunAt || null };
+  return { flights, updates: core.updatesFeed(data.events, [nextFlight, nextFlight + 1], cfg, now, data.state.dateNews || null), asOf: h.lastSuccess || data.state.lastRunAt || null };
 }

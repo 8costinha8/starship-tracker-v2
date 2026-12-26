@@ -38,7 +38,7 @@ test("replay: SpaceX's catch videos, posted after Flight 16 was archived, never 
   const dir = mkdtempSync(join(tmpdir(), "late-catch-")), file = (...f) => join(dir, "data", "data", ...f);
   mkdirSync(file(), { recursive: true });
   for (const [f, v] of Object.entries({ "events.json": { events: [] }, "state.json": { droppedCheckDay: "2026-12-21", sinceId: "2135120000000000000" }, "pushes.json": { pushes: [] }, "review.json": {} })) writeFileSync(file(f), JSON.stringify(v));
-  const landings = () => JSON.parse(readFileSync(file("pushes.json"), "utf8")).pushes.filter((p) => p.type === "landing").map((p) => p.body);
+  const landings = () => JSON.parse(readFileSync(file("pushes.json"), "utf8")).pushes.filter((p) => p.type === "landing").map((p) => p.said);
   // the runs that mattered on the night and the next day (UTC)
   const runs = ["21T21:15:16", "21T21:21:18", "21T21:25:13", "22T18:50:15", "22T19:46:17", "22T20:00:14", "22T21:55:14", "22T22:10:13", "23T01:55:14", "23T03:55:16", "23T16:40:15", "23T16:55:15"];
   const both = ["Booster 23: Caught by the tower", "Ship 43: Caught by the tower"];

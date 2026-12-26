@@ -265,7 +265,7 @@ const RUN = {
     const g = core.updatesFeed(ev, sc.input.flights, cfg);
     assert.deepEqual(g.map((x) => x.day), sc.expect.days);
     assert.equal(g[0].items[0].text, sc.expect.first);
-    assert.deepEqual(g[1].items.map((i) => i.text), sc.expect.day2);
+    assert.deepEqual(g.find((x) => x.day === "5 Dec").items.map((i) => i.text), sc.expect.day2);
   },
   updatesTexts: (sc, ev) => assert.deepEqual(core.updatesFeed(ev, sc.input.flights, cfg).flatMap((g) => g.items.map((i) => i.text)), sc.expect.texts),
   dateRowCases: (sc) => {
@@ -588,22 +588,23 @@ test("screen text: no card, line, row or tile ever shows the AI's own words", ()
   ]);
   assert.ok(!out.includes(AI), "AI text reached the screen");
   assert.ok(out.includes("Deluge test at Pad 2"), "pad work uses the config wording");
-  assert.ok(!out.includes("Back at Mega Bay 1"), "vehicle cards hold the next step and done milestones only (14 Dec)");
+  assert.ok(!JSON.stringify(["B23", "S43"].map((v) => core.vehicleCards(ev, v, cfg))).includes("Back at Mega Bay 1"), "vehicle cards hold the next step and done milestones only (14 Dec)");
   const pats = [...Object.entries(cfg.eventTypes).filter(([k]) => k !== "_about").flatMap(([k, d]) => allWording(d.wording || {}, k)), ...cfg.steps.flatMap((s) => allWording(s.wording, s.id))];
   for (const [p, s] of pats) assert.ok(!/\{(what|notable|text|summary)\}/.test(s), p + " fills in AI free text: " + s);
 });
 
-test("live layer: moves and road closures never appear as Updates entries or Road update cards", () => {
+test("live layer: moves and road closures never appear as Road update cards; the Updates stream has them (21 Dec, option 3A)", () => {
   const ev = eventsOf({ use: ["fleet", "f16"] }).concat([
     { id: "rc", type: "road_closure", status: "planned", place: "highway_4", flight: 16, at: "2026-12-08T13:00:00Z", detail: { forStep: "to_pad", forVehicle: "B23" } },
     { id: "rc2", type: "road_closure", status: "done", place: "highway_4", flight: 16, at: "2026-12-08T13:00:00Z", detail: {} },
   ].map(norm));
   const now = "2026-12-08T14:00:00Z";
   const types = [
-    ...core.updatesFeed(ev, [16, 17], cfg).flatMap((g) => g.items.map((i) => i.event && i.event.type)),
     ...["B23", "S43", "B24", "S44"].flatMap((v) => core.vehicleCards(ev, v, cfg).map((c) => c.event && c.event.type)),
     ...core.generalCards(ev, 16, cfg, now, null, []).map((c) => c.event && c.event.type),
   ];
-  assert.ok(!types.includes("move") && !types.includes("road_closure"), "a live-layer item became an entry: " + types.join());
+  assert.ok(!types.includes("move") && !types.includes("road_closure"), "a live-layer item became a card: " + types.join());
+  const stream = core.updatesFeed(ev, [16, 17], cfg).flatMap((g) => g.items.map((i) => i.event.id));
+  assert.ok(stream.includes("rc") && !stream.includes("rc2"), "a closure for a known reason is news, one for none is not");
   assert.equal(core.trackerTile(ev, "B24", cfg, now).place, "LC-39A", "moves still feed the tiles");
 });
