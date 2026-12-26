@@ -59,7 +59,7 @@ export function fixLocalTimes(post, drafts, cfg, whereIs = () => null) {
       // 'tonight between 02:00 and 04:00' is after midnight, unless the post itself went up in those early hours
       if (night && h < L.nightEndsHour && !(word === "tonight" && here.min < h * 60 + mi)) day += 1;
     }
-    return { ...d, at: toUtc(y, mo, day, h, mi, zone, cfg.words.readers.closure) };
+    return { ...d, at: toUtc(y, mo, day, h, mi, zone, cfg.words.readers) };
   });
 }
 
