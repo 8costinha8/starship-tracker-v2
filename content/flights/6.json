@@ -8,13 +8,109 @@
   "ship": "S31",
   "outcome": "success",
   "headline": "A banana goes to space",
-  "story": "The catch was called off after tower sensors were damaged at liftoff, so the booster splashed down in the Gulf instead. The ship relit a Raptor engine in space for the first time and made Starship's first daylight splashdown, carrying a plush banana as its zero-g indicator. The last V1 ship.",
+  "story": "The catch was called off after SpaceX lost contact with the launch tower's computer, so Booster 13 splashed down softly in the Gulf instead. Ship 31 relit a Raptor engine in space for the first time and made Starship's first daylight splashdown, carrying a plush banana as its zero‑g indicator. It was the last V1 ship to fly.",
   "highlights": "https://www.youtube.com/watch?v=CMGiNKcVSek",
   "photo": {
     "thumb": "images/thumbs/f6.jpg",
     "gallery": [
       "images/f6-b.jpg",
       "images/f6-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout",
+        "src": "images/f6-a.jpg"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space",
+        "src": "images/f6-b.jpg"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 31",
+        "lines": [
+          "Cryo tests",
+          "Completed by Jul"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 13",
+        "lines": [
+          "2 cryo tests",
+          "Completed 29 Apr"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 31",
+        "lines": [
+          "6-engine static fire",
+          "Completed 18 Sep"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 13",
+        "lines": [
+          "33-engine static fire",
+          "Completed 25 Oct"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 31 on Booster 13",
+          "Stacked by 16 Nov"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Licence approved",
+          "12 Oct"
+        ]
+      }
     ]
   }
 }

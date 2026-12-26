@@ -7,14 +7,102 @@
   "booster": "B15",
   "ship": "S34",
   "outcome": "failure",
-  "headline": "A repeat of Flight 7",
-  "story": "Booster 15 was caught again, even after two engines failed to relight for its return. Ship 34 lost several engines late in its ascent, began to spin and was lost, again scattering debris over the Caribbean.",
+  "headline": "Booster caught, ship lost",
+  "story": "Booster 15 was caught by the tower, even after two engines failed to relight for the flight back. About eight minutes in, a failure in one of Ship 34's centre engines took out four of its six engines. The ship began to tumble and broke up, with debris seen over the Bahamas. It was lost at almost the same point as Flight 7, but for a different reason.",
   "highlights": "https://www.youtube.com/watch?v=iJiFIvmoRmI",
   "photo": {
     "thumb": "images/thumbs/f8.jpg",
     "gallery": [
       "images/f8-b.jpg",
       "images/f8-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return",
+        "src": "images/f8-a.jpg"
+      },
+      {
+        "id": "breakup",
+        "label": "Breakup",
+        "src": "images/f8-b.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 34",
+        "lines": [
+          "2 cryo tests",
+          "Completed 18 Jan"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 15",
+        "lines": [
+          "Cryo tests",
+          "Completed by Dec 2024"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 34",
+        "lines": [
+          "60-second static fire",
+          "Completed 12 Feb"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 15",
+        "lines": [
+          "33-engine static fire",
+          "Completed 9 Feb"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 34 on Booster 15",
+          "Stacked by 6 Mar"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "26 Feb"
+        ]
+      }
     ]
   }
 }
