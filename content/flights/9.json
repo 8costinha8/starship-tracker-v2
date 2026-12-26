@@ -8,13 +8,105 @@
   "ship": "S35",
   "outcome": "partial",
   "headline": "The first reflown booster",
-  "story": "Booster 14 became the first Super Heavy to fly twice, testing a steep descent before being lost over the Gulf. Ship 35 reached its planned trajectory, but its payload door stayed shut and a leak sent it spinning. It broke up during re-entry over the Indian Ocean.",
+  "story": "Booster 14 became the first Super Heavy to fly twice, with 29 of its 33 engines reused. It tested a steeper descent and broke up over the Gulf as its landing burn began. Ship 35 got further than the two ships before it and reached its planned path, but its payload door would not open and a leak sent it spinning. It broke up on re-entry over the Indian Ocean.",
   "highlights": "https://www.youtube.com/watch?v=-_COxLq1kX4",
   "photo": {
     "thumb": "images/thumbs/f9.jpg",
     "gallery": [
       "images/f9-b.jpg",
       "images/f9-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout",
+        "src": "images/f9-a.jpg"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff",
+        "src": "images/f9-b.jpg"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 35",
+        "lines": [
+          "2 cryo tests",
+          "Completed 12 Mar"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 14",
+        "lines": [
+          "2 cryo tests",
+          "Completed 5 Oct 2024"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 35",
+        "lines": [
+          "3 static fires",
+          "Completed 12 May"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 14",
+        "lines": [
+          "Second static fire",
+          "Completed 3 Apr"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 35 on Booster 14",
+          "Stacked 26 May"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch approved",
+          "22 May"
+        ]
+      }
     ]
   }
 }

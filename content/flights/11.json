@@ -8,13 +8,109 @@
   "ship": "S38",
   "outcome": "success",
   "headline": "V2 signs off",
-  "story": "The last V2 flight and the last from Pad 1 before its rebuild. A reused booster flew almost cleanly, and the ship deployed its simulators, relit in space and handled re-entry with several heat shield tiles removed on purpose, landing on target.",
+  "story": "The last V2 flight, and the last from Pad 1 before its rebuild. Booster 15, on its second flight, had one engine fail to relight for the burn back but still splashed down in the Gulf. Ship 38 deployed eight Starlink simulators, relit an engine in space and came through re-entry with some heat shield tiles removed on purpose, then splashed down in the Indian Ocean.",
   "highlights": "https://www.youtube.com/watch?v=tLBZlQls3y4",
   "photo": {
     "thumb": "images/thumbs/f11.jpg",
     "gallery": [
       "images/f11-b.jpg",
       "images/f11-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return",
+        "src": "images/f11-a.jpg"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing",
+        "src": "images/f11-b.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 38",
+        "lines": [
+          "Cryo tests",
+          "Completed 30 Jul"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 15",
+        "lines": [
+          "Cryo tests",
+          "Completed by Dec 2024"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 38",
+        "lines": [
+          "6-engine static fire",
+          "Completed 22 Sep"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 15",
+        "lines": [
+          "Second static fire",
+          "Completed 7 Sep"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 38 on Booster 15",
+          "Stacked by 12 Oct"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence in place",
+          "By 14 Oct"
+        ]
+      }
     ]
   }
 }

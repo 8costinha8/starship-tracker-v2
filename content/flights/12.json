@@ -6,15 +6,111 @@
   "block": "V3",
   "booster": "B19",
   "ship": "S39",
-  "outcome": "success",
+  "outcome": "partial",
   "headline": "Version 3 arrives",
-  "story": "The first V3 Starship and the first launch from Starbase's second pad. The booster lost most of its engines on the boostback relight and hit the Gulf at speed. The ship reached its planned trajectory, deployed 20 simulators plus two working Starlink satellites that filmed it in space, then made a controlled splashdown.",
+  "story": "The first V3 Starship and the first launch from Starbase's second pad. Booster 19 could not light all its engines for the burn back and hit the Gulf hard. Ship 39 lost one of its six engines on the climb but still reached its planned path. It deployed 20 Starlink simulators and two modified Starlink satellites that filmed it in space, then made a controlled splashdown in the Indian Ocean.",
   "highlights": "https://www.youtube.com/watch?v=SGMlNjnmvYc",
   "photo": {
     "thumb": "images/thumbs/f12.jpg",
     "gallery": [
       "images/f12-b.jpg",
       "images/f12-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff",
+        "src": "images/f12-a.jpg"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space",
+        "src": "images/f12-b.jpg"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 39",
+        "lines": [
+          "3 cryo tests",
+          "Completed 4 Mar"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 19",
+        "lines": [
+          "Cryo tests",
+          "Completed 7 Feb"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 39",
+        "lines": [
+          "6-engine static fire",
+          "Completed 14 Apr"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 19",
+        "lines": [
+          "33-engine static fire",
+          "Completed 7 May"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 39 on Booster 19",
+          "Stacked 19 May"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence in place",
+          "By 22 May"
+        ]
+      }
     ]
   }
 }

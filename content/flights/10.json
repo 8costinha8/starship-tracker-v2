@@ -8,13 +8,109 @@
   "ship": "S37",
   "outcome": "success",
   "headline": "Back on track",
-  "story": "Delayed after the ship first assigned to it was lost in ground testing, Flight 10 ticked off almost every goal. The ship deployed eight Starlink simulators, relit an engine in space and splashed down within metres of its target, despite visible damage around its engine bay.",
+  "story": "Ship 36, the first ship picked for Flight 10, exploded in ground testing. With Ship 37 in its place, the flight met almost every goal. The ship deployed eight Starlink simulators, relit an engine in space and splashed down within metres of its target, despite visible damage around its engines. Booster 16 lost one engine on the way up and splashed down in the Gulf.",
   "highlights": "https://www.youtube.com/watch?v=rcd_SQZDlnk",
   "photo": {
     "thumb": "images/thumbs/f10.jpg",
     "gallery": [
       "images/f10-b.jpg",
       "images/f10-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing",
+        "src": "images/f10-a.jpg"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space",
+        "src": "images/f10-b.jpg"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 37",
+        "lines": [
+          "2 cryo tests",
+          "Completed 30 May"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 16",
+        "lines": [
+          "Cryo tests",
+          "Completed by Mar"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 37",
+        "lines": [
+          "1 engine, then all 6",
+          "Completed 1 Aug"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 16",
+        "lines": [
+          "33-engine static fire",
+          "Completed 6 Jun"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 37 on Booster 16",
+          "Stacked by 27 Aug"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch approved",
+          "15 Aug"
+        ]
+      }
     ]
   }
 }

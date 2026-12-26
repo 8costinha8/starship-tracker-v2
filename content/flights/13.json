@@ -6,15 +6,115 @@
   "block": "V3",
   "booster": "B20",
   "ship": "S40",
-  "outcome": "success",
+  "outcome": "partial",
   "headline": "Real satellites, and a ship that floated",
-  "story": "The first flight to deploy working Starlink V3 satellites, 20 of them, on a path that let them burn up afterwards as planned. The booster lost engines during its landing burn. The ship made its best re-entry yet and survived tipping over after splashdown. SpaceX then recovered it, towing it to Christmas Island and shipping it back towards Starbase so engineers can study its heat shield.",
+  "story": "The first flight to deploy working Starlink V3 satellites, 20 of them, on a path that let them burn up afterwards as planned. Booster 20 could not light all its engines for the landing burn and hit the Gulf hard. Ship 40 became the first Starship to survive its splashdown, tipping over and floating intact. SpaceX towed it to Christmas Island, and it was back at Starbase in October.",
   "highlights": "https://www.youtube.com/watch?v=MWi_0_0vKDQ",
   "photo": {
     "thumb": "images/thumbs/f13.jpg",
     "gallery": [
       "images/f13-b.jpg",
       "images/f13-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing",
+        "src": "images/f13-a.jpg"
+      },
+      {
+        "id": "after_splashdown",
+        "label": "After splashdown",
+        "src": "images/f13-b.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 40",
+        "lines": [
+          "2 cryo tests",
+          "Completed 5 May"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 20",
+        "lines": [
+          "2 cryo tests",
+          "Completed 7 Jun"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 40",
+        "lines": [
+          "1 engine, then all 6",
+          "Completed 1 Jul"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 20",
+        "lines": [
+          "33-engine static fire",
+          "Completed 10 Jul"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 40 on Booster 20",
+          "Stacked by 23 Jul"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch approved",
+          "13 Jul"
+        ]
+      }
     ]
   }
 }

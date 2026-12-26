@@ -8,20 +8,59 @@
   "ship": "S41",
   "outcome": "success",
   "headline": "First Starship to reach orbit",
-  "story": "Flight 14 launched from Pad 2, the third outing for Starship V3. The booster lost some engines on the way back but still made a controlled splashdown in the Gulf. Despite one of its six engines shutting down during ascent, Ship 41 became the first Starship to reach orbit and deployed all 26 Starlink V3 satellites. SpaceX then cut the planned six-orbit, ten-hour mission short, and the ship splashed down in the northern Pacific about three hours after liftoff before tipping over and exploding.",
+  "story": "The third V3 flight. Booster 21 lost an engine on the way up but still made a controlled splashdown in the Gulf. Ship 41 lost one of its six engines on the climb, yet became the first Starship to reach orbit and deployed 26 working Starlink V3 satellites. SpaceX then cut the planned ten-hour, six-orbit mission short. The ship splashed down north of Hawaii about three hours after liftoff, tipped over and exploded.",
   "highlights": "",
   "photo": {
     "thumb": "images/thumbs/f14.jpg",
     "gallery": [
       "images/f14-b.jpg",
       "images/f14-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space",
+        "src": "images/f14-a.jpg"
+      },
+      {
+        "id": "satellites_deployed",
+        "label": "Satellites deployed",
+        "src": "images/f14-b.jpg"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry"
+      },
+      {
+        "id": "landing",
+        "label": "Landing"
+      }
     ]
   },
   "road": {
-    "_about": "Archived Road to Flight 14, copied from v1's card. Static; the checker never writes content/.",
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
     "done": [
       "cryo",
-      "engines",
       "static",
       "pad",
       "licence",
@@ -32,63 +71,48 @@
         "milestone": "cryo",
         "vehicle": "Ship 41",
         "lines": [
-          "2+ rounds of Cryo tests",
-          "Completed by June"
+          "2 cryo tests",
+          "Completed 30 Jun"
         ]
       },
       {
         "milestone": "cryo",
         "vehicle": "Booster 21",
         "lines": [
-          "2+ rounds of Cryo tests",
-          "Completed by July"
-        ]
-      },
-      {
-        "milestone": "engines",
-        "vehicle": "Ship 41",
-        "lines": [
-          "Engine installation",
-          "Completed by August"
-        ]
-      },
-      {
-        "milestone": "engines",
-        "vehicle": "Booster 21",
-        "lines": [
-          "Engine installation",
-          "Completed by August"
+          "3 cryo tests",
+          "Completed 20 Jul"
         ]
       },
       {
         "milestone": "static",
         "vehicle": "Ship 41",
         "lines": [
-          "Two static fires",
-          "Completed by August"
+          "1 engine, then all 6",
+          "Completed 21 Aug"
         ]
       },
       {
         "milestone": "static",
         "vehicle": "Booster 21",
         "lines": [
-          "One static fire",
-          "Completed by August"
+          "33-engine static fire",
+          "Completed 28 Aug"
         ]
       },
       {
         "milestone": "pad",
         "vehicle": "Full stack",
         "lines": [
-          "Stacked 23rd",
-          "Fuelling rehearsal 24th"
+          "Ship 41 on Booster 21",
+          "First stacked 23 Sep"
         ]
       },
       {
         "milestone": "licence",
         "vehicle": "Licence",
         "lines": [
-          "Launch licence issued 26 Sep"
+          "Launch licence issued",
+          "26 Sep"
         ]
       }
     ]

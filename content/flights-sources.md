@@ -1,4 +1,4 @@
-# Where the facts on the Flights 1 to 8 cards come from
+# Where the facts on the Flights 1 to 14 cards come from
 
 Researched 25 and 26 Dec 2026 for Phase 7, from free sources only (no X reads). Dates are UK time.
 
@@ -138,3 +138,104 @@ Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches
 | Booster 15 | 33-engine static fire, Completed 9 Feb | [Next Spaceflight](https://nextspaceflight.com/starship/hardware/48/), [NASASpaceflight](https://www.nasaspaceflight.com/2025/02/flight-8-pad-a-readiness/) |  |
 | Full stack | Ship 34 on Booster 15, Stacked by 6 Mar | [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/a2b94add-d1e8-4b1d-9f25-afe7904580d3/) (liftoff) | First stacked 2 Mar, taken apart after the 3 Mar attempt ([NASASpaceflight](https://www.nasaspaceflight.com/2025/03/starship-flight-8-launch/)). Only the [Starship fan wiki](https://starship-spacex.fandom.com/wiki/Starship_Flight_Test_8) dates the final stacking (5 Mar), so the liftoff day is shown. |
 | Licence | Launch licence issued, 26 Feb | [FAA licence, Rev. 5.2, listed by Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_8), [Flying](https://www.flyingmag.com/as-spacex-continues-starship-investigation-faa-authorizes-return-to-flight/) | Issued Wednesday 26 Feb; the news came out on 28 Feb. |
+
+## Flight 9
+
+Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/ef9b458b-bebf-4eb6-b970-8d77998616f3/).
+
+- First reflown booster, 29 of 33 engines reused: [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/45/), [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_9). Booster lost as the landing burn began: [NASASpaceflight](https://www.nasaspaceflight.com/2025/05/starship-flight-9/), Launch Library.
+- Payload door kept shut by too much pressure in the nose, then loss of control: [Spaceflight Now](https://spaceflightnow.com/2025/08/16/spacex-schedules-starship-flight-10-details-recent-setbacks/), quoting SpaceX. The leak: [Wccftech](https://wccftech.com/spacex-says-fuel-leak-led-to-starship-flight-9-explosion-flight-10-due-to-fly-on-august-24th-at-the-earliest/amp/), Wikipedia launch list. First V2 ship to finish its climb: [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/53/).
+- Outcome kept as Partial: the ship was lost after it had finished its climb and was coasting in space, which the app's rule (cards.json > autoLog) calls Partial. Launch Library and Wikipedia say failure.
+
+| Box | Text | Source | Note |
+|---|---|---|---|
+| Ship 35 | 2 cryo tests, Completed 12 Mar | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/53/) | 11 and 12 Mar. Wikipedia counts three tests on the same two days. |
+| Booster 14 | 2 cryo tests, Completed 5 Oct 2024 | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/45/), [NASASpaceflight](https://www.nasaspaceflight.com/2024/12/engine-testing-booster-14-static-fire/) | From before its first flight (Flight 7). No new cryo test was found before Flight 9. |
+| Ship 35 | 3 static fires, Completed 12 May | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/53/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1199/) | 1 May (1 engine), 2 May (6 engines, stopped early), 12 May (6 engines, about 60 seconds). |
+| Booster 14 | Second static fire, Completed 3 Apr | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/45/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1187/) | The first was on 9 Dec 2024, before Flight 7. |
+| Full stack | Ship 35 on Booster 14, Stacked 26 May | [Tesla Oracle](https://www.teslaoracle.com/2025/05/26/spacex-mounts-flight-9-starship-onto-the-olm-shares-the-landing-plan-and-stunning-views-ahead-of-launch/), [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_9) | Finished about 11 pm on 25 May in Texas, so 26 May in the UK. |
+| Licence | Launch approved, 22 May | [Spaceflight Now](https://spaceflightnow.com/2025/05/23/faa-clears-spacex-to-launch-its-9th-starship-super-heavy-rocket-while-flight-8-mishap-investigation-continues/), quoting the FAA | The licence itself was changed for Flight 9 on 15 May ([FAA licence, Rev. 5.3](https://www.faa.gov/media/94826)), but the FAA held back the go-ahead until 22 May. |
+
+## Flight 10
+
+Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/fc1dafd8-bcb0-4e77-8ba9-2d03134f04e4/).
+
+- Simulators, relight, damage, booster engine out: [NASASpaceflight](https://www.nasaspaceflight.com/2025/08/flight-10-ship-37-block-2/). About 3 metres from target: [Digital Trends](https://www.digitaltrends.com/space/starship-precise-ocean-landing-10th-flight/), quoting SpaceX.
+- Ship 36 lost in ground testing, 18 Jun: [Spaceflight Now](https://spaceflightnow.com/2025/08/16/spacex-schedules-starship-flight-10-details-recent-setbacks/). Outcome: Success (both stages splashed down).
+
+| Box | Text | Source | Note |
+|---|---|---|---|
+| Ship 37 | 2 cryo tests, Completed 30 May | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/57/) | Both on 30 May. One source for the count; Wikipedia says late May. |
+| Booster 16 | Cryo tests, Completed by Mar | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/52/) | Next Spaceflight lists 1 and 4 Mar, [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_10) one on 28 Feb, so no number or day is shown. |
+| Ship 37 | 1 engine, then all 6, Completed 1 Aug | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/57/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1224/) | 1 engine on 31 Jul, 6 on 1 Aug. |
+| Booster 16 | 33-engine static fire, Completed 6 Jun | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/52/), [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_10) | The engine count is from Wikipedia. |
+| Full stack | Ship 37 on Booster 16, Stacked by 27 Aug | [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/fc1dafd8-bcb0-4e77-8ba9-2d03134f04e4/) (liftoff) | No source found gives the stacking day. Launch attempts were on 24 and 25 Aug. |
+| Licence | Launch approved, 15 Aug | [FAA statements](https://www.faa.gov/newsroom/statements/general-statements) | The FAA said Flight 10 could go ahead under the current licence, so no new licence was issued. |
+
+## Flight 11
+
+Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/41068e09-4097-448f-ac7c-421c19b6aab9/).
+
+- Last V2, last from Pad 1 before its rebuild, tiles removed on purpose, relight: [Space.com](https://www.space.com/space-exploration/private-spaceflight/spacex-starship-rocket-flight-11-launch-success). Booster engine that failed to relight, then the Gulf: [NASASpaceflight](https://www.nasaspaceflight.com/2025/10/starship-flight-11-the-end-beginning-new/). Eight simulators: [Wikipedia launch list](https://en.wikipedia.org/wiki/List_of_Starship_launches).
+- "Landing on target" was taken out: only Wikipedia says it. Outcome: Success (both stages splashed down).
+
+| Box | Text | Source | Note |
+|---|---|---|---|
+| Ship 38 | Cryo tests, Completed 30 Jul | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/59/), [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_11) | Next Spaceflight lists two tests, Wikipedia three, all on 30 Jul, so no number is shown. |
+| Booster 15 | Cryo tests, Completed by Dec 2024 | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/48/) | From before its first flight; same box as on Flight 8. No new cryo test was found before Flight 11. |
+| Ship 38 | 6-engine static fire, Completed 22 Sep | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/59/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1289/) | The engine count is from [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_11). |
+| Booster 15 | Second static fire, Completed 7 Sep | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/48/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1276/) | The first was on 9 Feb, before Flight 8. |
+| Full stack | Ship 38 on Booster 15, Stacked by 12 Oct | [Wikipedia](https://en.wikipedia.org/wiki/Starship_flight_test_11), [Starship fan wiki](https://starship-spacex.fandom.com/wiki/Starship_15/38) | Evening of 11 Oct in Texas, which may already be 12 Oct in the UK. |
+| Licence | Launch licence in place, By 14 Oct | [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/41068e09-4097-448f-ac7c-421c19b6aab9/) (liftoff) | **Uncertain.** No FAA approval date for Flight 11 was found. The liftoff day is shown because it could not fly without one. |
+
+## Flight 12
+
+Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/ed83366c-872c-4484-97c1-bc74832304fc/).
+
+- Booster could not light all its engines, hard splashdown, ship engine out: [Spaceflight Now](https://spaceflightnow.com/2026/05/27/faa-requires-spacex-led-mishap-investigation-before-resumption-of-starship-launches/), quoting SpaceX. First V3, first from Pad 2, two satellites with cameras: [Spaceflight Now](https://spaceflightnow.com/2026/05/23/musk-praises-epic-super-heavy-starship-launch/).
+- The old text said the booster "lost most of its engines" on the relight. Sources disagree on how many failed ([Space.com](https://www.space.com/space-exploration/launches-spacecraft/spacex-targets-july-16-for-starship-flight-13-reveals-what-went-wrong-on-previous-launch) says 5 of 33, [Wikipedia launch list](https://en.wikipedia.org/wiki/List_of_Starship_launches) that 20 of 33 relit), so no number is given.
+- **Outcome changed from Success to Partial**: the app's rule (cards.json > autoLog) says ship home but booster lost is Partial. Launch Library says the booster "was lost after stage separation", the FAA called it a mishap, and [Aviation Week](https://www.aviationweek.com/space/launch-vehicles-propulsion/starship-v3-completes-full-duration-flight-despite-booster-loss) calls it a booster loss. Launch Library and Wikipedia still call the launch a success.
+
+| Box | Text | Source | Note |
+|---|---|---|---|
+| Ship 39 | 3 cryo tests, Completed 4 Mar | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/62/) | 1, 3 and 4 Mar. One source; Wikipedia has a test on 28 Feb. |
+| Booster 19 | Cryo tests, Completed 7 Feb | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/64/) | Four listed, the first only partial, so no number is shown. One source. |
+| Ship 39 | 6-engine static fire, Completed 14 Apr | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/62/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1444/) |  |
+| Booster 19 | 33-engine static fire, Completed 7 May | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/64/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1450/) | The full one. Earlier fires on 16 Mar (10 engines) and 15 Apr (33) stopped early. |
+| Full stack | Ship 39 on Booster 19, Stacked 19 May | [Space.com](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-v3-rocket-completes-major-fueling-test-ahead-of-debut-launch) | No source found says it was taken apart after the 21 May attempt. |
+| Licence | Launch licence in place, By 22 May | [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/ed83366c-872c-4484-97c1-bc74832304fc/) (liftoff) | **Uncertain.** No FAA approval date for Flight 12 was found. The liftoff day is shown because it could not fly without one. |
+
+## Flight 13
+
+Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/ac897b9f-44d2-4ff4-8416-1a0a076e98a2/).
+
+- 20 working satellites that burned up as planned: [Space.com](https://space.com/space-exploration/launches-spacecraft/spacexs-starship-megarocket-makes-the-softest-splashdown-ever-after-launching-next-gen-starlink-satellites-in-flight-13-test-video). First ship to survive splashdown, booster "hit the Gulf hard": [Astronomy](https://www.astronomy.com/space-exploration/spacex-launches-starship-test-flight-lucky-number-13/).
+- The old text had Ship 40 still on its way home. It was back at Starbase on 12 Oct: [SpacePolicyOnline](https://spacepolicyonline.com/news/ship-40-back-at-starbase-after-surprise-reentry-survival/), [Space.com](https://www.space.com/space-exploration/launches-spacecraft/the-1st-spacex-starship-to-survive-a-launch-to-space-just-came-home-to-its-launch-site). "Its best re-entry yet" was taken out as opinion.
+- **Outcome changed from Success to Partial**: same rule as Flight 12. Launch Library marks the booster landing as failed ("splashed down at higher speeds than planned") and Next Spaceflight lists Booster 20 as destroyed. This one is closer than Flight 12, because the booster did reach the landing burn. Launch Library and Wikipedia still call the launch a success.
+
+| Box | Text | Source | Note |
+|---|---|---|---|
+| Ship 40 | 2 cryo tests, Completed 5 May | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/65/) | 4 and 5 May. One source. |
+| Booster 20 | 2 cryo tests, Completed 7 Jun | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/67/) | 6 and 7 Jun. One source. |
+| Ship 40 | 1 engine, then all 6, Completed 1 Jul | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/65/) | 1 engine on 25 Jun, 6 on 1 Jul. One source for the dates. |
+| Booster 20 | 33-engine static fire, Completed 10 Jul | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/67/) | One source for the date. |
+| Full stack | Ship 40 on Booster 20, Stacked by 23 Jul | [Spaceflight Now](https://spaceflightnow.com/2026/07/23/live-coverage-spacex-ready-for-2nd-attempt-to-launch-starship-flight-13-following-post-abort-engine-work/) | Evening of 22 Jul in Texas, which may already be 23 Jul in the UK. First stacked overnight on 15 Jul, taken apart after the 16 Jul abort. |
+| Licence | Launch approved, 13 Jul | [FAA statements](https://www.faa.gov/newsroom/statements/general-statements) | The FAA closed the Flight 12 investigation and let Flight 13 go ahead, "provided all safety and other licensing requirements are met". |
+
+## Flight 14
+
+Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/7d1afb26-6f9c-429b-9ccf-29012fd1e519/).
+
+- Orbit, 26 satellites, ship engine out, early end, splashdown north of Hawaii, explosion: [Spaceflight Now](https://spaceflightnow.com/?p=74429), [Aerospace America](https://aerospaceamerica.aiaa.org/spacex-shortens-starships-first-orbital-flight-but-achieves-other-objectives/).
+- The old text said the booster lost "some engines on the way back". Spaceflight Now has one out on the way up and a second only "apparently" on the way back, so the card mentions the first.
+- The Road boxes copied from v1 gave months only ("Completed by June", "2+ rounds") and are replaced by dated ones. The two engine boxes are gone too: the app no longer shows them.
+- Outcome: Success (the booster splashed down softly, the ship reached the sea in one piece).
+
+| Box | Text | Source | Note |
+|---|---|---|---|
+| Ship 41 | 2 cryo tests, Completed 30 Jun | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/68/) | 29 and 30 Jun. One source. |
+| Booster 21 | 3 cryo tests, Completed 20 Jul | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/70/) | 18, 19 and 20 Jul. One source. |
+| Ship 41 | 1 engine, then all 6, Completed 21 Aug | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/68/), [Tesla Oracle](https://www.teslaoracle.com/2026/08/20/starship-flight-14-single-engine-static-fire-ship-41-starbase-updates-videos/) | 1 engine on 20 Aug, 6 on 21 Aug. |
+| Booster 21 | 33-engine static fire, Completed 28 Aug | [Next Spaceflight](https://www.nextspaceflight.com/starship/hardware/70/), [Launch Library](https://ll.thespacedevs.com/2.3.0/events/1512/) |  |
+| Full stack | Ship 41 on Booster 21, First stacked 23 Sep | [Spaceflight Now](https://spaceflightnow.com/2026/09/23/spacex-stack-starship-and-super-heavy-for-first-orbital-flight/) | Fuelling rehearsal on 24 Sep. Only [Tesla Oracle](https://www.teslaoracle.com/2026/09/27/spacex-completes-starship-flight-14-launch-rehearsal-gets-final-faa-approval-for-launch-on-monday-more/) says it was taken apart on 25 Sep and stacked again on 26 Sep, so the box says "First stacked". |
+| Licence | Launch licence issued, 26 Sep | [Tesla Oracle](https://www.teslaoracle.com/2026/09/27/spacex-completes-starship-flight-14-launch-rehearsal-gets-final-faa-approval-for-launch-on-monday-more/), [Aviation Week](https://aviationweek.com/space/launch-vehicles-propulsion/faa-clears-spacex-starship-14-flight) | Same day as on the v1 card. Aviation Week (27 Sep) confirms the licence, not the day. |

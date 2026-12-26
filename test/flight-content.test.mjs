@@ -1,4 +1,4 @@
-// Hand-written flight log cards (content/flights/N.json): Flights 1 to 8 have the same structure as the newer cards.
+// Hand-written flight log cards (content/flights/N.json): Flights 1 to 14 have the same structure as the newer cards.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -8,9 +8,9 @@ const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const card = (n) => JSON.parse(read("content/flights/" + n + ".json"));
 const sources = read("content/flights-sources.md");
 
-for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
   test("Flight " + n + ": the Road has both vehicles, the full stack and the licence, and every date has a source", () => {
-    const { road, ship, booster } = card(n), name = { ship: "Ship " + ship.slice(1), booster: "Booster " + booster.slice(1) };
+    const { road, ship, booster } = card(n), name = { ship: "Ship " + ship.slice(1), booster: "Booster " + booster.slice(1).split("-")[0] };
     assert.deepEqual(road.boxes.map((b) => b.milestone + ":" + b.vehicle), ["cryo:" + name.ship, "cryo:" + name.booster, "static:" + name.ship, "static:" + name.booster, "pad:Full stack", "licence:Licence"]);
     const section = sources.split("## Flight ").find((s) => s.startsWith(n + "\n"));
     for (const b of road.boxes) assert.ok(section.includes("| " + b.vehicle + " | " + b.lines.join(", ") + " |"), n + ": no source row for " + b.vehicle + ", " + b.lines.join(", "));
@@ -24,4 +24,4 @@ for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
   });
 }
 
-test("a card with no slots keeps its plain gallery", () => assert.equal(writtenSlots(card(9)), null));
+test("a card with no slots keeps its plain gallery", () => assert.equal(writtenSlots(card(15)), null));
