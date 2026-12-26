@@ -56,6 +56,7 @@ starship-tracker-v2/
       dates.mjs          launch date line, date chip, countdown
       history.mjs        earlier updates (one item's changes over time)
       guards.mjs         sanity guards
+      jumps.mjs          old arrivals quoted again; jumps between Texas and Florida
       push.mjs           push decision, push text, trust, 08:45 recap
       live.mjs           live flight alerts: liftoff from Launch Library
       views.mjs          General card, Updates feed, upcoming-card dots

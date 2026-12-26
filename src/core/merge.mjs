@@ -24,6 +24,8 @@ export function sameEvent(ex, d, cfg) {
     : !ex.vehicle && !d.vehicle ? (ex.vehicleKind || null) === (d.vehicleKind || null)
     : false;
   if (!vehicleOk) return false;
+  // a named move claims a nameless one only within the same site (24 Dec: Booster 24 took over 'a booster to Massey's', likely Booster 25)
+  if (d.type === "move" && !ex.vehicle && d.vehicle && ex.place && d.place && cfg && siteOf(cfg, ex.place) !== siteOf(cfg, d.place)) return false;
   const a = ex.detail || {}, b = d.detail || {};
   // closures: a known window decides (a cancelled or lifted closure and a new one for another window are two closures)
   if (d.type === "road_closure" && a.windowStart && b.windowStart) return Math.abs(hoursBetween(a.windowStart, b.windowStart)) <= ((cfg && cfg.merge && cfg.merge.closureWindowHours) || 1);
@@ -47,6 +49,7 @@ export function sameEvent(ex, d, cfg) {
   const hours = (cfg && cfg.merge && cfg.merge.matchHours) || { default: 12 };
   return Math.abs(hoursBetween(ex.at, d.at)) <= (hours[d.type] ?? hours.default);
 }
+const siteOf = (cfg, place) => (cfg.places[place] || {}).site;
 const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, cancelled: 3 }[s] || 0);
 
 /**
