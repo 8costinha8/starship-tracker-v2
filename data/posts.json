@@ -25005,6 +25005,57 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2136950232176906556",
+   "url": "https://x.com/SpaceX/status/2136950232176906556",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Watch Falcon 9 launch 27 @Starlink satellites to orbit from California https://t.co/5TFYhFe5mE",
+   "createdAt": "2026-12-26T22:20:12.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2136952373771968693",
+   "url": "https://x.com/Blobifie/status/2136952373771968693",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Yay falcon 9 launch!! https://t.co/Upa8woajRp",
+   "createdAt": "2026-12-26T22:28:43.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Haf60IuaMAAImFL.jpg",
+     "width": 1460,
+     "height": 821,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2136952438892667228",
+   "url": "https://x.com/NASASpaceflight/status/2136952438892667228",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "LAUNCH! SpaceX Falcon 9 B1095-10 launches Starlink Group 15-21 from SLC-4E, Vandenberg. https://t.co/yPyPHUuT3t https://t.co/jc4GqHYNHW\n\n@SpaceX: Watch Falcon 9 launch 27 @Starlink satellites to orbit from California https://t.co/5TFYhFe5mE",
+   "createdAt": "2026-12-26T22:28:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2136952392415346688/img/su-qvkxMK_CbZ7a-.jpg",
+     "width": 1256,
+     "height": 696,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2136952392415346688/vid/avc1/1256x696/CBlSN6gWho8rrdwW.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "SpaceX",
+    "url": "https://x.com/SpaceX/status/2136950232176906556"
+   }
   }
  ]
 }
