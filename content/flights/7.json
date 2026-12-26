@@ -8,13 +8,101 @@
   "ship": "S33",
   "outcome": "failure",
   "headline": "New ship, second catch",
-  "story": "The first V2 ship debuted with upgraded structure and avionics. Booster 14 came back and was caught by the tower for the second time. Ship 33 was lost minutes into flight when a propellant leak caused engine shutdowns and a fire, with debris seen over the Caribbean.",
+  "story": "The first V2 ship flew with bigger tanks, smaller forward flaps and new avionics. Booster 14 came back and was caught by the tower, the second catch ever. Strong vibrations caused propellant leaks and fires in Ship 33, its engines shut down and contact was lost about eight and a half minutes in. It broke up, with debris falling over the Turks and Caicos Islands.",
   "highlights": "https://www.youtube.com/watch?v=Pn6e1O5bEyA",
   "photo": {
     "thumb": "images/thumbs/f7.jpg",
     "gallery": [
       "images/f7-b.jpg",
       "images/f7-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return",
+        "src": "images/f7-a.jpg"
+      },
+      {
+        "id": "breakup",
+        "label": "Breakup",
+        "src": "images/f7-b.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 33",
+        "lines": [
+          "Cryo tests",
+          "Completed by Nov 2024"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 14",
+        "lines": [
+          "2 cryo tests",
+          "Completed 5 Oct 2024"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 33",
+        "lines": [
+          "2 static fires",
+          "Completed 16 Dec 2024"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 14",
+        "lines": [
+          "33-engine static fire",
+          "Completed 9 Dec 2024"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 33 on Booster 14",
+          "Stacked by 16 Jan"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "17 Dec 2024"
+        ]
+      }
     ]
   }
 }
