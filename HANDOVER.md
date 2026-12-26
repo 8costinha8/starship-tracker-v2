@@ -130,6 +130,8 @@ Sections 4 and 5 are the living part: update them at the end of every session. T
 
 ## 5. What to do next, in order
 
+**Link preview (25 Dec).** Shared links showed no picture: v1's preview tags were never carried over. `index.html` now has them, with v1's latest picture (`public/images/og-image-v20261114c.png`). Live 26 Dec, on Bernardo's card (PR 123).
+
 **Dates around New Year (25 Dec).** Three reading bugs fixed: December dates in January posts got next year, "in January" counted as 1 January, and US clock changes were judged by month. No stored post reads differently. Tests: `test/new-year-dates.test.mjs`; rules: `guide/05-reading.md`.
 
 **Flight log photos (23 Dec).** Flight 16's log kept webcast frames after SpaceX posted its photos: at equal rank a 4K video frame counted as "larger", and "Catching Starship 43" and "returning to the pad for catch" were not in the slot words. Now a photo beats a video frame, those words count, and Bernardo's picks (`cards.json > flightStory.picks`) are final, also after the freeze. The video frame picker (`best-frame.mjs`) now passes over dark and split-screen webcast frames when the video has a better one (26 Dec); a video that is split-screen throughout still gives a split-screen frame.
