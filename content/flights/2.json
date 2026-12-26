@@ -19,11 +19,13 @@
     "slots": [
       {
         "id": "rollout",
-        "label": "Rollout"
+        "label": "Rollout",
+        "src": "images/flights-1-4/f2-rollout.jpg"
       },
       {
         "id": "liftoff",
-        "label": "Liftoff"
+        "label": "Liftoff",
+        "src": "images/flights-1-4/f2-liftoff.jpg"
       },
       {
         "id": "climbing",
@@ -37,11 +39,13 @@
       },
       {
         "id": "booster_return",
-        "label": "Booster return"
+        "label": "Booster return",
+        "src": "images/flights-1-4/f2-booster-return.jpg"
       },
       {
         "id": "ship_in_space",
-        "label": "Ship in space"
+        "label": "Ship in space",
+        "src": "images/flights-1-4/f2-ship-in-space.jpg"
       }
     ]
   },
