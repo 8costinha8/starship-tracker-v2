@@ -52,6 +52,21 @@
     "keepReposts": 1000,
     "_keepReposts": "usage.reposts.items kept (Thursday 17 Dec review: extra X reads and how often a repost brought news first)."
   },
+  "watchdog": {
+    "enabled": true,
+    "_about": "Its own GitHub loop (watchdog.yml) tells Bernardo's phone when no check has finished for silentMinutes (windowMinutes inside a launch-night window; blindMinutes when GitHub doesn't answer), and once more when checks are back. Between 18 and 25 Dec (2,549 runs) the longest normal gap was 11 minutes. A fault the checker already told is not told twice. false = off from the next loop (6 h at most; cancel the Watchdog run to stop it now).",
+    "silentMinutes": 20,
+    "windowMinutes": 10,
+    "blindMinutes": 60,
+    "everyMinutes": 2,
+    "loopMinutes": 345,
+    "text": {
+      "stopTitle": "⚠️ Checker stopped",
+      "stopBody": "No check since {from} UK. Alerts are paused until it is back",
+      "backTitle": "✅ Checker is back",
+      "backBody": "It was stopped from {from} to {to} UK. Alerts are on again"
+    }
+  },
   "pushes": {
     "_about": "Phase 5. send: off = record only; admin = send to role 'admin' phones only (Bernardo). Public pushes stay off. More than maxPerRun news pushes in one run (a catch-up after a blind spell) fold the rest into one 'more updates' push.",
     "send": "admin",
