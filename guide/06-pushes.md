@@ -13,6 +13,8 @@
 
 **A landing is told once per vehicle and flight, with no time limit** (23 Dec, `pushDedupe.groups.landing.oncePerFlight`). SpaceX posted its Flight 16 catch videos after the flight was archived; with the landings gone from the live record they became new ones, and the 12-hour window had passed, so both catches pushed again. A "Correction" still goes out while the landing is on the live record; once the flight is archived, a different result is not pushed. `test/late-catch.test.mjs` replays the real posts.
 
+**Flights that have flown** (25 Dec; `steps.json > flownFlights`, `core/flown.mjs`): a post that looks back at a flown flight never pushes: its liftoff, landing (when a result is on record), dates, scrubs, licence, launch closures, or a test the post ties to that flight. Still news: a landing result nobody has told, work after the flight ("static fire after Flight 16"), moves home, refits, scrapping and investigations. "B18 flight 2" counts that booster's own flights, so the vehicle's record gives the flight. "On this day", "a year ago today" and throwback posts count as recaps (`words.json > recapPosts`).
+
 **Old news is not sent as new** (22 Dec, from the first weekly check; `steps.json > staleNews`):
 - A plan that names no day never says "today". Nothing is pushed until a post gives the day, then that day is pushed once.
 - A hold is not pushed once a trusted scrub came after it for the same flight.

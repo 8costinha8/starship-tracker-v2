@@ -1570,6 +1570,24 @@
     "trustedRoles": ["official", "core"],
     "notFor": ["assignment", "launch", "landing", "flight_event"]
   },
+  "flownFlights": {
+    "_about": "25 Dec: a post looking back at a flight that has flown is not news. SpaceX's 'Flight 7 lifted off' would have sent 'Liftoff!'. These types, about a flown flight, never push; for flights with a hand-written log card (1 to 15) they are not recorded either, but listed for review. A landing still pushes when no result is on record. Steps count only when the post names the flown flight, unless it says 'after Flight 16'. Moves, refits, scrapping and investigations are always news. Off switch: enabled.",
+    "enabled": true,
+    "outcomeTypes": [
+      "launch",
+      "landing",
+      "flight_event"
+    ],
+    "flightTypes": [
+      "launch_date",
+      "launch_status",
+      "licence"
+    ],
+    "launchClosureTypes": [
+      "airspace_notice",
+      "road_closure"
+    ]
+  },
   "staleNews": {
     "_about": "22 Dec, from the first weekly check: news that events have already overtaken is not told as new.",
     "quotedArrival": { "olderThanHours": 24, "onRecordWithinHours": 48 },
