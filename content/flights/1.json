@@ -8,13 +8,97 @@
   "ship": "S24",
   "outcome": "failure",
   "headline": "The first time the full stack flew",
-  "story": "Booster 7 and Ship 24 lifted off together for the first time, but several engines were already out. The rocket began to tumble before the stages could separate, and the flight termination system ended it about four minutes in. The blast also dug a crater under the pad, forcing a rebuild with a water-cooled steel plate.",
+  "story": "Booster 7 and Ship 24 lifted off together for the first time, with three of the 33 engines out from the start. More engines failed on the way up, and the rocket began to tumble before the stages could separate. The flight termination system ended the flight about four minutes in. The launch also dug a crater under the pad, which was rebuilt with a water-cooled steel plate.",
   "highlights": "https://www.youtube.com/watch?v=_krgcofiM6M",
   "photo": {
     "thumb": "images/thumbs/f1.jpg",
     "gallery": [
       "images/f1-b.jpg",
       "images/f1-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing"
+      },
+      {
+        "id": "breakup",
+        "label": "Breakup",
+        "src": "images/f1-a.jpg"
+      },
+      {
+        "id": "pad_after_launch",
+        "label": "Pad after launch",
+        "src": "images/f1-b.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 24",
+        "lines": [
+          "Cryo tests",
+          "Completed by Jun 2022"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 7",
+        "lines": [
+          "Cryo tests",
+          "Completed by May 2022"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 24",
+        "lines": [
+          "6-engine static fire",
+          "Completed 8 Sep 2022"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 7",
+        "lines": [
+          "31-engine static fire",
+          "Completed 9 Feb"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 24 on Booster 7",
+          "Stacked 15 Apr"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "14 Apr"
+        ]
+      }
     ]
   }
 }

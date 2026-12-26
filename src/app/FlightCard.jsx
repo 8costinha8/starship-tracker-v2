@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import PhotoCarousel from "./PhotoCarousel.jsx";
 import StoryStrip from "./StoryStrip.jsx";
 import { asset, longDate } from "./format.js";
+import { writtenSlots } from "../core/slots.mjs";
 import { milestoneVars, milestoneLabel, milestoneShort } from "./theme.js";
 
 const OUTCOME = { success: "Success", partial: "Partial", failure: "Failure" };
@@ -53,6 +54,7 @@ export default function FlightCard({ f, story, open, onTap, onPhotoTap, register
   const thumb = f.photo.thumbUrl || (f.photo.thumb ? asset(f.photo.thumb) : null);
   const onKey = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(f.n); } };
   // closed: the thumb opens the card like the rest of the header; open: it opens the photo
+  const strip = story || writtenSlots(f, asset);
   const thumbTap = open ? (e) => { e.stopPropagation(); onPhotoTap(f.photo.gallery[0] ? asset(f.photo.gallery[0]) : thumb, name); } : undefined;
   return (
     <article ref={(el) => register(f.n, el)} className={"card" + (open ? " is-open" : "")}>
@@ -75,7 +77,7 @@ export default function FlightCard({ f, story, open, onTap, onPhotoTap, register
             <h3 className="headline">{f.headline}</h3>
             <p className="story">{f.story}</p>
             {f.road && <PastRoad f={f} open={open} />}
-            {open && story ? <StoryStrip slots={story} title={name} onPhotoTap={onPhotoTap} /> : open ? (
+            {open && strip ? <StoryStrip slots={strip} title={name} onPhotoTap={onPhotoTap} /> : open ? (
               <PhotoCarousel>
                 {f.photo.gallery.map((p, i) => (
                   <PhotoSlot key={p} size="wide" src={asset(p)} eager={i < 2} alt={f.headline + " — photo " + (i + 1)}

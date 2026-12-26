@@ -7,14 +7,106 @@
   "booster": "B10",
   "ship": "S28",
   "outcome": "partial",
-  "headline": "First trip to space",
-  "story": "Ship 28 completed its full engine burn and coasted through space for the first time, testing a propellant transfer and opening its payload door. The planned engine relight was skipped after the ship began to roll. It was lost during re-entry, but not before streaming live views of the glowing plasma around it.",
+  "headline": "Halfway round the world",
+  "story": "Ship 28 completed its full engine burn for the first time and coasted through space, testing a propellant transfer and its payload door. The planned engine relight was skipped after the ship began to roll. It was lost during re-entry, but not before streaming live views of the glowing plasma around it. The booster was lost about 460 metres above the Gulf during its landing burn.",
   "highlights": "https://www.youtube.com/watch?v=ApMrILhTulI",
   "photo": {
     "thumb": "images/thumbs/f3.jpg",
     "gallery": [
       "images/f3-b.jpg",
       "images/f3-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing",
+        "src": "images/f3-a.jpg"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry",
+        "src": "images/f3-b.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 28",
+        "lines": [
+          "2 cryo tests",
+          "Completed 3 Aug 2023"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 10",
+        "lines": [
+          "4 cryo tests",
+          "Completed 17 Sep 2023"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 28",
+        "lines": [
+          "2 static fires",
+          "Completed 29 Dec 2023"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 10",
+        "lines": [
+          "33-engine static fire",
+          "Completed 29 Dec 2023"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 28 on Booster 10",
+          "Stacked 10 Mar"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "13 Mar"
+        ]
+      }
     ]
   }
 }
