@@ -81,7 +81,6 @@
       "calmHours": 3,
       "level": "big",
       "skipStatuses": ["In Flight", "Deployed", "Success", "Failure", "Partial Failure"],
-      "title": "{icon} {label} · Flight {flight}",
       "link": "#/road/{flight}",
       "text": {
         "later": "Flight {flight} moved to {line}",
@@ -95,7 +94,6 @@
       "_about": "Bernardo, 22 Dec: a push shortly before a planned moment of the flight, so it isn't missed live. The time is Launch Library's liftoff plus the mission's timeline (moment = a key of cadence.fast.timelineMatch; match = the first or last row it matches), never the typical minutes; no timeline, no reminder. onlyOnceComing: only once the ship's return is reported by a trusted source (when X can't be read, the plan counts). notOnceComing: the opposite. A run starts seconds after its minute, so it may go earlySeconds early. Once per flight; again only if the time moves by againAfterMinutes or more. Text slots: {ship} {time} (UK) {minutes} (left) {flight}. false = off.",
       "earlySeconds": 45,
       "againAfterMinutes": 20,
-      "title": "{icon} Flight {flight}",
       "link": "#/road/{flight}",
       "postTime": {
         "enabled": true,
@@ -117,7 +115,6 @@
           "minutesBefore": 5,
           "notOnceComing": true,
           "notWhenDelayed": true,
-          "milestone": "flight",
           "level": "big",
           "text": "{ship} deorbit burn at about {time} UK. Watch live"
         },
@@ -128,7 +125,6 @@
           "minutesBefore": 10,
           "postTime": true,
           "onlyOnceComing": true,
-          "milestone": "flight",
           "level": "big",
           "text": {
             "catch": "{ship} catch at about {time} UK. Watch live",
@@ -145,8 +141,8 @@
       "moreBody": "{n} more updates",
       "alertTitle": "⚠️ Checker problem",
       "alertBody": "{reason}",
-      "testTitle": "Test · 🚀 Flight {flight}",
-      "testBody": "Liftoff! Flight {flight} is on its way",
+      "testTitle": "Test · Flight {flight}",
+      "testBody": "Liftoff! Starship is on its way",
       "testLink": "#/road/{flight}"
     }
   },

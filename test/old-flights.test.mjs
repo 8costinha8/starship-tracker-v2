@@ -48,7 +48,7 @@ test("'B18 flight 2' counts the booster's own flights, not Starship Flight 2", a
   const events = [assigned("B18", 17), assigned("S44", 17)];
   const fire = await run("B18 flight 2 static fire complete", [{ type: "static_fire", vehicle: "B18", vehicleKind: "booster", flight: 2 }], { events });
   assert.deepEqual(fire.events.map((e) => [e.vehicle, e.flight]), [["B18", 17]]);
-  assert.match(fire.pushes[0], /Flight 17 \| Booster 18/);
+  assert.match(fire.pushes[0], /^Booster 18 · Flight 17 \|/);
   const named = await run("B23 flight 2 static fire complete", [{ type: "static_fire", vehicle: "B23", vehicleKind: "booster", flight: 2 }], { events: [assigned("B23-2", 18), ...FLEET.slice(0, 2)] });
   assert.deepEqual(named.events.map((e) => [e.vehicle, e.flight]), [["B23-2", 18]]);
   const pair = await run("Booster 18's flight 2 will be with Ship 44", [{ type: "assignment", vehicle: "B18", vehicleKind: "booster", flight: 2 }], { events });

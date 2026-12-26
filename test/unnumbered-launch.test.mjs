@@ -45,7 +45,7 @@ test("unnumbered launch: days away it becomes the next flight, gets its windows,
   w.ll2[0].status.abbrev = "In Flight";
   await run("2027-06-20T18:02:00Z");
   await run("2027-06-20T18:07:00Z");
-  assert.deepEqual(liftoffs(read), [[18, "Liftoff! Flight 18 is on its way"]]);
+  assert.deepEqual(liftoffs(read), [[18, "Liftoff! Starship is on its way"]]);
   // Flight 18 leaves the list and another launch without a number is days away: it is not Flight 18
   w.ll2 = [launch("lab", "Starship | Starlab", "2027-06-25T18:00:00Z", "Minute", "Go")];
   await run("2027-06-20T19:30:00Z");

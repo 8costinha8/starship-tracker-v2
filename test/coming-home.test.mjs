@@ -38,7 +38,7 @@ async function replay(posts, deorbitAt = BURN) {
     await processPosts(d, [{ id, handle, text, createdAt, url: `https://x.com/${handle}/status/${id}`, media: [] }], { cfg, now, seeding: false, skipFilter: true, nextFlights: [16, 17], lastFlownFlight: 15, launchNet: at, deorbitAt, stats, ai: { cfg, key: "k", model: "m", fetch, usage: stats, aiLog: [], now } });
     if (!home && d.events.some((e) => e.type === "landing" && e.status === "happening")) home = time.slice(0, 5);
   }
-  return { pushes: d.pushes.pushes.map((p) => p.at.slice(11, 16) + " " + p.body), home };
+  return { pushes: d.pushes.pushes.map((p) => p.at.slice(11, 16) + " " + p.title + " | " + p.body), home };
 }
 
 test("coming home: 'go for return', 'preparing for its deorbit burn' and '60 mins to catch' do not count; the burn being done does, and none of it pushes", async () => {
@@ -51,7 +51,7 @@ test("coming home: with no mission timeline it still waits for the burn", async 
 
 test("coming home: the ship's result is the one push of its return", async () => {
   const caught = ["SpaceX", "19:47:00", "Starship has been caught by the tower!", "done"];
-  assert.deepEqual((await replay([...REAL, caught])).pushes, ["19:47 Ship 43: Caught by the tower"]);
+  assert.deepEqual((await replay([...REAL, caught])).pushes, ["19:47 Ship 43 · Flight 16 | Caught by the tower"]);
 });
 
 test("coming home: a post in other words counts once the burn is well past, unless it says the burn is still ahead", async () => {

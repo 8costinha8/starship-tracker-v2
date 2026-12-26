@@ -18,8 +18,9 @@ Round menu button (left) · two pills: "Starship · Flight Log" and "Road to · 
 - **Watch live** (top right, `core.watchBadge` / `pickStream`, `dates.watch`): gray once Launch Library gives a day or better; a red link from 2 h before T-0 to 4 h after, and all the time after liftoff until both stages are home; Hold/TBD/TBC keep it gray but tappable. The link is this flight's stream from Launch Library's `vid_urls` (read by the phone only while red, every 5 min, `src/app/streams.js`): NASASpaceflight's until SpaceX's official stream is live, then SpaceX's; an earlier attempt's streams never count; fallback x.com/SpaceX.
   - Once the date is confirmed (Go), the Date row reads "20 Dec · 21:00 UK" ([04-places-wording.md](04-places-wording.md)).
 - **Mission goal** (21 Dec, `core/mission.mjs`, `config/cards.json > mission`): a short story under the facts. The checker keeps Launch Library's current mission description on the flight (`state.ll2.launches[].mission`, replaced whenever it changes, never blanked); the app reads the facts out of it with the config patterns on every refresh and shows the first story that fits, else nothing. Nothing about the plan is stored as a decision, so a changed plan or pad changes the sentence. Once a stage lands, only the `afterLanding` stories count. Once Launch Library says the payload is out (`deployedStatuses`) and the plan gives the number, the story adds "All 24 satellites are in orbit." (22 Dec). A new kind of goal needs a new fact pattern and story in config, with Bernardo's yes on the wording.
+- **"2nd try"** (Bernardo, 21 Dec, `core.tryMark`): a small mark beside the date once the flight was scrubbed on an earlier day; gone from liftoff.
 - **Road pill**: "Road to Flight N" + six dots + "X of 6 done" ([03-events-steps.md](03-events-steps.md)). It expands in place into one line per category (icon, title, status chip, one-line summary). Tapping a category opens only that one: v1's vertical rule with vehicle groups, the newest group on top and newest first inside; every earlier update carries its post link. Tapping an entry opens the Road page at that card with a highlight glow.
-- **Category status words**: Launch date "Not yet" (empty dot), "NET" (half dot), "Confirmed" (full dot, filled chip; only Go counts). The status is never a date or time, and the chip is outlined unless confirmed. Pad activity "In progress" (half dot) once there's been pad testing, "Complete" once both vehicles have made their final roll-out. The pill's Pad activity row shows site-only pad work, tasks joined naturally (`pad_work.summary`).
+- **Category status words**: Launch date "Not yet" (empty dot), "NET" (half dot), "Confirmed" (full dot, filled chip; only Go counts). The status is never a date or time, and the chip is outlined unless confirmed. Pad activity "In progress" (half dot) once there's been pad testing, "Complete" once both vehicles have made their final roll-out. The pill's Pad activity row is one short line about site-only pad work: "Chopstick test, 20 Dec · 8 updates" (`pad_work.summary`, 21 Dec).
 - Calmer launch date style (approved 14 Dec) in `styles.css`.
 
 ### Below the upcoming card
@@ -43,7 +44,7 @@ Round menu button (left) · two pills: "Starship · Flight Log" and "Road to · 
    - Done card: 1 px border in the milestone colour (~60%), background tint (~8%), optional inset glow. Next card: dashed border.
    - Removed vehicle (scrapped/lost/retired): stays in its flight, pill next to its name ("Scrapped"), card moved to the bottom and closed; the replacement appears as a normal vehicle card.
 5. **General card**: four rows, Pad activity first (Bernardo, 19 Dec; `cards.json > general.order`), then Launch date, FAA licence, Airspace.
-   - **Launch date**, with the launch date history in its drawer.
+   - **Launch date**, with the launch date history in its drawer: each date, the trusted scrubs and holds between them (21 Dec), and moves only Launch Library made (`state.dateNews.log`).
    - **FAA licence** ("No Flight 16 licence yet" / "FAA licence granted…").
    - **Airspace**: the newest posted notice only ("Closures for a launch on 21 Dec"). Silver, with Raptor's black chip.
    - A General card glows only once its news is in: date confirmed, licence granted, airspace notice posted (`confirmed` in `generalCards`). A "No … yet" card never glows.
@@ -52,7 +53,10 @@ Round menu button (left) · two pills: "Starship · Flight Log" and "Road to · 
 7. Deep links: `#/road/16/S43?m=static_fire&e=<event id>` opens the Road page at that card and lights it up (v1's highlight).
 
 ## Updates page (`#/updates`)
-Completed milestones only (`steps.json > updates`), for vehicles on the shown flights, newest first, grouped by London day. Each row: milestone colour chip, vehicle, sentence, time, credited link. The 08:45 recap opens here.
+One stream of everything worth telling (Bernardo, 21 Dec, option 3A; `core/stream.mjs`, `steps.json > updates`), newest first, grouped by London day, for the two shown flights and their vehicles. The 08:45 recap opens here.
+- **What is in it:** finished milestones, plus every event whose current status would push (scrubs and holds from a trusted source, launch dates, road closures, airspace, moves between sites, a vehicle back for work or scrapped). Silent news never shows. A plan shows only while it is ahead, except closures and airspace notices. A step naming no vehicle and a stop on a road never show.
+- **Each piece once:** one trip, or a scrub and its stopped loading test, is one row; the same words on the same day are one row.
+- **Row:** the Earlier updates timeline: time on the left (blank when only the day is known), a dot and the category in its colour, the sentence, an arrow; the whole row opens its post. News of the whole flight carries the flight in its label ("Launch date · Flight 17", "Flight 16"). A launch date only Launch Library moved has no post, so no arrow.
 
 ## Menu
 Notifications (on/off; later "Big only" / "Everything"), About, Feedback, and in admin mode (five taps on "Version 2", or `?admin=1`, remembered in localStorage inside try/catch) the push card and **Review**: shows `data/review.json` so Bernardo can act on new types, unnamed events, rejected drafts, photo reviews, filter suggestions and conflicts. The menu shows a small dot while the photo review list is not empty.

@@ -109,7 +109,7 @@ test("a launch time nudged by a few minutes is not a push; a real move is", () =
 
 test("alert text reads as a sentence: 'moves to', and 'the' before places that need it", () => {
   const body = (status, place) => core.pushText(ev({ id: "m", vehicle: "B23", vehicleKind: "booster", type: "move", status, place, at: "2026-12-23T03:00:00Z", atPrecision: "hour", flight: 16 }), cfg, "2026-12-22T01:30:00Z").body;
-  assert.equal(body("planned", "mega_bay_2"), "Booster 23 moves to Mega Bay 2 tomorrow");
-  assert.equal(body("happening", "production_site"), "Booster 23 is on the move to the production site");
-  assert.equal(body("done", "gigabay_florida"), "Booster 23 arrived at the Gigabay");
+  assert.equal(body("planned", "mega_bay_2"), "Moves to Mega Bay 2 tomorrow");
+  assert.equal(body("happening", "production_site"), "On the move to the production site");
+  assert.equal(body("done", "gigabay_florida"), "Arrived at the Gigabay");
 });

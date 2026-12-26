@@ -91,9 +91,7 @@
     "flight": {
       "label": "Flight",
       "colour": "#FFB02E",
-      "icon": "🚀",
-      "pushTitle": "{icon} Flight {flight}",
-      "_pushTitle": "22 Dec: '🚀 Flight · Flight 16' said it twice."
+      "icon": "🚀"
     },
     "other": {
       "label": "Update",
@@ -669,13 +667,13 @@
         "doneBy": "Launched by {date}",
         "next": "Launch next",
         "nextWhen": "Launch {when}",
-        "happening": "Liftoff! Flight {flight} is on its way",
+        "happening": "Flight {flight}: Liftoff! Starship is on its way",
         "planned": "Flight {flight} launch {when}",
         "aborted": "Launch attempt scrubbed",
         "card": "Launch",
         "nextLine": "Launch",
-        "pushDone": "Liftoff! Flight {flight} is on its way",
-        "pushHappening": "Liftoff! Flight {flight} is on its way"
+        "pushDone": "Flight {flight}: Liftoff! Starship is on its way",
+        "pushHappening": "Flight {flight}: Liftoff! Starship is on its way"
       },
       "purpose": "launch",
       "pushOncePerFlight": true,
@@ -952,6 +950,9 @@
         "first": "NET {date} · announced {when}",
         "later": "Moved to NET {date} · {when}",
         "earlier": "Brought forward to NET {date} · {when}",
+        "_library": "Moves Launch Library made (state.dateNews.log); no post, so no link.",
+        "library": { "later": "Moved to {line}", "earlier": "Brought forward to {line}", "set": "{line} announced", "confirmed": "Confirmed for {line}" },
+        "libraryLine": "{text} · {when}",
         "firstText": "NET {date} announced.",
         "laterText": "Moved to NET {date}.",
         "earlierText": "Brought forward to NET {date}.",
@@ -985,7 +986,7 @@
       ],
       "wording": {
         "scrub": "Flight {flight} scrubbed for today",
-        "hold": "Flight {flight} is holding",
+        "hold": "Flight {flight} countdown on hold",
         "recycle": "Flight {flight} recycling the count",
         "go": "Flight {flight} is go"
       }
@@ -1068,15 +1069,10 @@
         "tank_farm": "\\btank farm\\b"
       },
       "summary": {
-        "_about": "The pill's Pad activity summary: site pad work only, one part per pad, tasks joined naturally.",
-        "part": "{tasks} at {place}",
-        "and": " and ",
-        ",": ", ",
-        "plural": {
-          "deluge_test": "deluge tests",
-          "chopstick_test": "chopstick tests"
-        },
-        "comma": ", "
+        "_about": "The pill's Pad activity summary: site pad work only.",
+        "one": "{task} at {place}, {date}",
+        "_many": "Bernardo, 21 Dec (option 3A): one short line, not the whole list of tasks, the latest first so a phone never cuts it; the list is one tap away.",
+        "many": "{task}, {date} · {n} updates"
       },
       "wordsRequired": [
         "chopstick_test",
@@ -1434,11 +1430,17 @@
     }
   },
   "updates": {
-    "_about": "The Updates page: completed milestones only (a vehicle's finished steps, the licence, finished pad work), newest first, grouped by day. Only vehicles on the shown flights. Never moves, road closures, notices or launch dates.",
-    "eventTypes": [
-      "licence",
-      "pad_work"
-    ]
+    "_about": "The Updates page: one stream of everything worth telling (Bernardo, 21 Dec, option 3A), newest first, grouped by UK day, in the compact Earlier updates rows. Finished milestones (steps, and eventTypes) plus news: these types whenever their status would push (push levels above; silent ones never show). A plan shows only while it is still ahead, except planKeeps. Something called off shows only when its plan was posted. Groups in pushDedupe (one trip, a scrub and its stopped loading test) are one row, and the same words on the same day are one row (oneRowHours is how far apart a group's posts can be). A step that names no vehicle, and a stop on a road, never show. label: the row's category; flightLabel: news of the whole flight. status: the short sentence for launch_status, also in the Launch date card's earlier updates; these need a trusted source.",
+    "eventTypes": ["licence", "pad_work"],
+    "news": ["launch_status", "road_closure", "airspace_notice", "move", "return_for_work", "scrapped", "retired", "lost_on_ground", "assignment", "mishap_investigation", "mission_plan"],
+    "planKeeps": ["road_closure", "airspace_notice"],
+    "oneRowHours": 12,
+    "_tripHours": "An 'on the move' row goes once the arrival at the same place, up to this many hours later, has its own row.",
+    "tripHours": 96,
+    "flightLabel": "{label} · Flight {flight}",
+    "flightOnly": "Flight {flight}",
+    "status": { "scrub": "Scrubbed for the day", "hold": "Countdown on hold", "recycle": "Count recycled" },
+    "tryMark": "{nth} try"
   },
   "richWording": {
     "_about": "Richer FIXED patterns filled from structured fields already read from the posts (place, forStep, engines, windowStart). Off in the pushed build until Bernardo approves the wording (14 Dec). Missing fields -> today's sentence.",
@@ -1540,8 +1542,23 @@
     "reportedMin": 2,
     "correctionTitle": "Correction · {title}"
   },
+  "nextTry": {
+    "_about": "Bernardo, 21 Dec (option 2A): the scrub alert says when the next try is, once it is known: the day a trusted scrub post named, else Launch Library's new date. Nothing is added when nobody has said. The launch date alert then stays quiet about that same date. false = off.",
+    "enabled": true,
+    "timed": "{said}. Next try {date} · {time} UK",
+    "day": "{said}. Next try {date}"
+  },
   "pushWho": {
-    "_about": "21 Dec: every vehicle push says who it is about. A step, or a type listed here, names its vehicle ('Booster 24: Back at Gigabay for engine work'); with no vehicle the title names the flight ('Stacking · Flight 16'); with neither it is not sent. A body that already names the vehicle is left as it is.",
+    "_about": "21 Dec: every vehicle push says who it is about. A step, or a type listed here, names its vehicle ('Booster 24: Back at Gigabay for engine work'); with no vehicle the title names the flight; with neither it is not sent. A body that already names the vehicle is left as it is.",
+    "headline": {
+      "_about": "Bernardo, 21 Dec (option 1A): the title is who ('Ship 43 · Flight 16', no icon), the body is the news. The names in the title leave the start of the sentence, with the words in dropAfterName after them; ' for Flight 16' leaves the end. flightTypes are news of the whole flight, whatever vehicle a post named. nobody: news of no vehicle or flight, such as a road closure.",
+      "flight": "Flight {flight}",
+      "join": " · ",
+      "nobody": "Starbase",
+      "flightTypes": ["launch", "launch_status", "launch_date", "licence", "airspace_notice", "road_closure", "mishap_investigation", "mission_plan"],
+      "dropAfterName": ["has been", "is", "was"],
+      "dropBeforeFlight": ["for"]
+    },
     "types": [
       "move",
       "return_for_work",

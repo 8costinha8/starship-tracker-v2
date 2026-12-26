@@ -22,13 +22,10 @@ const week = `
 20T07:25 Booster 24 is on the move to the Gigabay
 20T08:45 (recap) Booster 24 is on the move to the Gigabay
 20T09:50 Booster 24 arrived at the Gigabay
-20T20:55 Flight 16 scrubbed for today
-20T21:00 Flight 16 moved to NET 21 Dec
+20T20:55 Flight 16 scrubbed for today. Next try 21 Dec · 21:00 UK
 20T22:10 Road closure tomorrow for a launch
 20T22:10 Airspace closures posted for a launch tomorrow
-21T01:15 Flight 16 confirmed for 21 Dec · 21:00 UK
-21T08:45 (recap) Flight 16 confirmed for 21 Dec · 21:00 UK
-21T21:15 Liftoff! Flight 16 is on its way
+21T21:15 Flight 16: Liftoff! Starship is on its way
 21T21:21 Booster 23: Caught by the tower
 22T01:30 Booster 23 moves to Mega Bay 2 today
 22T08:45 (recap) Booster 23 moves to Mega Bay 2 today
@@ -41,7 +38,7 @@ test("the Flight 16 week, replayed: one alert per piece of news, nothing wrong, 
   const input = JSON.parse(gunzipSync(readFileSync(new URL("../tests/fixtures/flight16-week.json.gz", import.meta.url))));
   const failed = [];
   const r = await rehearse({ ...input, base: { ...input.base, lastFlown: 15 }, log: (x) => failed.push(x) }); // 15 had flown; the flight log has grown since
-  assert.deepEqual(r.pushes.filter((p) => p.sent).map((p) => p.at.slice(8, 16) + " " + (p.type === "recap" ? "(recap) " : "") + p.body), week);
+  assert.deepEqual(r.pushes.filter((p) => p.sent).map((p) => p.at.slice(8, 16) + " " + (p.type === "recap" ? "(recap) " : "") + (p.said || p.body)), week);
   assert.deepEqual(failed.filter((x) => / failed: /.test(x)), []);
   const home = r.events.filter((e) => e.vehicle === "B23" && e.type === "move" && e.at > "2026-12-22").map((e) => [e.place, e.status]);
   assert.deepEqual(home, [["mega_bay_1", "done"]], "Booster 23's way home is one trip, to the bay it really went to");
