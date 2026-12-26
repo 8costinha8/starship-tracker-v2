@@ -3,11 +3,11 @@ import { stepStates } from "./steps.mjs";
 import { vehiclesForFlight, fleet } from "./fleet.mjs";
 import { wordingOf } from "./config.mjs";
 import { currentPlace } from "./moves.mjs";
-import { hoursBetween, vehicleKind, vehicleName, relativeWhen, fill } from "./util.mjs";
+import { hoursBetween, vehicleKind, vehicleName, relativeWhen, planEnds, fill } from "./util.mjs";
 
 const OPEN = new Set(["notYet", "planned", "inProgress"]);
 /** A planned / happening event still counts while its time is no more than nextMove.staleAfterHours in the past. */
-const live = (e, now, cfg) => (e.status === "planned" || e.status === "happening") && hoursBetween(e.at, now) <= cfg.nextMove.staleAfterHours;
+const live = (e, now, cfg) => (e.status === "planned" || e.status === "happening") && hoursBetween(planEnds(e), now) <= cfg.nextMove.staleAfterHours;
 
 /** Candidate next steps for one vehicle (unsorted). */
 export function candidates(events, vehicle, cfg, now) {
@@ -51,12 +51,13 @@ function describe(events, vehicle, s, cfg, now) {
   const myFlight = (fleet(events)[vehicle] || {}).flight;
   const signal = events.find((e) => isSignalFor(e, vehicle, s.step.id, cfg, myFlight) && hoursBetween(e.at, now) <= nm.liveSignalCountsForHours && hoursBetween(e.at, now) >= -nm.imminentWithinHours);
   const imminent = Boolean(plannedSoon || signal);
-  const time = (plannedEv && plannedEv.at) || (signal && ((signal.detail && signal.detail.windowStart) || signal.at)) || null;
+  const monthOnly = plannedEv && plannedEv.atPrecision === "month"; // its 'at' is the 1st, which nobody said
+  const time = (plannedEv && !monthOnly && plannedEv.at) || (signal && ((signal.detail && signal.detail.windowStart) || signal.at)) || (plannedEv && plannedEv.at) || null;
   return { vehicle, step: s.step.id, importance: s.step.importance, imminent, time };
 }
 
 function isSignalFor(e, vehicle, stepId, cfg, myFlight) {
-  if (e.status === "cancelled") return false;
+  if (e.status === "cancelled" || (e.status === "planned" && e.atPrecision === "month" && !(e.detail && e.detail.windowStart))) return false; // 'in January' is not a day
   if (e.type === "road_closure" || e.type === "airspace_notice") {
     const d = e.detail || {};
     const forFlight = d.forFlight != null ? d.forFlight : e.flight;
