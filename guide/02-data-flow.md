@@ -56,8 +56,10 @@ starship-tracker-v2/
       dates.mjs          launch date line, date chip, countdown
       history.mjs        earlier updates (one item's changes over time)
       guards.mjs         sanity guards
+      jumps.mjs          old arrivals quoted again; jumps between Texas and Florida
       push.mjs           push decision, push text, trust, 08:45 recap
       live.mjs           live flight alerts: liftoff from Launch Library
+      llmatch.mjs        which flight an unnumbered Launch Library launch is
       views.mjs          General card, Updates feed, upcoming-card dots
       readers.mjs        fixed readers: launch days, closures, arrivals, sections (no AI)
       localtime.mjs      corrects the AI from the post's words: times with no zone, pads nobody named

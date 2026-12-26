@@ -52,6 +52,21 @@
     "keepReposts": 1000,
     "_keepReposts": "usage.reposts.items kept (Thursday 17 Dec review: extra X reads and how often a repost brought news first)."
   },
+  "watchdog": {
+    "enabled": true,
+    "_about": "Its own GitHub loop (watchdog.yml) tells Bernardo's phone when no check has finished for silentMinutes (windowMinutes inside a launch-night window; blindMinutes when GitHub doesn't answer), and once more when checks are back. Between 18 and 25 Dec (2,549 runs) the longest normal gap was 11 minutes. A fault the checker already told is not told twice. false = off from the next loop (6 h at most; cancel the Watchdog run to stop it now).",
+    "silentMinutes": 20,
+    "windowMinutes": 10,
+    "blindMinutes": 60,
+    "everyMinutes": 2,
+    "loopMinutes": 345,
+    "text": {
+      "stopTitle": "⚠️ Checker stopped",
+      "stopBody": "No check since {from} UK. Alerts are paused until it is back",
+      "backTitle": "✅ Checker is back",
+      "backBody": "It was stopped from {from} to {to} UK. Alerts are on again"
+    }
+  },
   "pushes": {
     "_about": "Phase 5. send: off = record only; admin = send to role 'admin' phones only (Bernardo). Public pushes stay off. More than maxPerRun news pushes in one run (a catch-up after a blind spell) fold the rest into one 'more updates' push.",
     "send": "admin",
@@ -66,7 +81,6 @@
       "calmHours": 3,
       "level": "big",
       "skipStatuses": ["In Flight", "Deployed", "Success", "Failure", "Partial Failure"],
-      "title": "{icon} {label} · Flight {flight}",
       "link": "#/road/{flight}",
       "text": {
         "later": "Flight {flight} moved to {line}",
@@ -80,7 +94,6 @@
       "_about": "Bernardo, 22 Dec: a push shortly before a planned moment of the flight, so it isn't missed live. The time is Launch Library's liftoff plus the mission's timeline (moment = a key of cadence.fast.timelineMatch; match = the first or last row it matches), never the typical minutes; no timeline, no reminder. onlyOnceComing: only once the ship's return is reported by a trusted source (when X can't be read, the plan counts). notOnceComing: the opposite. A run starts seconds after its minute, so it may go earlySeconds early. Once per flight; again only if the time moves by againAfterMinutes or more. Text slots: {ship} {time} (UK) {minutes} (left) {flight}. false = off.",
       "earlySeconds": 45,
       "againAfterMinutes": 20,
-      "title": "{icon} Flight {flight}",
       "link": "#/road/{flight}",
       "postTime": {
         "enabled": true,
@@ -102,7 +115,6 @@
           "minutesBefore": 5,
           "notOnceComing": true,
           "notWhenDelayed": true,
-          "milestone": "flight",
           "level": "big",
           "text": "{ship} deorbit burn at about {time} UK. Watch live"
         },
@@ -113,7 +125,6 @@
           "minutesBefore": 10,
           "postTime": true,
           "onlyOnceComing": true,
-          "milestone": "flight",
           "level": "big",
           "text": {
             "catch": "{ship} catch at about {time} UK. Watch live",
@@ -130,8 +141,8 @@
       "moreBody": "{n} more updates",
       "alertTitle": "⚠️ Checker problem",
       "alertBody": "{reason}",
-      "testTitle": "Test · 🚀 Flight {flight}",
-      "testBody": "Liftoff! Flight {flight} is on its way",
+      "testTitle": "Test · Flight {flight}",
+      "testBody": "Liftoff! Starship is on its way",
       "testLink": "#/road/{flight}"
     }
   },

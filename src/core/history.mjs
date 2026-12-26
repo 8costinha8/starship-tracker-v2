@@ -7,7 +7,7 @@ const hhmm = (iso) => { const p = londonParts(iso); return String(p.h).padStart(
  * Launch date history for a flight, newest first: [{ line, when, text, at, prec, net, eventId, url }].
  * Walks every source of the flight's launch_date events in posting order; a source counts for the day IT named (sources[].net).
  */
-export function launchDateHistory(events, flight, cfg) {
+export function launchDateHistory(events, flight, cfg, dateLog = null) {
   const H = cfg.eventTypes.launch_date.history;
   const rows = events.filter((e) => e.type === "launch_date" && e.flight === flight && e.status !== "cancelled" && e.detail && e.detail.net)
     .flatMap((e) => (e.sources || []).map((s) => ({ net: s.net || e.detail.net, netAt: s.netAt || null, at: s.postedAt || e.at, id: e.id, url: s.url || null })))
@@ -25,5 +25,12 @@ export function launchDateHistory(events, flight, cfg) {
     prev = r.net;
     seen.add(r.net);
   }
-  return out.reverse();
+  return [...out, ...fromLaunchLibrary(out, flight, H, dateLog)].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+}
+
+/** Launch Library's own moves (state.dateNews: { flight, log }), which no post may have told. A day a post already gave within a day is that post's row; a new time on the same day is news. */
+function fromLaunchLibrary(rows, flight, H, dateLog) {
+  if (!dateLog || dateLog.flight !== flight) return [];
+  const told = (l) => l.newDay && rows.some((r) => r.net === l.day && Math.abs(Date.parse(r.at) - Date.parse(l.at)) <= 24 * 3600e3);
+  return (dateLog.log || []).filter((l) => !told(l)).map((l) => ({ line: fill(H.libraryLine, { text: fill(H.library[l.kind], { line: l.line }), when: shortDate(l.at) }), text: fill(H.library[l.kind], { line: l.line }) + ".", when: shortDate(l.at), at: l.at, prec: "minute", net: l.day, eventId: null, url: null }));
 }

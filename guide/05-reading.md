@@ -7,6 +7,7 @@ Chosen from v1's real data (who actually produced updates, photos and pushes):
 - **Second line** (`reported`, photo 4, always credit the original): Blobifie, Flight2Starship, efraser77, StarbaseInfos, CSI_Starbase, VickiCocks15.
 - **News websites** via the free Spaceflight News API: confirmation and context only; never create cards alone, never photos.
 - **Launch Library 2**: official NET, precision, status, pad (`mode=normal`). Normally one call per 15 min (free tier is rate limited), cached in `state.json`; the last known pad is kept when an answer has none. After liftoff it is read every run until both stages have a result (`checker.json > ll2LaunchMinutes`). The detailed record (`apis.launchLibrary.detailUrl`, for the launch-night windows) is read hourly, only before T-30.
+- **Launches without "Flight N" in the name** (`core/llmatch.mjs`, `steps.json > flightMatch`, off switch `enabled`): Launch Library names some by payload only ("SpaceX HLS LEO Demo"). One gets a flight number only with proof, in this order: its own mission text says it; it already was that flight and is still first in line; its booster and ship are the pair posts put on that flight (read once a day for the first unnumbered launch); or it is the very next Starship launch, at most `soonDays` away, with a real date and status, no other launch within `apartHours`, and a flight that has not lifted off. A launch that has the number in its name always wins. Without proof it is kept in `state.ll2.unnumbered`, which nothing uses for a date, guard, window or alert. `state.ll2.known` remembers each launch id's flight.
 - Sources stay at these accounts; the dropped ones were dropped on purpose.
 - Florida photographers: to be added when Booster 24 arrives, from who actually posts it.
 - `candidates` (ENNEPS, _Testflight_): NOT read until Bernardo says so.
@@ -44,6 +45,9 @@ Read from the post's own words: launch days ("NET December 20", a NOTAM's start 
 **Corrections to the AI's reading** (`src/core/localtime.mjs`, `words.json > readers.localTime`; the stored answers never change):
 - A planned time with no time zone ("between 03:00 and 08:00 tomorrow morning") is the site's own wall time (Texas, or Florida for Florida places), and today, tonight and tomorrow count from the day it is there. A time with Central or Eastern named after it on its line is read in that zone; one whose zone is another, or stands elsewhere in the post, is left alone, and so is launch news. A plan with a day but no time counts from the day there too, unless the post names the date (SpaceX's "return to Starbase tomorrow", late on 21 Dec in Texas, was 22 Dec).
 - A post that names a flight but no pad ("moved to the pad ahead of Flight 16") means the pad that flight launches from (Launch Library), never a guess.
+- "In January" is the month, never the 1st (`fixMonthOnly()`): such a plan stays good until the month ends, is never "tomorrow", and joins the news that dates it.
+- A day named without a year gets the year from `readers.yearTurn` ("Dec 30" in a January post is last year's). A launch day already over when the post went up is skipped, so "slipped from December 28 to January 10" reads as the 10th.
+- Central and Eastern times follow the real US clock changes (`localTime.zoneNames`).
 - A lifted airspace notice is dated by the window it was for ("Was: Dec 23, 19:08 → 22:29 UTC", `readers.notam.wasWindow`).
 
 ## Roundups
@@ -56,7 +60,11 @@ A post that names its flight only considers that flight's vehicles. A landing go
 
 When a post names its flight and also says booster or ship, it is that flight's one booster or ship, wherever it already is.
 
-A post about a roll-out or stacking that names no vehicle first joins that step on record when its flight's vehicle has done it and still stands there (`merge.repeatOnRecord`, `stepOnRecord()`). After a catch, "being lowered into the launch mount" is about the caught vehicle, not a roll-out (`merge.afterCatch`, `caughtHere()`), and is not merged.
+A post about a roll-out or stacking that names no vehicle first joins that step on record when its flight's vehicle has done it and still stands there (`merge.repeatOnRecord`, `stepOnRecord()`). After a catch, "being lowered into the launch mount" is about the caught vehicle, not a roll-out (`merge.afterCatch`, `caughtHere()`), and is not merged; nor is a move ending on the pad it was caught at.
+
+A flight is archived 2 h after its last catch, while the ship still stands on the pad. So for `afterCatch.hours` the checker also looks at the archived landings (`filedLandings()`), and a nameless move can be the caught vehicle's ("Ship due to head back to the barn"). A vehicle already in a building of the production site is not going "back to the production site". If two vehicles still fit, it waits for a post with a name, and alerts then.
+
+"Ship 43-2" (the trackers' name after a first flight) is Ship 43: `normaliseVehicle()` drops the count, so a vehicle keeps one id for life. Hand-written log cards may still show `B14-2`.
 
 ## Where a trip ends (`followPlace()` in `moves.mjs`)
 What posts report beats what was planned (Booster 23's plan said Mega Bay 2; it went to Mega Bay 1), and a named building beats "production site". An arrival with no time ends the trip under way, never an older one.
@@ -73,6 +81,7 @@ Rejected drafts go to `review.json > rejected` with the reason. Never merged:
 - a step away from the place it needs (`needsPlaceKind`)
 - a step or move for a vehicle that flew long ago ("Ship 24" for Booster 24; `steps.json > staleNews.flewLongAgoBehind`)
 - a plan that names no day, for a step its vehicle has just finished where it still is (`staleNews.undatedPlanAfterDone`)
+- news about a flight whose log card is written by hand, Flights 1 to 15 (`steps.json > flownFlights`, `core/flown.mjs`)
 
 ## Merge (`mergeDraft()`): earliest first, best later
 - Same event = same type + same vehicle (or unnamed of the same kind) + within the type's time window + no conflicting detail (a 1-engine and a 6-engine static fire on the same day are TWO firings; v1 merged them and swallowed the big push).

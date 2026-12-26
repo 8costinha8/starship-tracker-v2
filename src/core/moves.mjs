@@ -38,17 +38,32 @@ export function dropRepeatArrivals(events) {
   return twice.size ? events.filter((e) => !twice.has(e)) : events;
 }
 
+/** The landings of the last merge.afterCatch.hours, from flights already filed in the archive (that happens 2 h after the last catch, while the
+ * ship still stands on the pad). Without them the app no longer knows where a caught vehicle is, or that it exists. */
+export function filedLandings(archive, cfg, now) {
+  const C = cfg.merge.afterCatch;
+  if (!C) return [];
+  return Object.values(archive || {}).flatMap((a) => a.events || []).filter((e) => e.type === "landing" && e.status === "done" && e.vehicle && onPad(e, cfg) && Date.parse(e.at) <= Date.parse(now) && hrs(e.at, now) <= C.hours);
+}
+
+/** Vehicles caught at a pad within merge.afterCatch.hours before this time, wherever they have gone since. */
+export function justCaught(events, kind, at, cfg) {
+  const C = cfg.merge.afterCatch;
+  if (!C || !at) return [];
+  return [...new Set(events.filter((e) => e.type === "landing" && e.status === "done" && e.vehicle && (!kind || e.vehicleKind === kind) && onPad(e, cfg) && Date.parse(e.at) <= Date.parse(at) && hrs(e.at, at) <= C.hours).map((e) => e.vehicle))];
+}
+
 /**
  * merge.afterCatch: the caught vehicle a roll-out or stacking post is really about ('Booster is now being lowered into the launch mount!'
- * after Booster 23's catch), or null. It landed at a pad within `hours` and has not left; the post names it, or only its kind.
+ * after Booster 23's catch), or null. A move counts when it ends on that same pad ('Ship 43 is being lowered on Pad 2'). It landed at a pad within `hours` and has not left; the post names it, or only its kind.
  */
 export function caughtHere(d, events, cfg) {
   const C = cfg.merge.afterCatch;
-  if (!C || !C.types.includes(d.type) || !["happening", "done"].includes(d.status) || !d.at) return null;
+  if (!C || !(C.types.includes(d.type) || (d.type === "move" && d.place)) || !["happening", "done"].includes(d.status) || !d.at) return null;
   const before = (e) => Date.parse(e.at) <= Date.parse(d.at);
   const hit = events.filter((e) => e.type === "landing" && e.status === "done" && e.vehicle && before(e) && hrs(e.at, d.at) <= C.hours
     && (d.vehicle ? e.vehicle === d.vehicle : d.vehicleKind && e.vehicleKind === d.vehicleKind)
-    && (cfg.places[e.place] || {}).kind === "pad" && (!d.place || d.place === e.place)
+    && onPad(e, cfg) && (!d.place || d.place === e.place)
     && !events.some((m) => m.type === "move" && m.vehicle === e.vehicle && ["happening", "done"].includes(m.status) && before(m) && Date.parse(m.at) > Date.parse(e.at)));
   return hit.length === 1 ? hit[0].vehicle : null;
 }
@@ -73,6 +88,7 @@ export function tidyMove(ev) {
   return ev;
 }
 
+const onPad = (e, cfg) => (cfg.places[e.place] || {}).kind === "pad";
 const hrs = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 3600000;
 /** The step a move to this place is (merge.moveIsStep: a move to a pad is the roll-out), or null. */
 export const stepOfMove = (cfg, place) => { const k = cfg.places[place] && cfg.places[place].kind; return Object.entries((cfg.merge && cfg.merge.moveIsStep) || {}).find(([, kind]) => kind === k)?.[0] || null; };

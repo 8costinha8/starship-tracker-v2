@@ -27,7 +27,7 @@ test("every listed frame has its image file", () => {
 import { applyFrames } from "../src/core/cards.mjs";
 import { videoOf } from "../src/checker/x.mjs";
 import { frameCandidates, updateFrames } from "../src/checker/frames.mjs";
-import { scoreFrame } from "../scripts/best-frame.mjs";
+import { scoreFrame, frameFlaw, pickBest } from "../scripts/best-frame.mjs";
 import { loadConfig } from "../src/core/load-config.node.mjs";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -105,4 +105,37 @@ test("flight log story slots with a video get a frame too, scored by slot, and t
   const shown = applyStoryFrames(d.flightsAuto.stories, d.frames, "https://data/");
   assert.equal(shown[16].slots[1].photo.url, "https://data/frames/62.jpg");
   assert.equal(shown[16].slots[2].photo, null);
+});
+
+// ---- Dark and split-screen webcast frames (25 Dec): Flight 16's "Ship in space" was a dark blur, "Climbing" a split screen ----
+// A 160 x 90 grey picture drawn from (x, y) => brightness.
+const draw = (f) => { const px = new Uint8Array(160 * 90 * 3); for (let y = 0; y < 90; y++) for (let x = 0; x < 160; x++) px.fill(f(x, y), 3 * (y * 160 + x), 3 * (y * 160 + x) + 3); return px; };
+const hud = (f) => (x, y) => (y > 75 && x % 9 === 0 ? 255 : f(x, y)); // the webcast's white dials and clock
+const murk = draw(hud((x, y) => 25 + ((x * 7 + y * 13) % 30)));
+const split = draw(hud((x, y) => (y < 22 || y > 67 ? 0 : x < 80 ? 150 + (x % 5) * 20 : 30 + (x % 7) * 5)));
+const inset = draw((x, y) => (x === 111 ? 220 : 20 + ((x * y) % 60) + (x < 40 ? 100 : 0)));
+const space = draw(hud((x, y) => (x > 40 && x < 90 && y > 20 && y < 60 ? 190 : 8)));
+const tower = draw((x, y) => (x > 60 && x < 80 ? 40 : 170));
+
+test("a frame that is dark all over, or shows two cameras, is flawed; its dials do not make it bright", () => {
+  assert.equal(frameFlaw(murk, 160), "dark");
+  assert.equal(frameFlaw(split, 160), "split");
+  assert.equal(frameFlaw(inset, 160), "split");
+});
+
+test("a lit ship against black space, a full-height tower and a plain sky are not flawed", () => {
+  assert.equal(frameFlaw(space, 160), null);
+  assert.equal(frameFlaw(tower, 160), null);
+  assert.equal(frameFlaw(draw(() => 89), 160), null);
+});
+
+test("a clean frame beats a flawed one with a higher score; a frame next to a cut is passed over", () => {
+  const f = (score, flaw = null) => ({ score, flaw });
+  assert.equal(pickBest([f(9, "split"), f(9, "split"), f(5), f(1), f(2), f(1)]), 4);
+  assert.equal(pickBest([f(9, "dark"), f(3), f(8, "dark")]), 1);
+});
+
+test("a video with only flawed frames still gives its best one", () => {
+  const f = (score) => ({ score, flaw: "split" });
+  assert.equal(pickBest([f(1), f(4), f(2)]), 1);
 });

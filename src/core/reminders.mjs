@@ -1,6 +1,7 @@
 // Flight reminders (Bernardo, 22 Dec): one push shortly before a planned moment of the flight (the ship's catch), so it isn't missed live.
 // The moment comes from Launch Library's liftoff time plus the mission's own timeline, never the typical minutes; a clock time in
 // X posts (SpaceX's, or two core trackers agreeing) corrects it. The list: config/checker.json > pushes.reminders. Pure.
+import { headline } from "./headline.mjs";
 import { momentDue } from "./cadence.mjs";
 import { trustedResult } from "./live.mjs";
 import { missionFacts } from "./mission.mjs";
@@ -70,9 +71,9 @@ export function dueReminders(ctx, cfg) {
     const news = "reminder|" + r.key + "|" + launch.flight;
     if ((ctx.pushLog || []).some((p) => p.news === news && Math.abs(ms(p.due) - ms(due)) < R.againAfterMinutes * MIN)) continue; // told already, unless the time really moved
     const facts = missionFacts(launch, cfg), kind = facts.shipCatch ? "catch" : facts.shipSplash ? "splashdown" : "landing";
-    const p = londonParts(due), two = (n) => String(n).padStart(2, "0"), m = cfg.milestones[r.milestone] || {};
-    const vars = { flight: launch.flight, ship: ship ? "Ship " + ship.slice(1) : "The ship", time: two(p.h) + ":" + two(p.mi), minutes: Math.max(1, Math.round(left / MIN)), icon: m.icon || "", label: m.label || "" };
-    out.push({ key: r.key, news, due, level: r.level, title: fill(R.title, vars), body: fill(typeof r.text === "string" ? r.text : r.text[kind], vars), link: fill(R.link, vars) });
+    const p = londonParts(due), two = (n) => String(n).padStart(2, "0");
+    const vars = { flight: launch.flight, ship: ship ? "Ship " + ship.slice(1) : "The ship", time: two(p.h) + ":" + two(p.mi), minutes: Math.max(1, Math.round(left / MIN)) };
+    out.push({ key: r.key, news, due, level: r.level, ...headline(fill(typeof r.text === "string" ? r.text : r.text[kind], vars), { vehicle: ship, flight: launch.flight }, cfg), link: fill(R.link, vars) });
   }
   return out;
 }

@@ -15,13 +15,15 @@ for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
     const section = sources.split("## Flight ").find((s) => s.startsWith(n + "\n"));
     for (const b of road.boxes) assert.ok(section.includes("| " + b.vehicle + " | " + b.lines.join(", ") + " |"), n + ": no source row for " + b.vehicle + ", " + b.lines.join(", "));
   });
-  test("Flight " + n + ": every gallery photo is in one slot, and the rest are empty named boxes", () => {
-    const f = card(n), slots = writtenSlots(f);
-    assert.deepEqual(slots.filter((s) => s.photo).map((s) => s.photo.url).sort(), [...f.photo.gallery].sort());
-    for (const p of f.photo.gallery) assert.ok(existsSync(new URL("../public/" + p, import.meta.url)));
-    assert.ok(slots.some((s) => !s.photo) && slots.every((s) => s.label));
+  test("Flight " + n + ": every moment has a photo, and the two first photos are still there", () => {
+    const f = card(n), slots = writtenSlots(f), urls = slots.map((s) => s.photo && s.photo.url);
+    assert.equal(f.photo.gallery.length, 2);
+    for (const p of f.photo.gallery) assert.ok(urls.includes(p), p + " is missing");
+    for (const u of urls) assert.ok(u && existsSync(new URL("../public/" + u, import.meta.url)), String(u));
+    assert.equal(new Set(urls).size, urls.length);
     assert.equal(new Set(slots.map((s) => s.id)).size, slots.length);
   });
 }
 
 test("a card with no slots keeps its plain gallery", () => assert.equal(writtenSlots(card(15)), null));
+test("a moment with no photo is an empty named box", () => assert.deepEqual(writtenSlots({ photo: { slots: [{ id: "landing", label: "Landing" }] } }), [{ id: "landing", label: "Landing", photo: null }]));

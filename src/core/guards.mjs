@@ -1,10 +1,11 @@
 // Sanity guards: a draft that fails one is NOT merged; it goes to data/review.json > rejected with the reason.
 // Each guard exists because v1 got it wrong once.
 import { hoursBetween, isTestArticle } from "./util.mjs";
-import { burnReported } from "./readers.mjs";
+import { burnReported, dayGone } from "./readers.mjs";
 import { trustedResult } from "./live.mjs";
 import { activeVehicles } from "./fleet.mjs";
 import { currentPlace } from "./moves.mjs";
+import { impossibleJump, quotedArrival } from "./jumps.mjs";
 
 /**
  * @param ctx { now, lastFlownFlight, cfg, text } text = the post's words
@@ -36,12 +37,15 @@ export function rejectReason(d, ctx) {
   if (d.type === "move" && d.place && d.detail && d.detail.from === d.place) return "move to the place it started from";
   if (d.type === "move" && !d.place) return "move without a destination";
   if (d.type === "launch_date" && !/^\d{4}-\d{2}-\d{2}$/.test(String((d.detail && d.detail.net) || ""))) return "launch date without a day";
+  if (d.type === "launch_date" && d.source && d.source.postedAt && dayGone(d.detail.net, d.source.postedAt)) return "launch date already past when posted";
   if (d.type === "move" && !d.vehicle && !d.vehicleKind) return "move without a vehicle";
   // 22 Dec: SpaceX's 'Mechazilla catches Starship!' became a second, nameless landing and pushed the catch again.
   if (d.type === "landing" && !d.vehicle) return "landing without a vehicle";
   const need = cfg.stepById[d.type] && cfg.stepById[d.type].needsPlaceKind;
   if (need && d.place && cfg.places[d.place] && cfg.places[d.place].kind !== need && d.status !== "planned") return "step away from the place it needs";
   if (flewLongAgo(d, ctx)) return "vehicle flew long ago (a slip of the pen?)";
+  if (quotedArrival(d, ctx)) return "old arrival quoted again";
+  if (impossibleJump(d, ctx)) return "jump between Texas and Florida with no trip on record";
   if (alreadyDone(d, ctx)) return "undated plan for a step already finished";
   return null;
 }
@@ -73,7 +77,7 @@ function launchDayLoad(d, ctx) {
 /** steps.json > staleNews.flewLongAgoBehind: a step or move for a vehicle far behind every active one of its kind (Ship 24 while Ship 43 is next). */
 function flewLongAgo(d, { events, lastFlownFlight, cfg }) {
   const behind = cfg.raw.steps.staleNews.flewLongAgoBehind, m = /^([BS])(\d+)$/.exec(d.vehicle || "");
-  if (behind == null || !m || !events || !(cfg.stepById[d.type] || d.type === "move")) return false;
+  if (behind == null || d.reflown || !m || !events || !(cfg.stepById[d.type] || d.type === "move")) return false;
   const nums = activeVehicles(events, [lastFlownFlight + 1, lastFlownFlight + 2], m[1] === "B" ? "booster" : "ship").map((v) => parseInt(v.slice(1), 10));
   return nums.length > 0 && Math.min(...nums) - Number(m[2]) > behind;
 }
