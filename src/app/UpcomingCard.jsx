@@ -80,10 +80,10 @@ export default function UpcomingCard({ info, live, onOpenLink }) {
   const story = cfg.cards.mission.enabled ? live && live.mission : info.note;
   return (
     <section className="next" aria-label={"Next flight: Flight " + n}>
-      <div className="next-top">{live && live.countdown ? <Countdown ll2={live.ll2} liftoff={live.liftoff} /> : <div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span></div>}{live && <WatchLive ll2={live.ll2} liftoff={live.liftoff} home={live.home} />}</div>
+      <div className="next-top">{live && live.countdown ? <Countdown ll2={live.ll2} liftoff={live.liftoff} /> : <div className="cd"><span className={"cd-val cd-tbc" + (live && live.dateConfirmed ? " cd-confirmed" : "")}>{live ? date : "NET"}</span>{live && live.tryMark && !live.dateRow && <span className="try-mark">{live.tryMark}</span>}</div>}{live && <WatchLive ll2={live.ll2} liftoff={live.liftoff} home={live.home} />}</div>
       <div className="next-title"><span className="t-word">Starship Flight</span><span className="t-num">{n}</span></div>
       <dl className="facts">
-        {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}</dd></>}
+        {(!live || live.dateRow) && <><dt>Date</dt><dd>{date}{live && live.tryMark && <span className="try-mark">{live.tryMark}</span>}</dd></>}
         {live && <><dt>{T.siteLabel}</dt><dd>{live.site}</dd></>}
         {names && <><dt>{info.vehicleLabel || "Vehicles"}</dt><dd>{names}</dd></>}
       </dl>

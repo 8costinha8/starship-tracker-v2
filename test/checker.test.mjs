@@ -183,7 +183,7 @@ test("live flight: Launch Library's liftoff pushes once even when the AI is down
   w.tweets.push(tw("200", "3", "Liftoff of Starship!", "2026-12-20T21:00:30Z"));
   await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T21:03:00Z" });
   let p = s.read("pushes.json").pushes;
-  assert.deepEqual(p.map((x) => x.body), ["Liftoff! Flight 16 is on its way"], "liftoff from Launch Library, the AI being down does not stop it");
+  assert.deepEqual(p.map((x) => x.body), ["Liftoff! Starship is on its way"], "liftoff from Launch Library, the AI being down does not stop it");
   w.aiStatus = 200;
   w.tweets.push(tw("300", "1", "Booster 23 caught by the tower!", "2026-12-20T21:07:00Z"));
   w.ai.push([{ ...D, post: "200", vehicle: "B23", type: "launch", status: "happening", flight: 16, at: "2026-12-20T21:00:30Z" }, { ...D, post: "300", vehicle: "B23", type: "landing", status: "done", flight: 16, at: "2026-12-20T21:07:00Z", result: "caught" }]);
@@ -193,7 +193,7 @@ test("live flight: Launch Library's liftoff pushes once even when the AI is down
   w.ai.push([{ ...D, post: "400", vehicle: "B23", type: "landing", status: "done", flight: 16, at: "2026-12-20T21:07:30Z", result: "caught" }]);
   await runChecker({ ...s.opts, fetch: w.fetch, now: "2026-12-20T21:13:00Z" });
   p = s.read("pushes.json").pushes;
-  assert.deepEqual(p.map((x) => x.body), ["Liftoff! Flight 16 is on its way", "Booster 23: Caught by the tower"]);
+  assert.deepEqual(p.map((x) => x.body), ["Liftoff! Starship is on its way", "Caught by the tower"]);
 });
 
 test("checker: a credit error stops the run, keeps since_id, counts a failure", async () => {

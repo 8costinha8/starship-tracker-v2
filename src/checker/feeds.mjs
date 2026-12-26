@@ -1,6 +1,7 @@
 // Launch Library (max every ll2EveryMinutes) and Spaceflight News (every newsEveryMinutes). Results are cached in state.
 import { ll2Precision } from "../core/dates.mjs";
 import { llVersion, isNewVersion } from "../core/version.mjs";
+import { matchFlights } from "../core/llmatch.mjs";
 import { adminAlert } from "./alert.mjs";
 import { fill, normaliseVehicle } from "../core/util.mjs";
 
@@ -27,18 +28,25 @@ export async function refreshLaunchLibrary(state, ctx) {
   ctx.usage.ll2Calls++;
   if (!res.ok) { ctx.notes.push("Launch Library HTTP " + res.status + " (kept the last answer)"); return false; }
   const json = await res.json();
-  const launches = (json.results || []).map((l) => {
-    const m = String(l.name || "").match(/Flight (\d+)/i);
-    return { flight: m ? Number(m[1]) : null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, version: llVersion(l.rocket && l.rocket.configuration && l.rocket.configuration.variant, ctx.cfg), mission: (l.mission && l.mission.description) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
+  const last = state.ll2 || {}, vehiclesById = Object.fromEntries([...(last.launches || []), ...(last.unnumbered || [])].filter((l) => l.id && l.vehicles).map((l) => [l.id, l.vehicles]));
+  const read = (json.results || []).map((l) => {
+    const config = (l.rocket && l.rocket.configuration) || {};
+    return { flight: null, rocket: config.name || null, missionName: (l.mission && l.mission.name) || null, vehicles: vehiclesById[l.id] || null, id: l.id || null, timeline: timelineOf(l), name: l.name, net: l.net, precision: ll2Precision(l.net_precision), status: (l.status && (l.status.abbrev || l.status.name)) || null, version: llVersion(config.variant, ctx.cfg), mission: (l.mission && l.mission.description) || null, pad: (l.pad && (typeof l.pad === "string" ? l.pad : l.pad.name)) || null,
       location: (l.pad && l.pad.location && l.pad.location.name) || (typeof l.location === "string" ? l.location : null) || null };
-  }).filter((l) => l.flight);
+  });
+  const first = Object.fromEntries((last.launches || []).filter((l) => l.id).map((l) => [l.id, { flight: l.flight, by: "name", net: l.net, status: l.status }])); // state saved before launches were remembered
+  const { rows, known } = matchFlights(read, { known: last.known || first, nextFlights: ctx.nextFlights, events: ctx.events, now: ctx.now }, ctx.cfg);
+  const launches = rows.filter((l) => l.flight).map(({ rocket, missionName, vehicles, ...l }) => (vehicles ? { ...l, vehicles } : l));
+  // Kept without a number: no date, guard, window or alert may use these (llmatch.mjs)
+  const unnumbered = rows.filter((l) => !l.flight && l.id).map(({ id, name, net, precision, status, vehicles }) => ({ id, name, net, precision, status, ...(vehicles ? { vehicles } : {}) }));
+  for (const [id, k] of Object.entries(known)) if (k.by !== "name" && (last.known || {})[id]?.flight !== k.flight) ctx.notes.push("Launch Library: \"" + (rows.find((l) => l.id === id) || {}).name + "\" is Flight " + k.flight + " (" + k.by + ")");
   // Never blank known information (14 Dec): an answer without a pad keeps the last known pad and location for that flight.
   const before = (state.ll2 && state.ll2.launches) || [];
   for (const l of launches) {
     const old = before.find((b) => b.flight === l.flight);
     if (!l.timeline && old && old.timeline) l.timeline = old.timeline; // never blank a known timeline
     if (!l.mission && old && old.mission) l.mission = old.mission; // a changed plan replaces the old one; a missing one never blanks it
-    if (old && old.vehicles) l.vehicles = old.vehicles; // read from the detailed record (refreshVehicles)
+    if (!l.vehicles && old && old.vehicles) l.vehicles = old.vehicles; // read from the detailed record (refreshVehicles)
     if (!l.pad && old && old.pad) { l.pad = old.pad; l.location = old.location || null; l.padFrom = old.padFrom || (state.ll2 && state.ll2.fetchedAt) || null; }
   }
   // Versions stay after a flight leaves the upcoming list, so the archive can still read them; a new one is told to Bernardo once.
@@ -47,7 +55,7 @@ export async function refreshLaunchLibrary(state, ctx) {
     if (isNewVersion(l.version, ctx.cfg) && !Object.values(versions).includes(l.version)) adminAlert(state, fill(ctx.cfg.cards.versions.newAlert, { version: l.version, n: l.flight }), ctx.now);
     versions[l.flight] = l.version;
   }
-  state.ll2 = { fetchedAt: ctx.now, launches, versions, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
+  state.ll2 = { fetchedAt: ctx.now, launches, unnumbered, known, versions, timelineAt: (state.ll2 && state.ll2.timelineAt) || null };
   return true;
 }
 
@@ -78,13 +86,14 @@ export function vehiclesOf(l) {
 export async function refreshVehicles(state, ctx, flights) {
   const api = ctx.cfg.raw.sources.apis.launchLibrary, hours = ctx.cfg.checker.llVehiclesEveryHours;
   if (ctx.launchWindow || !hours || !api.detailUrl || !state.ll2) return false;
-  const l = (state.ll2.launches || []).find((x) => flights.includes(x.flight) && x.id && due(x.vehicles && x.vehicles.at, hours * 60, ctx.now));
+  const wanted = [...(state.ll2.launches || []).filter((x) => flights.includes(x.flight)), ...(state.ll2.unnumbered || []).slice(0, 1)]; // the first launch without a number too: its vehicles can prove its flight
+  const l = wanted.find((x) => x.id && due(x.vehicles && x.vehicles.at, hours * 60, ctx.now));
   if (!l) return false;
   const res = await ctx.fetch(api.detailUrl.replace("{id}", l.id), { headers: { accept: "application/json" } });
   ctx.usage.ll2Calls++;
   if (!res.ok) { ctx.notes.push("Launch Library vehicles HTTP " + res.status); return false; }
   const json = await res.json(), v = vehiclesOf(json);
-  if (!l.timeline) l.timeline = timelineOf(json); // same record: saves the timeline call later
+  if (l.flight && !l.timeline) l.timeline = timelineOf(json); // same record: saves the timeline call later
   const old = l.vehicles || {};
   l.vehicles = { booster: (v && v.booster) || old.booster || null, ship: (v && v.ship) || old.ship || null, at: ctx.now }; // never blank a known serial
   return Boolean(v);

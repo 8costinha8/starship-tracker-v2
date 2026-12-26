@@ -2,9 +2,68 @@
 
 Researched 25 and 26 Dec 2026 for Phase 7, from free sources only (no X reads). Dates are UK time.
 
-SpaceX's own flight pages could not be read (they load empty for automated readers), so SpaceX facts come through outlets quoting it. FAA and Launch Library were read directly. **Next Spaceflight and the outlets below are not in the "SpaceX, FAA, Launch Library" list**: those three do not publish cryo, static fire or stacking dates.
+SpaceX's own flight pages were read on 26 Dec and agree with the stories: spacex.com/launches/ [starship-flight-test](https://www.spacex.com/launches/starship-flight-test), [starship-flight-2](https://www.spacex.com/launches/starship-flight-2), [starship-flight-3](https://www.spacex.com/launches/starship-flight-3), [starship-flight-4](https://www.spacex.com/launches/starship-flight-4), and starship-flight-5 to starship-flight-8 the same way. Flight 6: SpaceX says tower "health checks" stopped the catch; the lost contact with the tower computer is from Elon Musk. FAA and Launch Library were read directly. Next Spaceflight and the outlets below are not in the "SpaceX, FAA, Launch Library" list: those three do not publish cryo, static fire or stacking dates.
 
-Not checked: the highlights video links (kept from v1) and who took the two photos on each card (also from v1). No new photos were added.
+Not checked: the highlights video links (kept from v1).
+
+## Photos
+
+Every photo added on 26 Dec is SpaceX's own; no X reads. The two v1 photos on each card stay. SpaceX's website states no free licence for its images, and the Flickr one is CC BY-NC 2.0 (credit SpaceX, no commercial use): ask SpaceX before the app earns money.
+
+Webcast stills come from the full videos on [SpaceX's content hub](https://www.spacex.com/content) (cms-assets/content-hub/starship-flights/Flight_N), cropped above the speed and altitude bar. T is the clock on screen.
+
+| Flight | Moment | Source |
+|---|---|---|
+| 1 | Rollout | [SpaceX on Flickr](https://www.flickr.com/photos/spacex/52822653368), full stack on the pad, 15 Apr |
+| 1 | Liftoff | webcast, T+0:11 |
+| 1 | Climbing | photo on SpaceX's Flight 1 page |
+| 1 | Breakup, Pad after launch | v1 photos, photographer not known |
+| 2 | Rollout | webcast, T-32 min, on the pad |
+| 2 | Liftoff | photo on SpaceX's Flight 2 page |
+| 2 | Climbing, Hot staging | v1 photos, photographer not known |
+| 2 | Booster return | webcast, T+3:20, boostback burn |
+| 2 | Ship in space | webcast, T+7:12, 149 km up |
+| 3 | Rollout | webcast, T-9 min, on the pad |
+| 3 | Liftoff | photo on SpaceX's update of 6 Apr 2024 |
+| 3 | Climbing | v1 photo, photographer not known |
+| 3 | Hot staging | webcast, T+2:49 |
+| 3 | Booster return | webcast, T+3:04, from the booster |
+| 3 | Ship in space | webcast, T+11:00, 171 km up |
+| 3 | Reentry | v1 photo; SpaceX's own, also on its update of 24 May 2024 |
+| 4 | Rollout | webcast, T-23 min, on the pad |
+| 4 | Liftoff | webcast, T+0:11 |
+| 4 | Climbing | v1 photo; matches the webcast at T+0:15 |
+| 4 | Hot staging | webcast, T+2:55, from the ship |
+| 4 | Booster return | v1 photo, photographer not known |
+| 4 | Ship in space | webcast, T+9:20, 156 km up |
+| 4 | Reentry | webcast, T+54:40 |
+| 4 | Landing | webcast, T+1:05:51, the burned flap just before splashdown |
+| 5 | Rollout | webcast, T-8:58, on the pad at dawn |
+| 5 | Liftoff | webcast, T+0:08 |
+| 5 | Climbing | webcast, T+0:19 |
+| 5 | Hot staging | webcast, T+2:42, from the booster |
+| 5 | Booster return, Booster catch | v1 photos, photographer not known |
+| 5 | Ship in space | webcast, T+23:59, 212 km up |
+| 5 | Reentry | webcast, T+46:58 |
+| 5 | Landing | webcast, T+1:05:32, the landing burn, in the dark |
+| 6 | Rollout | v1 photo, photographer not known |
+| 6 | Liftoff | webcast, T+0:09 |
+| 6 | Climbing | webcast, T+0:16 |
+| 6 | Hot staging | webcast, T+2:40 |
+| 6 | Booster return | webcast, T+6:38, landing burn over the Gulf |
+| 6 | Ship in space | v1 photo; matches the webcast at T+25:59 |
+| 6 | Reentry | webcast, T+57:00 |
+| 6 | Landing | webcast, T+1:05:24, landing burn |
+| 7 | Rollout | webcast, about T-21 min, on the pad |
+| 7 | Liftoff | webcast, T+0:08 |
+| 7 | Climbing | webcast, T+0:15 |
+| 7 | Hot staging | webcast, T+2:42, from the ship |
+| 7 | Booster return, Breakup | v1 photos, photographer not known |
+| 8 | Rollout | webcast, T-0:40, on the pad |
+| 8 | Liftoff | webcast, T+0:11 |
+| 8 | Climbing | webcast, T+0:16 |
+| 8 | Hot staging | webcast, T+2:44, the booster falling away from the ship |
+| 8 | Booster return, Breakup | v1 photos, photographer not known |
 
 ## Flight 1
 
@@ -60,7 +119,7 @@ Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches
 Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches/2b1b756f-7207-4781-a874-aed61b38463d/).
 
 - Both soft splashdowns and the damaged flap: [NASASpaceflight](https://www.nasaspaceflight.com/2024/06/starship-launch-fourth-time/).
-- Removed "landed near its target": Elon Musk said about 6 km off, and no SpaceX page could be checked.
+- Removed "landed near its target": Elon Musk said about 6 km off; SpaceX's page does not say.
 
 | Box | Text | Source | Note |
 |---|---|---|---|

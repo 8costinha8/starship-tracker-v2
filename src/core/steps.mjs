@@ -64,6 +64,7 @@ export function stepSentence(e, round, cfg, total = 1) {
   const fs = e.detail && e.detail.forStep && cfg.stepById[e.detail.forStep];
   const vars = { sentence: base, place: place ? place.name : "", purpose: fs ? fs.purpose || fs.id : "" };
   if (/{place}/.test(pat) && !vars.place || /{purpose}/.test(pat) && !vars.purpose) return base;
+  if (/{place}/.test(pat) && base.includes(vars.place)) return base; // never 'Rolled out to Pad 2 at Pad 2'
   return fill(pat, vars);
 }
 

@@ -6,11 +6,15 @@ const MONTH = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?
 const monthOf = (s) => MONTHS.indexOf(String(s).slice(0, 3).toLowerCase());
 const pad = (n) => String(n).padStart(2, "0");
 
-/** The year of a day named without one: the post's year, or the next year when the month is well behind the post's. */
-function yearFor(month, postedAt) {
-  const p = new Date(postedAt);
-  return month < p.getUTCMonth() - 6 ? p.getUTCFullYear() + 1 : p.getUTCFullYear();
+/** The year of a day named without one (words.json > readers.yearTurn): the post's own, unless its month is so far behind the post's
+ *  that it is next year's ('January 4' in December) or so far ahead that it is last year's ('Dec 30' in January). */
+function yearFor(month, postedAt, cfg) {
+  const p = new Date(postedAt), ahead = month - p.getUTCMonth(), Y = cfg.words.readers.yearTurn;
+  return p.getUTCFullYear() + (ahead < -Y.nextYearOverMonthsBehind ? 1 : ahead > Y.lastYearOverMonthsAhead ? -1 : 0);
 }
+
+/** A launch day that was already over when the post went up (the day before still counts: it lasts longer in Texas than in UTC). */
+export const dayGone = (net, postedAt) => Date.parse(net) < Date.parse(new Date(postedAt).toISOString().slice(0, 10)) - 86400000;
 
 /** Sentences with their start offsets (a day is judged within its own sentence). */
 export function sentences(text) {
@@ -22,7 +26,7 @@ export function sentences(text) {
 /**
  * The launch day a post names: { net: 'YYYY-MM-DD', flight: n|null, via: 'context'|'notice' } or null (notice = a NOTAM start date).
  * A day counts when a launch word (readers.launchDate.context) or a notice word (noticeContext) comes up to contextChars
- * before it in the same sentence, and the sentence has no notIn word (road and beach closures list dates too) and names no
+ * before it in the same sentence, it was not over when the post went up, and the sentence has no notIn word (road and beach closures list dates too) and names no
  * other rocket (otherRockets: "New Glenn ... delayed to NET February 10") unless it also names Starship or a flight number.
  */
 export function launchDayOf(text, postedAt, cfg) {
@@ -40,8 +44,10 @@ export function launchDayOf(text, postedAt, cfg) {
       const before = s.slice(Math.max(0, m.index - R.contextChars), m.index);
       const via = ctx.test(before) ? "context" : notice.test(before) ? "notice" : null;
       if (!via) continue;
+      const net = yearFor(month, postedAt, cfg) + "-" + pad(month + 1) + "-" + pad(day);
+      if (dayGone(net, postedAt)) continue; // 'slipped from December 28 to January 10'
       const fm = s.match(flightRe) || t.match(flightRe);
-      return { net: yearFor(month, postedAt) + "-" + pad(month + 1) + "-" + pad(day), flight: fm ? Number(fm[1]) : null, via };
+      return { net, flight: fm ? Number(fm[1]) : null, via };
     }
   }
   return null;
@@ -64,7 +70,7 @@ export function addLaunchDates(post, drafts, cfg, nextFlight = null) {
 
 /** The launch time a post gives for that day ('01:00 UTC', '7:00 PM CT'): one distinct time with a zone, else null. */
 function launchTimeOf(text, net, cfg) {
-  const R = cfg.words.readers.closure, t = String(text || ""), y = +net.slice(0, 4), mo = +net.slice(5, 7) - 1, day = +net.slice(8, 10);
+  const R = cfg.words.readers, t = String(text || ""), y = +net.slice(0, 4), mo = +net.slice(5, 7) - 1, day = +net.slice(8, 10);
   const out = new Set(), rx = /\b(\d{1,2}):(\d{2})\s*(AM|PM)?\s*(UTC|GMT|CT|CST|CDT)\b/gi;
   let m;
   while ((m = rx.exec(t))) {
@@ -83,7 +89,7 @@ export function addNotices(post, drafts, cfg, nextFlight = null) {
   if (!new RegExp(R.pattern, "i").test(t) || drafts.some((d) => d.type === "airspace_notice") || nextFlight == null) return drafts;
   const m = t.match(/([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*(CT|CST|CDT|UTC)\b/);
   const mo = m ? monthOf(m[1]) : -1;
-  const windowStart = m && mo >= 0 ? toUtc(yearFor(mo, post.createdAt), mo, +m[2], +m[3], +m[4], m[5], cfg.words.readers.closure) : null;
+  const windowStart = m && mo >= 0 ? toUtc(yearFor(mo, post.createdAt, cfg), mo, +m[2], +m[3], +m[4], m[5], cfg.words.readers) : null;
   const launch = R.launchAreas.some((a) => t.toLowerCase().includes(a.toLowerCase()));
   return [...drafts, { post: post.id, photoOfThis: false, vehicle: null, vehicleKind: null, type: "airspace_notice", status: "planned", place: null, from: null, at: post.createdAt, atPrecision: "minute", flight: nextFlight, forStep: launch ? "launch" : null, windowStart, recap: null }];
 }
@@ -92,16 +98,22 @@ export function addNotices(post, drafts, cfg, nextFlight = null) {
 export function liftedWindow(text, postedAt, cfg) {
   const rx = new RegExp(cfg.words.readers.notam.wasWindow, "g"), out = new Set();
   let m;
-  while ((m = rx.exec(String(text || "")))) { const mo = monthOf(m[1]); if (mo >= 0) out.add(toUtc(yearFor(mo, postedAt), mo, +m[2], +m[3], +m[4], m[5], cfg.words.readers.closure)); }
+  while ((m = rx.exec(String(text || "")))) { const mo = monthOf(m[1]); if (mo >= 0) out.add(toUtc(yearFor(mo, postedAt, cfg), mo, +m[2], +m[3], +m[4], m[5], cfg.words.readers)); }
   return out.size === 1 ? [...out][0] : null;
 }
 
-/** UTC ISO for a wall time in a named zone ('CT' = Central time, 'ET' = Eastern; summer months from config). */
+/** Hours a wall clock in an IANA zone is ahead of UTC at that moment. */
+function zoneOffset(ms, timeZone) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)).map((x) => [x.type, Number(x.value)]));
+  return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - ms) / 3600000);
+}
+
+/** UTC ISO for a wall time in a named zone. 'CT' and 'ET' follow the real clock changes (localTime.zoneNames); CST, CDT... are fixed (closure.zones). R = words.json > readers. */
 export function toUtc(y, month, day, h, mi, zone, R) {
-  const summer = R.centralSummerMonths.includes(month + 1);
-  const z = zone === "CT" ? (summer ? "CDT" : "CST") : zone === "ET" ? (summer ? "EDT" : "EST") : zone;
-  const off = R.zones[z] ?? 0;
-  return new Date(Date.UTC(y, month, day, h - off, mi)).toISOString();
+  const wall = Date.UTC(y, month, day, h, mi), name = R.localTime.zoneNames[zone];
+  // the clock's offset at that moment: first taken as if in winter time, then checked at the time that gives
+  const off = name ? zoneOffset(wall - zoneOffset(wall + 6 * 3600000, name) * 3600000, name) : R.closure.zones[zone] ?? 0;
+  return new Date(wall - off * 3600000).toISOString();
 }
 
 /**
@@ -117,11 +129,11 @@ export function closureFacts(text, postedAt, cfg) {
   const add = (iso, at) => wins.push({ iso, was: /Was:\s*$/i.test(t.slice(Math.max(0, at - 6), at)) });
   let m;
   const utc = /🌐\s*([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*→/g;
-  while ((m = utc.exec(t))) { const mo = monthOf(m[1]); add(toUtc(yearFor(mo, postedAt), mo, +m[2], +m[3], +m[4], "UTC", R), m.index); }
+  while ((m = utc.exec(t))) { const mo = monthOf(m[1]); add(toUtc(yearFor(mo, postedAt, cfg), mo, +m[2], +m[3], +m[4], "UTC", cfg.words.readers), m.index); }
   const ampm = /([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*→[^🌐\n]*?\b(CT|CST|CDT)\b/g;
-  while ((m = ampm.exec(t))) { const mo = monthOf(m[1]), h = (+m[3] % 12) + (m[5] === "PM" ? 12 : 0); add(toUtc(yearFor(mo, postedAt), mo, +m[2], h, +m[4], m[6], R), m.index); }
+  while ((m = ampm.exec(t))) { const mo = monthOf(m[1]), h = (+m[3] % 12) + (m[5] === "PM" ? 12 : 0); add(toUtc(yearFor(mo, postedAt, cfg), mo, +m[2], h, +m[4], m[6], cfg.words.readers), m.index); }
   const long = new RegExp(MONTH + "\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+(\\d{4})\\s+(\\d{1,2}):(\\d{2})\\s*→[^\\n]*?\\b(CT|CST|CDT|UTC)\\b", "gi");
-  while ((m = long.exec(t))) { const mo = monthOf(m[1]); add(toUtc(+m[3], mo, +m[2], +m[4], +m[5], m[6].toUpperCase(), R), m.index); }
+  while ((m = long.exec(t))) { const mo = monthOf(m[1]); add(toUtc(+m[3], mo, +m[2], +m[4], +m[5], m[6].toUpperCase(), cfg.words.readers), m.index); }
   const current = wins.filter((w) => !w.was), use = current.length ? current : wins;
   const distinct = [...new Set(use.map((w) => w.iso))];
   if (distinct.length === 1) out.windowStart = distinct[0];
@@ -205,6 +217,16 @@ export function namesDay(text, net, postedAt, cfg) {
 /** Drops launch_date drafts whose day the post never names (e.g. 'mid-December' read as the 15th). */
 export function keepNamedDays(post, drafts, cfg) {
   return drafts.filter((d) => d.type !== "launch_date" || !d.net || namesDay(post.text, d.net, post.createdAt, cfg));
+}
+
+/** 'A static fire in January' is that month, not the 1st: a plan the AI put on the 1st of a month the post names without that day. */
+export function fixMonthOnly(post, drafts, cfg) {
+  return drafts.map((d) => {
+    if (d.status !== "planned" || !["day", "hour", "minute"].includes(d.atPrecision) || !/^\d{4}-\d{2}-01(?:T00:00|$)/.test(String(d.at || ""))) return d;
+    const text = String(post.text || ""), net = d.at.slice(0, 10), name = MONTH_NAMES[Number(net.slice(5, 7)) - 1];
+    if (!new RegExp("\\b" + name + "\\b", "i").test(text) || namesDay(text, net, post.createdAt, cfg) || new RegExp(cfg.words.readers.firstOfMonth, "i").test(text)) return d;
+    return { ...d, atPrecision: "month" };
+  });
 }
 
 /** What a post's words say about the ship's deorbit burn: "done", "ahead" (still to come, held or delayed) or null (words.json > readers.deorbitBurn). */

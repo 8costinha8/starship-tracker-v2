@@ -3,7 +3,7 @@
 // The checker uses pickFrame for new video posts (src/checker/frames.mjs).
 // For each post: finds the video file through X's public embed data, samples
 // frames every 0.5 s, scores them (sharp, well exposed, with a bright plume or
-// sky), and saves the best one at full size as <outDir>/<postId>.jpg plus a
+// sky; dark and split-screen frames only when there is nothing else), and saves the best one at full size as <outDir>/<postId>.jpg plus a
 // contact sheet <postId>-sheet.jpg of every sampled frame for checking.
 // Needs ffmpeg on the PATH. Frames near the start and end are skipped
 // (title cards and fades).
@@ -62,11 +62,53 @@ export function scoreFrame(px, w, mode = "flame") {
   return { mean, sharp, flame, score: weight * Math.sqrt(sharp) * exposure };
 }
 
+// Why a frame should not be shown, or null (25 Dec 2026, after Flight 16's log).
+// "dark": the picture is dim and nothing in it is lit. A lit ship against black space passes. The webcast's
+// dials along the bottom are left out, because their white numbers would make any frame look lit.
+// "split": two or more cameras side by side. Either black bars above and below with one straight seam between
+// them (SpaceX), or a thin, evenly bright line from top to bottom (NSF). A seam alone is not enough: a tower or a
+// rocket close up makes one too.
+export function frameFlaw(px, w) {
+  const h = px.length / 3 / w, g = (x, y) => { const i = 3 * (y * w + x); return 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]; };
+  const y0 = Math.floor(h * 0.08), y1 = Math.floor(h * 0.7), pic = [];
+  for (let y = y0; y < Math.floor(h * 0.82); y++) for (let x = 0; x < w; x++) pic.push(g(x, y));
+  pic.sort((a, b) => a - b);
+  const mean = pic.reduce((a, b) => a + b, 0) / pic.length;
+  if (mean < 60 && pic[Math.floor(pic.length * 0.98)] < 100) return "dark";
+
+  const black = (y) => { let n = 0; for (let x = 0; x < w; x++) if (g(x, y) >= 16) n++; return n <= w * 0.03; };
+  let bar = 0;
+  while (bar < h && black(bar)) bar++;
+  const from = Math.max(bar + 1, y0), rows = y1 - from;
+  if (rows < h * 0.2) return null;
+  const side = (a, b) => { let t = 0; for (let y = from; y < y1; y++) for (let x = a; x < b; x++) t += g(x, y); return t / (rows * (b - a)); };
+  for (let x = 8; x < w - 8; x++) {
+    let up = 0, down = 0;
+    const line = []; // rows where this column, or it and the next, is brighter than both sides
+    for (let y = from; y < y1; y++) {
+      const v = Math.max(g(x, y), g(x + 1, y)), d = g(x, y) - g(x - 1, y);
+      if (d > 8) up++;
+      if (d < -8) down++;
+      if (v - g(x - 1, y) > 8 && v - g(x + 2, y) > 8) line.push(v);
+    }
+    line.sort((a, b) => a - b);
+    if (line.length >= rows * 0.95 && line[Math.floor(line.length * 0.9)] - line[Math.floor(line.length * 0.1)] < 25) return "split";
+    if (bar >= h * 0.12 && Math.max(up, down) >= rows * 0.8 && side(0, x) >= 16 && side(x, w) >= 16) return "split";
+  }
+  return null;
+}
+
+// The highest score among clean frames that are not next to a flawed one (a cut or a fade), else among
+// clean frames, else among all: a video that is split-screen throughout still gives its best frame.
 export function pickBest(scores) {
   const lo = Math.floor(scores.length * EDGE), hi = Math.ceil(scores.length * (1 - EDGE));
-  let best = -1;
-  for (let i = lo; i < hi; i++) if (best < 0 || scores[i].score > scores[best].score) best = i;
-  return best;
+  const clean = (i) => !scores[i]?.flaw;
+  for (const ok of [(i) => clean(i - 1) && clean(i) && clean(i + 1), clean, () => true]) {
+    let best = -1;
+    for (let i = lo; i < hi; i++) if (ok(i) && (best < 0 || scores[i].score > scores[best].score)) best = i;
+    if (best >= 0) return best;
+  }
+  return -1;
 }
 
 // Downloads a video to a temp file. Refuses one over maxBytes or slower than ms.
@@ -84,7 +126,10 @@ export function pickFrame(file, outJpg, mode = "flame") {
   const probe = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf", `scale=${W}:-2`, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "ppm", "-"]);
   const h = Number(probe.toString("latin1").split(/\s+/)[2]);
   const size = W * h * 3, scores = [];
-  for (let o = 0; o + size <= raw.length; o += size) scores.push(scoreFrame(raw.subarray(o, o + size), W, mode));
+  for (let o = 0; o + size <= raw.length; o += size) {
+    const px = raw.subarray(o, o + size);
+    scores.push({ ...scoreFrame(px, W, mode), flaw: frameFlaw(px, W) });
+  }
   if (!scores.length) throw new Error("no frames");
   const best = pickBest(scores), at = best / FPS;
   execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", file, "-frames:v", "1", "-q:v", "2", outJpg]);
