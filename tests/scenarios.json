@@ -18233,6 +18233,683 @@
           "sources": 2
         }
       }
+    },
+    {
+      "name": "Launch Library launches without 'Flight N': numbered only with proof, never the wrong flight",
+      "now": "2027-06-15T12:00:00Z",
+      "fn": "matchFlightsCases",
+      "input": {
+        "nextFlights": [
+          18,
+          19
+        ],
+        "cases": [
+          {
+            "case": "a placeholder months of vagueness away stays unnumbered",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "the very next launch, days away with a real date, is the next flight",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "still the next flight beside far placeholders",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              },
+              {
+                "id": "b",
+                "name": "Starship | Starlab",
+                "net": "2029-12-31T00:00:00Z",
+                "precision": "year",
+                "status": "TBD",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "a rough date of the same month can't hold back an exact one",
+            "rows": [
+              {
+                "id": "b",
+                "name": "Starship | Starlab",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              },
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "never when Launch Library lists the next flight by name",
+            "rows": [
+              {
+                "id": "f18",
+                "name": "Starship | Starlink Group 31-1 (Starship Flight 18)",
+                "net": "2027-05-01T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              },
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "never behind another unnumbered launch, and two on one day prove nothing",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              },
+              {
+                "id": "b",
+                "name": "Starship | Starlab",
+                "net": "2027-06-21T06:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "the earlier of two launches days apart",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              },
+              {
+                "id": "b",
+                "name": "Starship | Starlab",
+                "net": "2027-06-23T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "never behind a later flight number",
+            "rows": [
+              {
+                "id": "f18",
+                "name": "Starship | Flight 19",
+                "net": "2027-06-18T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              },
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "too far away, only a guess of a date, or already gone",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-07-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "a real-looking date still marked TBD",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "TBD",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "first seen already in flight",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "In Flight",
+                "rocket": "Starship"
+              }
+            ]
+          },
+          {
+            "case": "another company's rocket",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Falcon 9"
+              }
+            ]
+          },
+          {
+            "case": "the next flight has lifted off: the launch after it never takes its number",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ],
+            "events": [
+              {
+                "id": "x",
+                "type": "launch",
+                "status": "done",
+                "vehicle": "B25",
+                "flight": 18,
+                "at": "2027-06-14T18:00:00Z"
+              }
+            ]
+          },
+          {
+            "case": "the next flight left the list at its T-0 and is not on record yet",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "f18": {
+                "flight": 18,
+                "by": "name",
+                "net": "2027-06-14T18:00:00Z",
+                "status": "In Flight"
+              }
+            }
+          },
+          {
+            "case": "the next flight's entry was deleted before its date and listed again without a number",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "f18": {
+                "flight": 18,
+                "by": "name",
+                "net": "2027-06-20T18:00:00Z",
+                "status": "Go"
+              }
+            }
+          },
+          {
+            "case": "its own words say the number",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship",
+                "mission": "18th test flight of the two-stage Starship launch vehicle and 7th flight of Starship V3."
+              }
+            ]
+          },
+          {
+            "case": "a count of V3 flights is not the flight number",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship",
+                "mission": "18th flight of Starship V3."
+              }
+            ]
+          },
+          {
+            "case": "its own words say another number",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship",
+                "mission": "19th test flight of the two-stage Starship launch vehicle."
+              }
+            ]
+          },
+          {
+            "case": "same launch, renamed without its number",
+            "rows": [
+              {
+                "id": "f18",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "f18": {
+                "flight": 18,
+                "by": "name",
+                "net": "2027-06-20T18:00:00Z",
+                "status": "Go"
+              }
+            }
+          },
+          {
+            "case": "renamed, but no longer the first in line",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              },
+              {
+                "id": "f18",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-09-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "f18": {
+                "flight": 18,
+                "by": "name",
+                "net": "2027-06-20T18:00:00Z",
+                "status": "Go"
+              }
+            }
+          },
+          {
+            "case": "renamed, and another launch now has the number",
+            "rows": [
+              {
+                "id": "old",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              },
+              {
+                "id": "new",
+                "name": "Starship | Starlink Group 31-1 (Starship Flight 18)",
+                "net": "2027-05-01T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "old": {
+                "flight": 18,
+                "by": "name",
+                "net": "2027-06-20T18:00:00Z",
+                "status": "Go"
+              }
+            }
+          },
+          {
+            "case": "matched before, now in flight, then done",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-15T11:50:00Z",
+                "precision": "minute",
+                "status": "In Flight",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "hls": {
+                "flight": 18,
+                "by": "next in line",
+                "net": "2027-06-20T18:00:00Z",
+                "status": "Go"
+              }
+            },
+            "events": [
+              {
+                "id": "x",
+                "type": "launch",
+                "status": "done",
+                "vehicle": "B25",
+                "flight": 18,
+                "at": "2027-06-14T18:00:00Z"
+              }
+            ]
+          },
+          {
+            "case": "a flown flight keeps its own launch while the next one is matched",
+            "rows": [
+              {
+                "id": "f17",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-14T18:00:00Z",
+                "precision": "minute",
+                "status": "Success",
+                "rocket": "Starship"
+              },
+              {
+                "id": "b",
+                "name": "Starship | Starlab",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship"
+              }
+            ],
+            "known": {
+              "f17": {
+                "flight": 17,
+                "by": "name",
+                "net": "2027-06-20T18:00:00Z",
+                "status": "Go"
+              }
+            }
+          },
+          {
+            "case": "posts put the same booster and ship on that flight",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship",
+                "vehicles": {
+                  "booster": "B25",
+                  "ship": "S45"
+                }
+              }
+            ],
+            "events": [
+              {
+                "id": "aB25",
+                "type": "assignment",
+                "status": "done",
+                "vehicle": "B25",
+                "flight": 18,
+                "at": "2027-05-01T00:00:00Z",
+                "detail": {
+                  "flight": 18
+                }
+              },
+              {
+                "id": "aS45",
+                "type": "assignment",
+                "status": "done",
+                "vehicle": "S45",
+                "flight": 18,
+                "at": "2027-05-01T00:00:00Z",
+                "detail": {
+                  "flight": 18
+                }
+              }
+            ]
+          },
+          {
+            "case": "only the booster is the same",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-30T00:00:00Z",
+                "precision": "month",
+                "status": "TBD",
+                "rocket": "Starship",
+                "vehicles": {
+                  "booster": "B25",
+                  "ship": null
+                }
+              }
+            ],
+            "events": [
+              {
+                "id": "aB25",
+                "type": "assignment",
+                "status": "done",
+                "vehicle": "B25",
+                "flight": 18,
+                "at": "2027-05-01T00:00:00Z",
+                "detail": {
+                  "flight": 18
+                }
+              },
+              {
+                "id": "aS45",
+                "type": "assignment",
+                "status": "done",
+                "vehicle": "S45",
+                "flight": 18,
+                "at": "2027-05-01T00:00:00Z",
+                "detail": {
+                  "flight": 18
+                }
+              }
+            ]
+          },
+          {
+            "case": "next in line, but Launch Library names another ship",
+            "rows": [
+              {
+                "id": "hls",
+                "name": "Starship | SpaceX HLS LEO Demo",
+                "net": "2027-06-20T18:00:00Z",
+                "precision": "minute",
+                "status": "Go",
+                "rocket": "Starship",
+                "vehicles": {
+                  "booster": "B25",
+                  "ship": "S46"
+                }
+              }
+            ],
+            "events": [
+              {
+                "id": "aB25",
+                "type": "assignment",
+                "status": "done",
+                "vehicle": "B25",
+                "flight": 18,
+                "at": "2027-05-01T00:00:00Z",
+                "detail": {
+                  "flight": 18
+                }
+              },
+              {
+                "id": "aS45",
+                "type": "assignment",
+                "status": "done",
+                "vehicle": "S45",
+                "flight": 18,
+                "at": "2027-05-01T00:00:00Z",
+                "detail": {
+                  "flight": 18
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "flights": [
+          [
+            null
+          ],
+          [
+            18
+          ],
+          [
+            18,
+            null
+          ],
+          [
+            null,
+            18
+          ],
+          [
+            18,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            18,
+            null
+          ],
+          [
+            19,
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            18
+          ],
+          [
+            18
+          ],
+          [
+            null
+          ],
+          [
+            19
+          ],
+          [
+            18
+          ],
+          [
+            18,
+            null
+          ],
+          [
+            null,
+            18
+          ],
+          [
+            18
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ]
+      }
     }
   ]
 }

@@ -1635,6 +1635,15 @@
   },
   "guards": {
   },
+  "flightMatch": {
+    "_about": "25 Dec: Launch Library names some Starship launches by payload only ('SpaceX HLS LEO Demo'). Such a launch gets a flight number only with proof (src/core/llmatch.mjs): its mission text says it, it already was that flight, its booster and ship are the ones posts put on that flight, or it is the very next Starship launch, at most soonDays away with a real date (soonStatuses) and no other launch within apartHours. Without proof it stays unnumbered: no date, guard, windows or alert. enabled false: names only, as before.",
+    "enabled": true,
+    "rocket": "Starship",
+    "descriptionPattern": "\\b(\\d{1,3})(?:st|nd|rd|th) (?:(?:integrated|test) )*flight of the (?:two-stage )?Starship launch vehicle\\b",
+    "soonDays": 10,
+    "soonStatuses": ["Go", "TBC", "Hold"],
+    "apartHours": 24
+  },
   "liveFlight": {
     "_about": "Live flight alerts (Bernardo, 18 Dec). When Launch Library gives one of liftoffStatuses for the next flight, each of its vehicles gets a launch (done) event from this source, so 'Liftoff!' goes out at the next run. During the launch window Launch Library is read every checker.json > ll2LaunchMinutes.",
     "_earlyMinutes": "Bernardo, 20 Dec: a post read as liftoff (launch happening or done) for the next flight is not merged while it is more than earlyMinutes before Launch Library's NET (20 until 21 Dec, now 1: 'liftoff in 15 minutes' posts come inside 20). Livestream titles like 'SpaceX launches Starship Flight 16' go up hours before T-0 and sent a false Liftoff push at 17:05 UK. 21 Dec: a post with no flight number counts too ('Ship 43 & Booster 23 now counting down to liftoff', T-70 min, pushed Liftoff at 20:01).",

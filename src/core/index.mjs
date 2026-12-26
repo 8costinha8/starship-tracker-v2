@@ -26,3 +26,4 @@ export * from "./wording.mjs";
 export * from "./moves.mjs";
 export * from "./history.mjs";
 export * from "./live.mjs";
+export * from "./llmatch.mjs";
