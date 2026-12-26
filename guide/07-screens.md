@@ -65,5 +65,5 @@ Notifications (on/off; later "Big only" / "Everything"), About, Feedback, and in
 - Load fonts with one `<link>` in `index.html` (an `@import` blocked v1's whole stylesheet).
 - `viewport-fit=cover` + safe-area insets for the iPhone Home Screen app; status-bar style black-translucent.
 - Visitor counter: GoatCounter script with `?ref=` support (Bernardo creates the GoatCounter code; leave a placeholder). Links shared on X use `?ref=x`.
-- Link preview (Open Graph) tags like v1, pointing at the v2 URL.
+- Link preview (Open Graph and X card) tags in `index.html`, same picture and words as v1, pointing at the v2 URL. A new picture needs a new file name, because apps keep the old one.
 
