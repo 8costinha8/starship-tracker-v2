@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2026-12-26T07:40:14.230Z",
+ "lastRunAt": "2026-12-26T08:40:15.303Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2136625374964629849",
  "health": {
-  "lastRun": "2026-12-26T07:40:14.230Z",
-  "lastRunMs": 772,
-  "lastSuccess": "2026-12-26T07:40:14.230Z",
+  "lastRun": "2026-12-26T08:40:15.303Z",
+  "lastRunMs": 8774,
+  "lastSuccess": "2026-12-26T08:40:15.303Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-26T07:25:15.210Z",
+  "fetchedAt": "2026-12-26T08:40:15.303Z",
   "launches": [
    {
     "flight": 17,
@@ -48,7 +48,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-26T07:40:14.230Z",
+  "fetchedAt": "2026-12-26T08:25:14.532Z",
   "articles": [
    {
     "id": 41547,
@@ -129,33 +129,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2136525236174487604",
-   "url": "https://x.com/elonmusk/status/2136525236174487604",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "@stats_feed Tonnage to orbit is what matters\n\n@stats_feed: Annual orbital rocket launches: SpaceX vs. every nation on Earth (1957–2026) 🚀\n\nFor 42 years, the Soviet Union's 108 launches in 1982 stood as the all-time record.\n\nSpaceX broke it in 2024 (137), hit 170 in 2025 (over HALF of all orbital launches on Earth) and leads again in 2026 (140 vs. China's 96).",
-   "createdAt": "2026-12-25T18:11:25.000Z",
-   "inReplyToUserId": "1335132884278108161",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2136529374543507752",
-   "url": "https://x.com/NASASpaceflight/status/2136529374543507752",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "@AJamesMcCarthy @MarsResident027 I want this as a video wall!\n\n@AJamesMcCarthy: @MarsResident027 It's a seamless loop so you can run it as long as you want 😎",
-   "createdAt": "2026-12-25T18:27:52.000Z",
-   "inReplyToUserId": "2492039959",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-25",
+ "dropped": [],
+ "droppedCheckDay": "2026-12-26",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
