@@ -775,6 +775,17 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135957084604924364",
+     "postedAt": "2026-12-24T04:33:47.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2125222150252675155",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
@@ -819,6 +830,17 @@
      ],
      "factTier": "reported",
      "photoRank": 2
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2135957084604924364",
+     "postedAt": "2026-12-24T04:33:47.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2125222150252675155",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -7942,13 +7964,13 @@
   },
   {
    "id": "ev_1fphb9",
-   "vehicle": "B24",
+   "vehicle": null,
    "vehicleKind": "booster",
    "type": "move",
-   "status": "done",
-   "place": "mega_bay_1",
-   "at": "2026-12-24T04:33:47.000Z",
-   "atPrecision": "minute",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-12-23T23:59:00.000Z",
+   "atPrecision": "hour",
    "flight": null,
    "detail": {
     "from": "production_site"
@@ -7965,37 +7987,18 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "planned"
-    },
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2135957084604924364",
-     "postedAt": "2026-12-24T04:33:47.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2125222150252675155",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4,
-     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-22T01:30:16.975Z",
-   "updatedAt": "2026-12-24T04:40:31.880Z",
+   "updatedAt": "2026-12-22T01:30:16.975Z",
    "versions": [
     {
      "changedAt": "2026-12-22T01:26:48.000Z",
      "post": "https://x.com/VickiCocks15/status/2135185251450388565",
      "status": "planned",
      "at": "2026-12-23T23:59:00.000Z",
-     "windowStart": null,
-     "windowEnd": null
-    },
-    {
-     "changedAt": "2026-12-24T04:33:47.000Z",
-     "post": "https://x.com/Blobifie/status/2135957084604924364",
-     "status": "done",
-     "at": "2026-12-24T04:33:47.000Z",
      "windowStart": null,
      "windowEnd": null
     }
@@ -9276,46 +9279,6 @@
    "photoLock": false,
    "createdAt": "2026-12-23T19:40:13.175Z",
    "updatedAt": "2026-12-23T23:55:16.030Z"
-  },
-  {
-   "id": "ev_u604kx",
-   "vehicle": "S44",
-   "vehicleKind": "ship",
-   "type": "move",
-   "status": "done",
-   "place": "mega_bay_2",
-   "at": "2026-12-24T04:33:47.000Z",
-   "atPrecision": "minute",
-   "flight": 17,
-   "detail": {},
-   "certainty": "reported",
-   "sources": [
-    {
-     "handle": "Blobifie",
-     "url": "https://x.com/Blobifie/status/2135957084604924364",
-     "postedAt": "2026-12-24T04:33:47.000Z",
-     "credit": "Blobifie",
-     "creditUrl": "https://x.com/Blobifie/status/2125222150252675155",
-     "media": [],
-     "factTier": "reported",
-     "photoRank": 4,
-     "status": "done"
-    }
-   ],
-   "photo": null,
-   "photoLock": false,
-   "createdAt": "2026-12-24T04:40:31.880Z",
-   "updatedAt": "2026-12-24T04:40:31.880Z",
-   "versions": [
-    {
-     "changedAt": "2026-12-24T04:33:47.000Z",
-     "post": "https://x.com/Blobifie/status/2135957084604924364",
-     "status": "done",
-     "at": "2026-12-24T04:33:47.000Z",
-     "windowStart": null,
-     "windowEnd": null
-    }
-   ]
   },
   {
    "id": "ev_1l704ra",
