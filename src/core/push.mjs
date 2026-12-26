@@ -33,8 +33,9 @@ export function pushDecision(prev, ev, cfg, ctx) {
   const trusted = (e) => trustedResult(nightTrust ? sameStatus(e) : e, cfg);
   if (needsTrust && !trusted(ev)) return null; // a result needs SpaceX or two core trackers
   const nowTrusted = needsTrust && prev && prev.status === ev.status && !trusted(prev);
+  const nowNamed = prev && !prev.vehicle && ev.vehicle; // a nameless post could not be told; now one says who it is
   const nowDated = prev && undated(prev, cfg) && !undated(ev, cfg); // the plan has a day at last
-  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted && !nowDated) return null; // only new sources, no news
+  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted && !nowDated && !nowNamed) return null; // only new sources, no news
   if (ev.at && hoursBetween(ev.status === "planned" ? planEnds(ev) : ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
   let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);

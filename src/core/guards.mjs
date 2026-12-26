@@ -77,7 +77,7 @@ function launchDayLoad(d, ctx) {
 /** steps.json > staleNews.flewLongAgoBehind: a step or move for a vehicle far behind every active one of its kind (Ship 24 while Ship 43 is next). */
 function flewLongAgo(d, { events, lastFlownFlight, cfg }) {
   const behind = cfg.raw.steps.staleNews.flewLongAgoBehind, m = /^([BS])(\d+)$/.exec(d.vehicle || "");
-  if (behind == null || !m || !events || !(cfg.stepById[d.type] || d.type === "move")) return false;
+  if (behind == null || d.reflown || !m || !events || !(cfg.stepById[d.type] || d.type === "move")) return false;
   const nums = activeVehicles(events, [lastFlownFlight + 1, lastFlownFlight + 2], m[1] === "B" ? "booster" : "ship").map((v) => parseInt(v.slice(1), 10));
   return nums.length > 0 && Math.min(...nums) - Number(m[2]) > behind;
 }
