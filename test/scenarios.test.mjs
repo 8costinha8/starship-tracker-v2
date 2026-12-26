@@ -343,6 +343,14 @@ const RUN = {
     assert.equal(c.text, sc.expect.title); assert.equal(h[h.length - 1], sc.expect.first); assert.ok(h[0].startsWith(sc.expect.lastStartsWith), h[0]);
     assert.ok(h.length >= sc.expect.min && h.length <= sc.expect.max, String(h.length));
   },
+  matchFlightsCases: (sc) => {
+    const wrong = sc.input.cases.map((c, i) => {
+      const go = (known) => core.matchFlights(c.rows, { known, nextFlights: sc.input.nextFlights, events: (c.events || []).map(norm), now: sc.now }, cfg);
+      const one = go(c.known || {}), two = go(one.known); // a second read of the same answer changes nothing
+      return [c.case, one.rows.map((r) => r.flight), two.rows.map((r) => r.flight), sc.expect.flights[i]];
+    }).filter(([, a, b, want]) => JSON.stringify(a) !== JSON.stringify(want) || JSON.stringify(b) !== JSON.stringify(want));
+    assert.deepEqual(wrong, []);
+  },
   ll2Keep: async (sc) => {
     const { refreshLaunchLibrary } = await import("../src/checker/feeds.mjs");
     const state = { ll2: { fetchedAt: "2000-01-01T00:00:00Z", launches: sc.input.before } };

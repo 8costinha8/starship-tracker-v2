@@ -1,13 +1,14 @@
 // One checker run (guide section 12). Writes only the data branch checkout in DATA_DIR. Phase 5: pushes go to admin phones only (deliver.mjs).
 // Order: cadence -> Launch Library / news (cached) -> X (since_id) -> filter -> AI -> resolve -> guards -> merge
 // -> push decisions (recorded) -> daily dropped check -> archive flown flights -> save news -> send alerts -> write -> commit only if something changed.
-import { readdirSync, appendFileSync } from "node:fs";
+import { readdirSync, readFileSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "../core/load-config.node.mjs";
 import { deorbitDue, cadenceInputs, shouldRunTick, fastWindows, fastInputs } from "../core/cadence.mjs";
 import { vehicleKind } from "../core/util.mjs";
 import { activeVehicles, llAssignments } from "../core/fleet.mjs";
+import { flownFlights } from "../core/flown.mjs";
 import { loadData, writeData, meaningful, gitCommit, readCache, writeCache, keepSeen, liveSinceOf } from "./store.mjs";
 import { fetchPosts } from "./x.mjs";
 import { ProviderFault } from "./ai.mjs";
@@ -32,6 +33,9 @@ const fresher = (a, b) => (!a ? b || null : !b ? a : Date.parse(a.fetchedAt || 0
 export function lastFlownFlight(dir = join(repo, "content", "flights")) {
   return Math.max(0, ...readdirSync(dir).map((f) => Number((f.match(/^(\d+)\.json$/) || [])[1]) || 0));
 }
+
+/** The hand-written log cards: who flew on each flight. */
+const logCards = (dir = join(repo, "content", "flights")) => readdirSync(dir).filter((f) => /^\d+\.json$/.test(f)).map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
 
 /** Seed assignments (BUILD-PLAN Phase 3 item 2) when the record has none for that vehicle. */
 export function seedAssignments(d, cfg, now) {
@@ -66,14 +70,14 @@ export async function runChecker(o) {
   const dryRun = env.DRY_RUN === "1" || mode === "dry-run";
   const bump = d.aiAnswers.rulesVersion != null && d.aiAnswers.rulesVersion !== RR.version;
   const snap = structuredClone(d), visBefore = bump || dryRun ? visibleLines(d, cfg, now) : null;
-  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, launchNet: launchNetOf(st, nextFlights[0]), deorbitAt: deorbitDueOf(st, nextFlights[0], cfg), ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
+  const ctx = { store: true, reread: bump, cfg, now, xToken: env.X_BEARER_TOKEN, seeding, nextFlights, lastFlownFlight: lastFlown, flown: flownFlights(logCards(), d.flightsAuto.flights), launchNet: launchNetOf(st, nextFlights[0]), deorbitAt: deorbitDueOf(st, nextFlights[0], cfg), ai, stats: usage, fetch, notes, seed: () => seedAssignments(d, cfg, now) };
   let ok = true, error = null;
   try {
     if (!env.XAI_API_KEY) throw new ProviderFault("XAI_API_KEY is not set");
     if (mode === "backfill") await backfill(d, ctx);
     else {
       if (!env.X_BEARER_TOKEN) throw new ProviderFault("X_BEARER_TOKEN is not set");
-      const feeds = { cfg, fetch, now, usage, notes, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
+      const feeds = { cfg, fetch, now, usage, notes, nextFlights, events: d.events, launchWindow: tick.cadence === cfg.checker.cadence.launchMinutes };
       await refreshLaunchLibrary(st, feeds).catch((e) => notes.push("Launch Library: " + e.message));
       ctx.launchNet = launchNetOf(st, nextFlights[0]); // fresh NET: a post can't call liftoff hours before it
       ctx.deorbitAt = deorbitDueOf(st, nextFlights[0], cfg); // nor the ship's return hours before its burn

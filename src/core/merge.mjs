@@ -6,7 +6,7 @@ import { hoursBetween, vehicleKind } from "./util.mjs";
 import { stepStates } from "./steps.mjs";
 import { activeVehicles, fleet } from "./fleet.mjs";
 import { choosePhoto } from "./photos.mjs";
-import { currentPlace, repeatArrivalIdx, tidyMove, stepIdxForMove, stepOfMove, absorbMoves, tidyClosurePurpose, followPlace, endsTrip } from "./moves.mjs";
+import { currentPlace, justCaught, repeatArrivalIdx, tidyMove, stepIdxForMove, stepOfMove, absorbMoves, tidyClosurePurpose, followPlace, endsTrip } from "./moves.mjs";
 
 export { currentPlace };
 
@@ -24,6 +24,8 @@ export function sameEvent(ex, d, cfg) {
     : !ex.vehicle && !d.vehicle ? (ex.vehicleKind || null) === (d.vehicleKind || null)
     : false;
   if (!vehicleOk) return false;
+  // a named move claims a nameless one only within the same site (24 Dec: Booster 24 took over 'a booster to Massey's', likely Booster 25)
+  if (d.type === "move" && !ex.vehicle && d.vehicle && ex.place && d.place && cfg && siteOf(cfg, ex.place) !== siteOf(cfg, d.place)) return false;
   const a = ex.detail || {}, b = d.detail || {};
   // closures: a known window decides (a cancelled or lifted closure and a new one for another window are two closures)
   if (d.type === "road_closure" && a.windowStart && b.windowStart) return Math.abs(hoursBetween(a.windowStart, b.windowStart)) <= ((cfg && cfg.merge && cfg.merge.closureWindowHours) || 1);
@@ -42,9 +44,12 @@ export function sameEvent(ex, d, cfg) {
   if (a.engines && b.engines && a.engines !== b.engines) return false; // single-engine vs six-engine = two firings
   if (a.phase && b.phase && a.phase !== b.phase) return false; // ascent, hot staging, ship in space = three moments of one flight
   if (ex.place && d.place && ex.place !== d.place && d.type !== "move") return false;
+  // 'static fire in January' and what happens on the 14th are one plan: a date given only as a month spans that month
+  if (ex.status === "planned" && [ex, d].some((x) => x.atPrecision === "month") && String(ex.at).slice(0, 7) === String(d.at).slice(0, 7)) return d.type !== "move" || !ex.place || !d.place || tripPlaceOk(ex.place, d.place, cfg);
   const hours = (cfg && cfg.merge && cfg.merge.matchHours) || { default: 12 };
   return Math.abs(hoursBetween(ex.at, d.at)) <= (hours[d.type] ?? hours.default);
 }
+const siteOf = (cfg, place) => (cfg.places[place] || {}).site;
 const statusRank0 = (s) => ({ planned: 1, happening: 2, done: 3, aborted: 3, cancelled: 3 }[s] || 0);
 
 /**
@@ -101,7 +106,7 @@ function mergeDraft0(events, draft0, cfg, now) {
   const ev = structuredClone(prev);
   if (draft.source && !ev.sources.some((s) => s.url === draft.source.url)) ev.sources.push({ ...draft.source, status: draft.status });
   if (!ev.vehicle && draft.vehicle) { ev.vehicle = draft.vehicle; ev.vehicleKind = vehicleKind(draft.vehicle); }
-  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; }
+  if (statusRank(cfg, draft.status) > statusRank(cfg, ev.status) || newestNoticeStatus(prev, draft, cfg)) { ev.status = draft.status; if (draft.at) ev.at = draft.at; if (prev.atPrecision === "month" && draft.at) ev.atPrecision = draft.atPrecision || "minute"; }
   // a more exact time only sharpens the date it already has (within its period), never moves it days later
   if ((PRECISION[draft.atPrecision] ?? 3) > (PRECISION[ev.atPrecision] ?? 3) && draft.status === ev.status && Math.abs(hoursBetween(ev.at, draft.at)) <= (PERIOD_HOURS[ev.atPrecision] ?? 0)) { ev.at = draft.at; ev.atPrecision = draft.atPrecision; }
   // a plan that named no day takes the day a later post gives (its own 'at' was only the post's time)
@@ -265,6 +270,12 @@ function namesPlace(text, id, cfg) {
   return ((cfg.places[id] || {}).aliases || []).some((a) => new RegExp("(^|[^a-z0-9])" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(t));
 }
 
+/** Already there: a building of the site a vague place names ('back to the production site' is not about a ship in Mega Bay 2). */
+function withinPlace(at, place, cfg) {
+  const a = cfg.places[at], p = cfg.places[place];
+  return Boolean(a && p && p.vague && a.site === p.site);
+}
+
 /**
  * Unnamed vehicle ('Super Heavy rolled out...'): pick the only plausible vehicle using what the app already knows.
  * Returns the vehicle id, or null (the event then waits as unnamed until a named post claims it).
@@ -281,10 +292,12 @@ export function resolveVehicle(draft, events, flights, cfg) {
   }
   // a flight has one booster and one ship: a post naming its flight and the kind is about that one, wherever it already is
   if (draft.flight && kind && cands.length === 1) return cands[0];
+  // a ship caught in the last days moves too, though its flight is over (23 Dec: 'Ship due to head back to the barn' was Ship 43, not Ship 44)
+  if (draft.type === "move" && !draft.flight) cands = [...new Set([...cands, ...justCaught(events, kind, draft.at, cfg)])];
   const where = (v) => currentPlace(events, v);
   const from = draft.detail && draft.detail.from;
   if (from) cands = cands.filter((v) => where(v) === from);
-  if (draft.type === "move" && draft.place) cands = cands.filter((v) => where(v) !== draft.place);
+  if (draft.type === "move" && draft.place) cands = cands.filter((v) => where(v) !== draft.place && !withinPlace(where(v), draft.place, cfg));
   // an unnamed arrival: the one vehicle whose open trip is heading to that site
   if (draft.type === "move" && draft.status === "done" && draft.place && cands.length > 1 && cfg.places[draft.place]) {
     const site = cfg.places[draft.place].site;

@@ -22,6 +22,7 @@ Pure rules (no network, no DOM, no clock): pass `cfg` and `now`. Import from `in
 - applyPostMediaRule(drafts): when one post gives several drafts, only photoOfThis drafts keep its photo. Run before merging.
 - resolveVehicle(draft, events, flights, cfg) -> vehicle id or null (unnamed). currentPlace(events, vehicle) -> place id.
 - fixLocalTimes(post, drafts, cfg, whereIs), fixUnnamedPads(post, drafts, cfg, padOf): correct AI drafts from the post's words before anything else.
+- lookBack(draft, {events, lastFlownFlight, flown, cfg, text}) -> the flown flight it looks back at, or null. ownFlight() fixes "B18 flight 2".
 - rejectReason(draft, {now, lastFlownFlight, launchHappened, cfg}) -> null or a reason (goes to review.json).
 - sameEvent(existing, draft) -> bool. mergeDraft(events, draft, cfg, now) -> {events, event, prev, created}; newerValueWins keys update and raise ev.rev.
 - pushDecision(prev, ev, cfg, {now, pushLog, seeding}) -> {level, rev, title, body, link} or null (log rev with the push). pushText(ev, cfg, now) -> {title, body, link}.

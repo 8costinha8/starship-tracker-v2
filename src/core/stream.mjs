@@ -1,5 +1,5 @@
 // The Updates page as one stream (Bernardo, 21 Dec, option 3A; steps.json > updates): finished milestones and everything that pushes, once each.
-import { byTimeDesc, shortDate, vehicleName, fill, londonParts, hoursBetween, ordinal } from "./util.mjs";
+import { byTimeDesc, shortDate, vehicleName, fill, londonParts, hoursBetween, ordinal, planEnds } from "./util.mjs";
 import { stepSentence, padWorkShown } from "./steps.mjs";
 import { milestoneOf } from "./config.mjs";
 import { vehiclesForFlight } from "./fleet.mjs";
@@ -47,7 +47,7 @@ function isNews(e, cfg, now) {
   if (e.type === "move" && isRoad(cfg.places[e.place])) return false;
   if (e.type === "launch_status" || e.certainty === "implied") return false; // launchStops
   if (["silent", null].includes(newsLevel(e, cfg))) return false;
-  if (e.status === "planned" && !U.planKeeps.includes(e.type)) return Date.parse(e.at) >= Date.parse(now);
+  if (e.status === "planned" && !U.planKeeps.includes(e.type)) return Date.parse(planEnds(e)) >= Date.parse(now); // a month-only plan is ahead until the month ends
   if (e.status === "cancelled") return (e.sources || []).some((s) => s.status === "planned");
   return true;
 }

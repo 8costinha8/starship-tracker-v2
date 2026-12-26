@@ -1,0 +1,55 @@
+name: Watchdog
+
+# Tells Bernardo's phone when no check has finished for a while, and when checks are back (src/checker/watchdog.mjs,
+# config/checker.json > watchdog). Its own loop, like keeper.yml, because GitHub's schedule only fires every 4 to 8 hours
+# (measured 18 to 25 Dec). The schedule only revives the chain. Writes no data, reads no X, uses no AI.
+
+on:
+  workflow_dispatch:
+    inputs:
+      told_for:
+        description: "carried over by the loop: the stop already told"
+        required: false
+        default: ""
+  schedule:
+    - cron: "41 * * * *"   # start and revival only
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Watch
+        id: watch
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TOLD_FOR: ${{ inputs.told_for }}
+        run: node src/checker/watchdog.mjs
+      - name: Hand over to a new watchdog
+        if: steps.watch.outputs.next == 'true'
+        env:
+          TOLD_FOR: ${{ steps.watch.outputs.told_for }}
+        run: |
+          for i in 1 2 3 4 5; do
+            gh api -X POST "repos/$REPO/actions/workflows/watchdog.yml/dispatches" -f ref=main -f "inputs[told_for]=$TOLD_FOR" && exit 0
+            sleep 30
+          done
+          echo "::error::could not start the next watchdog - the schedule will revive it"; exit 1
