@@ -31911,6 +31911,41 @@
    "v": 1,
    "at": "2026-12-26T00:25:32.987Z",
    "drafts": []
+  },
+  "2136625374964629849": {
+   "v": 1,
+   "at": "2026-12-26T00:55:12.066Z",
+   "drafts": [
+    {
+     "post": "2136625374964629849",
+     "photoOfThis": false,
+     "vehicle": "B22",
+     "vehicleKind": "booster",
+     "type": "mishap_investigation",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-26T00:49:20.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
