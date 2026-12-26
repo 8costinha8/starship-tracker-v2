@@ -1,7 +1,7 @@
 // Push decisions. One push per event per status step UP (planned < happening < done). Implied never pushes.
 // Levels: big | normal | silent (agreed 9 Dec). Plus the 08:45 UK overnight recap.
 import { configuredPushLevel, statusRank, wordingOf, milestoneOf, purposeOf } from "./config.mjs";
-import { hoursBetween, vehicleName, fill, relativeWhen, londonParts, londonToUtc, shortDate } from "./util.mjs";
+import { hoursBetween, planEnds, vehicleName, fill, relativeWhen, londonParts, londonToUtc, shortDate } from "./util.mjs";
 import { stepSentence } from "./steps.mjs";
 import { trustedResult } from "./live.mjs";
 import { recordText } from "./wording.mjs";
@@ -33,9 +33,10 @@ export function pushDecision(prev, ev, cfg, ctx) {
   const trusted = (e) => trustedResult(nightTrust ? sameStatus(e) : e, cfg);
   if (needsTrust && !trusted(ev)) return null; // a result needs SpaceX or two core trackers
   const nowTrusted = needsTrust && prev && prev.status === ev.status && !trusted(prev);
+  const nowNamed = prev && !prev.vehicle && ev.vehicle; // a nameless post could not be told; now one says who it is
   const nowDated = prev && undated(prev, cfg) && !undated(ev, cfg); // the plan has a day at last
-  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted && !nowDated) return null; // only new sources, no news
-  if (ev.at && hoursBetween(ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
+  if (prev && prev.status === ev.status && (prev.rev || 0) === rev && !nowTrusted && !nowDated && !nowNamed) return null; // only new sources, no news
+  if (ev.at && hoursBetween(ev.status === "planned" ? planEnds(ev) : ev.at, ctx.now) > (MAX_AGE_HOURS[ev.status] || 24)) return null; // stale (backfill, late post)
 
   let level = (def.pushByKind && def.pushByKind[ev.status] && def.pushByKind[ev.status][ev.vehicleKind]) || configuredPushLevel(cfg, ev.type, ev.status);
   level = applyRules(level, prev, ev, cfg);
