@@ -110,7 +110,7 @@ Date, pad, vehicles: [Launch Library](https://ll.thespacedevs.com/2.3.0/launches
 
 - What was new on the ship: [Spaceflight Now](https://spaceflightnow.com/2025/01/04/spacex-to-attempt-first-payload-deployment-engine-reuse-during-starship-flight-7/), quoting SpaceX.
 - Vibration, leaks, fires, contact lost at 8.5 minutes, debris: [Space.com](https://www.space.com/space-exploration/private-spaceflight/spacex-wraps-up-investigation-of-starship-flight-7-explosion-video), quoting SpaceX. Second catch: [NASASpaceflight](https://www.nasaspaceflight.com/2025/01/starship-flight-7-block-2/).
-- Outcome kept as Failure: Launch Library says failure, and the ship was lost while still climbing, although it was already about 146 km up ([NASASpaceflight](https://www.nasaspaceflight.com/2025/01/starship-flight-7-block-2/)). **Flight 2 was lost the same way, at about 150 km, and is marked Partial.** Bernardo to decide whether the three should match (Flights 2, 7 and 8).
+- Outcome kept as Failure: Launch Library says failure, and the ship was lost while still climbing, although it was already about 146 km up ([NASASpaceflight](https://www.nasaspaceflight.com/2025/01/starship-flight-7-block-2/)). Same reading as Flight 2.
 
 | Box | Text | Source | Note |
 |---|---|---|---|
