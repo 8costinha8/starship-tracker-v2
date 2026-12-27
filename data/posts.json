@@ -25355,6 +25355,42 @@
    "inReplyToUserId": "752724282925412352",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137272713676988604",
+   "url": "https://x.com/RGVaerialphotos/status/2137272713676988604",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Launch Site discussion happening now\n\nWatch live: https://t.co/bpM9H1lzJr https://t.co/401yvBIm5j",
+   "createdAt": "2026-12-27T19:41:38.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HakeHi1b0AALLps.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137273659576475777",
+   "url": "https://x.com/RGVaerialphotos/status/2137273659576475777",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "https://t.co/qQVwh7UeIz",
+   "createdAt": "2026-12-27T19:45:23.000Z",
+   "inReplyToUserId": "752724282925412352",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HakfC0DWUAAbfbc.jpg",
+     "width": 1536,
+     "height": 2048,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
