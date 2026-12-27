@@ -8,13 +8,120 @@
   "ship": "S30",
   "outcome": "success",
   "headline": "The chopsticks catch",
-  "story": "Booster 12 flew back to Starbase and was caught mid-air by the launch tower's arms, a world first. Ship 30 then flew a clean re-entry and splashed down on target in the Indian Ocean. It was also the first flight with no engine failures.",
+  "story": "Booster 12 flew back to Starbase and was caught mid-air by the launch tower's arms, a world first. Ship 30 came through re-entry with far less flap damage than the ship before it, then splashed down on target in the Indian Ocean. It was also the first flight with no engine failures.",
   "highlights": "https://www.youtube.com/watch?v=hI9HQfCAw64",
   "photo": {
     "thumb": "images/thumbs/f5.jpg",
     "gallery": [
       "images/f5-b.jpg",
       "images/f5-a.jpg"
+    ],
+    "slots": [
+      {
+        "id": "rollout",
+        "label": "Rollout",
+        "src": "images/flights-5-8/f5-rollout.jpg"
+      },
+      {
+        "id": "liftoff",
+        "label": "Liftoff",
+        "src": "images/flights-5-8/f5-liftoff.jpg"
+      },
+      {
+        "id": "climbing",
+        "label": "Climbing",
+        "src": "images/flights-5-8/f5-climbing.jpg"
+      },
+      {
+        "id": "hot_staging",
+        "label": "Hot staging",
+        "src": "images/flights-5-8/f5-hot-staging.jpg"
+      },
+      {
+        "id": "booster_return",
+        "label": "Booster return",
+        "src": "images/f5-b.jpg"
+      },
+      {
+        "id": "booster_catch",
+        "label": "Booster catch",
+        "src": "images/f5-a.jpg"
+      },
+      {
+        "id": "ship_in_space",
+        "label": "Ship in space",
+        "src": "images/flights-5-8/f5-ship-in-space.jpg"
+      },
+      {
+        "id": "reentry",
+        "label": "Reentry",
+        "src": "images/flights-5-8/f5-reentry.jpg"
+      },
+      {
+        "id": "landing",
+        "label": "Landing",
+        "src": "images/flights-5-8/f5-landing.jpg"
+      }
+    ]
+  },
+  "road": {
+    "_about": "Researched for Phase 7, not copied from v1. Every date and its source: content/flights-sources.md.",
+    "done": [
+      "cryo",
+      "static",
+      "pad",
+      "licence",
+      "date"
+    ],
+    "boxes": [
+      {
+        "milestone": "cryo",
+        "vehicle": "Ship 30",
+        "lines": [
+          "2 cryo tests",
+          "Completed 6 Jan"
+        ]
+      },
+      {
+        "milestone": "cryo",
+        "vehicle": "Booster 12",
+        "lines": [
+          "2 cryo tests",
+          "Completed 13 Jan"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Ship 30",
+        "lines": [
+          "2 static fires",
+          "Completed 26 Jul"
+        ]
+      },
+      {
+        "milestone": "static",
+        "vehicle": "Booster 12",
+        "lines": [
+          "33-engine static fire",
+          "Completed 15 Jul"
+        ]
+      },
+      {
+        "milestone": "pad",
+        "vehicle": "Full stack",
+        "lines": [
+          "Ship 30 on Booster 12",
+          "Stacked 11 Oct"
+        ]
+      },
+      {
+        "milestone": "licence",
+        "vehicle": "Licence",
+        "lines": [
+          "Launch licence issued",
+          "12 Oct"
+        ]
+      }
     ]
   }
 }
