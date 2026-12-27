@@ -25515,6 +25515,36 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137322646815814131",
+   "url": "https://x.com/RGVaerialphotos/status/2137322646815814131",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "The production site https://t.co/JpVrNSHonY",
+   "createdAt": "2026-12-27T23:00:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HakfnV9acAAf5Oi.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137323303140528581",
+   "url": "https://x.com/efraser77/status/2137323303140528581",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@MaioccoNBCS Is punting the ball into the stands not a penalty?\n\n@MaioccoNBCS: Kansas City has taken control, for now, with the first touchdown of the game. The 49ers trail 13-7 after the first possession of the second half after being content to be tied 6-6 at halftime.",
+   "createdAt": "2026-12-27T23:02:39.000Z",
+   "inReplyToUserId": "27796499",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
