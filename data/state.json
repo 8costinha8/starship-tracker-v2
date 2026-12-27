@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-27T13:20:14.104Z",
+ "lastRunAt": "2026-12-27T14:05:13.558Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137174730235068450",
+ "sinceId": "2137184993390788746",
  "health": {
-  "lastRun": "2026-12-27T13:20:14.104Z",
-  "lastRunMs": 3855,
-  "lastSuccess": "2026-12-27T13:20:14.104Z",
+  "lastRun": "2026-12-27T14:05:13.558Z",
+  "lastRunMs": 541,
+  "lastSuccess": "2026-12-27T14:05:13.558Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-27T13:05:14.154Z",
+  "fetchedAt": "2026-12-27T13:50:14.396Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-27T13:20:14.104Z",
+  "fetchedAt": "2026-12-27T13:50:14.396Z",
   "articles": [
    {
     "id": 41547,
@@ -165,7 +165,19 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2137184993390788746",
+   "url": "https://x.com/Blobifie/status/2137184993390788746",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Yo imagine Never Tell Me The Odd's fails its landing during New Glenns return to flight mission 😭😭",
+   "createdAt": "2026-12-27T13:53:04.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  }
+ ],
  "droppedCheckDay": "2026-12-27",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3039,7 +3051,7 @@
  },
  "sinceIds": {
   "all": "2137174730235068450",
-  "Blobifie": "2137044692382703857",
+  "Blobifie": "2137184993390788746",
   "elonmusk": "2136618129723654397"
  },
  "lastRecapDay": "2026-12-23",
