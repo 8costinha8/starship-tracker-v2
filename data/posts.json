@@ -25282,6 +25282,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137174730235068450",
+   "url": "https://x.com/NASASpaceflight/status/2137174730235068450",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Space spanners, wrenches, nuts, and washers, all handled in bulky EMU gloves, outside a space station traveling 17,500 mph, 200 miles above Earth. https://t.co/NuneZ3gbTR https://t.co/FDuEoUz936\n\n@NASA: LIVE: Watch @astro_anil and @Astro_Kutryk go on a spacewalk to restore functionality to one of the space station's external cooling loops. https://t.co/6L3S91BH4x",
+   "createdAt": "2026-12-27T13:12:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137174283889565697/img/2PG1fxPcXgMNRv2_.jpg",
+     "width": 1056,
+     "height": 592,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137174283889565697/vid/avc1/1056x592/rqWwDDoOcXvBgr6a.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "NASA",
+    "url": "https://x.com/NASA/status/2137141555320287367"
+   }
   }
  ]
 }
