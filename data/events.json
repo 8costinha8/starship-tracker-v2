@@ -9709,6 +9709,53 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1myynyu",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "happening",
+   "place": "pad_1",
+   "at": "2026-12-27T20:30:00.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "task": "mount_work"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2137284887673557068",
+     "postedAt": "2026-12-27T20:30:00.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2137284887673557068",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HakfYv_bwAA3jhy.jpg",
+       "width": 2369,
+       "height": 1579,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HakfYv_bwAA3jhy.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-27T20:30:00.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2137284887673557068",
+    "width": 2369,
+    "height": 1579
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-27T20:35:27.133Z",
+   "updatedAt": "2026-12-27T20:35:27.133Z"
   }
  ]
 }
