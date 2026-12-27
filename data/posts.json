@@ -25223,6 +25223,26 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137015571946615029",
+   "url": "https://x.com/NASASpaceflight/status/2137015571946615029",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@_MaxQ_ I can totally prove that out if you let me play with one of your cams and you end up with ten pics of my shoes 😅 https://t.co/YpVTVKm0wF\n\n@_MaxQ_: also shot on a camera from 2012\n\nit’s not the gear, its the user https://t.co/B94wKhtCQT https://t.co/RLZnccORCY",
+   "createdAt": "2026-12-27T02:39:50.000Z",
+   "inReplyToUserId": "1273671260074106883",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/Hag0VS8WUAAOOrQ.jpg",
+     "width": 480,
+     "height": 360,
+     "type": "animated_gif",
+     "video": "https://video.twimg.com/tweet_video/Hag0VS8WUAAOOrQ.mp4"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
