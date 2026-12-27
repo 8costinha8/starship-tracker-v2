@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-27T22:20:15.843Z",
+ "lastRunAt": "2026-12-27T22:50:11.963Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137310884771090742",
+ "sinceId": "2137317044177801386",
  "health": {
-  "lastRun": "2026-12-27T22:20:15.843Z",
-  "lastRunMs": 1320,
-  "lastSuccess": "2026-12-27T22:20:15.843Z",
+  "lastRun": "2026-12-27T22:50:11.963Z",
+  "lastRunMs": 3596,
+  "lastSuccess": "2026-12-27T22:50:11.963Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-27T22:05:15.957Z",
+  "fetchedAt": "2026-12-27T22:35:16.634Z",
   "launches": [
    {
     "flight": 17,
@@ -195,6 +195,18 @@
    "authorId": "16477736",
    "text": "@knbrmurph And the refs\n\n@knbrmurph: Penalties help KC kick a FG:\n49ers 3\nChiefs 3\n\nSort of a lousy game thus far, and F the Chiefs",
    "createdAt": "2026-12-27T22:13:18.000Z",
+   "inReplyToUserId": "116023738",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2137316653478314159",
+   "url": "https://x.com/efraser77/status/2137316653478314159",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@knbrmurph Does Kyle not trust us to move the ball? Why no timeout\n\n@knbrmurph: Bright spot: 49ers safeties have improved pass defense noticeably last couple of weeks",
+   "createdAt": "2026-12-27T22:36:14.000Z",
    "inReplyToUserId": "116023738",
    "media": [],
    "quoted": null,
@@ -3073,7 +3085,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137310884771090742",
+  "all": "2137317044177801386",
   "Blobifie": "2137298959651717314",
   "elonmusk": "2136618129723654397"
  },
