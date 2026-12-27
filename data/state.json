@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-27T16:50:13.970Z",
+ "lastRunAt": "2026-12-27T17:05:12.876Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137184993390788746",
+ "sinceId": "2137232063283499278",
  "health": {
-  "lastRun": "2026-12-27T16:50:13.970Z",
-  "lastRunMs": 1450,
-  "lastSuccess": "2026-12-27T16:50:13.970Z",
+  "lastRun": "2026-12-27T17:05:12.876Z",
+  "lastRunMs": 5544,
+  "lastSuccess": "2026-12-27T17:05:12.876Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -3050,7 +3050,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137174730235068450",
+  "all": "2137232063283499278",
   "Blobifie": "2137184993390788746",
   "elonmusk": "2136618129723654397"
  },

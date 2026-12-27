@@ -25315,6 +25315,24 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137232063283499278",
+   "url": "https://x.com/StarbaseInfos/status/2137232063283499278",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "📊 Starbase week · Dec 20 → Dec 27\n🏖️ Beach closures: 4 cancelled\n🚧 Road delays: 4 posted, 4 cancelled\n✈️ Airspace TFRs: 3 posted, 6 removed\n🚀 Next: Starship Flight 17, date not firm yet\n#Starbase #Starship https://t.co/zlWwQnt66p",
+   "createdAt": "2026-12-27T17:00:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Haj5PFsXgAAXuiF.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
