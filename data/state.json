@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-27T22:05:15.957Z",
+ "lastRunAt": "2026-12-27T22:20:15.843Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137308365202362568",
+ "sinceId": "2137310884771090742",
  "health": {
-  "lastRun": "2026-12-27T22:05:15.957Z",
-  "lastRunMs": 792,
-  "lastSuccess": "2026-12-27T22:05:15.957Z",
+  "lastRun": "2026-12-27T22:20:15.843Z",
+  "lastRunMs": 1320,
+  "lastSuccess": "2026-12-27T22:20:15.843Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-27T21:50:15.609Z",
+  "fetchedAt": "2026-12-27T22:20:15.843Z",
   "articles": [
    {
     "id": 41547,
@@ -187,6 +187,18 @@
    "inReplyToUserId": "752724282925412352",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137310884771090742",
+   "url": "https://x.com/efraser77/status/2137310884771090742",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@knbrmurph And the refs\n\n@knbrmurph: Penalties help KC kick a FG:\n49ers 3\nChiefs 3\n\nSort of a lousy game thus far, and F the Chiefs",
+   "createdAt": "2026-12-27T22:13:18.000Z",
+   "inReplyToUserId": "116023738",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-27",
@@ -3061,7 +3073,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137308365202362568",
+  "all": "2137310884771090742",
   "Blobifie": "2137298959651717314",
   "elonmusk": "2136618129723654397"
  },
