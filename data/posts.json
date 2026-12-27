@@ -25465,6 +25465,20 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137308365202362568",
+   "url": "https://x.com/efraser77/status/2137308365202362568",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@NFLOfficiating is a joke https://t.co/N95sVI1UcA\n\n@knbrmurph: Soft taunt, but this is the NFL today -- 20 free yards for KC offense on this drive",
+   "createdAt": "2026-12-27T22:03:18.000Z",
+   "inReplyToUserId": "963815942131273729",
+   "media": [],
+   "quoted": {
+    "handle": "knbrmurph",
+    "url": "https://x.com/knbrmurph/status/2137308159828247039"
+   }
   }
  ]
 }
