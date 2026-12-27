@@ -25243,6 +25243,27 @@
    ],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137044692382703857",
+   "url": "https://x.com/Blobifie/status/2137044692382703857",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Crawler Transporter 2 has been moved inside the VAB and is positioned underneath the Artemis III SLS ahead of its roll out on the 28th!! https://t.co/xumMSiEYvB https://t.co/dX71vq1ODG\n\n@Blobifie: The work platforms inside the VAB have retracted from the Artemis III SLS short stack ahead of roll out on the 28th.\n\nEngine section closeouts also look to be completed alongside the raceways and other connections. https://t.co/V394JIcmZE https://t.co/rTYmSYKPVa",
+   "createdAt": "2026-12-27T04:35:33.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HahOh-3a8AAa8t_.jpg",
+     "width": 2048,
+     "height": 1536,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2135956056841077109"
+   }
   }
  ]
 }
