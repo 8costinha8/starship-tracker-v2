@@ -25880,6 +25880,36 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137536040227180692",
+   "url": "https://x.com/NASASpaceflight/status/2137536040227180692",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "A big part of this short stack test is the redesigned seals in the TSMU (Tail Service Mast Umbilical). The goal is to prevent the hydrogen leaks seen ahead of Artemis I and II. If it works, credit goes to NASA's engineering team, who took on the challenge and avoided a costly contractor invoice and timeline delays.\n\nLive rollout: https://t.co/XbahSEXSli",
+   "createdAt": "2026-12-28T13:08:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137534336786198528/img/Aouqp2vzQ5twUFv1.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137534336786198528/vid/avc1/1168x652/SC93BWmW0LPQvsnE.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137538405051535698",
+   "url": "https://x.com/elonmusk/status/2137538405051535698",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Starship will enable radical breakthroughs in understanding the universe. \n\nThe instruments that we can build on Earth are tiny and muddied by the atmosphere and noise of civilization, compared to what can be done in the vast, quiet clarity of space. \n\n https://t.co/47X6ClkQzU",
+   "createdAt": "2026-12-28T13:17:23.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
