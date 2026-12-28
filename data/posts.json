@@ -25910,6 +25910,33 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137560965457862869",
+   "url": "https://x.com/Blobifie/status/2137560965457862869",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "8 months ago to the day, we saw the incomplete Core stage III roll off of pegasus and into the VAB, that was just 28 days after Artemis II had left the launch pad. \n\nNow, 8 months later and Core stage III is now complete and mated to its SRBs atop the same pad Artemis II launched from and is making its way to LC-39B!!\n\nAn achievement i doubt many thought was even possible a year ago.\n\n@Blobifie: Bro SLS looks so damn orange rn with its lightly tanned SOFI https://t.co/1YzEWzoiUv https://t.co/5b2FK5VtB8",
+   "createdAt": "2026-12-28T14:47:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaojMoobUAAeTNt.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HaojOb-acAAU9lA.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2137537145296527857"
+   }
   }
  ]
 }
