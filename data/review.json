@@ -378,6 +378,22 @@
    "vehicle": "S43.1",
    "status": "happening",
    "reason": "test article filed as a flight vehicle"
+  },
+  {
+   "at": "2026-12-28T21:50:16.252Z",
+   "post": "https://x.com/SpaceX/status/2137666073067430140",
+   "type": "landing",
+   "vehicle": null,
+   "status": "done",
+   "reason": "landing without a vehicle"
+  },
+  {
+   "at": "2026-12-28T21:50:16.252Z",
+   "post": "https://x.com/SpaceX/status/2137666073067430140",
+   "type": "landing",
+   "vehicle": null,
+   "status": "done",
+   "reason": "landing without a vehicle"
   }
  ],
  "photoReview": [

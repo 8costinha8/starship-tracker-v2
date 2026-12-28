@@ -26108,6 +26108,32 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137666073067430140",
+   "url": "https://x.com/SpaceX/status/2137666073067430140",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Catching Super Heavy and Starship on Tower 2 at Starbase on Flight 16 https://t.co/nSKwRhQOLQ",
+   "createdAt": "2026-12-28T21:44:42.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137664741463969794/img/K4W644e4Mby65g37.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137664741463969794/vid/avc1/1280x720/N6KiOZSVG0lsVVfr.mp4"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137664751832305664/img/kB3JvnEJlBo7Ke7B.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137664751832305664/vid/avc1/1280x720/C6a7Ri3GZ32lE_PL.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
