@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-28T16:50:14.824Z",
+ "lastRunAt": "2026-12-28T17:50:16.562Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137589503812608031",
+ "sinceId": "2137605911258739112",
  "health": {
-  "lastRun": "2026-12-28T16:50:14.824Z",
-  "lastRunMs": 522,
-  "lastSuccess": "2026-12-28T16:50:14.824Z",
+  "lastRun": "2026-12-28T17:50:16.562Z",
+  "lastRunMs": 1221,
+  "lastSuccess": "2026-12-28T17:50:16.562Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-28T16:35:28.544Z",
+  "fetchedAt": "2026-12-28T17:50:16.562Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-28T16:35:28.544Z",
+  "fetchedAt": "2026-12-28T17:50:16.562Z",
   "articles": [
    {
     "id": 41547,
@@ -176,6 +176,18 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137605911258739112",
+   "url": "https://x.com/NASASpaceflight/status/2137605911258739112",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@julia_bergeron SCL cams also thinking \"When I grow up, I want to be...\"\n\n@julia_bergeron: Look at all of the engineering cameras onboard the mobile launcher. I do love a good close up view at the pad.\n\nThe @NASASpaceflight SCL bots have views of SLS too!\nhttps://t.co/pfQYM1yg7B https://t.co/uTfYt22cOe",
+   "createdAt": "2026-12-28T17:45:38.000Z",
+   "inReplyToUserId": "739284612099256320",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-28",
@@ -3050,7 +3062,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137589503812608031",
+  "all": "2137605911258739112",
   "Blobifie": "2137568191895523747",
   "elonmusk": "2137586762100748749"
  },
