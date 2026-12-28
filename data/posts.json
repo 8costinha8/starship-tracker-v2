@@ -25801,6 +25801,47 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137520934215209253",
+   "url": "https://x.com/NASASpaceflight/status/2137520934215209253",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "ML-1 with the SLS Short Stack back in motion atop CT-2 following a pause this morning. \n\n➡️https://t.co/FBbVhYNonQ https://t.co/L5554JAIMQ https://t.co/mXONfcPR0J\n\n@NASASpaceflight: NASA Rolls Short Stack Artemis III SLS to 39B https://t.co/6frfXGGtQs",
+   "createdAt": "2026-12-28T12:07:58.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137520699367362560/img/iO-eDYtgYU5fH9nG.jpg",
+     "width": 1784,
+     "height": 1000,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137520699367362560/vid/avc1/1284x720/ycq2qz7M6jdvT4D3.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "NASASpaceflight",
+    "url": "https://x.com/NASASpaceflight/status/2137504057216364851"
+   }
+  },
+  {
+   "id": "2137521573376462943",
+   "url": "https://x.com/NASASpaceflight/status/2137521573376462943",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "They forgot Orion!\n\nNope. This explains it:\nhttps://t.co/oT4IDjZF0F https://t.co/NEEbbwhVdP",
+   "createdAt": "2026-12-28T12:10:30.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137521485954625536/img/Ej4-sHVVA-YrFa-U.jpg",
+     "width": 1784,
+     "height": 1000,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137521485954625536/vid/avc1/1284x720/Qya3arZZeI_MKohr.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
