@@ -63,6 +63,15 @@ jobs:
           git -C data-branch config user.name "v2-checker"
           git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node src/checker/run.mjs
+      - name: Tell the Map
+        if: always() && steps.run.outputs.ran == 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          NOTION_FEED_TOKEN: ${{ secrets.NOTION_FEED_TOKEN }}
+          DATA_DIR: data-branch
+          CACHE_DIR: .checker-cache
+        run: node src/checker/map-feed.mjs
       - name: Save checker cache
         if: always() && steps.run.outputs.ran == 'true'
         uses: actions/cache/save@v4
