@@ -48,6 +48,9 @@ export function mapFeed(d, cache, cfg, now) {
   return doc;
 }
 
+/** Notion hands text back with backslashes before brackets and quotes, so Data travels as base64, which has none. */
+export const pack = (doc) => Buffer.from(JSON.stringify(doc), "utf8").toString("base64");
+
 /** Notion takes at most 2,000 characters in one piece of text. */
 const text = (s) => ({ rich_text: (s.match(/[\s\S]{1,1900}/g) || []).map((content) => ({ type: "text", text: { content } })) });
 
@@ -55,7 +58,7 @@ export async function sendFeed(doc, { token, pageId, version, fetch }) {
   const r = await fetch("https://api.notion.com/v1/pages/" + pageId, {
     method: "PATCH", signal: AbortSignal.timeout(20000),
     headers: { authorization: "Bearer " + token, "notion-version": version, "content-type": "application/json" },
-    body: JSON.stringify({ properties: { "In short": text(doc.line), Checked: { date: { start: doc.lastCheck } }, "All fine": { checkbox: doc.ok }, Data: text(JSON.stringify(doc)) } }),
+    body: JSON.stringify({ properties: { "In short": text(doc.line), Checked: { date: { start: doc.lastCheck } }, "All fine": { checkbox: doc.ok }, Data: text(pack(doc)) } }),
   });
   if (!r.ok) throw new Error("Notion HTTP " + r.status); // never the body: it can quote the request
 }

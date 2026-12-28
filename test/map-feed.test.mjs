@@ -43,7 +43,7 @@ test("map feed: Notion gets pieces of at most 2,000 characters, and a refusal ne
   await sendFeed(doc, { ...o, fetch: async (u, i) => { body = JSON.parse(i.body); return { ok: true }; } });
   const parts = body.properties.Data.rich_text.map((x) => x.text.content);
   assert.ok(parts.every((x) => x.length <= 2000));
-  assert.deepEqual(JSON.parse(parts.join("")), doc);
+  assert.deepEqual(JSON.parse(Buffer.from(parts.join(""), "base64").toString("utf8")), doc);
   await assert.rejects(sendFeed(doc, { ...o, fetch: async () => ({ ok: false, status: 401 }) }), (e) => e.message === "Notion HTTP 401");
 });
 
