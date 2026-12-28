@@ -370,6 +370,14 @@
    "vehicle": null,
    "status": "done",
    "reason": "landing without a vehicle"
+  },
+  {
+   "at": "2026-12-28T04:35:17.273Z",
+   "post": "https://x.com/RGVaerialphotos/status/2137405685491015784",
+   "type": "scrapped",
+   "vehicle": "S43.1",
+   "status": "happening",
+   "reason": "test article filed as a flight vehicle"
   }
  ],
  "photoReview": [

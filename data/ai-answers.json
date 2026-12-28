@@ -32255,6 +32255,41 @@
    "v": 1,
    "at": "2026-12-28T02:05:13.575Z",
    "drafts": []
+  },
+  "2137405685491015784": {
+   "v": 1,
+   "at": "2026-12-28T04:35:17.273Z",
+   "drafts": [
+    {
+     "post": "2137405685491015784",
+     "photoOfThis": true,
+     "vehicle": "S43.1",
+     "vehicleKind": null,
+     "type": "scrapped",
+     "status": "happening",
+     "place": "masseys",
+     "from": null,
+     "at": "2026-12-28T04:30:01.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
