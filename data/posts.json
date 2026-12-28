@@ -25756,6 +25756,33 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137508432601325940",
+   "url": "https://x.com/Blobifie/status/2137508432601325940",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The SLS short stack for Artemis III is now preparing to begin its roll out to LC-39B!!\n\nSLS appears to have both its weather protection cap and the Core stage lift spider attached to protect the forward dome from debris and rain! https://t.co/R3s6ukoaA2 https://t.co/R2JGdeHmIn\n\n@Blobifie: VAB Highbay 3's door has opened ahead of SLS's roll out to LC-39B later today!! https://t.co/k7ETvT17zj https://t.co/uPrlYWvAv1",
+   "createdAt": "2026-12-28T11:18:17.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Han0QsobwAAyScu.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Han0RqcaMAAbDaW.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2137422306431635917"
+   }
   }
  ]
 }
