@@ -25969,6 +25969,56 @@
    "inReplyToUserId": "44196397",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137586651878834214",
+   "url": "https://x.com/NASASpaceflight/status/2137586651878834214",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Left turn as SLS heads to 39B. Also, have a look at Google Maps; you'll see the old fork to nowhere, which was going to be for 39C. KSC was planning to build 39D and 39E at one point for the Nova era. \n\nhttps://t.co/Kchrha8zfG https://t.co/lpbRfHIPkB",
+   "createdAt": "2026-12-28T16:29:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hao6xiVWQAAiB1A.jpg",
+     "width": 1166,
+     "height": 654,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Hao6ymoWIAENCYr.jpg",
+     "width": 804,
+     "height": 799,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Hao7e1gXQAIc8mr.jpg",
+     "width": 1170,
+     "height": 799,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Hao7e1jW8AAjaHT.png",
+     "width": 658,
+     "height": 494,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137586762100748749",
+   "url": "https://x.com/elonmusk/status/2137586762100748749",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "There will come a point, in about 3 or 4 years, when Starship delivers more payload to orbit in a day than the rest of Earth does in a year https://t.co/8jCVBof7w5\n\n@Jeb2Jeb22: 70 years of the space race in one clip:\n\n1969: US peaks at 62% with Apollo\n1980: USSR peaks at 77.5%\n2010: SpaceX launches Falcon 9 (&lt;1%)\n2026: SpaceX launches 85.2% of all orbital mass https://t.co/tRZFDu1Qh9",
+   "createdAt": "2026-12-28T16:29:33.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "Jeb2Jeb22",
+    "url": "https://x.com/Jeb2Jeb22/status/2137478914322886689"
+   }
   }
  ]
 }
