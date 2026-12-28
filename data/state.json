@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-28T16:35:28.544Z",
+ "lastRunAt": "2026-12-28T16:50:14.824Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137586762100748749",
+ "sinceId": "2137589503812608031",
  "health": {
-  "lastRun": "2026-12-28T16:35:28.544Z",
-  "lastRunMs": 6664,
-  "lastSuccess": "2026-12-28T16:35:28.544Z",
+  "lastRun": "2026-12-28T16:50:14.824Z",
+  "lastRunMs": 522,
+  "lastSuccess": "2026-12-28T16:50:14.824Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -165,7 +165,19 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2137589503812608031",
+   "url": "https://x.com/NASASpaceflight/status/2137589503812608031",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Vega C has successfully deployed six Italian-made radar satellites.\n\nBy Martin Smith (@MartiniumSpace).\n\nhttps://t.co/e39eg5Bvkf",
+   "createdAt": "2026-12-28T16:40:26.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  }
+ ],
  "droppedCheckDay": "2026-12-28",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3038,7 +3050,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137586651878834214",
+  "all": "2137589503812608031",
   "Blobifie": "2137568191895523747",
   "elonmusk": "2137586762100748749"
  },
