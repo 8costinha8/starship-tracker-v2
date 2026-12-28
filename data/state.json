@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-28T20:05:33.183Z",
+ "lastRunAt": "2026-12-28T20:20:16.722Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137640709469683744",
+ "sinceId": "2137642799595974896",
  "health": {
-  "lastRun": "2026-12-28T20:05:33.183Z",
-  "lastRunMs": 2933,
-  "lastSuccess": "2026-12-28T20:05:33.183Z",
+  "lastRun": "2026-12-28T20:20:16.722Z",
+  "lastRunMs": 1030,
+  "lastSuccess": "2026-12-28T20:20:16.722Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-28T19:50:15.413Z",
+  "fetchedAt": "2026-12-28T20:20:16.722Z",
   "articles": [
    {
     "id": 41547,
@@ -188,6 +188,17 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137642799595974896",
+   "url": "https://x.com/NASASpaceflight/status/2137642799595974896",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Just popped into my head, but I remember a Shuttle CT worker calling it \"Kate Bush Mode\"  \n\n(Running Up That Hill).",
+   "createdAt": "2026-12-28T20:12:13.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-28",
@@ -3062,7 +3073,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137640709469683744",
+  "all": "2137642799595974896",
   "Blobifie": "2137568191895523747",
   "elonmusk": "2137586762100748749"
  },
