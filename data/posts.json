@@ -26042,6 +26042,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137613397374177293",
+   "url": "https://x.com/FAANews/status/2137613397374177293",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "The FAA has extended a Notice to Airmen for U.S. airlines in the Havana Flight Information Region (MUFH) until 9 a.m. EST tomorrow morning. \n\nTravelers: Please check your flight status with your airline and for airport updates visit https://t.co/3jOGxjGaZN https://t.co/7OqglHxf1m",
+   "createdAt": "2026-12-28T18:15:23.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HapT3PKW4AA0NHe.jpg",
+     "width": 1600,
+     "height": 900,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
