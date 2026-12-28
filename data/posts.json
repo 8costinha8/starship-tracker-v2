@@ -25842,6 +25842,44 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137527894272270477",
+   "url": "https://x.com/NASASpaceflight/status/2137527894272270477",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SLS Short Stack Rollout: Crew Access Arm (CAA) retracting. Even with no Orion, this is the procedure after leaving the VAB.\n\nhttps://t.co/FBbVhYMQyi https://t.co/TPNwcppy7Q",
+   "createdAt": "2026-12-28T12:35:37.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137527812114300928/img/XISOu3HEevJt8BMO.jpg",
+     "width": 1160,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137527812114300928/vid/avc1/1160x656/P4NQ4CnTx2ye6QU7.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137528202407166005",
+   "url": "https://x.com/NASASpaceflight/status/2137528202407166005",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "And complete. https://t.co/eBJWW5MMuO",
+   "createdAt": "2026-12-28T12:36:51.000Z",
+   "inReplyToUserId": "21292523",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137528171360583680/img/fpRTr01ogKqtwyuG.jpg",
+     "width": 1160,
+     "height": 656,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137528171360583680/vid/avc1/1160x656/sKlKN02KylHsU9zB.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
