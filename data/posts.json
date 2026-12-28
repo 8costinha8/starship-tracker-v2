@@ -26090,6 +26090,24 @@
    "inReplyToUserId": "21292523",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137654862779437275",
+   "url": "https://x.com/RGVaerialphotos/status/2137654862779437275",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "I flew over Starbase yesterday afternoon during our public Starbase Weekly live show.\n\nAt 5:30 PM Central, we are hosting a members only Show and Tell covering all of the flight's images. \n\nJoin at https://t.co/kS68bPUz94 https://t.co/LISYDb1b8q",
+   "createdAt": "2026-12-28T21:00:09.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hap5VyzbAAAhQ16.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
