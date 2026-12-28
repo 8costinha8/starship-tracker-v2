@@ -26060,6 +26060,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137640709469683744",
+   "url": "https://x.com/NASASpaceflight/status/2137640709469683744",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "This is where the Crawler-Transporter (CT-2 in this case) shows off a bit. It can roll up the launch pad ramp while keeping Mobile Launcher 1 (ML-1) and the SLS completely level.\n\nIts hydraulic Jacking, Equalization, and Leveling (JEL) system adjusts each corner independently, keeping the rocket perfectly level during the climb.\n\nhttps://t.co/XbahSEYqaQ",
+   "createdAt": "2026-12-28T20:03:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137639951936184320/img/kTBoSzS6puc81MjY.jpg",
+     "width": 1160,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137639951936184320/vid/avc1/1160x652/imavS1_s1AM_p_Jf.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
