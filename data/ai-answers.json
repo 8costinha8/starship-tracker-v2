@@ -32310,6 +32310,41 @@
    "v": 1,
    "at": "2026-12-28T06:05:18.938Z",
    "drafts": []
+  },
+  "2137450981256298704": {
+   "v": 1,
+   "at": "2026-12-28T07:35:14.776Z",
+   "drafts": [
+    {
+     "post": "2137450981256298704",
+     "photoOfThis": true,
+     "vehicle": "B25",
+     "vehicleKind": "booster",
+     "type": "cryo",
+     "status": "planned",
+     "place": "masseys",
+     "from": null,
+     "at": "2026-12-28T07:30:00.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

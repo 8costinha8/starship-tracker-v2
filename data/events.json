@@ -9756,6 +9756,61 @@
    "photoLock": false,
    "createdAt": "2026-12-27T20:35:27.133Z",
    "updatedAt": "2026-12-27T20:35:27.133Z"
+  },
+  {
+   "id": "ev_9n6wr1",
+   "vehicle": "B25",
+   "vehicleKind": "booster",
+   "type": "cryo",
+   "status": "planned",
+   "place": "masseys",
+   "at": "2026-12-28T07:30:00.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2137450981256298704",
+     "postedAt": "2026-12-28T07:30:00.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2137450981256298704",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HakggM9aAAAWRnx.jpg",
+       "width": 4096,
+       "height": 2731,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "planned"
+    }
+   ],
+   "photo": {
+    "url": "https://pbs.twimg.com/media/HakggM9aAAAWRnx.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-28T07:30:00.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2137450981256298704",
+    "width": 4096,
+    "height": 2731
+   },
+   "photoLock": false,
+   "createdAt": "2026-12-28T07:35:14.776Z",
+   "updatedAt": "2026-12-28T07:35:14.776Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-28T07:30:00.000Z",
+     "post": "https://x.com/RGVaerialphotos/status/2137450981256298704",
+     "status": "planned",
+     "at": "2026-12-28T07:30:00.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
