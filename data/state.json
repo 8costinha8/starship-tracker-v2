@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-28T05:20:17.590Z",
+ "lastRunAt": "2026-12-28T05:35:18.138Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137416649456394356",
+ "sinceId": "2137419604066758763",
  "health": {
-  "lastRun": "2026-12-28T05:20:17.590Z",
-  "lastRunMs": 3794,
-  "lastSuccess": "2026-12-28T05:20:17.590Z",
+  "lastRun": "2026-12-28T05:35:18.138Z",
+  "lastRunMs": 1299,
+  "lastSuccess": "2026-12-28T05:35:18.138Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-28T05:20:17.590Z",
+  "fetchedAt": "2026-12-28T05:35:18.138Z",
   "launches": [
    {
     "flight": 17,
@@ -232,6 +232,18 @@
    "text": "@mattbarrows Really looking forward towards the league press release next week fining the guy for kicking the ball into the stands after the TD, that was not called during the game.\n\n@mattbarrows: Penalties:\n\n49ers: 8-66\nChiefs: 2-15",
    "createdAt": "2026-12-27T23:39:19.000Z",
    "inReplyToUserId": "35246396",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2137419604066758763",
+   "url": "https://x.com/efraser77/status/2137419604066758763",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@pythonproptech It's my job to remind you ;)\n\n@pythonproptech: Anyone else just forget this was happening? https://t.co/pmiF75CsgL",
+   "createdAt": "2026-12-28T05:25:19.000Z",
+   "inReplyToUserId": "2075372770846765056",
    "media": [],
    "quoted": null,
    "replyContext": true
@@ -3109,7 +3121,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137416649456394356",
+  "all": "2137419604066758763",
   "Blobifie": "2137298959651717314",
   "elonmusk": "2136618129723654397"
  },
