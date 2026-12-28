@@ -25646,6 +25646,25 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2137416649456394356",
+   "url": "https://x.com/efraser77/status/2137416649456394356",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "The VAB door has opened at Kennedy Space Center, in advance of the SLS \"Short Stack\" rollout to LC-39B that's expected to start in a few hours.\n\n@NASASpaceflight will be live! https://t.co/EhoCZKXEW5 https://t.co/oZ1dr1t58l",
+   "createdAt": "2026-12-28T05:13:35.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137416197222391808/img/BIPQtfpUEX8A-ObN.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137416197222391808/vid/avc1/1280x720/i7GuaqcUJQuWzU45.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
