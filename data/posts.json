@@ -25677,6 +25677,27 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137422306431635917",
+   "url": "https://x.com/Blobifie/status/2137422306431635917",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "VAB Highbay 3's door has opened ahead of SLS's roll out to LC-39B later today!! https://t.co/k7ETvT17zj https://t.co/uPrlYWvAv1\n\n@Blobifie: Crawler Transporter 2 has been moved inside the VAB and is positioned underneath the Artemis III SLS ahead of its roll out on the 28th!! https://t.co/xumMSiEYvB https://t.co/dX71vq1ODG",
+   "createdAt": "2026-12-28T05:36:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HammCbjaUAApSPu.jpg",
+     "width": 1349,
+     "height": 759,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2137044692382703857"
+   }
   }
  ]
 }
