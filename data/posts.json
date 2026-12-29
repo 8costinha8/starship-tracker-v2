@@ -26293,6 +26293,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137798079197897110",
+   "url": "https://x.com/Blobifie/status/2137798079197897110",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "2 different SLS stacks have been to LC-39B this year, SpaceX has recovered 3 ships and a booster, theres a super heavy booster in florida getting ready for launch, EUS is cancelled and centaur V is flying on SLS in 2028 with SLS hardware for artemis 6 being built... https://t.co/f5EnCJUn9W",
+   "createdAt": "2026-12-29T06:29:15.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137796922606043138/img/1fS5FMa7X-pzh-dO.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137796922606043138/vid/avc1/1280x720/rHfqm9KqkWJ6vHHD.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
