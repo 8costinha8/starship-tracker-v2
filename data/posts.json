@@ -26685,6 +26685,17 @@
     "handle": "NASA",
     "url": "https://x.com/NASA/status/2137967256059720054"
    }
+  },
+  {
+   "id": "2138043077851804072",
+   "url": "https://x.com/NASASpaceflight/status/2138043077851804072",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "SpaceX wants to take Starlink's playbook to the Moon. Up to 605 satellites would connect crews on the surface and aboard Starship, with optical links carrying traffic back to Earth.\n\nhttps://t.co/aSGbC93x8B",
+   "createdAt": "2026-12-29T22:42:47.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ]
 }
