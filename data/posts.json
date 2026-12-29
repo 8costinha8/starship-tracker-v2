@@ -26583,6 +26583,31 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137942443504906310",
+   "url": "https://x.com/NASASpaceflight/status/2137942443504906310",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "@SpaceX @Starlink Kubrick's prophecy! 😅 https://t.co/QkhgHonwws\n\n@SpaceX: Humanity is ready to establish a permanent presence on the Moon, and we’re developing Lunarlink to connect with future explorers and self-growing cities.\n\nBuilding on the technologies used by @Starlink to connect millions of people on Earth, Lunarlink will provide the communications backbone between the Earth and the Moon and enable high-speed connectivity anywhere on the lunar surface and in cislunar space.",
+   "createdAt": "2026-12-29T16:02:54.000Z",
+   "inReplyToUserId": "34743251",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hat-0pfW0AACtd2.jpg",
+     "width": 4096,
+     "height": 2304,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Hat-1NhWEAElTnd.jpg",
+     "width": 2048,
+     "height": 928,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
