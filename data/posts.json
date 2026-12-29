@@ -26671,6 +26671,20 @@
     "handle": "Flight2Starship",
     "url": "https://x.com/Flight2Starship/status/2135415599274868841"
    }
+  },
+  {
+   "id": "2137976955534262567",
+   "url": "https://x.com/NASASpaceflight/status/2137976955534262567",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Great work during the tripleheader holiday EVA work! https://t.co/o9riArKjhe\n\n@NASA: We're so back 🧊\n \nCooling loop B is up and running! Now, the astronauts will clean up and make their way back to the Quest airlock. https://t.co/1W7Iwkv83I",
+   "createdAt": "2026-12-29T18:20:02.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASA",
+    "url": "https://x.com/NASA/status/2137967256059720054"
+   }
   }
  ]
 }
