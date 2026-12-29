@@ -1334,6 +1334,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-29T14:15:14.416Z"
+  },
+  {
+   "eventId": "ev_1b26u59",
+   "news": "scrapped|S40||",
+   "type": "scrapped",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "Ship 40",
+   "body": "Scrapped",
+   "said": "Ship 40 has been scrapped",
+   "link": "#/road//S40",
+   "at": "2026-12-29T17:15:18.339Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }

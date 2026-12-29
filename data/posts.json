@@ -26620,6 +26620,36 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137959022133137899",
+   "url": "https://x.com/NASASpaceflight/status/2137959022133137899",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Rocket action over the holidays.\n\nBy Haygen Warren (@haygenwarren)\n\nhttps://t.co/aBPf7VBb75",
+   "createdAt": "2026-12-29T17:08:46.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2137959529581347041",
+   "url": "https://x.com/efraser77/status/2137959529581347041",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Well this is a heck of a thing to wake up to...Ship 40's aft has come out of the Gigabay. Not the most dignified ending for our beloved Starboat. Oh well, gotta make room for the future.\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/BytxHmS8rU",
+   "createdAt": "2026-12-29T17:10:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137959113015615488/img/qQ3bH3RyPMNw7yUb.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137959113015615488/vid/avc1/1280x720/XTpe0rDkWozg_qew.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
