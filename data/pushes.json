@@ -1348,8 +1348,9 @@
    "said": "Ship 40 has been scrapped",
    "link": "#/road//S40",
    "at": "2026-12-29T17:15:18.339Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-29T17:15:18.339Z"
   }
  ]
 }
