@@ -9873,7 +9873,7 @@
    "vehicleKind": "ship",
    "type": "scrapped",
    "status": "done",
-   "place": null,
+   "place": "gigabay",
    "at": "2026-12-29T17:10:47.000Z",
    "atPrecision": "by",
    "flight": null,
@@ -9900,12 +9900,79 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2137966522656342493",
+     "postedAt": "2026-12-29T17:38:35.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135415599274868841",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HauVNjsXYAEMrbt.jpg",
+       "width": 2048,
+       "height": 1081,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-29T17:15:18.339Z",
-   "updatedAt": "2026-12-29T17:15:18.339Z"
+   "updatedAt": "2026-12-29T17:45:17.164Z"
+  },
+  {
+   "id": "ev_vj15ku",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "road_closure",
+   "status": "happening",
+   "place": null,
+   "at": "2026-12-29T17:38:35.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "statusFrom": "post"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "Flight2Starship",
+     "url": "https://x.com/Flight2Starship/status/2137966522656342493",
+     "postedAt": "2026-12-29T17:38:35.000Z",
+     "credit": "Flight2Starship",
+     "creditUrl": "https://x.com/Flight2Starship/status/2135415599274868841",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HauVNjsXYAEMrbt.jpg",
+       "width": 2048,
+       "height": 1081,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-29T17:45:17.164Z",
+   "updatedAt": "2026-12-29T17:45:17.164Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-29T17:38:35.000Z",
+     "post": "https://x.com/Flight2Starship/status/2137966522656342493",
+     "status": "happening",
+     "at": "2026-12-29T17:38:35.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }

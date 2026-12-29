@@ -32759,6 +32759,70 @@
      "phase": null
     }
    ]
+  },
+  "2137966522656342493": {
+   "v": 1,
+   "at": "2026-12-29T17:45:17.164Z",
+   "drafts": [
+    {
+     "post": "2137966522656342493",
+     "photoOfThis": true,
+     "vehicle": "S40",
+     "vehicleKind": "ship",
+     "type": "scrapped",
+     "status": "done",
+     "place": "gigabay",
+     "from": null,
+     "at": "2026-12-29T17:38:35.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    },
+    {
+     "post": "2137966522656342493",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-29T17:38:35.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "landing",
+     "forVehicle": "S43",
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
