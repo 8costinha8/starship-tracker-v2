@@ -26312,6 +26312,83 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137805238392574407",
+   "url": "https://x.com/efraser77/status/2137805238392574407",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "SLS is at LC-39B after rolling out today...and it's also on the side of the VAB thanks to an evening laser show.\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/ORheOp3m2C",
+   "createdAt": "2026-12-29T06:57:41.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137804846346772480/img/GpfhUz9gl0171oiN.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137804846346772480/vid/avc1/1280x720/p0Gm0edDsoTzm4e_.mp4?tag=14"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137805655365022117",
+   "url": "https://x.com/Blobifie/status/2137805655365022117",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The Core Stage and SRB's for Artemis III's SLS rolled out to LC-39B earlier today, marking the 3rd time SLS has left the VAB and the 2nd SLS stack to arrive at LC-39B this year!!\n\nThe Crawler transporter has been moved away ahead of SLS's WDR early next month! https://t.co/UWGlxrJeta https://t.co/gZzjpGyJqW\n\n@Blobifie: SLS has arrived at LC-39B marking the first time 2 different SLS stacks have been at LC-39B within the same year!! https://t.co/JbWnLM0Zjl https://t.co/GhJnnIEzrr",
+   "createdAt": "2026-12-29T06:59:21.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2137804933772738560/img/rkLg7GHQLNN9W_OL.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2137804933772738560/vid/avc1/1280x720/-8Lv0rRY6T2bkoOw.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2137686046599225698"
+   }
+  },
+  {
+   "id": "2137805828988264614",
+   "url": "https://x.com/RGVaerialphotos/status/2137805828988264614",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Pad 1 is looking good. Its flame buckets could roll out here in the next few days. https://t.co/OD6bOOdhnF",
+   "createdAt": "2026-12-29T07:00:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hap6pGfa0AAOSjr.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137807076818821457",
+   "url": "https://x.com/RGVaerialphotos/status/2137807076818821457",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "And a nice view of Pad 2. Looks good to support the next flight. https://t.co/uhjgrVC5JC",
+   "createdAt": "2026-12-29T07:05:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hap60XBagAAoueC.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
