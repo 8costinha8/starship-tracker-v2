@@ -26197,6 +26197,24 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137707674431078557",
+   "url": "https://x.com/RGVaerialphotos/status/2137707674431078557",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "The launch site. https://t.co/QssAL6MJZr",
+   "createdAt": "2026-12-29T00:30:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hap5841acAAZJeU.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
