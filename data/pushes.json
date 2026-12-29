@@ -1317,6 +1317,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-26T22:50:32.712Z"
+  },
+  {
+   "eventId": "ev_17f88rr",
+   "news": null,
+   "type": "road_closure",
+   "flight": null,
+   "status": "planned",
+   "rev": 0,
+   "level": "normal",
+   "title": "Starbase",
+   "body": "Road closure tomorrow for a rollout",
+   "said": "Road closure tomorrow for a rollout",
+   "link": "#/updates",
+   "at": "2026-12-29T14:15:14.416Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }

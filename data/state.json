@@ -1,11 +1,11 @@
 {
- "lastRunAt": "2026-12-29T13:15:14.890Z",
+ "lastRunAt": "2026-12-29T14:00:20.292Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137898372321415630",
+ "sinceId": "2137915082939990347",
  "health": {
   "lastRun": "2026-12-29T13:15:14.890Z",
   "lastRunMs": 4920,
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-29T13:00:26.733Z",
+  "fetchedAt": "2026-12-29T14:15:14.416Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-29T12:45:16.688Z",
+  "fetchedAt": "2026-12-29T14:00:20.292Z",
   "articles": [
    {
     "id": 41547,
@@ -165,7 +165,26 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2137914907710365787",
+   "url": "https://x.com/VickiCocks15/status/2137914907710365787",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "SpaceX has a birthday present for me? Stick it on the pile with the others, I'll open it after breakfast! Definitely won't peek at it at 23:59...that'd be cheating! ;) https://t.co/sWxG8aRgeM",
+   "createdAt": "2026-12-29T14:13:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hatl5cVXsAA8044.png",
+     "width": 523,
+     "height": 206,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  }
+ ],
  "droppedCheckDay": "2026-12-29",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3038,7 +3057,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137881343912476701",
+  "all": "2137915082939990347",
   "Blobifie": "2137898372321415630",
   "elonmusk": "2137586762100748749"
  },

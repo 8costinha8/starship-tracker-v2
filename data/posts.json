@@ -26433,6 +26433,71 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137913050954920161",
+   "url": "https://x.com/StarbaseInfos/status/2137913050954920161",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nProduction to Pad\n🕒 Dec 29, 11:59 PM → Dec 30, 4:00 AM CT\n🌐 Dec 30, 05:59 → 10:00 UTC\n⏳ Starts in 15h\nLikely vehicle transport between the build site and the launch site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/Cta5kyr0bb",
+   "createdAt": "2026-12-29T14:06:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HatklzfWMAA76i6.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137913570427887736",
+   "url": "https://x.com/LabPadre/status/2137913570427887736",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🐢 New road delay — Texas State Highway 4\n\nTuesday, December 29th 2026 23:59 → 30th 04:00 CST — Production to Pad\n\nhttps://t.co/EdhpP2tCps https://t.co/2RmzUJzWQI",
+   "createdAt": "2026-12-29T14:08:10.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HatlD_0W0AAUJ0K.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137914907710365787",
+   "url": "https://x.com/VickiCocks15/status/2137914907710365787",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "SpaceX has a birthday present for me? Stick it on the pile with the others, I'll open it after breakfast! Definitely won't peek at it at 23:59...that'd be cheating! ;) https://t.co/sWxG8aRgeM",
+   "createdAt": "2026-12-29T14:13:29.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hatl5cVXsAA8044.png",
+     "width": 523,
+     "height": 206,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2137915082939990347",
+   "url": "https://x.com/FAANews/status/2137915082939990347",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "The FAA issued an updated Notice to Airmen for U.S. airlines for the Havana Flight Information Region (MUFH) until 2PM EST today. \n\nReminder to travelers: Please check your flight status with your airline and for airport updates visit https://t.co/9HQhAFJBaW",
+   "createdAt": "2026-12-29T14:14:10.000Z",
+   "inReplyToUserId": "160946337",
+   "media": [],
+   "quoted": null
   }
  ]
 }
