@@ -26245,6 +26245,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137752970435645536",
+   "url": "https://x.com/RGVaerialphotos/status/2137752970435645536",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "Massey's and its expansion.\n\nWatch live at https://t.co/dKkcMf32In https://t.co/GGv6a8mSyx",
+   "createdAt": "2026-12-29T03:30:00.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hap6OUfagAAS8Qu.jpg",
+     "width": 4096,
+     "height": 2731,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
