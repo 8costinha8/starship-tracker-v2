@@ -26559,6 +26559,30 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137941292189372851",
+   "url": "https://x.com/SpaceX/status/2137941292189372851",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Humanity is ready to establish a permanent presence on the Moon, and we’re developing Lunarlink to connect with future explorers and self-growing cities.\n\nBuilding on the technologies used by @Starlink to connect millions of people on Earth, Lunarlink will provide the communications backbone between the Earth and the Moon and enable high-speed connectivity anywhere on the lunar surface and in cislunar space.",
+   "createdAt": "2026-12-29T15:58:19.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Hat-Mx0XoAAQER1.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Hat-OZaWUAAYprc.jpg",
+     "width": 4096,
+     "height": 2304,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
