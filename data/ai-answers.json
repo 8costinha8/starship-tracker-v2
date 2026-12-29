@@ -32544,6 +32544,41 @@
    "v": 1,
    "at": "2026-12-29T04:10:15.800Z",
    "drafts": []
+  },
+  "2137775620205531180": {
+   "v": 1,
+   "at": "2026-12-29T05:10:12.762Z",
+   "drafts": [
+    {
+     "post": "2137775620205531180",
+     "photoOfThis": true,
+     "vehicle": "B22",
+     "vehicleKind": "booster",
+     "type": "unknown",
+     "status": "done",
+     "place": "gulf",
+     "from": null,
+     "at": "2026-12-29T05:00:00.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

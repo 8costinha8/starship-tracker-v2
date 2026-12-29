@@ -111,6 +111,14 @@
    "vehicle": null,
    "status": "done",
    "reason": "unknown type (review as newType)"
+  },
+  {
+   "at": "2026-12-29T05:10:12.762Z",
+   "post": "https://x.com/RGVaerialphotos/status/2137775620205531180",
+   "type": "unknown",
+   "vehicle": "B22",
+   "status": "done",
+   "reason": "unknown type (review as newType)"
   }
  ],
  "unnamed": [
