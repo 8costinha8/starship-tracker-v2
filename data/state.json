@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-29T14:15:14.416Z",
+ "lastRunAt": "2026-12-29T14:30:13.775Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2137915082939990347",
+ "sinceId": "2137916626238640365",
  "health": {
-  "lastRun": "2026-12-29T14:15:14.416Z",
-  "lastRunMs": 17930,
-  "lastSuccess": "2026-12-29T14:15:14.416Z",
+  "lastRun": "2026-12-29T14:30:13.775Z",
+  "lastRunMs": 6321,
+  "lastSuccess": "2026-12-29T14:30:13.775Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -183,6 +183,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2137916018198749453",
+   "url": "https://x.com/VickiCocks15/status/2137916018198749453",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Good news! https://t.co/W5PkmBPkxY\n\n@AndrewParsonson: Scotland’s Spaceport 1 has moved closer to securing a long-term operator, with the local authority announcing that it has selected a preferred bidder.\nhttps://t.co/tx0vFjjZZC",
+   "createdAt": "2026-12-29T14:17:53.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "AndrewParsonson",
+    "url": "https://x.com/AndrewParsonson/status/2137866940878348613"
+   }
   }
  ],
  "droppedCheckDay": "2026-12-29",
@@ -3057,7 +3071,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2137915082939990347",
+  "all": "2137916626238640365",
   "Blobifie": "2137898372321415630",
   "elonmusk": "2137586762100748749"
  },
