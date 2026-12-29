@@ -26547,6 +26547,18 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2137927590468071681",
+   "url": "https://x.com/elonmusk/status/2137927590468071681",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@cb_doge The cities on the Moon will need communications and positioning (GPS)\n\n@cb_doge: BREAKING: SpaceX seeks FCC approval to bring high-speed connectivity to the Moon with 605 Lunarlink satellites.\n\nIn a December 28 filing, SpaceX revealed plans for Lunarlink, designed to become the communications backbone of the Moon.\n\nHere’s what SpaceX is planning:\n\n• 288 satellites orbiting the Moon to provide lunar surface connectivity.\n\n• 317 satellites to keep Starship crews and other spacecraft connected between Earth and the Moon.\n\n• Laser links to Starlink to carry most network traffic back to Earth.\n\n• Near-real-time satellite imagery of the lunar surface.\n\n• Positioning, navigation and timing services for lunar missions.\n\n• Dedicated high-resolution imaging satellites operating below 300 km above the Moon.\n\nSpaceX says a university team could one day connect and navigate a lunar rover as easily as setting up Starlink on a truck here on Earth.\n\nSpaceX is laying the groundwork for a permanent human presence on the Moon.",
+   "createdAt": "2026-12-29T15:03:52.000Z",
+   "inReplyToUserId": "1389913567671975937",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
