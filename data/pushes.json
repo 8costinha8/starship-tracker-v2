@@ -1331,8 +1331,9 @@
    "said": "Road closure tomorrow for a rollout",
    "link": "#/updates",
    "at": "2026-12-29T14:15:14.416Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-29T14:15:14.416Z"
   }
  ]
 }
