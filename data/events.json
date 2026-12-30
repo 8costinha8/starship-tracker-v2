@@ -10302,6 +10302,47 @@
    "photoLock": false,
    "createdAt": "2026-12-30T05:45:18.447Z",
    "updatedAt": "2026-12-30T08:15:15.574Z"
+  },
+  {
+   "id": "ev_1r294az",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "pad_work",
+   "status": "happening",
+   "place": "lc39a",
+   "at": "2026-12-30T00:36:16.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "task": "other",
+    "what": "shifting pipes and trench panels"
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138071637098697028",
+     "postedAt": "2026-12-30T00:36:16.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138071637098697028",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138071419510566912/img/m2xBpR4F3V-gQ1Zj.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138071419510566912/vid/avc1/1280x720/fXGfevXo0DZWTBn2.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-30T08:30:18.072Z",
+   "updatedAt": "2026-12-30T08:30:18.072Z"
   }
  ]
 }

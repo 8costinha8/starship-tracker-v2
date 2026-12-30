@@ -33318,6 +33318,41 @@
      "phase": null
     }
    ]
+  },
+  "2138071637098697028": {
+   "v": 1,
+   "at": "2026-12-30T08:30:18.072Z",
+   "drafts": [
+    {
+     "post": "2138071637098697028",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "happening",
+     "place": "lc39a",
+     "from": null,
+     "at": "2026-12-30T00:36:16.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "other",
+     "what": "shifting pipes and trench panels",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
