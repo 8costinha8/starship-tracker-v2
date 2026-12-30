@@ -33608,6 +33608,41 @@
    "v": 1,
    "at": "2026-12-30T22:00:12.862Z",
    "drafts": []
+  },
+  "2138401731260174678": {
+   "v": 1,
+   "at": "2026-12-30T22:30:12.518Z",
+   "drafts": [
+    {
+     "post": "2138401731260174678",
+     "photoOfThis": true,
+     "vehicle": "B25",
+     "vehicleKind": "booster",
+     "type": "cryo",
+     "status": "happening",
+     "place": null,
+     "from": null,
+     "at": "2026-12-30T22:27:56.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
