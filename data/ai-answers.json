@@ -33563,6 +33563,46 @@
    "v": 1,
    "at": "2026-12-30T19:30:15.665Z",
    "drafts": []
+  },
+  "2138375875251126472": {
+   "v": 1,
+   "at": "2026-12-30T21:00:18.126Z",
+   "drafts": [
+    {
+     "post": "2138375875251126472",
+     "photoOfThis": true,
+     "vehicle": "B22",
+     "vehicleKind": "booster",
+     "type": "lost_on_ground",
+     "status": "done",
+     "place": "gulf",
+     "from": null,
+     "at": "2026-12-30T20:45:12.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": "lost",
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2138376633048305968": {
+   "v": 1,
+   "at": "2026-12-30T21:00:18.126Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

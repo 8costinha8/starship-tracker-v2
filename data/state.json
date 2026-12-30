@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-30T20:45:15.087Z",
+ "lastRunAt": "2026-12-30T21:00:18.126Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2138355565831049395",
+ "sinceId": "2138377984411394055",
  "health": {
-  "lastRun": "2026-12-30T20:45:15.087Z",
-  "lastRunMs": 647,
-  "lastSuccess": "2026-12-30T20:45:15.087Z",
+  "lastRun": "2026-12-30T21:00:18.126Z",
+  "lastRunMs": 20483,
+  "lastSuccess": "2026-12-30T21:00:18.126Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-30T20:30:17.132Z",
+  "fetchedAt": "2026-12-30T21:00:18.126Z",
   "launches": [
    {
     "flight": 17,
@@ -37,7 +37,7 @@
     "vehicles": {
      "booster": "B24",
      "ship": "S44",
-     "at": "2026-12-29T21:00:17.062Z"
+     "at": "2026-12-30T21:00:18.126Z"
     }
    }
   ],
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-30T20:30:17.132Z",
+  "fetchedAt": "2026-12-30T21:00:18.126Z",
   "articles": [
    {
     "id": 41547,
@@ -177,6 +177,17 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2138377984411394055",
+   "url": "https://x.com/VickiCocks15/status/2138377984411394055",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "A quick, but meaninful \"Thank you\" from me...to you, yes...YOU...for all the birthday messages I've had today, as comments on other posts, in my X DMs and on Discord. Sincerely, they mean a lot! I appreciate the lot of y'all. Thank you so much! xx",
+   "createdAt": "2026-12-30T20:53:35.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-30",
@@ -3051,7 +3062,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2138355565831049395",
+  "all": "2138377984411394055",
   "Blobifie": "2138130578079961559",
   "elonmusk": "2138183686206173687"
  },
