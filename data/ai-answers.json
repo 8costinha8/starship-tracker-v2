@@ -32983,6 +32983,41 @@
    "v": 1,
    "at": "2026-12-30T01:30:15.680Z",
    "drafts": []
+  },
+  "2138091317943288296": {
+   "v": 1,
+   "at": "2026-12-30T02:00:16.857Z",
+   "drafts": [
+    {
+     "post": "2138091317943288296",
+     "photoOfThis": true,
+     "vehicle": "S40",
+     "vehicleKind": "ship",
+     "type": "scrapped",
+     "status": "done",
+     "place": "rocket_garden",
+     "from": "gigabay",
+     "at": "2026-12-30T01:54:28.000Z",
+     "atPrecision": "day",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

@@ -26835,6 +26835,28 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138091317943288296",
+   "url": "https://x.com/Blobifie/status/2138091317943288296",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "3,803 hours (158 days) after ship 40 made history as the first rocket 2nd stage to reenter and land fully intact, SpaceX has officially begun scrapping the vehicle with its aft section leaving the Gigabay earlier today and moving to the rocket garden. https://t.co/3zCTDgwPZ1 https://t.co/cXeBvKUl8r\n\n@Blobifie: Both of Ship 40's aft flaps were removed last night along with the hinges that attached them to S40 and were driven away. https://t.co/L2lPMnYeeS https://t.co/0dkEstgNoz",
+   "createdAt": "2026-12-30T01:54:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138091098543357952/img/5wmJCKiKjjE3iujH.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138091098543357952/vid/avc1/1280x720/qtTWkSANkf5k7Nqa.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2133501943339438377"
+   }
   }
  ]
 }
