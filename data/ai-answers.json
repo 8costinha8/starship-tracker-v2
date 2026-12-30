@@ -33033,6 +33033,76 @@
    "v": 1,
    "at": "2026-12-30T04:45:15.678Z",
    "drafts": []
+  },
+  "2138147742753206732": {
+   "v": 1,
+   "at": "2026-12-30T05:45:18.447Z",
+   "drafts": [
+    {
+     "post": "2138147742753206732",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "planned",
+     "place": "pad_1",
+     "from": null,
+     "at": "2026-12-30T05:38:41.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "other",
+     "what": "flame buckets move to pad",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2138148763839746267": {
+   "v": 1,
+   "at": "2026-12-30T05:45:18.447Z",
+   "drafts": [
+    {
+     "post": "2138148763839746267",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "planned",
+     "place": "pad_1",
+     "from": null,
+     "at": "2026-12-30T05:42:44.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "other",
+     "what": "flame buckets move to pad",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"
