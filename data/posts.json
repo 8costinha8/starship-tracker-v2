@@ -27360,6 +27360,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138414605839835504",
+   "url": "https://x.com/NASASpaceflight/status/2138414605839835504",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Booster 25 is undergoing proof testing at SpaceX Massey's. It's hard to say which flight this one is for, given that SpaceX has a returned booster (Booster 23) in the upcoming mix. What a terrible problem to have! 😅\n\nhttps://t.co/HSumkyMfYU https://t.co/tiLNYt3R8m",
+   "createdAt": "2026-12-30T23:19:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138414345574903808/img/PdNPiMUocyhWjZ8W.jpg",
+     "width": 1168,
+     "height": 652,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138414345574903808/vid/avc1/1168x652/Hc_zCs5PqJhfTp5i.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
