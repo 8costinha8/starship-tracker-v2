@@ -27057,6 +27057,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138197156804849753",
+   "url": "https://x.com/CSI_Starbase/status/2138197156804849753",
+   "handle": "CSI_Starbase",
+   "authorId": "108167190",
+   "text": "Pad 1 Upgrades at Starbase are progressing quickly!\n\nThe  dual Flame Deflector ramps have been transported to the Launch Complex for installation!\n\n🎥: @LabPadre https://t.co/RXK2xoMpZJ",
+   "createdAt": "2026-12-30T08:55:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138196222448218112/img/Z6NFSL-T70mHLwBJ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138196222448218112/vid/avc1/1280x720/XrvAEn9u4ReSEIpx.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

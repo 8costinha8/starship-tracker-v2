@@ -10288,6 +10288,25 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "CSI_Starbase",
+     "url": "https://x.com/CSI_Starbase/status/2138197156804849753",
+     "postedAt": "2026-12-30T08:55:02.000Z",
+     "credit": "CSI_Starbase",
+     "creditUrl": "https://x.com/CSI_Starbase/status/2138197156804849753",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138196222448218112/img/Z6NFSL-T70mHLwBJ.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138196222448218112/vid/avc1/1280x720/XrvAEn9u4ReSEIpx.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -10301,7 +10320,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-30T05:45:18.447Z",
-   "updatedAt": "2026-12-30T08:15:15.574Z"
+   "updatedAt": "2026-12-30T09:00:13.967Z"
   },
   {
    "id": "ev_1r294az",
