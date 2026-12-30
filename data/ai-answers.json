@@ -33208,6 +33208,41 @@
      "phase": null
     }
    ]
+  },
+  "2138180231349608501": {
+   "v": 1,
+   "at": "2026-12-30T08:00:13.778Z",
+   "drafts": [
+    {
+     "post": "2138180231349608501",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "happening",
+     "place": "pad_1",
+     "from": null,
+     "at": "2026-12-30T07:47:47.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "other",
+     "what": "flame buckets arriving",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

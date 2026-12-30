@@ -10232,6 +10232,24 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2138180231349608501",
+     "postedAt": "2026-12-30T07:47:47.000Z",
+     "credit": "TrackingTheSB",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2138180231349608501",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/media/HaxXZU4b0AAPD7j.jpg",
+       "width": 1201,
+       "height": 602,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -10245,7 +10263,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-30T05:45:18.447Z",
-   "updatedAt": "2026-12-30T06:45:13.219Z"
+   "updatedAt": "2026-12-30T08:00:13.778Z"
   }
  ]
 }
