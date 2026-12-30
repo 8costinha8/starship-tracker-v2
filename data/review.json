@@ -127,6 +127,14 @@
    "vehicle": null,
    "status": "happening",
    "reason": "unknown type (review as newType)"
+  },
+  {
+   "at": "2026-12-30T17:45:15.445Z",
+   "post": "https://x.com/NASASpaceflight/status/2138327104211079527",
+   "type": "unknown",
+   "vehicle": "B22",
+   "status": "done",
+   "reason": "unknown type (review as newType)"
   }
  ],
  "unnamed": [
