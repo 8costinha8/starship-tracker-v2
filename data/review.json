@@ -680,6 +680,56 @@
      "height": 1119
     }
    ]
+  },
+  {
+   "eventId": "ev_erna61",
+   "candidates": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138333216948006912/img/2S2lpGsMDEMhlicO.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-30T17:56:50.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2138333503527997830",
+     "width": 1920,
+     "height": 1080
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf8jdcacAEfPoB.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-26T22:39:24.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2136442852297335291",
+     "width": 1989,
+     "height": 1119
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf8mXYasAAOkt9.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-26T22:39:24.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2136442852297335291",
+     "width": 1989,
+     "height": 1119
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf8xqmagAA1nn7.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-26T22:39:24.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2136442852297335291",
+     "width": 1989,
+     "height": 1119
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Haf9QmbbUAAo6mQ.jpg",
+     "rank": 4,
+     "postedAt": "2026-12-26T22:39:24.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2136442852297335291",
+     "width": 1989,
+     "height": 1119
+    }
+   ]
   }
  ],
  "filterSuggestions": [
