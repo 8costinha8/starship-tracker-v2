@@ -27008,6 +27008,55 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138183686206173687",
+   "url": "https://x.com/elonmusk/status/2138183686206173687",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Yeah, I obviously work with hundreds of PhDs every week. And, if the Internet hadn’t come along when it did, I might have completed grad studies at Stanford. Not that I think an institution giving you a piece of paper is what matters, but rather discovering something of use to the world certainly does. \n\nSpaceX and Tesla do an incredible amount of research. \n\nIf you added up all the research done in every aerospace academic lab on Earth, it would be less relevant to the future than the research SpaceX does. Starship now being the first ever fully recovered orbital rocket is the culmination of that work. \n\nWhat I do object to is any system that establishes a lords and peasants class structure, such as dividing companies into researchers and engineers. You should work on whatever the limiting factor is, which is sometimes a diverging exploration of novel ideas problem and sometimes (mostly) a converging make it actually work problem.\n\n@sigaev: @ylecun @elonmusk @Big_Picture_89 I was an employee of Elon's with a PhD and no longer am so can speak freely. I felt/feel good about Elon's opinion about research.",
+   "createdAt": "2026-12-30T08:01:30.000Z",
+   "inReplyToUserId": "15192442",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  },
+  {
+   "id": "2138184336230781015",
+   "url": "https://x.com/StarbaseInfos/status/2138184336230781015",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "✅ LIFTED EARLY · Starbase road delay\nProduction to Pad\nWas: Dec 29, 11:59 PM → Dec 30, 4:00 AM CT\nRemoved from the city's list 1h 55 before the scheduled end.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/smgccCaBBN",
+   "createdAt": "2026-12-30T08:04:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HaxbUsLXQAA60Iv.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2138186556494225804",
+   "url": "https://x.com/efraser77/status/2138186556494225804",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Lest we forget, work on the Pad 1 OLM continues at Starbase. Tonight the flame buckets for the Pad 1 diverter rolled out to the launch site.\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/tgrpCRcHTb",
+   "createdAt": "2026-12-30T08:12:55.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138186177027207168/img/0x_YgixR23P8WeBZ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138186177027207168/vid/avc1/1280x720/RkUBKpmtjVKpAMTG.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
