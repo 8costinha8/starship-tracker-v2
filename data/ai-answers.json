@@ -33138,6 +33138,76 @@
      "phase": null
     }
    ]
+  },
+  "2138161685940641969": {
+   "v": 1,
+   "at": "2026-12-30T06:45:13.219Z",
+   "drafts": [
+    {
+     "post": "2138161685940641969",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "road_closure",
+     "status": "happening",
+     "place": "highway_4",
+     "from": null,
+     "at": "2026-12-30T05:59:00.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": "to_pad",
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2138161705884742055": {
+   "v": 1,
+   "at": "2026-12-30T06:45:13.219Z",
+   "drafts": [
+    {
+     "post": "2138161705884742055",
+     "photoOfThis": false,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "happening",
+     "place": "pad_1",
+     "from": null,
+     "at": "2026-12-30T06:34:10.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "other",
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

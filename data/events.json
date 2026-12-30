@@ -9817,9 +9817,9 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "road_closure",
-   "status": "done",
+   "status": "happening",
    "place": "highway_4",
-   "at": "2026-12-30T06:08:05.000Z",
+   "at": "2026-12-30T05:59:00.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
@@ -9861,12 +9861,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "StarbaseInfos",
+     "url": "https://x.com/StarbaseInfos/status/2138161685940641969",
+     "postedAt": "2026-12-30T06:34:05.000Z",
+     "credit": "StarbaseInfos",
+     "creditUrl": "https://x.com/StarbaseInfos/status/2138161685940641969",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-29T14:15:14.416Z",
-   "updatedAt": "2026-12-30T06:15:16.679Z",
+   "updatedAt": "2026-12-30T06:45:13.219Z",
    "versions": [
     {
      "changedAt": "2026-12-29T14:06:06.000Z",
@@ -9881,6 +9892,14 @@
      "post": "https://x.com/StarbaseInfos/status/2138155143900053580",
      "status": "done",
      "at": "2026-12-30T06:08:05.000Z",
+     "windowStart": "2026-12-30T05:59:00.000Z",
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-30T06:34:05.000Z",
+     "post": "https://x.com/StarbaseInfos/status/2138161685940641969",
+     "status": "happening",
+     "at": "2026-12-30T05:59:00.000Z",
      "windowStart": "2026-12-30T05:59:00.000Z",
      "windowEnd": null
     }
@@ -10156,10 +10175,10 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "pad_work",
-   "status": "planned",
+   "status": "happening",
    "place": "pad_1",
-   "at": "2026-12-30T05:38:41.000Z",
-   "atPrecision": "by",
+   "at": "2026-12-30T06:34:10.000Z",
+   "atPrecision": "minute",
    "flight": null,
    "detail": {
     "task": "other",
@@ -10202,6 +10221,17 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "planned"
+    },
+    {
+     "handle": "TrackingTheSB",
+     "url": "https://x.com/TrackingTheSB/status/2138161705884742055",
+     "postedAt": "2026-12-30T06:34:10.000Z",
+     "credit": "NASASpaceflight",
+     "creditUrl": "https://x.com/TrackingTheSB/status/2138161705884742055",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
    "photo": {
@@ -10215,7 +10245,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-30T05:45:18.447Z",
-   "updatedAt": "2026-12-30T05:45:18.447Z"
+   "updatedAt": "2026-12-30T06:45:13.219Z"
   }
  ]
 }
