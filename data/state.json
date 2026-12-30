@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-30T18:00:14.175Z",
+ "lastRunAt": "2026-12-30T18:45:16.046Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2138333503527997830",
+ "sinceId": "2138343739752137051",
  "health": {
-  "lastRun": "2026-12-30T18:00:14.175Z",
-  "lastRunMs": 9619,
-  "lastSuccess": "2026-12-30T18:00:14.175Z",
+  "lastRun": "2026-12-30T18:45:16.046Z",
+  "lastRunMs": 3465,
+  "lastSuccess": "2026-12-30T18:45:16.046Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-30T17:45:15.445Z",
+  "fetchedAt": "2026-12-30T18:30:17.598Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-30T17:45:15.445Z",
+  "fetchedAt": "2026-12-30T18:30:17.598Z",
   "articles": [
    {
     "id": 41547,
@@ -165,7 +165,20 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2138343739752137051",
+   "url": "https://x.com/efraser77/status/2138343739752137051",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "@TheAstroN8 @colleenadastra @NASASpaceflight COPVs look to be in pretty good shape tho :D\n\n@TheAstroN8: @efraser77 @colleenadastra @NASASpaceflight https://t.co/p0GhTxtQYi",
+   "createdAt": "2026-12-30T18:37:30.000Z",
+   "inReplyToUserId": "786650911967883266",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  }
+ ],
  "droppedCheckDay": "2026-12-30",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3038,7 +3051,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2138333503527997830",
+  "all": "2138343739752137051",
   "Blobifie": "2138130578079961559",
   "elonmusk": "2138183686206173687"
  },
