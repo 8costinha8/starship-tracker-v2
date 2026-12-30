@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-30T00:00:15.328Z",
+ "lastRunAt": "2026-12-30T00:45:35.850Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2138061014746997185",
+ "sinceId": "2138073877658194396",
  "health": {
-  "lastRun": "2026-12-30T00:00:15.328Z",
-  "lastRunMs": 9555,
-  "lastSuccess": "2026-12-30T00:00:15.328Z",
+  "lastRun": "2026-12-30T00:45:35.850Z",
+  "lastRunMs": 19940,
+  "lastSuccess": "2026-12-30T00:45:35.850Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-29T23:45:36.968Z",
+  "fetchedAt": "2026-12-30T00:45:35.850Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-30T00:00:15.328Z",
+  "fetchedAt": "2026-12-30T00:30:19.408Z",
   "articles": [
    {
     "id": 41547,
@@ -232,6 +232,25 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2138071637098697028",
+   "url": "https://x.com/VickiCocks15/status/2138071637098697028",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "At the LC, Larry the LR11000 has been busy shifting pipes and trench panels around.\n@LabPadre https://t.co/kQJvemnp34",
+   "createdAt": "2026-12-30T00:36:16.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138071419510566912/img/m2xBpR4F3V-gQ1Zj.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138071419510566912/vid/avc1/1280x720/fXGfevXo0DZWTBn2.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2026-12-29",
@@ -3106,7 +3125,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2138048015286026361",
+  "all": "2138073877658194396",
   "Blobifie": "2137898372321415630",
   "elonmusk": "2138061014746997185"
  },

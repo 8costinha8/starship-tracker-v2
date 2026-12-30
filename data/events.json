@@ -9973,6 +9973,124 @@
      "windowEnd": null
     }
    ]
+  },
+  {
+   "id": "ev_1clvji5",
+   "vehicle": "S40",
+   "vehicleKind": "ship",
+   "type": "scrapped",
+   "status": "happening",
+   "place": "gigabay",
+   "at": "2026-12-30T00:34:34.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138071211481718925",
+     "postedAt": "2026-12-30T00:34:34.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138071211481718925",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138070657610981376/img/gpoN3wFMCNCIvCkg.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138070657610981376/vid/avc1/1280x720/7GzWYuWi8ZSygumf.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "happening"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-30T00:45:35.850Z",
+   "updatedAt": "2026-12-30T00:45:35.850Z"
+  },
+  {
+   "id": "ev_lyzdfy",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "done",
+   "place": "mega_bay_1",
+   "at": "2026-12-30T00:35:14.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "notable": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138071376393072742",
+     "postedAt": "2026-12-30T00:35:14.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138071376393072742",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138071259388772353/img/h15eTd__9aqcIsxb.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138071259388772353/vid/avc1/1280x720/NYerYlzfYfES3f8I.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-30T00:45:35.850Z",
+   "updatedAt": "2026-12-30T00:45:35.850Z"
+  },
+  {
+   "id": "ev_1hnahfo",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "test_article",
+   "status": "done",
+   "place": "masseys",
+   "at": "2026-12-30T00:45:10.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {
+    "notable": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138073877658194396",
+     "postedAt": "2026-12-30T00:45:10.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138073877658194396",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138073420533202944/img/3rZQMh8X0ngVIqoA.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138073420533202944/vid/avc1/1280x720/RrRYtsd_FkhUmTCP.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-30T00:45:35.850Z",
+   "updatedAt": "2026-12-30T00:45:35.850Z"
   }
  ]
 }
