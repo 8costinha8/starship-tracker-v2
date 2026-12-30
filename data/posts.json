@@ -26881,6 +26881,25 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2138130578079961559",
+   "url": "https://x.com/Blobifie/status/2138130578079961559",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@shadliv_ Im doing this to the mf who told the team to start scrapping S40 if i ever get to starbase https://t.co/eXweyp1Y9j\n\n@shadliv_: @Blobifie kill 7 billion people",
+   "createdAt": "2026-12-30T04:30:29.000Z",
+   "inReplyToUserId": "1955926460914655232",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HawqWrEbMAAyxib.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }
