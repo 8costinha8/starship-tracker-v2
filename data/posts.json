@@ -26708,6 +26708,20 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2138061014746997185",
+   "url": "https://x.com/elonmusk/status/2138061014746997185",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "Important to have Internet &amp; GPS for the Moon civilization! https://t.co/pCAtfAlShO\n\n@RossDynamicsLab: SpaceX has asked the FCC to license hundreds of satellites around the Moon and in high Earth orbit. It's called Lunarlink.\n\nI rebuilt the orbits from the filing to see what's being proposed. One surprise: the 48 \"cyclers\" aren't true cyclers.\n\nDetails and sources below. https://t.co/MLDWoFHeY8",
+   "createdAt": "2026-12-29T23:54:03.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "RossDynamicsLab",
+    "url": "https://x.com/RossDynamicsLab/status/2137981221972160686"
+   }
   }
  ]
 }
