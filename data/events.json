@@ -10381,6 +10381,46 @@
    "photoLock": false,
    "createdAt": "2026-12-30T08:30:18.072Z",
    "updatedAt": "2026-12-30T08:30:18.072Z"
+  },
+  {
+   "id": "ev_1u1w8vg",
+   "vehicle": "S43.1",
+   "vehicleKind": "ship",
+   "type": "test_article",
+   "status": "done",
+   "place": "masseys",
+   "at": "2026-12-30T16:41:47.000Z",
+   "atPrecision": "by",
+   "flight": null,
+   "detail": {
+    "notable": false
+   },
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138314619693269060",
+     "postedAt": "2026-12-30T16:41:47.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138314619693269060",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138314522892849152/img/M9YwUNiEmz1-5xLv.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138314522892849152/vid/avc1/1280x720/MdWwO13psuAHe8W8.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-30T16:45:13.905Z",
+   "updatedAt": "2026-12-30T16:45:13.905Z"
   }
  ]
 }

@@ -33443,6 +33443,41 @@
    "v": 1,
    "at": "2026-12-30T16:00:15.055Z",
    "drafts": []
+  },
+  "2138314619693269060": {
+   "v": 1,
+   "at": "2026-12-30T16:45:13.905Z",
+   "drafts": [
+    {
+     "post": "2138314619693269060",
+     "photoOfThis": true,
+     "vehicle": "S43.1",
+     "vehicleKind": null,
+     "type": "test_article",
+     "status": "done",
+     "place": "masseys",
+     "from": null,
+     "at": "2026-12-30T16:41:47.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": false,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": false,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

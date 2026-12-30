@@ -27165,6 +27165,25 @@
     "handle": "NASA",
     "url": "https://x.com/NASA/status/2138297002676863173"
    }
+  },
+  {
+   "id": "2138314619693269060",
+   "url": "https://x.com/VickiCocks15/status/2138314619693269060",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "The remains of S43.1 have now been removed from the Supercrusher at Massey's.\n@LabPadre https://t.co/qcPSE9MMsE",
+   "createdAt": "2026-12-30T16:41:47.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138314522892849152/img/M9YwUNiEmz1-5xLv.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138314522892849152/vid/avc1/1280x720/MdWwO13psuAHe8W8.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
