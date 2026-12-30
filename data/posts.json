@@ -27151,6 +27151,20 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138303408251752524",
+   "url": "https://x.com/NASASpaceflight/status/2138303408251752524",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "I was feeling a bit sluggish today.\n\nNot now! https://t.co/xD0igqv6Bc\n\n@NASA: This year was big for exploration and discovery, and we’re keeping that momentum.\n\nFrom Artemis III, which will test two commercial lunar landers, to science missions on and off our planet, see what we have planned for 2027 and beyond. https://t.co/pqMcDT3ZSi",
+   "createdAt": "2026-12-30T15:57:14.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "NASA",
+    "url": "https://x.com/NASA/status/2138297002676863173"
+   }
   }
  ]
 }
