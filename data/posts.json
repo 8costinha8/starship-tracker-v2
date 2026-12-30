@@ -27076,6 +27076,44 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138221608762253764",
+   "url": "https://x.com/LabPadre/status/2138221608762253764",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "The flame bucket for the Pad-1 deluge system has been delivered to the launch complex. https://t.co/pHCcwsmmKk",
+   "createdAt": "2026-12-30T10:32:12.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138221359616364544/img/fbq7a6AOsUFtGK3K.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138221359616364544/vid/avc1/1280x720/h-tdpToHuUmnIMZR.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2138222501347938386",
+   "url": "https://x.com/VickiCocks15/status/2138222501347938386",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "Happy Birthday to me,\nA Flame Bucket I see,\nNow that's a nice present,\nHeading to the LC\n@LabPadre https://t.co/ueiBVsnRre",
+   "createdAt": "2026-12-30T10:35:45.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138221775779422208/img/YtF3S2A3qTCXRHEc.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138221775779422208/vid/avc1/1280x720/RFfwfTl6F-y7NVk2.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

@@ -10194,13 +10194,13 @@
    "vehicle": null,
    "vehicleKind": null,
    "type": "pad_work",
-   "status": "happening",
+   "status": "done",
    "place": "pad_1",
-   "at": "2026-12-30T06:34:10.000Z",
+   "at": "2026-12-30T10:32:12.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {
-    "task": "other",
+    "task": "deluge_test",
     "what": "flame buckets move to pad"
    },
    "certainty": "reported",
@@ -10307,6 +10307,25 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2138221608762253764",
+     "postedAt": "2026-12-30T10:32:12.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2138221608762253764",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138221359616364544/img/fbq7a6AOsUFtGK3K.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138221359616364544/vid/avc1/1280x720/h-tdpToHuUmnIMZR.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
     }
    ],
    "photo": {
@@ -10320,7 +10339,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-30T05:45:18.447Z",
-   "updatedAt": "2026-12-30T09:00:13.967Z"
+   "updatedAt": "2026-12-30T10:45:16.547Z"
   },
   {
    "id": "ev_1r294az",

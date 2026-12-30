@@ -33388,6 +33388,46 @@
      "phase": null
     }
    ]
+  },
+  "2138221608762253764": {
+   "v": 1,
+   "at": "2026-12-30T10:45:16.547Z",
+   "drafts": [
+    {
+     "post": "2138221608762253764",
+     "photoOfThis": true,
+     "vehicle": null,
+     "vehicleKind": null,
+     "type": "pad_work",
+     "status": "done",
+     "place": "pad_1",
+     "from": null,
+     "at": "2026-12-30T10:32:12.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": "deluge_test",
+     "what": "flame bucket delivered",
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2138222501347938386": {
+   "v": 1,
+   "at": "2026-12-30T10:45:16.547Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"
