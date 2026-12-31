@@ -10121,9 +10121,9 @@
    "vehicle": "S40",
    "vehicleKind": "ship",
    "type": "scrapped",
-   "status": "happening",
+   "status": "done",
    "place": "gigabay",
-   "at": "2026-12-30T00:34:34.000Z",
+   "at": "2026-12-30T00:00:00.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {},
@@ -10147,12 +10147,23 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138586981416456658",
+     "postedAt": "2026-12-31T10:44:04.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138586981416456658",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-30T00:45:35.850Z",
-   "updatedAt": "2026-12-30T00:45:35.850Z"
+   "updatedAt": "2026-12-31T10:45:13.228Z"
   },
   {
    "id": "ev_lyzdfy",
@@ -10547,9 +10558,9 @@
    "vehicle": "B25",
    "vehicleKind": "booster",
    "type": "cryo",
-   "status": "happening",
+   "status": "done",
    "place": "masseys",
-   "at": "2026-12-30T22:27:56.000Z",
+   "at": "2026-12-30T00:00:00.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {},
@@ -10610,6 +10621,25 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "VickiCocks15",
+     "url": "https://x.com/VickiCocks15/status/2138585985252491507",
+     "postedAt": "2026-12-31T10:40:06.000Z",
+     "credit": "VickiCocks15",
+     "creditUrl": "https://x.com/VickiCocks15/status/2138585985252491507",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138585719522164736/img/dBvPsPApZmeUjQRM.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138585719522164736/vid/avc1/1280x720/rtX2gSK8b8TgMsMg.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -10623,13 +10653,21 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-30T22:30:12.518Z",
-   "updatedAt": "2026-12-31T01:30:12.797Z",
+   "updatedAt": "2026-12-31T10:45:13.228Z",
    "versions": [
     {
      "changedAt": "2026-12-30T22:27:56.000Z",
      "post": "https://x.com/LabPadre/status/2138401731260174678",
      "status": "happening",
      "at": "2026-12-30T22:27:56.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    },
+    {
+     "changedAt": "2026-12-31T10:40:06.000Z",
+     "post": "https://x.com/VickiCocks15/status/2138585985252491507",
+     "status": "done",
+     "at": "2026-12-30T00:00:00.000Z",
      "windowStart": null,
      "windowEnd": null
     }
