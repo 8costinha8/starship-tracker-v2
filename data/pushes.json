@@ -1368,6 +1368,20 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-31T02:45:13.274Z"
+  },
+  {
+   "eventId": null,
+   "status": "done",
+   "rev": 0,
+   "type": "recap",
+   "level": "normal",
+   "title": "☀️ Overnight at Starbase",
+   "body": "FAA mishap investigation closed",
+   "link": "#/updates",
+   "at": "2026-12-31T08:45:11.264Z",
+   "sent": true,
+   "sentAt": "2026-12-31T08:45:11.264Z",
+   "note": "sent to admin"
   }
  ]
 }
