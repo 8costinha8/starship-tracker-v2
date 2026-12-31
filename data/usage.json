@@ -54039,6 +54039,50 @@
    "pushesSent": 0,
    "ok": true,
    "ms": 9651
+  },
+  {
+   "at": "2026-12-31T21:00:12.002Z",
+   "mode": "run",
+   "xCalls": 3,
+   "xPosts": 0,
+   "xRepostReads": 0,
+   "aiCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "reasoningTokens": 0,
+   "ll2Calls": 1,
+   "newsCalls": 0,
+   "posts": 0,
+   "passed": 0,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "pushesSent": 0,
+   "ok": true,
+   "ms": 1517
+  },
+  {
+   "at": "2026-12-31T21:15:12.097Z",
+   "mode": "run",
+   "xCalls": 3,
+   "xPosts": 0,
+   "xRepostReads": 0,
+   "aiCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "reasoningTokens": 0,
+   "ll2Calls": 2,
+   "newsCalls": 1,
+   "posts": 0,
+   "passed": 0,
+   "drafts": 0,
+   "merged": 0,
+   "rejected": 0,
+   "pushesRecorded": 0,
+   "pushesSent": 0,
+   "ok": true,
+   "ms": 1551
   }
  ],
  "days": {
@@ -54247,16 +54291,16 @@
    "newsCalls": 38
   },
   "2026-12-31": {
-   "runs": 84,
-   "xCalls": 252,
+   "runs": 86,
+   "xCalls": 258,
    "xPosts": 20,
    "xRepostReads": 0,
    "aiCalls": 16,
    "inputTokens": 44781,
    "outputTokens": 10133,
    "reasoningTokens": 7805,
-   "ll2Calls": 54,
-   "newsCalls": 32
+   "ll2Calls": 57,
+   "newsCalls": 33
   }
  },
  "_about": "One row per real checker run (skipped ticks make no calls and are not listed). days = UK-day totals.",
