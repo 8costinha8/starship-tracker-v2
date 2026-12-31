@@ -10507,12 +10507,39 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "happening"
+    },
+    {
+     "handle": "RGVaerialphotos",
+     "url": "https://x.com/RGVaerialphotos/status/2138444792761835727",
+     "postedAt": "2026-12-31T01:19:03.000Z",
+     "credit": "RGVaerialphotos",
+     "creditUrl": "https://x.com/RGVaerialphotos/status/2138444792761835727",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138443862456872960/img/3xdONRs4-OfsHVTY.jpg",
+       "width": 3840,
+       "height": 2160,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138443862456872960/vid/avc1/1280x720/0aBpBgDk0uqBHnyd.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 2,
+     "status": "happening"
     }
    ],
-   "photo": null,
+   "photo": {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2138443862456872960/img/3xdONRs4-OfsHVTY.jpg",
+    "rank": 2,
+    "postedAt": "2026-12-31T01:19:03.000Z",
+    "credit": "RGVaerialphotos",
+    "creditUrl": "https://x.com/RGVaerialphotos/status/2138444792761835727",
+    "width": 3840,
+    "height": 2160
+   },
    "photoLock": false,
    "createdAt": "2026-12-30T22:30:12.518Z",
-   "updatedAt": "2026-12-31T00:45:16.318Z",
+   "updatedAt": "2026-12-31T01:30:12.797Z",
    "versions": [
     {
      "changedAt": "2026-12-30T22:27:56.000Z",
