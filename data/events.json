@@ -10640,6 +10640,24 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "efraser77",
+     "url": "https://x.com/efraser77/status/2138699673649271174",
+     "postedAt": "2026-12-31T18:11:51.000Z",
+     "credit": "efraser77",
+     "creditUrl": "https://x.com/efraser77/status/2138699673649271174",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138699164372615168/img/TBB56LNu29bbudjD.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138699164372615168/vid/avc1/1280x720/gEIlzn1mVpZpLyRE.mp4?tag=14"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": {
@@ -10653,7 +10671,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-30T22:30:12.518Z",
-   "updatedAt": "2026-12-31T10:45:13.228Z",
+   "updatedAt": "2026-12-31T18:15:11.549Z",
    "versions": [
     {
      "changedAt": "2026-12-30T22:27:56.000Z",

@@ -34057,6 +34057,41 @@
      "phase": null
     }
    ]
+  },
+  "2138699673649271174": {
+   "v": 1,
+   "at": "2026-12-31T18:15:11.549Z",
+   "drafts": [
+    {
+     "post": "2138699673649271174",
+     "photoOfThis": true,
+     "vehicle": "B25",
+     "vehicleKind": "booster",
+     "type": "cryo",
+     "status": "done",
+     "place": null,
+     "from": null,
+     "at": "2026-12-31T18:11:51.000Z",
+     "atPrecision": "by",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
   }
  },
  "seededFrom": "2026-12-14T20:4"

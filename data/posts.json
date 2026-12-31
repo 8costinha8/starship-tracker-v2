@@ -27654,6 +27654,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138699673649271174",
+   "url": "https://x.com/efraser77/status/2138699673649271174",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Full-length timelapse from a couple angles of Booster 25's cryo testing last night. The frost levels rose and fell multiple times during the extended test.\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/gOZWMSQ7SZ",
+   "createdAt": "2026-12-31T18:11:51.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138699164372615168/img/TBB56LNu29bbudjD.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138699164372615168/vid/avc1/1280x720/gEIlzn1mVpZpLyRE.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
