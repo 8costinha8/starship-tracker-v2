@@ -143,6 +143,14 @@
    "vehicle": "B25",
    "status": "happening",
    "reason": "unknown type (review as newType)"
+  },
+  {
+   "at": "2026-12-31T16:30:09.773Z",
+   "post": "https://x.com/VickiCocks15/status/2138673460398485864",
+   "type": "unknown",
+   "vehicle": "S47",
+   "status": "done",
+   "reason": "unknown type (review as newType)"
   }
  ],
  "unnamed": [
