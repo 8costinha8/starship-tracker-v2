@@ -27736,6 +27736,54 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138757863585546620",
+   "url": "https://x.com/SpaceX/status/2138757863585546620",
+   "handle": "SpaceX",
+   "authorId": "34743251",
+   "text": "Congratulations to the entire SpaceX team on 136 Falcon missions and five Starship flights in 2026!\n\nThis year, across 133 Falcon 9 and three Falcon Heavy missions, Falcon delivered thousands of payloads to orbit including @Starlink satellites providing connectivity around the world and Starshield for critical national security missions, Dragon flew eight astronauts to the @Space_Station and delivered science and research on two resupply missions for @NASA, and a Falcon 9 first stage became the first to launch and land 37 times.\n\nStarship made tremendous strides, starting with the debut of Starship and Super Heavy V3 powered by Raptor 3. Every flight built on the last, bringing the first Starship mission to orbit, the first Starlink V3 deployments, and the first Starship catch. On our final flight of the year, the tower caught both Super Heavy and Starship, the first full recovery of an orbital launch system and a fundamental breakthrough needed to make life multiplanetary and open humanity’s pathway to the stars.\n\nAt @spacexai, our supercomputer facilities became some of the world’s most advanced SI training clusters, Grok shipped multiple major model updates with Grok 5 now competitive at the frontier, and Starmind received FCC approval to take SI compute to orbit",
+   "createdAt": "2026-12-31T22:03:05.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Ha5jmSvXsAEAclf.jpg",
+     "width": 840,
+     "height": 1200,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha5jmvxWkAAZL97.jpg",
+     "width": 2000,
+     "height": 3000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha5jpO7WgAAlL90.jpg",
+     "width": 3000,
+     "height": 2000,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha5jqleX0AARnTh.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha5jrLAWwAA4at7.jpg",
+     "width": 4096,
+     "height": 2304,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha5jrcCXIAAD0ae.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
