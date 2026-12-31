@@ -27712,6 +27712,30 @@
    "inReplyToUserId": "3363111953",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2138736458408108463",
+   "url": "https://x.com/LabPadre/status/2138736458408108463",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "The new year long TFR's have been posted. https://t.co/1HARaae3ME",
+   "createdAt": "2026-12-31T20:38:02.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Ha5ReaVW4AATIaR.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha5Rea1W4AEcDJk.jpg",
+     "width": 1024,
+     "height": 576,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }

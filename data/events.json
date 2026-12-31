@@ -10720,6 +10720,46 @@
    "photoLock": false,
    "createdAt": "2026-12-30T23:15:34.585Z",
    "updatedAt": "2026-12-30T23:15:34.585Z"
+  },
+  {
+   "id": "ev_qa0jtu",
+   "vehicle": null,
+   "vehicleKind": null,
+   "type": "airspace_notice",
+   "status": "done",
+   "place": null,
+   "at": "2026-12-31T20:38:02.000Z",
+   "atPrecision": "minute",
+   "flight": null,
+   "detail": {},
+   "certainty": "reported",
+   "sources": [
+    {
+     "handle": "LabPadre",
+     "url": "https://x.com/LabPadre/status/2138736458408108463",
+     "postedAt": "2026-12-31T20:38:02.000Z",
+     "credit": "LabPadre",
+     "creditUrl": "https://x.com/LabPadre/status/2138736458408108463",
+     "media": [],
+     "factTier": "reported",
+     "photoRank": 3,
+     "status": "done"
+    }
+   ],
+   "photo": null,
+   "photoLock": false,
+   "createdAt": "2026-12-31T20:45:10.662Z",
+   "updatedAt": "2026-12-31T20:45:10.662Z",
+   "versions": [
+    {
+     "changedAt": "2026-12-31T20:38:02.000Z",
+     "post": "https://x.com/LabPadre/status/2138736458408108463",
+     "status": "done",
+     "at": "2026-12-31T20:38:02.000Z",
+     "windowStart": null,
+     "windowEnd": null
+    }
+   ]
   }
  ]
 }
