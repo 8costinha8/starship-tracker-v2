@@ -1365,8 +1365,9 @@
    "said": "FAA mishap investigation closed",
    "link": "#/road//B22",
    "at": "2026-12-31T02:45:13.274Z",
-   "sent": false,
-   "note": "recorded"
+   "sent": true,
+   "note": "sent to admin",
+   "sentAt": "2026-12-31T02:45:13.274Z"
   }
  ]
 }
