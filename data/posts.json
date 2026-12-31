@@ -27436,6 +27436,59 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138463268222160972",
+   "url": "https://x.com/Blobifie/status/2138463268222160972",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "After spending 47 days at the bottom of the ocean, Booster 22's aft section and part of the base of its LOX tank has been recovered from the gulf!!\n\nThis is now the largest single peice of a booster ever recovered from the water https://t.co/MBSjyiaUZW https://t.co/39yeN08FvD\n\n@Blobifie: SpaceX is just now pulling Booster 22's gridfin bracket structure along with whatevers left of the forward section out of the ocean!\n\nThis is the first time we've been able to see this structure in its entirety! https://t.co/rb2MCPIhA6 https://t.co/4WQlHikrJn",
+   "createdAt": "2026-12-31T02:32:28.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138462790641946624/img/wWKPQazAZg5uTwpz.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138462790641946624/vid/avc1/1280x720/Mf9QNfxvKHBTVJ4X.mp4"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha1YmCSboAAXruM.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha1YsILbAAAbZnO.jpg",
+     "width": 1342,
+     "height": 755,
+     "type": "photo"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2136955065332318394"
+   }
+  },
+  {
+   "id": "2138464362423865768",
+   "url": "https://x.com/Blobifie/status/2138464362423865768",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "@bocachicacrane \"raptor 4 leaks\" https://t.co/20LJiTgHTB\n\n@bocachicacrane: @Blobifie Raptor 4 leak",
+   "createdAt": "2026-12-31T02:36:49.000Z",
+   "inReplyToUserId": "1377630917821349898",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Ha1Z9_oasAAchKu.jpg",
+     "width": 680,
+     "height": 448,
+     "type": "photo"
+    }
+   ],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

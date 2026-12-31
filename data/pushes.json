@@ -1351,6 +1351,22 @@
    "sent": true,
    "note": "sent to admin",
    "sentAt": "2026-12-29T17:15:18.339Z"
+  },
+  {
+   "eventId": "ev_1eckvec",
+   "news": "mishap_investigation|B22||",
+   "type": "mishap_investigation",
+   "flight": null,
+   "status": "done",
+   "rev": 0,
+   "level": "big",
+   "title": "Starbase",
+   "body": "FAA mishap investigation closed",
+   "said": "FAA mishap investigation closed",
+   "link": "#/road//B22",
+   "at": "2026-12-31T02:45:13.274Z",
+   "sent": false,
+   "note": "recorded"
   }
  ]
 }

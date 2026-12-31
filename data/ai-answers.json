@@ -33788,6 +33788,46 @@
      "phase": null
     }
    ]
+  },
+  "2138463268222160972": {
+   "v": 1,
+   "at": "2026-12-31T02:45:13.274Z",
+   "drafts": [
+    {
+     "post": "2138463268222160972",
+     "photoOfThis": true,
+     "vehicle": "B22",
+     "vehicleKind": "booster",
+     "type": "mishap_investigation",
+     "status": "done",
+     "place": "gulf",
+     "from": null,
+     "at": "2026-12-31T02:32:28.000Z",
+     "atPrecision": "minute",
+     "flight": null,
+     "engines": null,
+     "allEngines": null,
+     "fullDuration": null,
+     "result": null,
+     "forStep": null,
+     "forVehicle": null,
+     "reason": null,
+     "task": null,
+     "what": null,
+     "notable": null,
+     "net": null,
+     "official": null,
+     "state": null,
+     "recap": null,
+     "vessel": null,
+     "phase": null
+    }
+   ]
+  },
+  "2138464362423865768": {
+   "v": 1,
+   "at": "2026-12-31T02:45:13.274Z",
+   "drafts": []
   }
  },
  "seededFrom": "2026-12-14T20:4"

@@ -9512,9 +9512,9 @@
    "vehicle": "B22",
    "vehicleKind": "booster",
    "type": "mishap_investigation",
-   "status": "happening",
+   "status": "done",
    "place": "gulf",
-   "at": "2026-12-25T12:44:03.000Z",
+   "at": "2026-12-31T02:32:28.000Z",
    "atPrecision": "minute",
    "flight": null,
    "detail": {},
@@ -9596,6 +9596,37 @@
      "factTier": "reported",
      "photoRank": 2,
      "status": "happening"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2138463268222160972",
+     "postedAt": "2026-12-31T02:32:28.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2136955065332318394",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138462790641946624/img/wWKPQazAZg5uTwpz.jpg",
+       "width": 1280,
+       "height": 720,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138462790641946624/vid/avc1/1280x720/Mf9QNfxvKHBTVJ4X.mp4"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/Ha1YmCSboAAXruM.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "photo"
+      },
+      {
+       "url": "https://pbs.twimg.com/media/Ha1YsILbAAAbZnO.jpg",
+       "width": 1342,
+       "height": 755,
+       "type": "photo"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4,
+     "status": "done"
     }
    ],
    "photo": {
@@ -9609,7 +9640,7 @@
    },
    "photoLock": false,
    "createdAt": "2026-12-25T12:56:49.629Z",
-   "updatedAt": "2026-12-26T22:50:32.712Z"
+   "updatedAt": "2026-12-31T02:45:13.274Z"
   },
   {
    "id": "ev_erna61",
