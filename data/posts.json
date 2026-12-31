@@ -27489,6 +27489,40 @@
    ],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2138483294182547918",
+   "url": "https://x.com/Blobifie/status/2138483294182547918",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "3,820 hours (159 days) after Ship 40's splashdown in the indian ocean, Both its A3:4 and A2:3 sections have been cut off inside the gigabay. https://t.co/aW1XdLiT1K https://t.co/8KGhzaWGcM\n\n@Blobifie: 3,803 hours (158 days) after ship 40 made history as the first rocket 2nd stage to reenter and land fully intact, SpaceX has officially begun scrapping the vehicle with its aft section leaving the Gigabay earlier today and moving to the rocket garden. https://t.co/3zCTDgwPZ1 https://t.co/cXeBvKUl8r",
+   "createdAt": "2026-12-31T03:52:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138483016737669120/img/VrVqXEv1rL70baim.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138483016737669120/vid/avc1/1280x720/p5rxeij0HeQOfi7S.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "Blobifie",
+    "url": "https://x.com/Blobifie/status/2138091317943288296"
+   }
+  },
+  {
+   "id": "2138485316973375496",
+   "url": "https://x.com/elonmusk/status/2138485316973375496",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@ArthurMacwaters SpaceX will build a civilization on the Moon\n\n@ArthurMacwaters: New York Times: “US Is Losing Race to Return to Moon, Critics Say, Pointing at SpaceX” \n\nSpaceX: https://t.co/s7pcbcUhi4 https://t.co/yyqJjDlrQX",
+   "createdAt": "2026-12-31T04:00:05.000Z",
+   "inReplyToUserId": "1317327383628705793",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ]
 }

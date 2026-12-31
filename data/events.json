@@ -3218,12 +3218,30 @@
      ],
      "factTier": "reported",
      "photoRank": 4
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2138483294182547918",
+     "postedAt": "2026-12-31T03:52:03.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2138091317943288296",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138483016737669120/img/VrVqXEv1rL70baim.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138483016737669120/vid/avc1/1280x720/p5rxeij0HeQOfi7S.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-16T07:45:09.792Z",
-   "updatedAt": "2026-12-16T07:45:09.792Z",
+   "updatedAt": "2026-12-31T04:00:16.695Z",
    "versions": [
     {
      "changedAt": "2026-12-16T07:37:56.000Z",
@@ -10249,12 +10267,30 @@
      "factTier": "reported",
      "photoRank": 4,
      "status": "done"
+    },
+    {
+     "handle": "Blobifie",
+     "url": "https://x.com/Blobifie/status/2138483294182547918",
+     "postedAt": "2026-12-31T03:52:03.000Z",
+     "credit": "Blobifie",
+     "creditUrl": "https://x.com/Blobifie/status/2138091317943288296",
+     "media": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2138483016737669120/img/VrVqXEv1rL70baim.jpg",
+       "width": 1920,
+       "height": 1080,
+       "type": "video",
+       "video": "https://video.twimg.com/amplify_video/2138483016737669120/vid/avc1/1280x720/p5rxeij0HeQOfi7S.mp4"
+      }
+     ],
+     "factTier": "reported",
+     "photoRank": 4
     }
    ],
    "photo": null,
    "photoLock": false,
    "createdAt": "2026-12-30T02:00:16.857Z",
-   "updatedAt": "2026-12-30T02:00:16.857Z"
+   "updatedAt": "2026-12-31T04:00:16.695Z"
   },
   {
    "id": "ev_1iuzm6j",
