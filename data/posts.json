@@ -27379,6 +27379,25 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2138432783563514250",
+   "url": "https://x.com/efraser77/status/2138432783563514250",
+   "handle": "efraser77",
+   "authorId": "16477736",
+   "text": "Booster 25 is frosty at Massey's! We'd been waiting for this since it's been out there for several days now.\n\n🎥: https://t.co/U5mmqMAp4x | @NASASpaceflight https://t.co/fiEASFHmec",
+   "createdAt": "2026-12-31T00:31:20.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138432528113680384/img/Scoh2sT2UZv7Pkwq.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138432528113680384/vid/avc1/1280x720/DJpuOnSkV4uF15e-.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
