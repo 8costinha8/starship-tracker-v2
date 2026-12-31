@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2026-12-31T22:15:09.427Z",
+ "lastRunAt": "2026-12-31T22:45:11.813Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2138757863585546620",
+ "sinceId": "2138767736343835003",
  "health": {
-  "lastRun": "2026-12-31T22:15:09.427Z",
-  "lastRunMs": 5084,
-  "lastSuccess": "2026-12-31T22:15:09.427Z",
+  "lastRun": "2026-12-31T22:45:11.813Z",
+  "lastRunMs": 1230,
+  "lastSuccess": "2026-12-31T22:45:11.813Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2026-12-31T22:00:14.559Z",
+  "fetchedAt": "2026-12-31T22:45:11.813Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2026-12-31T22:00:14.559Z",
+  "fetchedAt": "2026-12-31T22:45:11.813Z",
   "articles": [
    {
     "id": 41547,
@@ -186,6 +186,28 @@
    "text": "Thanks @LabPadre for the great views!",
    "createdAt": "2026-12-31T20:27:50.000Z",
    "inReplyToUserId": "3363111953",
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2138766411766083744",
+   "url": "https://x.com/NASASpaceflight/status/2138766411766083744",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "A great end to the ISS for the ISS, including the trio of contingency EVAs.\n\nBy Eleanor Day (@elliedayxo)\n\nhttps://t.co/eNsiM5QjpD",
+   "createdAt": "2026-12-31T22:37:03.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": null
+  },
+  {
+   "id": "2138767736343835003",
+   "url": "https://x.com/NASASpaceflight/status/2138767736343835003",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "A great end of the year for the ISS, including the trio of contingency EVAs.\n\nBy Eleanor Day (@elliedayxo)\n\nhttps://t.co/eNsiM5PLA5",
+   "createdAt": "2026-12-31T22:42:19.000Z",
+   "inReplyToUserId": null,
    "media": [],
    "quoted": null
   }
@@ -3062,7 +3084,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2138757863585546620",
+  "all": "2138767736343835003",
   "Blobifie": "2138625761800241511",
   "elonmusk": "2138485316973375496"
  },
