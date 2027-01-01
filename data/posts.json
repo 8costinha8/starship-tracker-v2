@@ -27875,6 +27875,25 @@
    "inReplyToUserId": "1855669627998593024",
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2138820967334039987",
+   "url": "https://x.com/NASASpaceflight/status/2138820967334039987",
+   "handle": "NASASpaceflight",
+   "authorId": "21292523",
+   "text": "Happy New Year, and all the best to everyone for 2027! \n\nLet's launch lots of rockets, land and catch even more of them, and set the stage for a Moon base. https://t.co/gDKXbKfWcZ",
+   "createdAt": "2027-01-01T02:13:50.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/tweet_video_thumb/Ha6eVWSXIAErNEf.jpg",
+     "width": 320,
+     "height": 320,
+     "type": "animated_gif",
+     "video": "https://video.twimg.com/tweet_video/Ha6eVWSXIAErNEf.mp4"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
