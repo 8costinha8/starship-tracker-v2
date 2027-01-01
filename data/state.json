@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2027-01-01T14:15:13.054Z",
+ "lastRunAt": "2027-01-01T14:45:09.561Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2139000555947401412",
+ "sinceId": "2139008186221052258",
  "health": {
-  "lastRun": "2027-01-01T14:15:13.054Z",
-  "lastRunMs": 3852,
-  "lastSuccess": "2027-01-01T14:15:13.054Z",
+  "lastRun": "2027-01-01T14:45:09.561Z",
+  "lastRunMs": 696,
+  "lastSuccess": "2027-01-01T14:45:09.561Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2027-01-01T14:15:13.054Z",
+  "fetchedAt": "2027-01-01T14:30:13.385Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2027-01-01T13:45:30.897Z",
+  "fetchedAt": "2027-01-01T14:30:13.385Z",
   "articles": [
    {
     "id": 41547,
@@ -165,7 +165,20 @@
    }
   ]
  },
- "dropped": [],
+ "dropped": [
+  {
+   "id": "2139008186221052258",
+   "url": "https://x.com/elonmusk/status/2139008186221052258",
+   "handle": "elonmusk",
+   "authorId": "44196397",
+   "text": "@ArthurMacwaters Propellant needs to be pumped from the donor to receiver ship\n\n@ArthurMacwaters: Grok 5 one-shotted this. https://t.co/9XqALliZb0",
+   "createdAt": "2027-01-01T14:37:47.000Z",
+   "inReplyToUserId": "1317327383628705793",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
+  }
+ ],
  "droppedCheckDay": "2027-01-01",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
@@ -3040,7 +3053,7 @@
  "sinceIds": {
   "all": "2138998068796117499",
   "Blobifie": "2139000555947401412",
-  "elonmusk": "2138485316973375496"
+  "elonmusk": "2139008186221052258"
  },
  "lastRecapDay": "2026-12-31",
  "dateNews": {
