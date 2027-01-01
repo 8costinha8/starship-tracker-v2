@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2027-01-01T02:15:16.304Z",
+ "lastRunAt": "2027-01-01T03:45:11.092Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2138820967334039987",
+ "sinceId": "2138842628754125250",
  "health": {
-  "lastRun": "2027-01-01T02:15:16.304Z",
-  "lastRunMs": 3447,
-  "lastSuccess": "2027-01-01T02:15:16.304Z",
+  "lastRun": "2027-01-01T03:45:11.092Z",
+  "lastRunMs": 890,
+  "lastSuccess": "2027-01-01T03:45:11.092Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2027-01-01T02:00:18.577Z",
+  "fetchedAt": "2027-01-01T03:45:11.092Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2027-01-01T02:00:18.577Z",
+  "fetchedAt": "2027-01-01T03:15:36.553Z",
   "articles": [
    {
     "id": 41547,
@@ -210,6 +210,18 @@
    "inReplyToUserId": null,
    "media": [],
    "quoted": null
+  },
+  {
+   "id": "2138842628754125250",
+   "url": "https://x.com/RGVaerialphotos/status/2138842628754125250",
+   "handle": "RGVaerialphotos",
+   "authorId": "752724282925412352",
+   "text": "@alexisvn53 Feliz año Alexis\n\n@alexisvn53: 🫰🏻🚀💥 https://t.co/v8cXNEwxdb",
+   "createdAt": "2027-01-01T03:39:55.000Z",
+   "inReplyToUserId": "336360797",
+   "media": [],
+   "quoted": null,
+   "replyContext": true
   }
  ],
  "droppedCheckDay": "2026-12-31",
@@ -3084,7 +3096,7 @@
   ]
  },
  "sinceIds": {
-  "all": "2138820967334039987",
+  "all": "2138842628754125250",
   "Blobifie": "2138625761800241511",
   "elonmusk": "2138485316973375496"
  },
