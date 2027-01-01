@@ -28363,6 +28363,20 @@
     "handle": "MarcusHouse",
     "url": "https://x.com/MarcusHouse/status/2139125072782930309"
    }
+  },
+  {
+   "id": "2139133100042907790",
+   "url": "https://x.com/FAANews/status/2139133100042907790",
+   "handle": "FAANews",
+   "authorId": "160946337",
+   "text": "JetBlue Flight 1784 landed at Fort Lauderdale-Hollywood International Airport with its nose gear up around 4:50 p.m. local time on Friday, Jan. 1. The Airbus A320 slid partially off the runway and passengers deplaned via slides. The FAA will investigate. https://t.co/bGQzpW9omF\n\n@ABC: BREAKING: The Fort Lauderdale-Hollywood International Airport in Florida has closed after an aircraft's nose gear collapsed on landing, according to airport officials.\nhttps://t.co/uHwngxIVlz",
+   "createdAt": "2027-01-01T22:54:08.000Z",
+   "inReplyToUserId": null,
+   "media": [],
+   "quoted": {
+    "handle": "ABC",
+    "url": "https://x.com/ABC/status/2139130451260301713"
+   }
   }
  ]
 }

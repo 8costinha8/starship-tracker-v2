@@ -2,27 +2,6 @@
  "calls": [
   {
    "at": "2026-12-30T08:30:18.072Z",
-   "purpose": "dropped_check",
-   "model": "grok-4.3",
-   "posts": [
-    "2137914907710365787",
-    "2137916018198749453",
-    "2137919110617211342",
-    "2137959022133137899",
-    "2138048015286026361",
-    "2138071637098697028"
-   ],
-   "attempt": 0,
-   "prompt": "These posts come from accounts that follow SpaceX Starship closely. A simple word filter dropped them.\nReturn the ids of posts that DO report Starship progress (a vehicle, a test, a move, the pad, a launch date, a flight). Ignore greetings, merch, other rockets and opinions.\nAlso return short words or phrases from those relevant posts that the word filter should have caught. Return JSON only.\n\n{\"id\":\"2137914907710365787\",\"by\":\"VickiCocks15\",\"at\":\"2026-12-29T14:13:29.000Z\",\"text\":\"SpaceX has a birthday present for me? Stick it on the pile with the others, I'll open it after breakfast! Definitely won't peek at it at 23:59...that'd be cheating! ;) https://t.co/sWxG8aRgeM\"}\n{\"id\":\"2137916018198749453\",\"by\":\"VickiCocks15\",\"at\":\"2026-12-29T14:17:53.000Z\",\"text\":\"Good news! https://t.co/W5PkmBPkxY\\n\\n@AndrewParsonson: Scotland’s Spaceport 1 has moved closer to securing a long-term operator, with the local authority announcing that it has selected a preferred bidder.\\nhttps://t.co/tx0vFjjZZC\"}\n{\"id\":\"2137919110617211342\",\"by\":\"NASASpaceflight\",\"at\":\"2026-12-29T14:30:11.000Z\",\"text\":\"@Skaigie The photo 😂\\n\\n@Skaigie: @NASASpaceflight Source?\"}\n{\"id\":\"2137959022133137899\",\"by\":\"NASASpaceflight\",\"at\":\"2026-12-29T17:08:46.000Z\",\"text\":\"Rocket action over the holidays.\\n\\nBy Haygen Warren (@haygenwarren)\\n\\nhttps://t.co/aBPf7VBb75\"}\n{\"id\":\"2138048015286026361\",\"by\":\"NASASpaceflight\",\"at\":\"2026-12-29T23:02:24.000Z\",\"text\":\"@GeorgeAlderman_ Great \\\"bodies on the line\\\" end to that game in the Azteca.  Old school England.\\n\\n@GeorgeAlderman_: The final whistle of England vs Mexico… being able to breathe for the first time in 58 minutes! https://t.co/54t3alTegA\"}\n{\"id\":\"2138071637098697028\",\"by\":\"VickiCocks15\",\"at\":\"2026-12-30T00:36:16.000Z\",\"text\":\"At the LC, Larry the LR11000 has been busy shifting pipes and trench panels around.\\n@LabPadre https://t.co/kQJvemnp34\"}",
-   "answer": "{\n  \"relevant\": [\"2138071637098697028\"],\n  \"words\": [\n    {\"word\": \"LC\", \"why\": \"launch complex pad activity\"},\n    {\"word\": \"Larry the LR11000\", \"why\": \"crane moving equipment at pad\"},\n    {\"word\": \"shifting pipes and trench panels\", \"why\": \"pad infrastructure work\"}\n  ]\n}",
-   "usage": {
-    "input": 907,
-    "output": 552,
-    "reasoning": 472
-   }
-  },
-  {
-   "at": "2026-12-30T08:30:18.072Z",
    "purpose": "drafts",
    "model": "grok-4.3",
    "posts": [
@@ -834,6 +813,22 @@
     "input": 2930,
     "output": 365,
     "reasoning": 360
+   }
+  },
+  {
+   "at": "2027-01-01T23:00:09.779Z",
+   "purpose": "drafts",
+   "model": "grok-4.3",
+   "posts": [
+    "2139133100042907790"
+   ],
+   "attempt": 0,
+   "prompt": "You read posts about SpaceX Starship and turn them into structured drafts for a tracker app.\nReturn JSON only, matching the schema. Use ONLY the ids listed. Never invent facts that are not in the post.\nOne post can give 0, 1 or several drafts. A post with no Starship progress gives 0 drafts.\n\nRULES\n- vehicle: the id the post names (Booster 23 -> B23, Ship 43 -> S43). If the post only says 'Super Heavy', 'the booster', 'the ship': vehicle = null and set vehicleKind.\n- status: planned = scheduled/announced for later; happening = under way now (rolling, testing, on the move); done = finished; aborted = attempt stopped; cancelled = called off.\n- Words like 'preparing to', 'scheduled to', 'set to', 'will' mean planned, NOT done.\n- A vehicle movement is type 'move' with place = destination and from = origin. If it ends at a pad, ALSO add a 'to_pad' draft.\n- Road closures / beach closures -> road_closure with forStep/forVehicle only if the post says what they are for.\n- Airspace closures, TFRs, hazard notices -> airspace_notice with forStep (static_fire or launch).\n- Pad work: set task to the closest id (other if none fits). Return for work: set reason only from its list and only if the post says why.\n- Static fires: set engines (1, 6, 33 ...) and fullDuration only if the post says so.\n- A launch date named by a tracker -> launch_date with net and official=false. Only SpaceX/FAA/Launch Library make official=true.\n- Test tanks, test articles, '43.1' style sections -> test_article (notable=true only for Moon/HLS/depot/first-of-its-kind).\n- Roundups and recaps (weekly summaries, 'this week at Starbase', 'week in review'): set recap=true. They restate earlier events; give each event the day it happened if the post says so, otherwise the post time.\n- A post reporting something already done without saying when it happened ('Booster 24 completed a cryo test'): status done, at = the post time, atPrecision=by. If the post says when, use that day and its precision.\n- Moves by sea: put the ship or barge's name in vessel, exactly as the post writes it (e.g. You'll Thank Me Later). Never guess a name.\n- News headlines and summaries that sum up milestones already reported ('SpaceX has achieved a double milestone by shipping Booster 24 to KSC..., while Booster 23 has completed its static fire') are recaps too: recap=true. Never turn their wording into a new move or test.\n- Anything that does not fit any type -> type 'unknown' (it goes to a human).\n- photoOfThis: true only if the attached photo/video shows THIS event itself. Example: 'Ship 43 rolled back to Mega Bay 2 after completing its cryo test' + a photo of the rollback -> the move draft gets photoOfThis=true, the cryo draft gets photoOfThis=false.\n- No outcome (landing, flight_event) for a flight that has not launched.\n- Flight results: a booster or ship caught by the tower, splashed down, or lost -> landing, status done, with result. A completed deorbit burn, or the ship heading home for its catch or splashdown -> landing, status happening, for the ship.\n\nSTEPS: cryo (core, booster/ship), engines (core, booster/ship), spin_prime (optional, booster/ship), static_fire (core, booster/ship), to_pad (core, booster/ship), stacked (core, booster/ship), wdr (optional, booster/ship), tanking_test (optional, booster/ship), payload_loading (optional, ship), launch (core, booster/ship), landing (core, booster/ship)\nOTHER TYPES: move, road_closure, airspace_notice, assignment, return_for_work, scrapped, retired, lost_on_ground, mishap_investigation, licence, launch_date, launch_status, flight_event, pad_work, mission_plan, test_article, unknown\nPLACES:\nmega_bay_1 = Mega Bay 1 [mega bay 1, megabay 1, megabay one, mb1]\nmega_bay_2 = Mega Bay 2 [mega bay 2, megabay 2, megabay two, mb2]\nmega_bay = Mega Bay [mega bay, megabay]\ngigabay = Gigabay, Starbase [gigabay, giga bay, starbase gigabay] - Starbase, Texas (Gigabay). If the vehicle is already in Florida, use gigabay_florida instead.\ngigabay_florida = Gigabay, Florida [florida gigabay, roberts road gigabay, robert's road gigabay, roberts road] - Florida (Roberts Road, near KSC). Use for a vehicle that is in Florida, e.g. Booster 24 after Port Canaveral.\nproduction_site = Production site [production site, build site, starfactory, the factory]\nringyard = Ringyard [ringyard, ring yard]\nrocket_garden = Rocket Garden [rocket garden]\nmasseys = Massey's [massey's, masseys, massey, massey's test site]\npad_1 = Pad 1 [pad 1, pad one, olp-1, olp 1]\npad_2 = Pad 2 [pad 2, pad two, olp-2, olp 2]\nhighway_4 = Highway 4 [highway 4, hwy 4, state highway 4]\nbarge = Transport barge [barge, transport barge, on the barge, starship barge]\nport_brownsville = Port of Brownsville [port of brownsville, brownsville port]\nport_canaveral = Port Canaveral [port canaveral]\nksc = Kennedy Space Center [kennedy space center, ksc] - The whole of NASA's Kennedy Space Center (not a pad). Use lc39a only for the pad itself, gigabay_florida for the Roberts Road Gigabay.\nlc39a = LC-39A [lc-39a, lc 39a, 39a, pad 39a]\nslc37 = SLC-37 [slc-37, slc 37, space launch complex 37]\ngulf = Gulf [gulf, gulf of mexico, gulf of america]\nindian_ocean = Indian Ocean [indian ocean]\npacific = Pacific [pacific, pacific ocean]\nNEXT FLIGHTS: 17, 18\nWHERE VEHICLES ARE NOW (use this to reason, do not copy it): [{\"vehicle\":\"B24\",\"phrase\":\"Preparing for launch\",\"place\":\"Gigabay, Florida\",\"since\":\"2026-12-20T01:21:51.000Z\"},{\"vehicle\":\"S44\",\"phrase\":\"Back in production\",\"place\":\"Mega Bay 2\",\"since\":\"2026-11-24T13:36:59.000Z\"}]\n\nPOSTS:\n{\"id\":\"2139133100042907790\",\"by\":\"FAANews\",\"at\":\"2027-01-01T22:54:08.000Z\",\"text\":\"JetBlue Flight 1784 landed at Fort Lauderdale-Hollywood International Airport with its nose gear up around 4:50 p.m. local time on Friday, Jan. 1. The Airbus A320 slid partially off the runway and passengers deplaned via slides. The FAA will investigate. https://t.co/bGQzpW9omF\\n\\n@ABC: BREAKING: The Fort Lauderdale-Hollywood International Airport in Florida has closed after an aircraft's nose gear collapsed on landing, according to airport officials.\\nhttps://t.co/uHwngxIVlz\",\"hasMedia\":false}",
+   "answer": "{\"drafts\":[]}",
+   "usage": {
+    "input": 2961,
+    "output": 167,
+    "reasoning": 162
    }
   }
  ]
