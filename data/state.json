@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2027-01-01T08:00:10.833Z",
+ "lastRunAt": "2027-01-01T08:30:12.826Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2138882902331134297",
+ "sinceId": "2138912669709308179",
  "health": {
-  "lastRun": "2027-01-01T08:00:10.833Z",
-  "lastRunMs": 533,
-  "lastSuccess": "2027-01-01T08:00:10.833Z",
+  "lastRun": "2027-01-01T08:30:12.826Z",
+  "lastRunMs": 9315,
+  "lastSuccess": "2027-01-01T08:30:12.826Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2027-01-01T07:45:11.356Z",
+  "fetchedAt": "2027-01-01T08:30:12.826Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2027-01-01T07:45:11.356Z",
+  "fetchedAt": "2027-01-01T08:30:12.826Z",
   "articles": [
    {
     "id": 41547,
@@ -165,66 +165,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2138625761800241511",
-   "url": "https://x.com/Blobifie/status/2138625761800241511",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "@StanisJenna @skylynyan When the oranges from store came rolling down the hill they landed upon a small woman turtle. What would you do if you saw this?\n\n@StanisJenna: @Blobifie @skylynyan Calling a woman a 'dipshit' how very male of you - you just can't control yourself can you",
-   "createdAt": "2026-12-31T13:18:10.000Z",
-   "inReplyToUserId": "1562817914155454467",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2138733893352079720",
-   "url": "https://x.com/VickiCocks15/status/2138733893352079720",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "Thanks @LabPadre for the great views!",
-   "createdAt": "2026-12-31T20:27:50.000Z",
-   "inReplyToUserId": "3363111953",
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2138766411766083744",
-   "url": "https://x.com/NASASpaceflight/status/2138766411766083744",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "A great end to the ISS for the ISS, including the trio of contingency EVAs.\n\nBy Eleanor Day (@elliedayxo)\n\nhttps://t.co/eNsiM5QjpD",
-   "createdAt": "2026-12-31T22:37:03.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2138767736343835003",
-   "url": "https://x.com/NASASpaceflight/status/2138767736343835003",
-   "handle": "NASASpaceflight",
-   "authorId": "21292523",
-   "text": "A great end of the year for the ISS, including the trio of contingency EVAs.\n\nBy Eleanor Day (@elliedayxo)\n\nhttps://t.co/eNsiM5PLA5",
-   "createdAt": "2026-12-31T22:42:19.000Z",
-   "inReplyToUserId": null,
-   "media": [],
-   "quoted": null
-  },
-  {
-   "id": "2138842628754125250",
-   "url": "https://x.com/RGVaerialphotos/status/2138842628754125250",
-   "handle": "RGVaerialphotos",
-   "authorId": "752724282925412352",
-   "text": "@alexisvn53 Feliz año Alexis\n\n@alexisvn53: 🫰🏻🚀💥 https://t.co/v8cXNEwxdb",
-   "createdAt": "2027-01-01T03:39:55.000Z",
-   "inReplyToUserId": "336360797",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  }
- ],
- "droppedCheckDay": "2026-12-31",
+ "dropped": [],
+ "droppedCheckDay": "2027-01-01",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
@@ -3097,7 +3039,7 @@
  },
  "sinceIds": {
   "all": "2138882902331134297",
-  "Blobifie": "2138625761800241511",
+  "Blobifie": "2138912669709308179",
   "elonmusk": "2138485316973375496"
  },
  "lastRecapDay": "2026-12-31",
