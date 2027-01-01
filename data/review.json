@@ -434,6 +434,14 @@
    "vehicle": null,
    "status": "done",
    "reason": "landing without a vehicle"
+  },
+  {
+   "at": "2027-01-01T00:15:10.292Z",
+   "post": "https://x.com/TrackingTheSB/status/2138787401505939602",
+   "type": "launch_date",
+   "vehicle": null,
+   "status": "planned",
+   "reason": "looks back at a flight that has flown"
   }
  ],
  "photoReview": [
