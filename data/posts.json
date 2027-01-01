@@ -28268,6 +28268,25 @@
     "handle": "Blobifie",
     "url": "https://x.com/Blobifie/status/2138896448112755045"
    }
+  },
+  {
+   "id": "2138998068796117499",
+   "url": "https://x.com/VickiCocks15/status/2138998068796117499",
+   "handle": "VickiCocks15",
+   "authorId": "3363111953",
+   "text": "SpaceX barge You'll Thank Me Later is inbound to the Port of Brownsville to pick up a Starship ahead of the first launch from the new Pad 39A in Florida. \n@LabPadre https://t.co/trmvt0es8x",
+   "createdAt": "2027-01-01T13:57:34.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138996466622373888/img/kvfAp-fvuBATbMVF.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138996466622373888/vid/avc1/1280x720/EL_sXtYoLh6lhdsZ.mp4?tag=14"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
