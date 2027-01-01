@@ -28200,6 +28200,28 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2138966911648190816",
+   "url": "https://x.com/Blobifie/status/2138966911648190816",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "The spirit of Ariane 6 will guide Terran R towards a 100% perfect launch track record https://t.co/4Ma5YIfVPg https://t.co/Hsi3VOcgYD\n\n@MarsBaseCamp_: This is an Ariane 6 long fairing\n\nTerran R will apparently use the same ones https://t.co/4aBzIe0gzd",
+   "createdAt": "2027-01-01T11:53:46.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138966694416785409/img/UNNCCJa3FQ09ly9Z.jpg",
+     "width": 908,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138966694416785409/vid/avc1/908x720/yl4ozQWVDG3CJOFt.mp4"
+    }
+   ],
+   "quoted": {
+    "handle": "MarsBaseCamp_",
+    "url": "https://x.com/MarsBaseCamp_/status/2138914160922497365"
+   }
   }
  ]
 }
