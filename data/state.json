@@ -1,5 +1,5 @@
 {
- "lastRunAt": "2027-01-02T08:00:31.235Z",
+ "lastRunAt": "2027-01-02T08:30:11.514Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
@@ -7,9 +7,9 @@
  },
  "sinceId": "2139248359450013889",
  "health": {
-  "lastRun": "2027-01-02T08:00:31.235Z",
-  "lastRunMs": 1275,
-  "lastSuccess": "2027-01-02T08:00:31.235Z",
+  "lastRun": "2027-01-02T08:30:11.514Z",
+  "lastRunMs": 11844,
+  "lastSuccess": "2027-01-02T08:30:11.514Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2027-01-02T08:00:31.235Z",
+  "fetchedAt": "2027-01-02T08:30:11.514Z",
   "launches": [
    {
     "flight": 17,
@@ -165,254 +165,8 @@
    }
   ]
  },
- "dropped": [
-  {
-   "id": "2139008186221052258",
-   "url": "https://x.com/elonmusk/status/2139008186221052258",
-   "handle": "elonmusk",
-   "authorId": "44196397",
-   "text": "@ArthurMacwaters Propellant needs to be pumped from the donor to receiver ship\n\n@ArthurMacwaters: Grok 5 one-shotted this. https://t.co/9XqALliZb0",
-   "createdAt": "2027-01-01T14:37:47.000Z",
-   "inReplyToUserId": "1317327383628705793",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2139147973929939250",
-   "url": "https://x.com/VickiCocks15/status/2139147973929939250",
-   "handle": "VickiCocks15",
-   "authorId": "3363111953",
-   "text": "@MarcusHouse 🤣\n\n@MarcusHouse: @VickiCocks15 Rocket porn is the new enemy. 🤣",
-   "createdAt": "2027-01-01T23:53:15.000Z",
-   "inReplyToUserId": "718325771392172033",
-   "media": [],
-   "quoted": null,
-   "replyContext": true
-  },
-  {
-   "id": "2139241750338383906",
-   "url": "https://x.com/Blobifie/status/2139241750338383906",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "Also on February 12th, Ariane Space sent their first batch of Amazon \"LEO\" satellites into orbit atop their Ariane 6 rocket. \n\nThis marked the first flight of the 4 SRB variant of the Ariane 6 rocket! https://t.co/KZVCmdHKk6",
-   "createdAt": "2027-01-02T06:05:53.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/Ha8K-uxbMAAdtWJ.jpg",
-     "width": 2000,
-     "height": 1125,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/Ha8LG7iaEAAo6NN.jpg",
-     "width": 1020,
-     "height": 721,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/Ha8LJCza4AA5R2V.jpg",
-     "width": 2921,
-     "height": 1944,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2138940947056803840/img/mF_IafYAsTeil5zf.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2138940947056803840/vid/avc1/1280x720/0ft9S3ETnGbodANn.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2139241788166857144",
-   "url": "https://x.com/Blobifie/status/2139241788166857144",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "On April 3rd, following its unintentional first flight in 2024 after it broke free during a *static* fire, Space Pioneer launched the first full Tianlong 3 flight. The rocket suffered from engine bay fires during the 1st stage burn which led to the loss of an engine during the ascent burn. \n\nAfter separating much lower than planned, the 2nd stage was terminated after loosing control",
-   "createdAt": "2027-01-02T06:06:02.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/Ha8R2CXaMAAPSoL.jpg",
-     "width": 3985,
-     "height": 2981,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2139241986897150406",
-   "url": "https://x.com/Blobifie/status/2139241986897150406",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "On the 30th of April, Roscosmos launched the first suborbital test flight of their new Soyuz-5 Rocket https://t.co/sil5WaIS8Z",
-   "createdAt": "2027-01-02T06:06:49.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HbAdMluawAAPGMF.jpg",
-     "width": 2048,
-     "height": 1366,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAdN3-aEAAByZG.jpg",
-     "width": 2048,
-     "height": 1366,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAdOyEbIAA84-4.jpg",
-     "width": 2048,
-     "height": 1366,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAdPjNaMAAkNGS.jpg",
-     "width": 1366,
-     "height": 1092,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2139243321369489835",
-   "url": "https://x.com/Blobifie/status/2139243321369489835",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "On the 23rd of July, China launched the Tianlian-2-06 satellite atop a Long March 3B. \n\n35 seconds into flight, the rocket was struck by lightning but was able to reach orbit, making China the 3rd country to have a rocket get struck by lightning in flight! https://t.co/TWtggulYM4",
-   "createdAt": "2027-01-02T06:12:07.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HbAeamaaQAAHKNp.jpg",
-     "width": 2000,
-     "height": 1055,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAebQMbEAAkA_x.jpg",
-     "width": 1440,
-     "height": 960,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAecAVasAA4-Rv.jpg",
-     "width": 3479,
-     "height": 2936,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2139243301337497600/img/tMo4rq_QMOK0Ghfl.jpg",
-     "width": 720,
-     "height": 1280,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2139243301337497600/vid/avc1/720x1280/NUaLxPqHMU-RDNet.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2139244853787787524",
-   "url": "https://x.com/Blobifie/status/2139244853787787524",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "On the 1st of September, Galactic Energy launched the first flight of their Pallas 1 rocket! The vehicle successfully reached orbit carrying a dummy payload. https://t.co/oYnoAn9ZxA",
-   "createdAt": "2027-01-02T06:18:13.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HbAfzvrbsAAT4qU.jpg",
-     "width": 1920,
-     "height": 1080,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2139244811286986752/img/M42LWyyS9K4gW5_C.jpg",
-     "width": 1280,
-     "height": 720,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2139244811286986752/vid/avc1/1280x720/GAWER3IWkL7sF7D-.mp4"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAf1XabMAA6kjP.jpg",
-     "width": 1080,
-     "height": 720,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAf19PbAAA8vOC.jpg",
-     "width": 2000,
-     "height": 1333,
-     "type": "photo"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2139245096680018190",
-   "url": "https://x.com/Blobifie/status/2139245096680018190",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "On September 5th, ISAR launched the 2nd flight of spectrum following 6+ scrubs and 8 months of delays. \n\nThe mission named \"Onward and Upward\" successfully reached orbit, making it the first European rocket to reach orbit after launching from mainland Europe! https://t.co/u1PHnT7qLx",
-   "createdAt": "2027-01-02T06:19:10.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/media/HbAf4hha4AAIVhI.jpg",
-     "width": 3918,
-     "height": 2612,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAf5XEaIAAjNgz.jpg",
-     "width": 4096,
-     "height": 2732,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/media/HbAf6ZyasAAqTgA.jpg",
-     "width": 3986,
-     "height": 2659,
-     "type": "photo"
-    },
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2139244904824078336/img/du7YWZy7_Qny36Kr.jpg",
-     "width": 3840,
-     "height": 2160,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2139244904824078336/vid/avc1/1280x720/5pL38_PXbFARUQRX.mp4"
-    }
-   ],
-   "quoted": null
-  },
-  {
-   "id": "2139245580169986210",
-   "url": "https://x.com/Blobifie/status/2139245580169986210",
-   "handle": "Blobifie",
-   "authorId": "1771095379494477824",
-   "text": "On the 7th of October, South Korea launched the 5th flight of their KSLV-2 (Nuri) rocket sending NeonSat 2-6 and 10 rideshare payloads into a Sun-Synchronous Orbit. https://t.co/MACocrGfit",
-   "createdAt": "2027-01-02T06:21:06.000Z",
-   "inReplyToUserId": "1771095379494477824",
-   "media": [
-    {
-     "url": "https://pbs.twimg.com/amplify_video_thumb/2139245532266778625/img/7CNFBysifh6tFhtY.jpg",
-     "width": 1340,
-     "height": 754,
-     "type": "video",
-     "video": "https://video.twimg.com/amplify_video/2139245532266778625/vid/avc1/1340x754/pqQ4u4aixLRea9Yh.mp4"
-    }
-   ],
-   "quoted": null
-  }
- ],
- "droppedCheckDay": "2027-01-01",
+ "dropped": [],
+ "droppedCheckDay": "2027-01-02",
  "liveSince": "2026-12-14T14:17:49.856Z",
  "mediaCache": {
   "2097943705911193755": [
