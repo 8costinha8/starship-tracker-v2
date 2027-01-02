@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2027-01-02T06:15:09.018Z",
+ "lastRunAt": "2027-01-02T06:30:10.046Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2139244038947733781",
+ "sinceId": "2139247571398992238",
  "health": {
-  "lastRun": "2027-01-02T06:15:09.018Z",
-  "lastRunMs": 17993,
-  "lastSuccess": "2027-01-02T06:15:09.018Z",
+  "lastRun": "2027-01-02T06:30:10.046Z",
+  "lastRunMs": 23134,
+  "lastSuccess": "2027-01-02T06:30:10.046Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2027-01-02T06:00:10.711Z",
+  "fetchedAt": "2027-01-02T06:30:10.046Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2027-01-02T05:45:11.388Z",
+  "fetchedAt": "2027-01-02T06:30:10.046Z",
   "articles": [
    {
     "id": 41547,
@@ -314,6 +314,99 @@
      "height": 1280,
      "type": "video",
      "video": "https://video.twimg.com/amplify_video/2139243301337497600/vid/avc1/720x1280/NUaLxPqHMU-RDNet.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139244853787787524",
+   "url": "https://x.com/Blobifie/status/2139244853787787524",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "On the 1st of September, Galactic Energy launched the first flight of their Pallas 1 rocket! The vehicle successfully reached orbit carrying a dummy payload. https://t.co/oYnoAn9ZxA",
+   "createdAt": "2027-01-02T06:18:13.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbAfzvrbsAAT4qU.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2139244811286986752/img/M42LWyyS9K4gW5_C.jpg",
+     "width": 1280,
+     "height": 720,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2139244811286986752/vid/avc1/1280x720/GAWER3IWkL7sF7D-.mp4"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAf1XabMAA6kjP.jpg",
+     "width": 1080,
+     "height": 720,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAf19PbAAA8vOC.jpg",
+     "width": 2000,
+     "height": 1333,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139245096680018190",
+   "url": "https://x.com/Blobifie/status/2139245096680018190",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "On September 5th, ISAR launched the 2nd flight of spectrum following 6+ scrubs and 8 months of delays. \n\nThe mission named \"Onward and Upward\" successfully reached orbit, making it the first European rocket to reach orbit after launching from mainland Europe! https://t.co/u1PHnT7qLx",
+   "createdAt": "2027-01-02T06:19:10.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbAf4hha4AAIVhI.jpg",
+     "width": 3918,
+     "height": 2612,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAf5XEaIAAjNgz.jpg",
+     "width": 4096,
+     "height": 2732,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAf6ZyasAAqTgA.jpg",
+     "width": 3986,
+     "height": 2659,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2139244904824078336/img/du7YWZy7_Qny36Kr.jpg",
+     "width": 3840,
+     "height": 2160,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2139244904824078336/vid/avc1/1280x720/5pL38_PXbFARUQRX.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139245580169986210",
+   "url": "https://x.com/Blobifie/status/2139245580169986210",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "On the 7th of October, South Korea launched the 5th flight of their KSLV-2 (Nuri) rocket sending NeonSat 2-6 and 10 rideshare payloads into a Sun-Synchronous Orbit. https://t.co/MACocrGfit",
+   "createdAt": "2027-01-02T06:21:06.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2139245532266778625/img/7CNFBysifh6tFhtY.jpg",
+     "width": 1340,
+     "height": 754,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2139245532266778625/vid/avc1/1340x754/pqQ4u4aixLRea9Yh.mp4"
     }
    ],
    "quoted": null
@@ -3192,7 +3285,7 @@
  },
  "sinceIds": {
   "all": "2139147973929939250",
-  "Blobifie": "2139244038947733781",
+  "Blobifie": "2139247571398992238",
   "elonmusk": "2139008186221052258"
  },
  "lastRecapDay": "2026-12-31",
