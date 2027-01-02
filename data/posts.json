@@ -28389,6 +28389,24 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2139224468350476781",
+   "url": "https://x.com/Blobifie/status/2139224468350476781",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Bro this shot with the complete Artemis III SLS and the Artemis III Starship stack would go so hard istg https://t.co/tTy9IoZYiS",
+   "createdAt": "2027-01-02T04:57:12.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbANMpdaMAEfoUX.jpg",
+     "width": 4096,
+     "height": 1989,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
