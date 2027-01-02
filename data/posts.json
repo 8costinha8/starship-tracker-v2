@@ -30090,6 +30090,42 @@
     }
    ],
    "quoted": null
+  },
+  {
+   "id": "2139361595838939307",
+   "url": "https://x.com/StarbaseInfos/status/2139361595838939307",
+   "handle": "StarbaseInfos",
+   "authorId": "1540341580158099457",
+   "text": "🚧 NEW · Starbase road delay\nMasseys to Production\n🕒 Jan 2, 11:59 PM → Jan 3, 4:00 AM CT\n🌐 Jan 3, 05:59 → 10:00 UTC\n⏳ Starts in 15h\nLikely vehicle transport to/from the Massey's test site.\nSource: City of Starbase\n#Starbase #SpaceX https://t.co/ZlbepDgsmT",
+   "createdAt": "2027-01-02T14:02:06.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbCKCL5WcAAfj33.png",
+     "width": 1200,
+     "height": 675,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139364353254006985",
+   "url": "https://x.com/LabPadre/status/2139364353254006985",
+   "handle": "LabPadre",
+   "authorId": "1110905864578363394",
+   "text": "🐢 New road delay — Texas State Highway 4\n\nSaturday, January 2nd 2027 23:59 → 3rd 04:00 CST — Masseys to Production\nSunday, January 3rd 2027 23:59 → 4th 04:00 CST — Production to Masseys\n\nhttps://t.co/EdhpP2tCps https://t.co/rtykSvLJ7B",
+   "createdAt": "2027-01-02T14:13:03.000Z",
+   "inReplyToUserId": null,
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbCMiszWYAANhmm.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
   }
  ]
 }
