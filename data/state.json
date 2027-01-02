@@ -1,15 +1,15 @@
 {
- "lastRunAt": "2027-01-02T05:00:09.398Z",
+ "lastRunAt": "2027-01-02T06:15:09.018Z",
  "backfill": {
   "at": "2026-12-14T22:15:43.373Z",
   "posts": 397,
   "source": "v1 data/review-sources.json + vehicles.json + road.json + data/posts.json"
  },
- "sinceId": "2139224468350476781",
+ "sinceId": "2139244038947733781",
  "health": {
-  "lastRun": "2027-01-02T05:00:09.398Z",
-  "lastRunMs": 3448,
-  "lastSuccess": "2027-01-02T05:00:09.398Z",
+  "lastRun": "2027-01-02T06:15:09.018Z",
+  "lastRunMs": 17993,
+  "lastSuccess": "2027-01-02T06:15:09.018Z",
   "failuresInRow": 0,
   "alert": {
    "at": "2026-12-18T13:45:17.567Z",
@@ -20,7 +20,7 @@
   "lastErrorAt": "2026-12-24T03:25:17.362Z"
  },
  "ll2": {
-  "fetchedAt": "2027-01-02T04:45:13.049Z",
+  "fetchedAt": "2027-01-02T06:00:10.711Z",
   "launches": [
    {
     "flight": 17,
@@ -84,7 +84,7 @@
   "timelineAt": null
  },
  "news": {
-  "fetchedAt": "2027-01-02T04:30:10.110Z",
+  "fetchedAt": "2027-01-02T05:45:11.388Z",
   "articles": [
    {
     "id": 41547,
@@ -189,6 +189,134 @@
    "media": [],
    "quoted": null,
    "replyContext": true
+  },
+  {
+   "id": "2139241750338383906",
+   "url": "https://x.com/Blobifie/status/2139241750338383906",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "Also on February 12th, Ariane Space sent their first batch of Amazon \"LEO\" satellites into orbit atop their Ariane 6 rocket. \n\nThis marked the first flight of the 4 SRB variant of the Ariane 6 rocket! https://t.co/KZVCmdHKk6",
+   "createdAt": "2027-01-02T06:05:53.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Ha8K-uxbMAAdtWJ.jpg",
+     "width": 2000,
+     "height": 1125,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha8LG7iaEAAo6NN.jpg",
+     "width": 1020,
+     "height": 721,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/Ha8LJCza4AA5R2V.jpg",
+     "width": 2921,
+     "height": 1944,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2138940947056803840/img/mF_IafYAsTeil5zf.jpg",
+     "width": 1920,
+     "height": 1080,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2138940947056803840/vid/avc1/1280x720/0ft9S3ETnGbodANn.mp4"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139241788166857144",
+   "url": "https://x.com/Blobifie/status/2139241788166857144",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "On April 3rd, following its unintentional first flight in 2024 after it broke free during a *static* fire, Space Pioneer launched the first full Tianlong 3 flight. The rocket suffered from engine bay fires during the 1st stage burn which led to the loss of an engine during the ascent burn. \n\nAfter separating much lower than planned, the 2nd stage was terminated after loosing control",
+   "createdAt": "2027-01-02T06:06:02.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/Ha8R2CXaMAAPSoL.jpg",
+     "width": 3985,
+     "height": 2981,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139241986897150406",
+   "url": "https://x.com/Blobifie/status/2139241986897150406",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "On the 30th of April, Roscosmos launched the first suborbital test flight of their new Soyuz-5 Rocket https://t.co/sil5WaIS8Z",
+   "createdAt": "2027-01-02T06:06:49.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbAdMluawAAPGMF.jpg",
+     "width": 2048,
+     "height": 1366,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAdN3-aEAAByZG.jpg",
+     "width": 2048,
+     "height": 1366,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAdOyEbIAA84-4.jpg",
+     "width": 2048,
+     "height": 1366,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAdPjNaMAAkNGS.jpg",
+     "width": 1366,
+     "height": 1092,
+     "type": "photo"
+    }
+   ],
+   "quoted": null
+  },
+  {
+   "id": "2139243321369489835",
+   "url": "https://x.com/Blobifie/status/2139243321369489835",
+   "handle": "Blobifie",
+   "authorId": "1771095379494477824",
+   "text": "On the 23rd of July, China launched the Tianlian-2-06 satellite atop a Long March 3B. \n\n35 seconds into flight, the rocket was struck by lightning but was able to reach orbit, making China the 3rd country to have a rocket get struck by lightning in flight! https://t.co/TWtggulYM4",
+   "createdAt": "2027-01-02T06:12:07.000Z",
+   "inReplyToUserId": "1771095379494477824",
+   "media": [
+    {
+     "url": "https://pbs.twimg.com/media/HbAeamaaQAAHKNp.jpg",
+     "width": 2000,
+     "height": 1055,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAebQMbEAAkA_x.jpg",
+     "width": 1440,
+     "height": 960,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/media/HbAecAVasAA4-Rv.jpg",
+     "width": 3479,
+     "height": 2936,
+     "type": "photo"
+    },
+    {
+     "url": "https://pbs.twimg.com/amplify_video_thumb/2139243301337497600/img/tMo4rq_QMOK0Ghfl.jpg",
+     "width": 720,
+     "height": 1280,
+     "type": "video",
+     "video": "https://video.twimg.com/amplify_video/2139243301337497600/vid/avc1/720x1280/NUaLxPqHMU-RDNet.mp4"
+    }
+   ],
+   "quoted": null
   }
  ],
  "droppedCheckDay": "2027-01-01",
@@ -3064,7 +3192,7 @@
  },
  "sinceIds": {
   "all": "2139147973929939250",
-  "Blobifie": "2139224468350476781",
+  "Blobifie": "2139244038947733781",
   "elonmusk": "2139008186221052258"
  },
  "lastRecapDay": "2026-12-31",
